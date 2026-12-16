@@ -1,3 +1,4 @@
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { makePersistStore } from '@/lib/stores/createStore';
 import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
@@ -55,7 +56,6 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'תרנגול', emoji: '🐓', letter: 'ת' },
 ];
 
-const HEBREW_LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
 
 export interface LetterQuestion {
   emoji: string;
@@ -68,7 +68,7 @@ export function makeLetterQ(): LetterQuestion {
   const item = getRandomItem(WORDS)!;
   const wrong = new Set<string>();
   while (wrong.size < 3) {
-    const l = getRandomItem(HEBREW_LETTERS)!;
+    const l = getRandomItem(HEBREW_ALPHABET);
     if (l !== item.letter) wrong.add(l);
   }
   return {

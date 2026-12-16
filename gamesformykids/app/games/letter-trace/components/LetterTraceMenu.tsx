@@ -1,4 +1,5 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 
 import type { TraceDifficulty } from '../letterTraceStore';
 
@@ -35,7 +36,7 @@ export default function LetterTraceMenu({ onStart }: Props) {
         </div>
 
         <div className="mt-8 grid grid-cols-6 gap-1 text-xl opacity-50">
-          {'אבגדהוזחטיכלמנסעפצקרשת'.split('').map((c) => (
+          {HEBREW_ALPHABET.map((c) => (
             <span key={c}>{c}</span>
           ))}
         </div>

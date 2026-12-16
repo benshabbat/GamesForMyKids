@@ -1,7 +1,8 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 
-export const ALEF_BET = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת'];
+export const ALEF_BET = HEBREW_ALPHABET;
 const LETTER_NAMES: Record<string, string> = {
   'א':'אָלֶף','ב':'בֵּית','ג':'גִּימֶל','ד':'דָּלֶת','ה':'הֵא','ו':'וָו','ז':'זַיִן','ח':'חֵית',
   'ט':'טֵית','י':'יוֹד','כ':'כַּף','ל':'לָמֶד','מ':'מֵם','נ':'נוּן','ס':'סָמֶך','ע':'עַיִן',

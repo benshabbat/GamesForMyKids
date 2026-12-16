@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { GAME_CATEGORIES } from '@/lib/constants/gameCategories';
 import { useAgeFilterStore, type AgeRange } from '@/lib/stores/ageFilterStore';
+import { useSlashFocusShortcut } from '@/hooks/shared/ui/useSlashFocusShortcut';
+import { useHorizontalScrollRow } from '@/hooks/shared/ui/useHorizontalScrollRow';
 
 const AGE_LABELS: Record<AgeRange, string> = {
   all: 'כל הגילאים',
@@ -35,62 +37,8 @@ export function GameSearchBar({
   const setAgeRange = useAgeFilterStore((s) => s.setAgeRange);
   const inputRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
-  const [hasOverflow, setHasOverflow] = useState(false);
-
-  // "/" focuses the search input from anywhere on the page, unless the user
-  // is already typing in a text field (input/textarea/contenteditable).
-  // Listens on keyup (not keydown): moving focus while the key's own
-  // keydown->text-insertion is still pending can leak the "/" character
-  // into the newly-focused input in some browsers. By keyup that
-  // insertion (or its prevention) against the original target is already
-  // fully resolved, so it's safe to move focus.
-  useEffect(() => {
-    const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.key !== '/') return;
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName;
-      const isEditable =
-        tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable;
-      if (isEditable) return;
-      e.preventDefault();
-      inputRef.current?.focus();
-    };
-    window.addEventListener('keyup', handleKeyUp);
-    return () => window.removeEventListener('keyup', handleKeyUp);
-  }, []);
-
-  // Track whether the category chip row overflows so the edge fade only
-  // shows up when there's actually more content off-screen.
-  useEffect(() => {
-    const el = chipsRef.current;
-    if (!el) return;
-    const checkOverflow = () => setHasOverflow(el.scrollWidth > el.clientWidth + 1);
-    checkOverflow();
-    const resizeObserver = new ResizeObserver(checkOverflow);
-    resizeObserver.observe(el);
-    window.addEventListener('resize', checkOverflow);
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener('resize', checkOverflow);
-    };
-  }, []);
-
-  // Let vertical mouse-wheel scroll the chip row horizontally, since most
-  // desktop users won't think to drag it.
-  useEffect(() => {
-    const el = chipsRef.current;
-    if (!el) return;
-    const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      // In RTL, modern browsers use negative scrollLeft values going
-      // "forward" (toward later items), so the delta must be inverted.
-      const isRtl = getComputedStyle(el).direction === 'rtl';
-      el.scrollLeft += isRtl ? -e.deltaY : e.deltaY;
-      e.preventDefault();
-    };
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, []);
+  useSlashFocusShortcut(inputRef);
+  const { hasOverflow } = useHorizontalScrollRow(chipsRef);
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {

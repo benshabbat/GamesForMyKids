@@ -37,7 +37,7 @@ export function randInt(min: number, max: number): number {
 /**
  * בוחר פריט אקראי מתוך מערך
  */
-export function getRandomItem<T>(items: T[]): T {
+export function getRandomItem<T>(items: readonly T[]): T {
   if (!items || items.length === 0) {
     throw new Error("Cannot get random item from empty array");
   }

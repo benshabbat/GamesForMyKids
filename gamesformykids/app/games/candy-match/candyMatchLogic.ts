@@ -1,3 +1,4 @@
+import { delay } from '@/lib/utils/game/gameUtils';
 import {
   GRID_SIZE,
   CANDY_COUNT,
@@ -112,7 +113,6 @@ export function makeInitialGrid(): Cell[] {
   return grid;
 }
 
-const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export async function resolveCascades(
   get: () => CandyMatchState & CandyMatchActions,
@@ -126,12 +126,12 @@ export async function resolveCascades(
 
     chain++;
     set({ clearing: [...matches], score: get().score + matches.size * 10 * chain, combo: chain });
-    await sleep(POP_MS);
+    await delay(POP_MS);
 
     let grid = collapseAndRefill(get().grid, matches);
     if (!hasAnyValidMove(grid)) grid = makeInitialGrid();
     set({ grid, clearing: [] });
-    await sleep(SETTLE_MS);
+    await delay(SETTLE_MS);
   }
 
   const { score, best, movesLeft } = get();

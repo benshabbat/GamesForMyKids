@@ -1,79 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useScreenTimeStore } from '@/lib/stores/screenTimeStore';
-
-const CHECK_INTERVAL_MS = 60_000; // check every minute
-
-function getElapsedMinutes(startMs: number | null, extended: boolean): number {
-  if (!startMs) return 0;
-  const extraMs = extended ? 5 * 60_000 : 0;
-  return Math.floor((Date.now() - startMs + extraMs) / 60_000);
-}
-
-function getElapsedDisplay(startMs: number | null): string {
-  if (!startMs) return '0 דקות';
-  const mins = Math.floor((Date.now() - startMs) / 60_000);
-  if (mins < 60) return `${mins} דקות`;
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return m > 0 ? `${h} שעות ו-${m} דקות` : `${h} שעות`;
-}
+import { formatPlayTime, useScreenTimeLimit } from '@/hooks/shared/app/useScreenTimeLimit';
 
 export default function ScreenTimeOverlay() {
-  const router = useRouter();
-  const {
-    timeLimitMinutes,
-    sessionStartMs,
-    extended,
-    ensureSessionStart,
-    extend5Minutes,
-    resetSession,
-  } = useScreenTimeStore();
+  const { isTimeUp, sessionStartMs, canExtend, extend, finish } = useScreenTimeLimit();
 
-  const [expired, setExpired] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  if (!isTimeUp) return null;
 
-  // Ensure session start is recorded
-  useEffect(() => {
-    ensureSessionStart();
-  }, [ensureSessionStart]);
-
-  // Poll for expiry every minute
-  useEffect(() => {
-    if (!timeLimitMinutes || dismissed) return;
-
-    const check = () => {
-      const elapsed = getElapsedMinutes(
-        useScreenTimeStore.getState().sessionStartMs,
-        useScreenTimeStore.getState().extended,
-      );
-      if (elapsed >= timeLimitMinutes) {
-        setExpired(true);
-      }
-    };
-
-    check(); // immediate check on mount
-    const id = setInterval(check, CHECK_INTERVAL_MS);
-    return () => clearInterval(id);
-  }, [timeLimitMinutes, dismissed]);
-
-  if (!expired || dismissed) return null;
-
-  const elapsedDisplay = getElapsedDisplay(sessionStartMs);
-
-  const handleExtend = () => {
-    extend5Minutes();
-    setExpired(false);
-    setDismissed(false);
-  };
-
-  const handleFinish = () => {
-    resetSession();
-    setDismissed(true);
-    router.push('/');
-  };
+  const elapsedDisplay = formatPlayTime(sessionStartMs);
 
   return (
     <div
@@ -90,15 +24,15 @@ export default function ScreenTimeOverlay() {
 
         <div className="flex flex-col gap-3">
           <button
-            onClick={handleFinish}
+            onClick={finish}
             className="w-full py-4 rounded-2xl bg-linear-to-l from-purple-500 to-indigo-600 text-white font-bold text-lg hover:opacity-90 active:scale-95 transition-[transform,opacity]"
           >
             🏠 סיים ולדף הבית
           </button>
 
-          {!extended && (
+          {canExtend && (
             <button
-              onClick={handleExtend}
+              onClick={extend}
               className="w-full py-3 rounded-2xl border-2 border-purple-200 text-purple-600 font-semibold hover:bg-purple-50 active:scale-95 transition-[transform,background-color]"
             >
               ⏱️ עוד 5 דקות

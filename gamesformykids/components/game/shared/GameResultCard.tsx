@@ -1,16 +1,15 @@
 'use client';
-import { ReactNode, useMemo, useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { GameCompletionCelebration } from './GameCompletionCelebration';
+import CategoryTrophyOverlay from './CategoryTrophyOverlay';
+import GameRatingPrompt from './GameRatingPrompt';
 import { useShareScore } from '@/hooks/shared/social/useShareScore';
-import { useGameRating } from '@/hooks/shared/social/useGameRating';
+import { useCategoryTrophyOverlay } from '@/hooks/shared/progress/useCategoryTrophyOverlay';
+import { useGameResultCard } from '@/hooks/shared/progress/useGameResultCard';
 import { printCertificate } from '@/lib/utils/game/printCertificate';
-import { getNextGameInCategory } from '@/lib/utils/game/getNextGameInCategory';
 import WhatsAppShareButton from '@/components/shared/buttons/WhatsAppShareButton';
 import ShareCardButton from '@/components/shared/buttons/ShareCardButton';
-import { useCategoryCompletion } from '@/hooks/shared/progress/useCategoryCompletion';
-import { getActiveHoliday } from '@/lib/constants/holidayLanes';
-import { useAudioSettingsStore } from '@/lib/stores/audioSettingsStore';
 
 interface SecondaryAction {
   label: string;
@@ -63,42 +62,17 @@ export default function GameResultCard({
   children,
 }: Props) {
   const { share, copied } = useShareScore();
-  const { rating, rate } = useGameRating(gameType);
-  const nextGame = useMemo(() => (gameType ? getNextGameInCategory(gameType) : null), [gameType]);
-  const isNewRecord = score !== undefined && best !== undefined && score > 0 && score === best;
-  const showCertificate = scorePercent !== undefined && scorePercent >= 80;
-  const holidayThemesEnabled = useAudioSettingsStore((s) => s.holidayThemesEnabled);
-  const holiday = useMemo(() => holidayThemesEnabled ? getActiveHoliday() : null, [holidayThemesEnabled]);
-
-  const categoryTrophy = useCategoryCompletion(gameType);
-  const [showTrophyOverlay, setShowTrophyOverlay] = useState(false);
-  useEffect(() => {
-    if (!categoryTrophy) return;
-    setShowTrophyOverlay(true);
-    const t = setTimeout(() => setShowTrophyOverlay(false), 4000);
-    return () => clearTimeout(t);
-  }, [categoryTrophy]);
+  const { holiday, nextGame, isNewRecord, showCertificate, showCelebration } =
+    useGameResultCard({ gameType, score, best, scorePercent });
+  const { trophy, dismiss: dismissTrophy } = useCategoryTrophyOverlay(gameType);
 
   return (
     <div
       className={`min-h-screen bg-linear-to-br ${gradientClass} flex items-center justify-center p-4`}
       dir="rtl"
     >
-      {(score === undefined || score > 0) && <GameCompletionCelebration />}
-      {showTrophyOverlay && categoryTrophy && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 cursor-pointer"
-          onClick={() => setShowTrophyOverlay(false)}
-        >
-          <div className="bg-linear-to-br from-yellow-300 to-amber-500 rounded-3xl p-10 text-center shadow-2xl max-w-sm mx-4 motion-safe:animate-bounce">
-            <div className="text-7xl mb-4">🏆</div>
-            <h2 className="text-3xl font-black text-white mb-2">כל הכבוד!</h2>
-            <p className="text-xl text-white/90 font-bold">השלמת את כל משחקי הקטגוריה</p>
-            <p className="text-lg text-white mt-1 font-semibold">{categoryTrophy.title}</p>
-            <p className="text-sm text-white/75 mt-4">🥇 🌟 🎉</p>
-          </div>
-        </div>
-      )}
+      {showCelebration && <GameCompletionCelebration />}
+      {trophy && <CategoryTrophyOverlay categoryTitle={trophy.title} onDismiss={dismissTrophy} />}
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 text-center max-w-sm w-full">
         {holiday && (
           <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-l from-amber-400 to-yellow-300 text-amber-900 text-sm font-bold shadow-sm">
@@ -166,33 +140,7 @@ export default function GameResultCard({
             <span aria-hidden>←</span>
           </Link>
         )}
-        {gameType && (
-          <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700">
-            {rating ? (
-              <p className="text-sm text-gray-400 dark:text-gray-500">
-                {rating === 'up' ? '😊 תודה על המשוב!' : '🙏 תודה! נמשיך להשתפר'}
-              </p>
-            ) : (
-              <div className="flex items-center justify-center gap-3">
-                <span className="text-sm text-gray-400 dark:text-gray-500">איך היה המשחק?</span>
-                <button
-                  onClick={() => rate('up')}
-                  className="text-2xl hover:scale-125 transition-transform"
-                  aria-label="אהבתי"
-                >
-                  👍
-                </button>
-                <button
-                  onClick={() => rate('down')}
-                  className="text-2xl hover:scale-125 transition-transform"
-                  aria-label="לא אהבתי"
-                >
-                  👎
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+        {gameType && <GameRatingPrompt gameType={gameType} />}
       </div>
     </div>
   );
