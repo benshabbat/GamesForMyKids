@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { setUserRole, suspendUser, deleteUser } from '@/lib/supabase/adminService';
+import { setUserRole, suspendUser, deleteUser, type ActionResult } from '@/lib/supabase/adminService';
+import { useAdminAction } from '../../hooks/useAdminAction';
+import { AdminError } from '../../components/AdminError';
 
 export function UserActions({
   userId,
@@ -16,21 +17,15 @@ export function UserActions({
   isSelf: boolean;
 }) {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const { run: runAction, error, isPending } = useAdminAction();
 
-  function run(action: () => Promise<{ success: boolean; error?: string }>, onSuccess?: () => void) {
-    setError(null);
-    startTransition(async () => {
-      const result = await action();
-      if (result.success) {
+  const run = (action: () => Promise<ActionResult>, onSuccess?: () => void) =>
+    runAction(action, {
+      onSuccess: () => {
         router.refresh();
         onSuccess?.();
-      } else {
-        setError(result.error ?? 'משהו השתבש');
-      }
+      },
     });
-  }
 
   function handleDelete() {
     if (!confirm('למחוק את המשתמש הזה? פעולה זו בלתי הפיכה.')) return;
@@ -42,7 +37,7 @@ export function UserActions({
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
       <h3 className="text-lg font-bold text-gray-800 mb-4">⚙️ פעולות</h3>
-      {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
+      <AdminError message={error} />
       <div className="flex flex-wrap gap-2">
         <button
           disabled={isPending}
