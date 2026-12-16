@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Activity } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FeaturedGame from "@/components/marketing/ClientOnlyFeaturedGame";
@@ -24,12 +24,13 @@ import ContentTypeTabBar, { type TabContentType } from "@/components/marketing/C
 import ContentTypeGrid from "@/components/marketing/ContentTypeGrid";
 import HolidayLane from "@/components/marketing/HolidayLane";
 import ChildProfileSwitcher from "@/components/marketing/ChildProfileSwitcher";
+import { DeferredRender } from "@/components/shared/DeferredRender";
 import { useHomePage } from "./useHomePage";
 
 const SESSION_KEY = 'home-content-tab';
 
 export default function HomePageClient() {
-  const { isLoading, shouldShowLoader, handleLoadingComplete } = useHomePage();
+  const { showSplash, handleLoadingComplete } = useHomePage();
   const [activeTab, setActiveTab] = useState<TabContentType>('games');
 
   useEffect(() => {
@@ -44,42 +45,51 @@ export default function HomePageClient() {
     sessionStorage.setItem(SESSION_KEY, tab);
   }
 
-  if (isLoading && shouldShowLoader) {
-    return <LoadingScreen onLoadingComplete={handleLoadingComplete} />;
-  }
-
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <VocabularyOfTheDay />
-      <Header />
-      <ChildProfileSwitcher />
-      <CategoryJumpBar />
-      <ContentTypeTabBar active={activeTab} onChange={handleTabChange} />
-      <main>
-        {activeTab === 'games' && (
-          <>
-            <HolidayLane />
-            <DailyStreakBadge />
-            <FeaturedGame />
-            <ContinueBanner />
-            <DailyChallenge />
-            <JokeOfTheDay />
-            <FactOfTheDay />
-            <RiddleOfTheDay />
-            <RecentlyPlayedRow />
-            <GamesTodayBadge />
-            <GameRecommendations />
-            <SurpriseMeButton />
-            <CategorizedGamesGrid />
-          </>
-        )}
-        {activeTab !== 'games' && (
-          <ContentTypeGrid contentType={activeTab} />
-        )}
-      </main>
-      <Footer />
-      <OnboardingModal />
-      <PWAInstallBanner />
-    </div>
+    <>
+      {showSplash && <LoadingScreen onLoadingComplete={handleLoadingComplete} />}
+      {/* Hidden behind the first-visit splash, the page renders at idle priority in the
+          background (and mounts no effects), so revealing it is cheap and nothing in it
+          opens or shifts while the splash is up. */}
+      <Activity mode={showSplash ? "hidden" : "visible"}>
+        <div className="min-h-screen bg-linear-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+          <VocabularyOfTheDay />
+          <Header />
+          <ChildProfileSwitcher />
+          <CategoryJumpBar />
+          <ContentTypeTabBar active={activeTab} onChange={handleTabChange} />
+          <main>
+            {activeTab === 'games' && (
+              <>
+                <HolidayLane />
+                <DailyStreakBadge />
+                <FeaturedGame />
+                <ContinueBanner />
+                {/* Everything from here down starts below the fold on a phone. */}
+                <DeferredRender>
+                  <DailyChallenge />
+                  <JokeOfTheDay />
+                  <FactOfTheDay />
+                  <RiddleOfTheDay />
+                  <RecentlyPlayedRow />
+                  <GamesTodayBadge />
+                  <GameRecommendations />
+                  <SurpriseMeButton />
+                  <CategorizedGamesGrid />
+                </DeferredRender>
+              </>
+            )}
+            {activeTab !== 'games' && (
+              <ContentTypeGrid contentType={activeTab} />
+            )}
+          </main>
+          <DeferredRender>
+            <Footer />
+          </DeferredRender>
+          <OnboardingModal />
+          <PWAInstallBanner />
+        </div>
+      </Activity>
+    </>
   );
 }
