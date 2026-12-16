@@ -1,10 +1,10 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 import { WORD_SETS, type WordSet } from './data/wordSets';
 import { getRandomItem } from '@/lib/utils';
 
 export const GRID_SIZE = 9;
-const HEBREW_FILL = 'אבגדהוזחטיכלמנסעפצקרשת';
 
 type Dir = readonly [number, number];
 const DIRECTIONS: Dir[] = [
@@ -84,7 +84,7 @@ function buildGrid(words: string[]): { grid: string[][]; placed: PlacedWord[] } 
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
       if (!grid[r]![c]) {
-        grid[r]![c] = HEBREW_FILL[Math.floor(Math.random() * HEBREW_FILL.length)]!;
+        grid[r]![c] = HEBREW_ALPHABET[Math.floor(Math.random() * HEBREW_ALPHABET.length)]!;
       }
     }
   }

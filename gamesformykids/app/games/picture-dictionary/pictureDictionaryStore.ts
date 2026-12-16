@@ -1,4 +1,5 @@
 'use client';
+import { HEBREW_ALPHABET, toRegularLetter } from '@/lib/constants/hebrewAlphabet';
 import { makePersistStore } from '@/lib/stores/createStore';
 import { GAME_ITEMS_MAP } from '@/lib/constants/gameItemsMap';
 import type { BaseGameItem } from '@/lib/types/core/base';
@@ -38,18 +39,13 @@ const SKIP_TYPES = new Set([
   'virtual-reality',
 ]);
 
-const FINAL_TO_REGULAR: Record<string, string> = {
-  'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ',
-};
 
 export function getFirstHebrewLetter(hebrew: string): string {
   const first = hebrew[0] ?? '';
-  return FINAL_TO_REGULAR[first] ?? first;
+  return toRegularLetter(first);
 }
 
-export const HEBREW_ALPHABET = [
-  'א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת'
-];
+export { HEBREW_ALPHABET };
 
 let _cachedDictionary: DictionaryItem[] | null = null;
 

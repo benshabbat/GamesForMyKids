@@ -1,3 +1,5 @@
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+
 export type AlphabetOrderQuestion = {
   id: number;
   question: string;
@@ -6,7 +8,6 @@ export type AlphabetOrderQuestion = {
   wrongOptions: [string, string, string];
 };
 
-const ALEF_BET = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת'];
 
 export const ALPHABET_ORDER_QUESTIONS: AlphabetOrderQuestion[] = [
   { id: 1,  question: "מה האות הראשונה באלפבית?",       answer: "א",  emoji: "🔠", wrongOptions: ["ב", "ג", "ד"] },
@@ -31,4 +32,4 @@ export const ALPHABET_ORDER_QUESTIONS: AlphabetOrderQuestion[] = [
   { id: 20, question: "מה האות בסדר ה-18 באלפבית?",     answer: "צ",  emoji: "🔢", wrongOptions: ["פ", "ק", "ס"] },
 ];
 
-export { ALEF_BET };
+export { HEBREW_ALPHABET as ALEF_BET };

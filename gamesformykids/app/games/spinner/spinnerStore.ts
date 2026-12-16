@@ -1,10 +1,11 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { makePersistStore } from '@/lib/stores/createStore';
 
 export type SegmentPreset = 'letters' | 'numbers' | 'colors' | 'animals';
 
 export const PRESETS: Record<SegmentPreset, string[]> = {
-  letters: ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת'],
+  letters: [...HEBREW_ALPHABET],
   numbers: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
   colors: ['אדום', 'כחול', 'ירוק', 'צהוב', 'כתום', 'סגול', 'ורוד', 'שחור', 'לבן', 'חום'],
   animals: ['כלב', 'חתול', 'פרה', 'סוס', 'ארנב', 'תרנגולת', 'פיל', 'אריה', 'נחש', 'ינשוף'],
