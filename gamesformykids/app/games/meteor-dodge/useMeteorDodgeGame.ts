@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useMeteorDodgeStore } from './meteorDodgeStore';
 import { createCanvasArcadeHook } from '@/hooks/canvas';
-import { useHeldKeyControls } from '@/hooks/shared/game-controls';
+import { useHeldArrowSteering } from '@/hooks/shared/game-controls';
 import { getRandomItem } from '@/lib/utils';
 import { STAR_BONUS, distanceScore, totalScore } from './meteorDodgeScoring';
 
@@ -144,31 +143,14 @@ export function useMeteorDodgeGame() {
   };
 
 
-  const heldRef = useRef({ left: false, right: false });
-  useHeldKeyControls({
-    ArrowLeft: { onDown: () => { heldRef.current.left = true; }, onUp: () => { heldRef.current.left = false; } },
-    ArrowRight: { onDown: () => { heldRef.current.right = true; }, onUp: () => { heldRef.current.right = false; } },
-  });
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const s = st.current;
-      if (s.phase !== 'playing') return;
-      if (heldRef.current.left) s.playerX = Math.max(PLAYER_R, s.playerX - 7);
-      if (heldRef.current.right) s.playerX = Math.min(W - PLAYER_R, s.playerX + 7);
-    }, 16);
-    return () => clearInterval(interval);
-  }, [st]);
-
-  const nudgeLeft = () => {
+  const movePlayer = (dx: number) => {
     const s = st.current;
-    s.playerX = Math.max(PLAYER_R, s.playerX - 45);
+    s.playerX = Math.max(PLAYER_R, Math.min(W - PLAYER_R, s.playerX + dx));
   };
+  useHeldArrowSteering({ speed: 7, moveBy: movePlayer, canMove: () => st.current.phase === 'playing' });
 
-  const nudgeRight = () => {
-    const s = st.current;
-    s.playerX = Math.min(W - PLAYER_R, s.playerX + 45);
-  };
+  const nudgeLeft = () => movePlayer(-45);
+  const nudgeRight = () => movePlayer(45);
 
   const { phase, score, best } = useMeteorDodgeStore(useShallow(s => ({ phase: s.phase, score: s.score, best: s.best })));
 
