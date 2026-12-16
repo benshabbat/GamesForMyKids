@@ -1,16 +1,26 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
 import { QuizProgress, QuizAnswerGrid, QuizFeedback } from '@/components/game/quiz';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import type { WordWheelQuestion as WheelQ } from '@/lib/quiz/data/word-wheel';
-
-type SpinPhase = 'ready' | 'spinning' | 'answering';
+import { useWordWheelSpin } from './useWordWheelSpin';
 
 const WHEEL_COLORS = [
   '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4',
   '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F',
 ] as const;
+
+const WHEEL_GRADIENT = WHEEL_COLORS.map((c, i) => `${c} ${i * 45}deg ${(i + 1) * 45}deg`).join(', ');
+
+/** Each answer choice → its emoji. */
+function buildEmojiMap(q: WheelQ): Record<string, string> {
+  return {
+    [q.answer]: q.answerEmoji,
+    [q.wrongOptions[0]]: q.wrongEmojis[0],
+    [q.wrongOptions[1]]: q.wrongEmojis[1],
+    [q.wrongOptions[2]]: q.wrongEmojis[2],
+  };
+}
 
 interface Props {
   current: WheelQ;
@@ -19,60 +29,8 @@ interface Props {
 }
 
 export default function WordWheelQuestion({ current, choices, onSelect }: Props) {
-  const [spinPhase, setSpinPhase] = useState<SpinPhase>('ready');
-  const [rotation, setRotation] = useState(0);
-  const rotRef = useRef(0);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    setSpinPhase('ready');
-  }, [current.id]);
-
-  useEffect(() => {
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  const spin = useCallback(() => {
-    if (spinPhase !== 'ready') return;
-    setSpinPhase('spinning');
-
-    const startRot = rotRef.current;
-    const totalSpins = (4 + Math.floor(Math.random() * 3)) * 360 + Math.random() * 360;
-    const finalRot = startRot + totalSpins;
-    const duration = 2500;
-    const startTime = performance.now();
-
-    function easeOut(t: number) { return 1 - Math.pow(1 - t, 3); }
-
-    function animate(now: number) {
-      const elapsed = now - startTime;
-      const t = Math.min(elapsed / duration, 1);
-      const cur = startRot + (finalRot - startRot) * easeOut(t);
-      rotRef.current = cur;
-      setRotation(cur);
-      if (t < 1) {
-        rafRef.current = requestAnimationFrame(animate);
-      } else {
-        rotRef.current = finalRot;
-        setRotation(finalRot);
-        setSpinPhase('answering');
-        speakHebrew(current.prompt);
-      }
-    }
-
-    rafRef.current = requestAnimationFrame(animate);
-  }, [spinPhase, current.prompt]);
-
-  const emojiMap: Record<string, string> = {
-    [current.answer]: current.answerEmoji,
-    [current.wrongOptions[0]]: current.wrongEmojis[0],
-    [current.wrongOptions[1]]: current.wrongEmojis[1],
-    [current.wrongOptions[2]]: current.wrongEmojis[2],
-  };
-
-  const conicGradient = WHEEL_COLORS.map((c, i) => `${c} ${i * 45}deg ${(i + 1) * 45}deg`).join(', ');
+  const { spinPhase, rotation, startSpin } = useWordWheelSpin(current.id, () => speakHebrew(current.prompt));
+  const emojiMap = buildEmojiMap(current);
 
   return (
     <div
@@ -94,7 +52,7 @@ export default function WordWheelQuestion({ current, choices, onSelect }: Props)
             className="w-full h-full rounded-full border-4 border-purple-900 shadow-lg"
             style={{
               transform: `rotate(${rotation}deg)`,
-              background: `conic-gradient(${conicGradient})`,
+              background: `conic-gradient(${WHEEL_GRADIENT})`,
             }}
           />
           {/* Center cap */}
@@ -113,7 +71,7 @@ export default function WordWheelQuestion({ current, choices, onSelect }: Props)
           <div className="text-center">
             <p className="text-base font-bold text-purple-700 mb-4">לחץ לסובב את הגלגל!</p>
             <button
-              onClick={spin}
+              onClick={startSpin}
               className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-xl px-10 py-3 rounded-full shadow-lg hover:opacity-90 active:scale-95 transition-all"
             >
               🌀 סובב!

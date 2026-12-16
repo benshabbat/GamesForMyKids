@@ -1,5 +1,6 @@
 'use client';
 import { create } from 'zustand';
+import { shuffle } from '@/lib/utils';
 import { RACER_QUESTIONS, TOTAL_CHECKPOINTS, type RacerQuestion } from './hebrewRacerData';
 
 const MAX_LIVES = 3;
@@ -13,6 +14,8 @@ interface HebrewRacerState {
   score: number;
   won: boolean;
   currentQuestion: RacerQuestion | null;
+  /** The current question's answer + wrong options, shuffled once when the question is picked. */
+  choices: string[];
   usedQuestionIds: number[];
   feedback: 'correct' | 'wrong' | null;
   speakText: string | null;
@@ -40,6 +43,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
   score: 0,
   won: false,
   currentQuestion: null,
+  choices: [],
   usedQuestionIds: [],
   feedback: null,
   speakText: null,
@@ -51,6 +55,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
     score: 0,
     won: false,
     currentQuestion: null,
+    choices: [],
     usedQuestionIds: [],
     feedback: null,
     speakText: null,
@@ -62,6 +67,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
     set({
       phase: 'question',
       currentQuestion: q,
+      choices: shuffle([q.answer, ...q.wrongOptions]),
       usedQuestionIds: [...usedQuestionIds, q.id],
       speakText: q.question,
     });
@@ -97,7 +103,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
       set({ phase: 'result' });
       return;
     }
-    set({ phase: 'racing', feedback: null, currentQuestion: null });
+    set({ phase: 'racing', feedback: null, currentQuestion: null, choices: [] });
   },
 
   reset: () => set({
@@ -107,6 +113,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
     score: 0,
     won: false,
     currentQuestion: null,
+    choices: [],
     usedQuestionIds: [],
     feedback: null,
     speakText: null,
