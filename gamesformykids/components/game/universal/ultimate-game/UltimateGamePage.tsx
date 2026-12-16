@@ -18,7 +18,6 @@ import { useGameEffects } from '@/hooks/shared/game-state/useGameEffects';
 import { useGameTypeStore } from '@/lib/stores/gameTypeStore';
 import { getQuizGameComponent } from '@/lib/quiz/quizGameRegistry';
 
-import { GameLoadingScreen } from "../../../shared";
 import { GameErrorScreen } from "../../../shared";
 import { GameHeaderSection } from "../../../shared";
 import GameMainContent from "../../../shared/GameMainContent";
@@ -27,6 +26,7 @@ import { UltimateStartScreen } from "./UltimateStartScreen";
 import SpeedBurstTimer from "../../shared/SpeedBurstTimer";
 import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
 import AdaptiveDifficultyBanner from "../../shared/AdaptiveDifficultyBanner";
+import { GameShellFallback } from "../../GameShell";
 
 // Re-export co-located components for convenience
 export { GameLogicSync } from './GameLogicSync';
@@ -41,7 +41,9 @@ const DEFAULT_BG = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
 export function UltimateGamePage() {
   const gameType = useGameTypeStore(s => s.currentGameType);
 
-  if (!gameType) return null;
+  // The store is seeded in a layout effect, so the server render (and the first
+  // client render) has no game type yet: show the game's loading screen meanwhile.
+  if (!gameType) return <GameShellFallback />;
 
   // createElement, not `<QuizComponent />` — see QuizGameRouter: this is a
   // stable module-registry lookup, not a component defined during render.
@@ -65,7 +67,7 @@ function CardGamePage() {
 
   // 🔄 Loading
   if (!game.isReady) {
-    return <GameLoadingScreen />;
+    return <GameShellFallback />;
   }
 
   // ❌ Error

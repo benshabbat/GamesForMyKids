@@ -10,17 +10,24 @@ import CustomGameRenderer from './CustomGameRenderer';
 import { loadGameItems } from '@/lib/constants/gameItemsLoader';
 import RelatedGames from '@/components/game/RelatedGames';
 import HiddenGameGuard from '@/components/game/HiddenGameGuard';
+import { GameShellProvider } from '@/components/game/GameShell';
+import { getGameShellInfo } from '@/lib/utils/game/gameShellInfo';
 
 const QRButton = dynamic(() => import('@/components/game/QRButton'));
 
 /**
- * Games render on the client only, so the server HTML has nothing above
- * "related games". Without a reserved height, that section painted at the top
- * of the screen and was shoved down once the game mounted (CLS ≈ 0.2 on every
- * game page). A full-screen slot keeps it below the fold from the first paint.
+ * Games render on the client only. Until one mounts, its slot shows the game's
+ * loading screen (emoji, name, description) — that is what the server HTML holds,
+ * so the page has real content from the first paint instead of a blank screen.
+ * The full-screen height keeps "related games" below the fold throughout; without
+ * it that section was shoved down when the game mounted (CLS ≈ 0.2).
  */
-function GameArea({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen">{children}</div>;
+function GameArea({ gameType, children }: { gameType: string; children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen">
+      <GameShellProvider info={getGameShellInfo(gameType)}>{children}</GameShellProvider>
+    </div>
+  );
 }
 
 interface PageProps {
@@ -57,7 +64,7 @@ export default async function UniversalGamePage({ params }: PageProps) {
     return (
       <>
         {jsonLdScript}
-        <GameArea>
+        <GameArea gameType={actualGameType}>
           <HiddenGameGuard gameId={actualGameType}>
             <CustomGameRenderer gameType={actualGameType} />
           </HiddenGameGuard>
@@ -73,7 +80,7 @@ export default async function UniversalGamePage({ params }: PageProps) {
   return (
     <>
       {jsonLdScript}
-      <GameArea>
+      <GameArea gameType={actualGameType}>
         <HiddenGameGuard gameId={actualGameType}>
           <GameTypeProvider initialGameType={actualGameType} initialGameItems={gameItems}>
             <GameLogicSync />
