@@ -50,7 +50,7 @@ export default function NumberMergeClient() {
           </div>
         </div>
 
-        <div className="bg-white bg-opacity-70 rounded-xl p-4 w-full max-w-xs text-sm text-gray-600 text-center">
+        <div className="bg-white/70 rounded-xl p-4 w-full max-w-xs text-sm text-gray-600 text-center">
           <p>🖱️ הזז את העכבר ולחץ כדי לשחרר מספר</p>
           <p>🔢 שני מספרים זהים שנוגעים — מתמזגים!</p>
         </div>
@@ -114,7 +114,7 @@ export default function NumberMergeClient() {
       </div>
 
       {/* Progress bar */}
-      <div className="w-full max-w-xs bg-white bg-opacity-60 rounded-full h-3 overflow-hidden">
+      <div className="w-full max-w-xs bg-white/60 rounded-full h-3 overflow-hidden">
         <div
           className="h-full bg-gradient-to-r from-orange-400 to-yellow-400 rounded-full transition-all duration-300"
           style={{ width: `${Math.min(100, (score / targetScore) * 100)}%` }}

@@ -1,8 +1,12 @@
 'use client';
 
-import { useState, useMemo, useTransition } from 'react';
+import { useState } from 'react';
 import { setGameOverride } from '@/lib/supabase/adminService';
 import type { GameOverrideStatus } from '@/lib/registry/gameOverrides';
+import { useAdminAction } from '../hooks/useAdminAction';
+import { useSearchFilter } from '../hooks/useSearchFilter';
+import { AdminSearchInput } from '../components/AdminSearchInput';
+import { AdminError } from '../components/AdminError';
 
 export interface AdminGameRow {
   id: string;
@@ -19,45 +23,26 @@ const STATUS_LABEL: Record<GameOverrideStatus, string> = {
   featured: 'מומלץ',
 };
 
-export function GamesTable({ games }: { games: AdminGameRow[] }) {
-  const [search, setSearch] = useState('');
-  const [rows, setRows] = useState(games);
-  const [pendingId, setPendingId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+const matchesGame = (g: AdminGameRow, term: string) =>
+  g.title.toLowerCase().includes(term) || g.id.includes(term);
 
-  const filtered = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return rows;
-    return rows.filter((g) => g.title.toLowerCase().includes(term) || g.id.includes(term));
-  }, [rows, search]);
+export function GamesTable({ games }: { games: AdminGameRow[] }) {
+  const [rows, setRows] = useState(games);
+  const { search, setSearch, filtered } = useSearchFilter(rows, matchesGame);
+  const { run, error, isRowBusy } = useAdminAction();
 
   function handleStatusChange(gameId: string, status: GameOverrideStatus) {
-    setError(null);
-    setPendingId(gameId);
-    startTransition(async () => {
-      const result = await setGameOverride(gameId, status);
-      setPendingId(null);
-      if (result.success) {
-        setRows((prev) => prev.map((g) => (g.id === gameId ? { ...g, status } : g)));
-      } else {
-        setError(result.error ?? 'משהו השתבש');
-      }
+    run(() => setGameOverride(gameId, status), {
+      rowId: gameId,
+      onSuccess: () => setRows((prev) => prev.map((g) => (g.id === gameId ? { ...g, status } : g))),
     });
   }
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="חיפוש משחק..."
-        aria-label="חיפוש משחק"
-        className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-400"
-      />
+      <AdminSearchInput value={search} onChange={setSearch} placeholder="חיפוש משחק..." ariaLabel="חיפוש משחק" />
 
-      {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
+      <AdminError message={error} />
 
       <div className="overflow-x-auto max-h-[70vh]">
         <table className="w-full text-sm text-right">
@@ -70,7 +55,7 @@ export function GamesTable({ games }: { games: AdminGameRow[] }) {
           </thead>
           <tbody>
             {filtered.map((g) => {
-              const busy = isPending && pendingId === g.id;
+              const busy = isRowBusy(g.id);
               return (
                 <tr key={g.id} className="border-b border-gray-50 hover:bg-gray-50">
                   <td className="py-2 px-2">

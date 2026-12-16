@@ -9,7 +9,7 @@
 
 import type { GameOverrideStatus } from '@/lib/registry/gameOverrides';
 
-interface ActionResult {
+export interface ActionResult {
   success: boolean;
   error?: string;
 }

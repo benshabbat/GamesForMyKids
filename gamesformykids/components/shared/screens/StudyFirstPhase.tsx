@@ -1,6 +1,6 @@
 'use client';
-import { useState, useEffect, useCallback } from 'react';
 import type { BaseGameItem } from '@/lib/types/core/base';
+import { useStudySequence } from './useStudySequence';
 
 interface Props {
   items: BaseGameItem[];
@@ -9,29 +9,7 @@ interface Props {
 }
 
 export function StudyFirstPhase({ items, onSpeak, onComplete }: Props) {
-  const [idx, setIdx] = useState(0);
-
-  const current = items[idx];
-
-  // Speak current item on mount and on index change
-  useEffect(() => {
-    if (current) onSpeak(current.name);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx]);
-
-  // Auto-advance every 2.5 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (idx < items.length - 1) setIdx(i => i + 1);
-      else onComplete();
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, [idx, items.length, onComplete]);
-
-  const next = useCallback(() => {
-    if (idx < items.length - 1) setIdx(i => i + 1);
-    else onComplete();
-  }, [idx, items.length, onComplete]);
+  const { current, position, total, isLast, next } = useStudySequence(items, onSpeak, onComplete);
 
   if (!current) return null;
 
@@ -39,14 +17,14 @@ export function StudyFirstPhase({ items, onSpeak, onComplete }: Props) {
     <div className="min-h-screen flex flex-col items-center justify-center p-6 gap-6 text-center" dir="rtl">
       {/* Progress */}
       <div className="text-white/80 text-sm font-semibold">
-        {idx + 1} / {items.length}
+        {position} / {total}
       </div>
 
       {/* Progress bar */}
       <div className="w-48 h-1.5 bg-white/20 rounded-full">
         <div
           className="h-full bg-white/70 rounded-full transition-all duration-300"
-          style={{ width: `${((idx + 1) / items.length) * 100}%` }}
+          style={{ width: `${(position / total) * 100}%` }}
         />
       </div>
 
@@ -68,7 +46,7 @@ export function StudyFirstPhase({ items, onSpeak, onComplete }: Props) {
           onClick={next}
           className="px-6 py-3 bg-white/20 hover:bg-white/30 text-white font-bold rounded-2xl transition-colors"
         >
-          {idx < items.length - 1 ? 'הבא ←' : '🎮 התחל משחק!'}
+          {isLast ? '🎮 התחל משחק!' : 'הבא ←'}
         </button>
         <button
           onClick={onComplete}

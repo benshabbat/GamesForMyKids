@@ -17,7 +17,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "indigo" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -45,7 +45,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-600",
       itemsDescription: "text-gray-100",
       button: { from: "pink", to: "purple" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -78,7 +78,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-600",
       itemsDescription: "text-gray-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -111,7 +111,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-100",
       itemsDescription: "text-pink-100",
       button: { from: "pink", to: "purple" },
-      stepsBg: "bg-pink-100 bg-opacity-90",
+      stepsBg: "bg-pink-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto",

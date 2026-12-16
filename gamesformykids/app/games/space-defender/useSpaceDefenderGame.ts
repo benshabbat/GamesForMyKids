@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useSpaceDefenderStore, GAME_DURATION } from './spaceDefenderStore';
 import { createCanvasArcadeHook } from '@/hooks/canvas';
 import { getRandomItem } from '@/lib/utils';
-import { useHeldKeyControls, useKeyboardControls } from '@/hooks/shared/game-controls';
+import { useHeldArrowSteering, useKeyboardControls } from '@/hooks/shared/game-controls';
 import {
   W, H, SHIP_W, SHIP_H, BULLET_SPEED, BULLET_R, ASTEROID_EMOJIS,
   type Bullet, type Asteroid,
@@ -131,22 +131,12 @@ export function useSpaceDefenderGame() {
     if (st.current.phase !== 'playing') startGame();
   };
 
-  const heldRef = useRef({ left: false, right: false });
-  useHeldKeyControls({
-    ArrowLeft: { onDown: () => { heldRef.current.left = true; }, onUp: () => { heldRef.current.left = false; } },
-    ArrowRight: { onDown: () => { heldRef.current.right = true; }, onUp: () => { heldRef.current.right = false; } },
-  });
+  const moveShip = (dx: number) => {
+    const s = st.current;
+    s.shipX = Math.max(SHIP_W / 2, Math.min(W - SHIP_W / 2, s.shipX + dx));
+  };
+  useHeldArrowSteering({ speed: 5, moveBy: moveShip, canMove: () => st.current.phase === 'playing' });
   useKeyboardControls({ ' ': shoot });
-
-  useEffect(() => {
-    const moveInterval = setInterval(() => {
-      const s = st.current;
-      if (s.phase !== 'playing') return;
-      if (heldRef.current.left) s.shipX = Math.max(SHIP_W / 2, s.shipX - 5);
-      if (heldRef.current.right) s.shipX = Math.min(W - SHIP_W / 2, s.shipX + 5);
-    }, 16);
-    return () => clearInterval(moveInterval);
-  }, [st]);
 
   // The store outlives this component (client-side navigation) but `st` restarts at
   // 'menu' on every mount — reset the store when leaving so the two agree.
@@ -155,8 +145,8 @@ export function useSpaceDefenderGame() {
   const { phase, best, score, lives, timeLeft } = useSpaceDefenderStore(useShallow(s => ({ phase: s.phase, best: s.best, score: s.score, lives: s.lives, timeLeft: s.timeLeft })));
 
   return { canvasRef, shoot, startGame, handleMouseMove, handleCanvasClick, handleTouchMove, handleTouchStart,
-    nudgeLeft: () => { const s = st.current; s.shipX = Math.max(SHIP_W / 2, s.shipX - 40); },
-    nudgeRight: () => { const s = st.current; s.shipX = Math.min(W - SHIP_W / 2, s.shipX + 40); },
+    nudgeLeft: () => moveShip(-40),
+    nudgeRight: () => moveShip(40),
     phase, best, score, lives, timeLeft,
   };
 }

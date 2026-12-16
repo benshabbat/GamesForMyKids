@@ -1,10 +1,10 @@
 'use client';
-import { useState, useCallback } from 'react';
+import { useCopyToClipboard } from '@/hooks/shared/ui/useCopyToClipboard';
 
 export function useShareScore() {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
 
-  const share = useCallback(async (text: string) => {
+  const share = async (text: string) => {
     const url = typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}?utm_source=share&utm_medium=native&utm_campaign=game_result`
       : '';
@@ -19,23 +19,17 @@ export function useShareScore() {
       }
     }
 
-    try {
-      await navigator.clipboard.writeText(fullText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // ignore
-    }
-  }, []);
+    await copy(fullText);
+  };
 
-  const shareWhatsApp = useCallback((text: string, url?: string) => {
+  const shareWhatsApp = (text: string, url?: string) => {
     const shareUrl = url ?? (typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}?utm_source=whatsapp&utm_medium=share&utm_campaign=game_result`
       : '');
     const fullText = `${text}\n${shareUrl}`;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
-  }, []);
+  };
 
   return { share, copied, shareWhatsApp };
 }

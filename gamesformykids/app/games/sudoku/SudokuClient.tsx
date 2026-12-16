@@ -68,7 +68,7 @@ export default function SudokuClient() {
       <p className="text-sky-700 text-sm mb-4" dir="rtl">מלאו כל שורה, עמודה וריבוע במספרים ללא חזרות!</p>
 
       {phase === 'idle' && (
-        <div className="bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl max-w-xs text-center">
+        <div className="bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs text-center">
           <p className="text-sky-800 font-bold mb-2" dir="rtl">גודל לוח</p>
           <div className="flex gap-2 justify-center mb-4">
             {SIZE_OPTIONS.map((opt) => (
@@ -114,7 +114,7 @@ export default function SudokuClient() {
       )}
 
       {phase === 'generating' && (
-        <div className="mt-6 text-center bg-white bg-opacity-90 rounded-2xl p-8 shadow-xl">
+        <div className="mt-6 text-center bg-white/90 rounded-2xl p-8 shadow-xl">
           <div className="text-5xl mb-3 animate-spin">🧩</div>
           <p className="text-sky-800 font-bold" dir="rtl">בונים לוח סודוקו...</p>
         </div>
@@ -125,23 +125,23 @@ export default function SudokuClient() {
           <div className="flex gap-3 mb-3 items-stretch">
             <Link
               href="/"
-              className="flex items-center justify-center bg-white bg-opacity-80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-opacity-100 transition-colors"
+              className="flex items-center justify-center bg-white/80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-white transition-colors"
               dir="rtl"
             >
               🏠 בית
             </Link>
             <button
               onClick={reset}
-              className="flex items-center justify-center bg-white bg-opacity-80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-opacity-100 transition-colors"
+              className="flex items-center justify-center bg-white/80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-white transition-colors"
               dir="rtl"
             >
               🔁 תפריט
             </button>
-            <div className="bg-white bg-opacity-80 rounded-2xl px-5 py-2 shadow">
+            <div className="bg-white/80 rounded-2xl px-5 py-2 shadow">
               <p className="text-center text-xs text-gray-500 font-medium" dir="rtl">טעויות</p>
               <p className="text-center text-2xl font-bold text-sky-700">{mistakes}</p>
             </div>
-            <div className="bg-white bg-opacity-80 rounded-2xl px-5 py-2 shadow min-w-[88px]">
+            <div className="bg-white/80 rounded-2xl px-5 py-2 shadow min-w-[88px]">
               <p className="text-center text-xs text-gray-500 font-medium" dir="rtl">הושלם</p>
               <p className="text-center text-2xl font-bold text-sky-700">{progressPct}%</p>
             </div>
@@ -170,7 +170,7 @@ export default function SudokuClient() {
       )}
 
       {phase === 'won' && (
-        <div className="mt-6 text-center bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl max-w-xs">
+        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
           <div className="text-5xl mb-3">🎉</div>
           <p className="text-2xl font-bold text-green-700 mb-1" dir="rtl">כל הכבוד! פתרת את הסודוקו!</p>
           <p className="text-gray-600 text-sm mb-4" dir="rtl">טעויות: {mistakes}</p>

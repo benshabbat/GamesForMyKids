@@ -17,7 +17,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-orange-100",
       itemsDescription: "text-orange-100",
       button: { from: "orange", to: "red" },
-      stepsBg: "bg-orange-100 bg-opacity-90",
+      stepsBg: "bg-orange-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
@@ -51,7 +51,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-100",
       itemsDescription: "text-green-100",
       button: { from: "green", to: "emerald" },
-      stepsBg: "bg-green-100 bg-opacity-90",
+      stepsBg: "bg-green-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -86,7 +86,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-100",
       itemsDescription: "text-green-100",
       button: { from: "green", to: "pink" },
-      stepsBg: "bg-green-100 bg-opacity-90",
+      stepsBg: "bg-green-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -119,7 +119,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-red-100",
       itemsDescription: "text-red-100",
       button: { from: "red", to: "orange" },
-      stepsBg: "bg-red-100 bg-opacity-90",
+      stepsBg: "bg-red-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",

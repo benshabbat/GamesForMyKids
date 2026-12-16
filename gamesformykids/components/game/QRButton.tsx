@@ -1,8 +1,10 @@
 'use client';
-import { useState, useCallback, useRef } from 'react';
+import { useState, useRef } from 'react';
 import QRCode from 'react-qr-code';
 import { QrCode, X, Copy, Download, Check } from 'lucide-react';
 import { useEscapeKey } from '@/hooks/shared/useEscapeKey';
+import { useCopyToClipboard } from '@/hooks/shared/ui/useCopyToClipboard';
+import { downloadSvgAsPng } from '@/lib/utils/downloadSvgAsPng';
 
 interface Props {
   gameType: string;
@@ -10,7 +12,7 @@ interface Props {
 
 export default function QRButton({ gameType }: Props) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const wrapperRef = useRef<HTMLDivElement>(null);
   useEscapeKey(() => setOpen(false), open);
 
@@ -18,32 +20,10 @@ export default function QRButton({ gameType }: Props) {
     ? `${window.location.origin}/games/${gameType}?utm_source=qr`
     : `https://games-for-my-kids.vercel.app/games/${gameType}?utm_source=qr`;
 
-  const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(gameUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [gameUrl]);
-
-  const handleDownload = useCallback(() => {
+  const handleDownload = () => {
     const svg = wrapperRef.current?.querySelector('svg');
-    if (!svg) return;
-    const xml = new XMLSerializer().serializeToString(svg);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext('2d')!;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 256, 256);
-      ctx.drawImage(img, 0, 0, 256, 256);
-      const link = document.createElement('a');
-      link.download = `game-${gameType}-qr.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    };
-    img.src = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(xml)))}`;
-  }, [gameType]);
+    if (svg) downloadSvgAsPng(svg, `game-${gameType}-qr.png`);
+  };
 
   return (
     <>
@@ -82,7 +62,7 @@ export default function QRButton({ gameType }: Props) {
 
             <div className="flex gap-2">
               <button
-                onClick={handleCopy}
+                onClick={() => void copy(gameUrl)}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-indigo-100 text-indigo-700 text-sm font-medium hover:bg-indigo-200 transition-colors"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}

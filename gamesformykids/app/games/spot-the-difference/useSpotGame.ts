@@ -1,6 +1,7 @@
 'use client';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { useTimeout } from '@/hooks/shared/useTimeout';
 import { SCENES, TIMER_START, DIFF_POINTS } from './data';
 
 export type Phase = 'menu' | 'playing' | 'result';
@@ -14,7 +15,11 @@ export function useSpotGame() {
   const [wrongIdx, setWrongIdx] = useState<number | null>(null);
   const [shakePanel, setShake]  = useState(false);
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
-  const flashRef  = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Delayed intro line, end-of-scene result and wrong-tap flash: all cancelled
+  // on unmount, and the first two when a new scene starts.
+  const introTimer  = useTimeout();
+  const resultTimer = useTimeout();
+  const flashTimer  = useTimeout();
 
   // Refs to avoid stale closures
   const phaseRef    = useRef<Phase>('menu');
@@ -39,8 +44,9 @@ export function useSpotGame() {
     setWrongIdx(null);
     setPhase('playing');
     const s = SCENES[idx]!;
-    setTimeout(() => speakHebrew(`מְצָא 5 הֶבְדֵּלִים בְּ${s.name}!`), 300);
-  }, []);
+    resultTimer.clear();
+    introTimer.set(() => speakHebrew(`מְצָא 5 הֶבְדֵּלִים בְּ${s.name}!`), 300);
+  }, [introTimer, resultTimer]);
 
   const startGame = useCallback(() => {
     const idx = Math.floor(Math.random() * SCENES.length);
@@ -78,7 +84,7 @@ export function useSpotGame() {
 
       if (newFound.size >= scene.diffs.length) {
         stopTimer();
-        setTimeout(() => {
+        resultTimer.set(() => {
           setPhase('result');
           speakHebrew('מַדְהִים! מָצָאתָ אֶת כָּל הַ-5 הֶבְדֵּלִים!');
         }, 600);
@@ -87,17 +93,15 @@ export function useSpotGame() {
       setWrongIdx(index);
       setShake(true);
       speakHebrew('לֹא הֶבְדֵּל כָּאן!');
-      if (flashRef.current) clearTimeout(flashRef.current);
-      flashRef.current = setTimeout(() => {
+      flashTimer.set(() => {
         setWrongIdx(null);
         setShake(false);
       }, 500);
     }
-  }, [stopTimer]);
+  }, [stopTimer, resultTimer, flashTimer]);
 
   useEffect(() => () => {
     stopTimer();
-    if (flashRef.current) clearTimeout(flashRef.current);
   }, [stopTimer]);
 
   return {

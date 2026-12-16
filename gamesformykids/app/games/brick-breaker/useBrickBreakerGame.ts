@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useBrickBreakerStore } from './brickBreakerStore';
 import { createCanvasArcadeHook } from '@/hooks/canvas';
-import { useHeldKeyControls, useKeyboardControls } from '@/hooks/shared/game-controls';
+import { useHeldArrowSteering, useKeyboardControls } from '@/hooks/shared/game-controls';
 import { spawnParticles, updateParticles, getRandomItem } from '@/lib/utils';
 import {
   W, H, PAD_W, PAD_H, PAD_Y, BALL_R, ROW_COLORS,
@@ -137,26 +137,15 @@ export function useBrickBreakerGame() {
     handlers.onTouchMove(e);
   };
 
-  const nudgeLeft = () => { st.current.padX = Math.max(0, st.current.padX - 40); };
-  const nudgeRight = () => { st.current.padX = Math.min(W - PAD_W, st.current.padX + 40); };
+  const movePaddle = (dx: number) => {
+    const s = st.current;
+    s.padX = Math.max(0, Math.min(W - PAD_W, s.padX + dx));
+  };
+  const nudgeLeft = () => movePaddle(-40);
+  const nudgeRight = () => movePaddle(40);
 
-
-  const heldRef = useRef({ left: false, right: false });
-  useHeldKeyControls({
-    ArrowLeft: { onDown: () => { heldRef.current.left = true; }, onUp: () => { heldRef.current.left = false; } },
-    ArrowRight: { onDown: () => { heldRef.current.right = true; }, onUp: () => { heldRef.current.right = false; } },
-  });
+  useHeldArrowSteering({ speed: 8, moveBy: movePaddle, canMove: () => st.current.phase === 'playing' });
   useKeyboardControls({ ' ': handleClick });
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const s = st.current;
-      if (s.phase !== 'playing') return;
-      if (heldRef.current.left) s.padX = Math.max(0, s.padX - 8);
-      if (heldRef.current.right) s.padX = Math.min(W - PAD_W, s.padX + 8);
-    }, 16);
-    return () => clearInterval(interval);
-  }, [st]);
 
   const { phase, score, best, lives, level } = useBrickBreakerStore(useShallow(s => ({ phase: s.phase, score: s.score, best: s.best, lives: s.lives, level: s.level })));
 

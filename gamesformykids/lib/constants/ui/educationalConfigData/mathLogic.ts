@@ -17,7 +17,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-cyan-100",
       itemsDescription: "text-cyan-100",
       button: { from: "cyan", to: "blue" },
-      stepsBg: "bg-cyan-100 bg-opacity-90",
+      stepsBg: "bg-cyan-100/90",
     },
     grid: {
       className: "grid grid-cols-4 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
@@ -45,7 +45,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "orange" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -73,7 +73,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-100",
       itemsDescription: "text-pink-100",
       button: { from: "fuchsia", to: "pink" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -100,7 +100,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-sky-100",
       itemsDescription: "text-sky-100",
       button: { from: "cyan", to: "blue" },
-      stepsBg: "bg-sky-100 bg-opacity-90",
+      stepsBg: "bg-sky-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -127,7 +127,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "amber" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto",

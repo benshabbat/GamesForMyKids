@@ -17,7 +17,7 @@ export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-600",
       itemsDescription: "text-gray-100",
       button: { from: "green", to: "blue" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -50,7 +50,7 @@ export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-red-100",
       itemsDescription: "text-red-100",
       button: { from: "red", to: "yellow" },
-      stepsBg: "bg-red-100 bg-opacity-90",
+      stepsBg: "bg-red-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",

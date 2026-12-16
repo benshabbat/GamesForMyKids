@@ -1,8 +1,12 @@
 'use client';
 
-import { useState, useMemo, useTransition } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { setUserRole, suspendUser, deleteUser } from '@/lib/supabase/adminService';
+import { useAdminAction } from '../hooks/useAdminAction';
+import { useSearchFilter } from '../hooks/useSearchFilter';
+import { AdminSearchInput } from '../components/AdminSearchInput';
+import { AdminError } from '../components/AdminError';
 
 export interface AdminUserRow {
   id: string;
@@ -13,63 +17,47 @@ export interface AdminUserRow {
   banned: boolean;
 }
 
+const matchesUser = (u: AdminUserRow, term: string) =>
+  (u.full_name ?? '').toLowerCase().includes(term) || u.id.includes(term);
+
 export function UsersTable({ users, currentUserId }: { users: AdminUserRow[]; currentUserId: string }) {
-  const [search, setSearch] = useState('');
   const [rows, setRows] = useState(users);
-  const [pendingId, setPendingId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const { search, setSearch, filtered } = useSearchFilter(rows, matchesUser);
+  const { run, error, isRowBusy } = useAdminAction();
 
-  const filtered = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return rows;
-    return rows.filter((u) => (u.full_name ?? '').toLowerCase().includes(term) || u.id.includes(term));
-  }, [rows, search]);
-
-  function runAction(id: string, action: () => Promise<{ success: boolean; error?: string }>, onSuccess: () => void) {
-    setError(null);
-    setPendingId(id);
-    startTransition(async () => {
-      const result = await action();
-      setPendingId(null);
-      if (result.success) onSuccess();
-      else setError(result.error ?? 'משהו השתבש');
-    });
-  }
+  const updateRow = (id: string, patch: Partial<AdminUserRow>) =>
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   function handleRoleToggle(u: AdminUserRow) {
-    const newRole = u.role === 'admin' ? 'user' : 'admin';
-    runAction(u.id, () => setUserRole(u.id, newRole), () => {
-      setRows((prev) => prev.map((r) => (r.id === u.id ? { ...r, role: newRole } : r)));
-    });
+    const role = u.role === 'admin' ? 'user' : 'admin';
+    run(() => setUserRole(u.id, role), { rowId: u.id, onSuccess: () => updateRow(u.id, { role }) });
   }
 
   function handleSuspendToggle(u: AdminUserRow) {
-    const action = u.banned ? 'unsuspend' : 'suspend';
-    runAction(u.id, () => suspendUser(u.id, action), () => {
-      setRows((prev) => prev.map((r) => (r.id === u.id ? { ...r, banned: !r.banned } : r)));
+    run(() => suspendUser(u.id, u.banned ? 'unsuspend' : 'suspend'), {
+      rowId: u.id,
+      onSuccess: () => updateRow(u.id, { banned: !u.banned }),
     });
   }
 
   function handleDelete(u: AdminUserRow) {
     if (!confirm(`למחוק את המשתמש ${u.full_name ?? u.id}? פעולה זו בלתי הפיכה.`)) return;
-    runAction(u.id, () => deleteUser(u.id), () => {
-      setRows((prev) => prev.filter((r) => r.id !== u.id));
+    run(() => deleteUser(u.id), {
+      rowId: u.id,
+      onSuccess: () => setRows((prev) => prev.filter((r) => r.id !== u.id)),
     });
   }
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <input
-        type="text"
+      <AdminSearchInput
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={setSearch}
         placeholder="חיפוש לפי שם או מזהה..."
-        aria-label="חיפוש משתמש לפי שם או מזהה"
-        className="w-full mb-4 px-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-400"
+        ariaLabel="חיפוש משתמש לפי שם או מזהה"
       />
 
-      {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
+      <AdminError message={error} />
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-right">
@@ -84,7 +72,7 @@ export function UsersTable({ users, currentUserId }: { users: AdminUserRow[]; cu
           <tbody>
             {filtered.map((u) => {
               const isSelf = u.id === currentUserId;
-              const busy = isPending && pendingId === u.id;
+              const busy = isRowBusy(u.id);
               return (
                 <tr key={u.id} className="border-b border-gray-50 hover:bg-gray-50">
                   <td className="py-2 px-2">

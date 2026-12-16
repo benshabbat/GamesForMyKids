@@ -33,7 +33,7 @@ export default function CharityBasket() {
         </div>
 
         {/* תווית הסל */}
-        <div className={`absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white bg-opacity-95 rounded-xl shadow-xl border-2 border-amber-400 ${
+        <div className={`absolute -top-6 left-1/2 transform -translate-x-1/2 bg-white/95 rounded-xl shadow-xl border-2 border-amber-400 ${
           isMobile ? 'px-2 py-1' : 'px-3 py-2'
         }`}>
           <div className={`text-amber-800 font-bold text-center ${isMobile ? 'text-xs' : 'text-sm'} flex items-center gap-1`}>

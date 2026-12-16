@@ -17,7 +17,7 @@ export const sensoryEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-100",
       itemsDescription: "text-green-100",
       button: { from: "green", to: "emerald" },
-      stepsBg: "bg-green-100 bg-opacity-90",
+      stepsBg: "bg-green-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-6xl mx-auto",
@@ -50,7 +50,7 @@ export const sensoryEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-orange-100",
       itemsDescription: "text-orange-100",
       button: { from: "orange", to: "red" },
-      stepsBg: "bg-orange-100 bg-opacity-90",
+      stepsBg: "bg-orange-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto",
@@ -83,7 +83,7 @@ export const sensoryEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "pink" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto",
