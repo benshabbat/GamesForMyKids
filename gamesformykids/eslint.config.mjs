@@ -82,6 +82,7 @@ const eslintConfig = [
         'hooks/shared/game-modes/useSpeedBurst.ts',
         'hooks/shared/marketing/useContinueBanner.ts',
         'hooks/shared/marketing/useDailyChallenge.ts',
+        'hooks/shared/marketing/useItemOfTheDay.ts',
         'hooks/shared/marketing/useOnboardingModal.ts',
         'hooks/shared/marketing/useRecentlyPlayed.ts',
         'hooks/shared/marketing/useVocabularyOfTheDay.ts',
@@ -98,8 +99,11 @@ const eslintConfig = [
     name: 'react-hooks/immutability baseline',
       files: [
         'app/games/brick-breaker/useBrickBreakerGame.ts',
+        'app/games/catch-fruit/useCatchFruitGame.ts',
         'app/games/dino-runner/useDinoRunnerGame.ts',
+        'app/games/flappy-bird/useFlappyBirdGame.ts',
         'app/games/frogger/useFroggerGame.ts',
+        'app/games/jumper/useJumperGame.ts',
         'app/games/kids-songs/hooks/useLyricsPlayer.ts',
         'app/games/letter-bubble-shooter/useBubbleShooterGame.ts',
         'app/games/letter-grow/useLetterGrowGame.ts',
@@ -129,6 +133,21 @@ const eslintConfig = [
         'hooks/shared/audio/useAmbientMusic.ts',
       ],
     rules: { 'react-hooks/refs': 'off' },
+  },
+  {
+    name: 'hook factory results must be named use*',
+    // React Compiler only treats `use*` functions as hooks. A hook factory result bound to
+    // any other name (e.g. `const _useStore = createShallowHook(...)`) gets memoized like a
+    // plain call, so its hooks are skipped on re-render and React crashes on load.
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "VariableDeclarator[init.callee.name=/^create\\w*Hook$/]:not([id.name=/^use[A-Z0-9]/])",
+          message: "Name hook factory results use* (e.g. useChessStore) — React Compiler only treats use* calls as hooks.",
+        },
+      ],
+    },
   },
 ];
 

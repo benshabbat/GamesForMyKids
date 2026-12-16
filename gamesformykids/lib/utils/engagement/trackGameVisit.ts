@@ -1,5 +1,6 @@
 import { useChildProfileStore } from '@/lib/stores/childProfileStore';
 import { safeGetJSON, safeSetJSON } from '@/lib/utils/safeStorage';
+import { getLocalDateKey } from './localDate';
 
 export interface LastPlayedData {
   gameType: string;
@@ -44,7 +45,7 @@ export function trackGameVisit(gameType: string): void {
   prev.unshift({ gameType, timestamp: now });
   safeSetJSON(keys.recent, prev.slice(0, 5));
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalDateKey();
   let todayData = safeGetJSON<TodayCountData>(keys.todayCount, { date: '', count: 0 });
   if (todayData.date === today) {
     todayData.count += 1;
@@ -67,6 +68,6 @@ export function getRecentGames(profileId?: string | null): RecentGameEntry[] {
 export function getGamesTodayCount(profileId?: string | null): number {
   const id = profileId !== undefined ? profileId : activeId();
   const data = safeGetJSON<TodayCountData>(profileKeys(id).todayCount, { date: '', count: 0 });
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalDateKey();
   return data.date === today ? (data.count ?? 0) : 0;
 }
