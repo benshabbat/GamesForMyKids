@@ -19,7 +19,7 @@ const FeaturedGameContent = () => {
         <div className="relative max-w-2xl mx-auto">
           <div className="relative bg-gradient-to-br from-gray-300 via-gray-300 to-gray-300 dark:from-gray-700 dark:via-gray-700 dark:to-gray-700 rounded-3xl p-8 shadow-2xl animate-pulse">
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="relative bg-white bg-opacity-20 rounded-2xl p-6 backdrop-blur-sm">
+              <div className="relative bg-white/20 rounded-2xl p-6 backdrop-blur-sm">
                 <div className="w-16 h-16 bg-gray-400 rounded-lg animate-pulse"></div>
               </div>
               
@@ -48,9 +48,9 @@ const FeaturedGameContent = () => {
         
         <div className="relative bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 rounded-3xl p-8 shadow-2xl">
           <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="relative bg-white bg-opacity-20 rounded-2xl p-6 backdrop-blur-sm">
+            <div className="relative bg-white/20 rounded-2xl p-6 backdrop-blur-sm">
               <Link href={featuredGame.href} className="block">
-                <div className="bg-white bg-opacity-80 rounded-xl p-4 hover:bg-opacity-90 transition-[background-color,transform] duration-200 hover:scale-105">
+                <div className="bg-white/80 rounded-xl p-4 hover:bg-white/90 transition-[background-color,transform] duration-200 hover:scale-105">
                   <featuredGame.icon className="w-16 h-16 text-gray-700 mx-auto" />
                 </div>
               </Link>

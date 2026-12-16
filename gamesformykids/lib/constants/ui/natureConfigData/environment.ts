@@ -17,7 +17,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-sky-100",
       itemsDescription: "text-sky-100",
       button: { from: "sky", to: "blue" },
-      stepsBg: "bg-sky-100 bg-opacity-90",
+      stepsBg: "bg-sky-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -52,7 +52,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -80,7 +80,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-600",
       itemsDescription: "text-gray-100",
       button: { from: "green", to: "teal" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -113,7 +113,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-100",
       itemsDescription: "text-green-100",
       button: { from: "green", to: "emerald" },
-      stepsBg: "bg-green-100 bg-opacity-90",
+      stepsBg: "bg-green-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -146,7 +146,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-emerald-100",
       itemsDescription: "text-emerald-100",
       button: { from: "emerald", to: "green" },
-      stepsBg: "bg-emerald-100 bg-opacity-90",
+      stepsBg: "bg-emerald-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
@@ -179,7 +179,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-emerald-100",
       itemsDescription: "text-emerald-100",
       button: { from: "emerald", to: "green" },
-      stepsBg: "bg-emerald-100 bg-opacity-90",
+      stepsBg: "bg-emerald-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",

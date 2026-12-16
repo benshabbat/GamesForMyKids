@@ -17,7 +17,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-orange-100",
       itemsDescription: "text-orange-100",
       button: { from: "orange", to: "purple" },
-      stepsBg: "bg-orange-100 bg-opacity-90",
+      stepsBg: "bg-orange-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -50,7 +50,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-800",
       itemsDescription: "text-yellow-800",
       button: { from: "yellow", to: "amber" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -83,7 +83,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "indigo" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
