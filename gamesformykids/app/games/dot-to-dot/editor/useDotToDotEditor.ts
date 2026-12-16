@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
 import type { DotPoint, DotToDotTheme } from '../types';
+import { useCopyToClipboard } from '@/hooks/shared/ui/useCopyToClipboard';
 import { buildPictureCode } from './buildPictureCode';
 import { traceOuterContour } from './contourTrace';
 import { resampleClosedPolygon, scaleToViewBox, simplifyPolygon } from './polygonSimplify';
@@ -17,7 +18,7 @@ export function useDotToDotEditor() {
   const [title, setTitle] = useState('');
   const [emoji, setEmoji] = useState('');
   const [theme, setTheme] = useState<DotToDotTheme>('animals');
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
 
   const [rawContour, setRawContour] = useState<DotPoint[] | null>(null);
   const [rawSize, setRawSize] = useState<{ width: number; height: number } | null>(null);
@@ -96,9 +97,7 @@ export function useDotToDotEditor() {
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(buildPictureCode({ id, title, emoji, theme, closed, points }));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    void copy(buildPictureCode({ id, title, emoji, theme, closed, points }));
   };
 
   return {
