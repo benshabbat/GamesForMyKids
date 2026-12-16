@@ -2,6 +2,7 @@
 
 import { Clock, Trophy, Star, CheckCircle, Target } from 'lucide-react';
 import { usePuzzleGame } from '../usePuzzleGame';
+import { formatGameTime } from '@/lib/utils/game/gameUtils';
 import StatCard from './StatCard';
 import CompletionBanner from './CompletionBanner';
 
@@ -10,8 +11,6 @@ export default function PuzzleStats({ className = '' }: { className?: string }) 
   const correctPieces = placedPieces.filter(p => p?.isCorrect).length;
   const totalPieces = selectedPuzzle?.gridSize || difficulty;
   const completionPercentage = Math.round((correctPieces / totalPieces) * 100);
-  const minutes = Math.floor(timer / 60);
-  const seconds = timer % 60;
   const barColor = completionPercentage >= 80 ? 'bg-green-500' : completionPercentage >= 50 ? 'bg-yellow-500' : 'bg-red-500';
   const barBg = completionPercentage >= 80 ? 'bg-green-100' : completionPercentage >= 50 ? 'bg-yellow-100' : 'bg-red-100';
   const barText = completionPercentage >= 80 ? 'text-green-600' : completionPercentage >= 50 ? 'text-yellow-600' : 'text-red-600';
@@ -34,7 +33,7 @@ export default function PuzzleStats({ className = '' }: { className?: string }) 
         </div>
         <div className="grid grid-cols-2 gap-4">
           <StatCard icon={<CheckCircle className="w-4 h-4" />} label="חלקים נכונים" value={`${correctPieces}/${totalPieces}`} color="blue" />
-          <StatCard icon={<Clock className="w-4 h-4" />} label="זמן" value={`${minutes}:${seconds.toString().padStart(2, '0')}`} color="purple" />
+          <StatCard icon={<Clock className="w-4 h-4" />} label="זמן" value={formatGameTime(timer)} color="purple" />
           <StatCard icon={<Star className="w-4 h-4" />} label="ניקוד" value={String(score)} color="green" />
           <StatCard icon={<Target className="w-4 h-4" />} label="יעד" value="100%" color="orange" />
         </div>

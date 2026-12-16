@@ -47,6 +47,9 @@ export interface ChessState {
   moveHistory: MoveRecord[];
 }
 
+/** Board file (column) labels, a→h written as Hebrew letters. */
+export const FILES_HEB = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'] as const;
+
 export const PIECE_SYMBOLS: Record<string, string> = {
   wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
   bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟',

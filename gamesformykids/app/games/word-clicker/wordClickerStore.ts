@@ -1,4 +1,5 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 import { shuffle } from '@/lib/utils';
 
@@ -47,7 +48,6 @@ export const WORD_PRONUNCIATIONS: Record<string, string> = {
   'פיל': 'פִּיל', 'דג': 'דָּג', 'סוס': 'סוּס', 'דב': 'דֹּב', 'חתול': 'חָתוּל',
 };
 
-const EXTRA_LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת';
 
 function buildFloatingLetters(word: string): FloatingLetter[] {
   const wordLetters = word.split('').map((letter, i) => ({
@@ -60,7 +60,7 @@ function buildFloatingLetters(word: string): FloatingLetter[] {
   }));
 
   const distractors: FloatingLetter[] = [];
-  const pool = EXTRA_LETTERS.split('').filter(l => !word.includes(l));
+  const pool = HEBREW_ALPHABET.filter(l => !word.includes(l));
   const shuffledPool = shuffle(pool).slice(0, 3);
   shuffledPool.forEach((letter, i) => {
     distractors.push({

@@ -1,5 +1,6 @@
 'use client';
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo } from 'react';
+import { useTimeout } from '@/hooks/shared/useTimeout';
 import type { Hotspot, Puzzle } from './puzzleData';
 import { shuffle } from '@/lib/utils';
 
@@ -17,8 +18,7 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
   const [hint, setHint] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
 
-  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(dismissTimerRef.current), []);
+  const dismissTimer = useTimeout();
 
   const choices = useMemo(
     () => shuffle([puzzle.answer, ...puzzle.wrongOptions]),
@@ -31,7 +31,7 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
     setFeedback({ text: isCorrect ? puzzle.successMessage : 'לא נכון — נסה שוב! 💪', correct: isCorrect });
     if (isCorrect) {
       setAnswered(true);
-      dismissTimerRef.current = setTimeout(onDismiss, 2000);
+      dismissTimer.set(onDismiss, 2000);
     }
   };
 

@@ -1,5 +1,6 @@
 // שרשרת מילים — מאגר מילים עברי (~220 מילים)
 // Each word keyed by starting letter so we can quickly pick valid continuations.
+import { toRegularLetter } from '@/lib/constants/hebrewAlphabet';
 
 export const WORD_BANK: string[] = [
   // א
@@ -88,13 +89,6 @@ export function getLastLetter(word: string): string {
   // actual final consonant rather than a combining diacritic.
   const cleaned = word.trimEnd().replace(/[֑-ׇ]+$/, '');
   const last = cleaned[cleaned.length - 1] ?? '';
-  // Map sofit (final) letter forms to the base form used as first-letter keys
-  const SOFIT_MAP: Record<string, string> = {
-    'ך': 'כ',
-    'ם': 'מ',
-    'ן': 'נ',
-    'ף': 'פ',
-    'ץ': 'צ',
-  };
-  return SOFIT_MAP[last] ?? last;
+  // Sofit (final) forms map to the base form used as first-letter keys
+  return toRegularLetter(last);
 }

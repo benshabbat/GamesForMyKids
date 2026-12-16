@@ -3,9 +3,7 @@
  * Shared between useChessStore and useChessAI.
  */
 
-import { type ChessMove, type Piece, type MoveRating, type MoveRecord, PIECE_SYMBOLS } from '../logic/chessTypes';
-
-const FILES_HEB = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'];
+import { type ChessMove, type Piece, type MoveRating, type MoveRecord, PIECE_SYMBOLS, FILES_HEB } from '../logic/chessTypes';
 
 function toNotation(move: ChessMove, piece: string): string {
   const sym = PIECE_SYMBOLS[piece] ?? '?';

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useCallback, useRef, useEffect } from 'react';
 import { ComponentTypes } from "@/lib/types";
 import { useGridFillers } from "@/hooks";
+import { useCardGridInteractions } from "@/hooks/shared/ui/useCardGridInteractions";
+import { getItemKey, isSameItem } from "./gameCardGridUtils";
 import { aspectClasses, borderRadiusClasses, hoverClasses, shadowClasses } from "./cardStyleMaps";
 
 type GameItemType = ComponentTypes.GameItemType;
@@ -26,71 +27,21 @@ export function GameCardGrid<T extends GameItemType>({
     typeof gridCols === 'string' ? gridCols : { mobile: gridCols, tablet: gridCols, desktop: gridCols }
   );
 
-  const [shakeKey, setShakeKey] = useState<string | null>(null);
-  const [tooltipKey, setTooltipKey] = useState<string | null>(null);
-  const longPressRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hoverRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const { tooltipKey, shakeKey, getTooltipHandlers, shake, setItemRef } = useCardGridInteractions(focusedIdx);
 
-  // Keep real DOM/AT focus in sync with the virtual arrow-key focus ring,
-  // so Tab order and arrow-key navigation don't visibly disagree.
-  useEffect(() => {
-    if (typeof focusedIdx === 'number' && focusedIdx >= 0) {
-      itemRefs.current[focusedIdx]?.focus();
-    }
-  }, [focusedIdx]);
-
-  const getTooltipHandlers = useCallback((key: string) => ({
-    onMouseEnter: () => { hoverRef.current = setTimeout(() => setTooltipKey(key), 200); },
-    onMouseLeave: () => { if (hoverRef.current) clearTimeout(hoverRef.current); setTooltipKey(null); },
-    onTouchStart: () => { longPressRef.current = setTimeout(() => setTooltipKey(key), 500); },
-    onTouchEnd: () => { if (longPressRef.current) clearTimeout(longPressRef.current); setTooltipKey(null); },
-    onTouchMove: () => { if (longPressRef.current) clearTimeout(longPressRef.current); setTooltipKey(null); },
-  }), []);
-
-  const handleItemClick = useCallback((item: T) => {
+  const handleItemClick = (item: T) => {
     if (!propOnItemClick) return;
     propOnItemClick(item);
-    const isCorrect = currentChallenge != null && (
-      typeof item === 'object' && item !== null && typeof currentChallenge === 'object' && currentChallenge !== null &&
-      compareKey in item && compareKey in currentChallenge
-        ? item[compareKey] === currentChallenge[compareKey]
-        : item === currentChallenge
-    );
-    if (!isCorrect) {
-      const key = typeof item === 'object' && item !== null && 'name' in item
-        ? String(item.name)
-        : typeof item === 'object' && item !== null && compareKey in item
-          ? String(item[compareKey])
-          : String(item);
-      setShakeKey(key);
-      setTimeout(() => setShakeKey(null), 550);
-    }
-  }, [propOnItemClick, currentChallenge, compareKey]);
-
-  const isCurrentItem = (item: T, challenge?: T | null): boolean => {
-    if (!challenge) return false;
-    if (typeof item === 'object' && item !== null && typeof challenge === 'object' && challenge !== null) {
-      if (compareKey in item && compareKey in challenge) {
-        return item[compareKey] === challenge[compareKey];
-      }
-    }
-    return item === challenge;
-  };
-
-  const getItemKey = (item: T): string => {
-    if (typeof item === 'object' && item !== null && 'name' in item) return String(item.name);
-    if (typeof item === 'object' && item !== null && compareKey in item) return String(item[compareKey]);
-    return String(item);
+    if (!isSameItem(item, currentChallenge, compareKey)) shake(getItemKey(item, compareKey));
   };
 
   return (
     <div className={`grid ${gridCols} ${gap} ${maxWidth} mx-auto`}>
       {items.map((item, idx) => {
-        const isCorrect = isCurrentItem(item, currentChallenge);
+        const isCorrect = isSameItem(item, currentChallenge, compareKey);
         const isFocused = typeof focusedIdx === 'number' && focusedIdx === idx;
 
-        const itemKey = getItemKey(item);
+        const itemKey = getItemKey(item, compareKey);
         const itemObj = item as unknown as Record<string, unknown>;
         const hasEnglish = typeof item === 'object' && item !== null && 'english' in item;
         const englishLabel = hasEnglish ? String(itemObj.english) : null;
@@ -99,7 +50,7 @@ export function GameCardGrid<T extends GameItemType>({
         return (
           <div
             key={itemKey}
-            ref={(el) => { itemRefs.current[idx] = el; }}
+            ref={setItemRef(idx)}
             tabIndex={-1}
             aria-current={isFocused ? 'true' : undefined}
             className={`relative outline-none ${isFocused ? 'ring-4 ring-blue-400 ring-offset-2 rounded-3xl' : ''}`}
@@ -131,7 +82,7 @@ export function GameCardGrid<T extends GameItemType>({
                   bg-linear-to-br from-gray-400 to-gray-600
                   border-8 border-white
                   ${isCorrect ? "ring-4 ring-green-400 ring-offset-4" : ""}
-                  ${shakeKey === getItemKey(item) ? "animate-shake" : ""}
+                  ${shakeKey === itemKey ? "animate-shake" : ""}
                   ${cardClassName}
                 `}
               >

@@ -1,11 +1,11 @@
 'use client';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 import { WORD_CATEGORIES, CATEGORY_NAMES, type WordEntry } from './data/wordCategories';
 import { getRandomItem } from '@/lib/utils';
 
 const MAX_WRONG = 6;
 
-const HEBREW_ALPHABET = 'אבגדהוזחטיכלמנסעפצקרשת';
 
 export type Phase = 'menu' | 'playing' | 'won' | 'lost';
 
@@ -39,7 +39,7 @@ export const useHangmanStore = create<State & Actions>((set, get) => ({
   wrongCount: 0,
   score: 0,
   streak: 0,
-  alphabet: HEBREW_ALPHABET.split(''),
+  alphabet: [...HEBREW_ALPHABET],
 
   startGame: (categoryName) => {
     const words = WORD_CATEGORIES[categoryName];

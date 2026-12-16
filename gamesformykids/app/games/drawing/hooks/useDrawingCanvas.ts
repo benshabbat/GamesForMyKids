@@ -49,12 +49,6 @@ export const useDrawingCanvas = () => {
     bitmapSizeRef.current = { width: canvas.width, height: canvas.height };
   });
 
-  const colors = [
-    '#000000', '#FF0000', '#00FF00', '#0000FF', 
-    '#FFFF00', '#FF00FF', '#00FFFF', '#FFA500',
-    '#8B4513', '#800080', '#FFC0CB', '#A52A2A'
-  ];
-
   // פונקציה לקבלת מיקום האירוע (עכבר או מגע)
   const getEventPosition = (
     e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>
@@ -189,7 +183,6 @@ export const useDrawingCanvas = () => {
   return {
     canvasRef,
     isDrawing,
-    colors,
     startDrawing,
     draw,
     stopDrawing,
