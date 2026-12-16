@@ -2,8 +2,8 @@
 
 import { useChessGame } from '../useChessGame';
 import ChessSquare from './ChessSquare';
+import { FILES_HEB as FILES } from '../logic/chessTypes';
 
-const FILES = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
 
 export default function ChessBoard() {

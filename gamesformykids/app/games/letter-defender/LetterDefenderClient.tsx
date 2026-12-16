@@ -3,6 +3,7 @@
 import { useLetterDefender } from './useLetterDefender';
 import DefenderGrid from './components/DefenderGrid';
 import { WAVE_DATA } from './letterDefenderStore';
+import LivesDisplay from '@/components/game/shared/LivesDisplay';
 
 export default function LetterDefenderClient() {
   const {
@@ -11,7 +12,6 @@ export default function LetterDefenderClient() {
   } = useLetterDefender();
 
   const totalWaves = WAVE_DATA.length;
-  const livesArr = Array.from({ length: 3 });
 
   if (phase === 'idle') {
     return (
@@ -63,11 +63,7 @@ export default function LetterDefenderClient() {
     <div className="min-h-screen bg-linear-to-br from-emerald-50 to-teal-100 flex flex-col items-center p-3" dir="rtl">
       {/* HUD */}
       <div className="w-full max-w-2xl flex items-center justify-between mb-3 px-1">
-        <div className="flex items-center gap-1">
-          {livesArr.map((_, i) => (
-            <span key={i} className={`text-2xl transition-opacity ${i < lives ? 'opacity-100' : 'opacity-20'}`}>❤️</span>
-          ))}
-        </div>
+        <LivesDisplay lives={lives} />
         <div className="text-center">
           <div className="text-xs text-emerald-600 font-semibold">גל {wave + 1} / {totalWaves}</div>
           <div className="text-sm font-black text-emerald-800">הגן על: <span className="text-red-600">{targetWord}</span></div>
