@@ -1,34 +1,11 @@
 'use client';
-import { useEffect } from 'react';
-import { useWordClickerStore, WORD_PRONUNCIATIONS, type FloatingLetter } from '../wordClickerStore';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { useWordClickerStore, type FloatingLetter } from '../wordClickerStore';
+import { useWordClickerFeedback } from '../useWordClickerFeedback';
 
 export default function WordClickerScreen() {
-  const { words, wordIndex, currentLetterIndex, score, floatingLetters, feedback, wordComplete, tapLetter, clearFeedback, clearShaking } =
-    useWordClickerStore();
+  const { words, wordIndex, currentLetterIndex, score, floatingLetters, feedback, tapLetter } = useWordClickerStore();
   const word = words[wordIndex] ?? '';
-
-  // Say the word once it has been built (currentLetterIndex stays on the last letter when the
-  // word completes, so it can't be used to detect completion).
-  useEffect(() => {
-    if (wordComplete && word) {
-      void speakHebrew(WORD_PRONUNCIATIONS[word] ?? word);
-    }
-  }, [wordComplete, word]);
-
-  // Clear partial-word correct feedback after 600 ms (word-complete feedback stays until nextWord)
-  useEffect(() => {
-    if (feedback !== 'correct' || wordComplete) return;
-    const id = setTimeout(clearFeedback, 600);
-    return () => clearTimeout(id);
-  }, [feedback, wordComplete, clearFeedback]);
-
-  // Clear wrong feedback and shaking state after 500 ms
-  useEffect(() => {
-    if (feedback !== 'wrong') return;
-    const id = setTimeout(clearShaking, 500);
-    return () => clearTimeout(id);
-  }, [feedback, clearShaking]);
+  useWordClickerFeedback();
 
   const progress = word.length > 0 ? (currentLetterIndex / word.length) * 100 : 0;
 
