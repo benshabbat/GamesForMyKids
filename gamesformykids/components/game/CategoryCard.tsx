@@ -15,7 +15,6 @@ export default function CategoryCard({
     <button
       type="button"
       onClick={onClick}
-      aria-label={`${category.title} — ${gamesCount} משחקים${playedCount > 0 ? `, שיחקת ${playedCount}` : ''}`}
       className={`w-full relative p-3 md:p-4 lg:p-6 rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl transition-[transform,box-shadow] duration-300 hover:scale-105 cursor-pointer hover:shadow-2xl bg-linear-to-br ${category.gradient}`}
     >
       <div className="text-center text-white">
@@ -32,6 +31,7 @@ export default function CategoryCard({
           <span className="font-bold text-white text-xs md:text-sm drop-shadow">
             {gamesCount} משחקים
           </span>
+          {playedCount > 0 && <span className="sr-only">, שיחקת {playedCount}</span>}
         </div>
         {playedCount > 0 && (
           <div className="mt-2 md:mt-3">

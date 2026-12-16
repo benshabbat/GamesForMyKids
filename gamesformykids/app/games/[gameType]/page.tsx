@@ -13,6 +13,16 @@ import HiddenGameGuard from '@/components/game/HiddenGameGuard';
 
 const QRButton = dynamic(() => import('@/components/game/QRButton'));
 
+/**
+ * Games render on the client only, so the server HTML has nothing above
+ * "related games". Without a reserved height, that section painted at the top
+ * of the screen and was shoved down once the game mounted (CLS ≈ 0.2 on every
+ * game page). A full-screen slot keeps it below the fold from the first paint.
+ */
+function GameArea({ children }: { children: React.ReactNode }) {
+  return <div className="min-h-screen">{children}</div>;
+}
+
 interface PageProps {
   params: Promise<GamePageParams>;
 }
@@ -47,9 +57,11 @@ export default async function UniversalGamePage({ params }: PageProps) {
     return (
       <>
         {jsonLdScript}
-        <HiddenGameGuard gameId={actualGameType}>
-          <CustomGameRenderer gameType={actualGameType} />
-        </HiddenGameGuard>
+        <GameArea>
+          <HiddenGameGuard gameId={actualGameType}>
+            <CustomGameRenderer gameType={actualGameType} />
+          </HiddenGameGuard>
+        </GameArea>
         <RelatedGames gameType={actualGameType} />
         <QRButton gameType={actualGameType} />
       </>
@@ -61,13 +73,15 @@ export default async function UniversalGamePage({ params }: PageProps) {
   return (
     <>
       {jsonLdScript}
-      <HiddenGameGuard gameId={actualGameType}>
-        <GameTypeProvider initialGameType={actualGameType} initialGameItems={gameItems}>
-          <GameLogicSync />
-          <GameEngagementSync />
-          <UltimateGamePage />
-        </GameTypeProvider>
-      </HiddenGameGuard>
+      <GameArea>
+        <HiddenGameGuard gameId={actualGameType}>
+          <GameTypeProvider initialGameType={actualGameType} initialGameItems={gameItems}>
+            <GameLogicSync />
+            <GameEngagementSync />
+            <UltimateGamePage />
+          </GameTypeProvider>
+        </HiddenGameGuard>
+      </GameArea>
       <RelatedGames gameType={actualGameType} />
       <QRButton gameType={actualGameType} />
     </>

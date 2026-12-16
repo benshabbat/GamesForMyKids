@@ -42,8 +42,6 @@ export const siteMetadata: Metadata = {
 export const siteViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: '#8b5cf6',
 };
 

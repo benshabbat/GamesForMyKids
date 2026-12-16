@@ -57,7 +57,7 @@ export default function GameMenuCard({
         <div className={`text-6xl mb-4 ${animateEmoji ? 'motion-safe:animate-bounce' : ''}`}>{emoji}</div>
         <h1 className="text-3xl font-black text-gray-700 dark:text-gray-100 mb-2">{title}</h1>
         <p className="text-gray-500 dark:text-gray-300 text-base mb-2">{description}</p>
-        {hint && <p className="text-gray-400 dark:text-gray-400 text-sm mb-4">{hint}</p>}
+        {hint && <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">{hint}</p>}
         {best !== undefined && best > 0 && (
           <p className="text-yellow-600 font-bold mb-4">🏆 שיא: {best}</p>
         )}
@@ -81,7 +81,7 @@ export default function GameMenuCard({
         )}
         <Link
           href="/"
-          className="mt-4 flex items-center justify-center gap-1.5 w-full py-2 text-gray-400 dark:text-gray-500 text-sm hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+          className="mt-4 flex items-center justify-center gap-1.5 w-full py-2 text-gray-500 dark:text-gray-400 text-sm hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
         >
           <span aria-hidden>🏠</span>
           <span>חזור לדף הבית</span>

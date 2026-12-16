@@ -40,7 +40,7 @@ export default function FactOfTheDay() {
                 </button>
                 <button
                   onClick={shareWhatsApp}
-                  className="flex items-center gap-1 bg-green-500 hover:bg-green-600 active:scale-95 transition-[transform,background-color] text-white text-xs font-bold px-3 py-1.5 rounded-xl"
+                  className="flex items-center gap-1 bg-green-700 hover:bg-green-800 active:scale-95 transition-[transform,background-color] text-white text-xs font-bold px-3 py-1.5 rounded-xl"
                 >
                   <span>📲</span>
                   <span>שתף</span>

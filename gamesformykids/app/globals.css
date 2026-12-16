@@ -184,6 +184,13 @@
   }
 }
 
+/* Pinch-zoom stays available (the viewport meta no longer blocks it), but a quick
+   double tap, which young players do constantly, doesn't zoom the page.
+   touch-action intersects down the tree, so this covers every element. */
+html {
+  touch-action: manipulation;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

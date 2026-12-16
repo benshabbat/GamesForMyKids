@@ -82,7 +82,7 @@ export default function StepDialog({
 
         <button
           onClick={onSkip}
-          className={`mt-3 text-sm text-gray-400 hover:text-gray-600 ${v.skipButton}`}
+          className={`mt-3 text-sm text-gray-500 hover:text-gray-700 ${v.skipButton}`}
         >
           {skipLabel}
         </button>

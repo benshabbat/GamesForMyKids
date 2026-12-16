@@ -42,7 +42,7 @@ export default function JokeOfTheDay() {
                   </p>
                   <button
                     onClick={shareWhatsApp}
-                    className="mt-2 flex items-center gap-1.5 bg-green-500 hover:bg-green-600 active:scale-95 transition-transform text-white text-xs font-bold px-3 py-1.5 rounded-xl"
+                    className="mt-2 flex items-center gap-1.5 bg-green-700 hover:bg-green-800 active:scale-95 transition-transform text-white text-xs font-bold px-3 py-1.5 rounded-xl"
                   >
                     <span>📲</span>
                     <span>שתף בוואצאפ</span>
@@ -51,7 +51,7 @@ export default function JokeOfTheDay() {
               ) : (
                 <button
                   onClick={reveal}
-                  className="mt-2 shrink-0 bg-white text-amber-600 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-amber-50 active:scale-95 transition-transform"
+                  className="mt-2 shrink-0 bg-white text-amber-700 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-amber-50 active:scale-95 transition-transform"
                 >
                   לחץ לתשובה 👇
                 </button>

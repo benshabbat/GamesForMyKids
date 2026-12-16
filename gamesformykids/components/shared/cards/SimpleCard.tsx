@@ -73,7 +73,9 @@ export function SimpleCard({
       aria-label={ariaLabel}
     >
       {icon && <div className="mb-1">{icon}</div>}
-      <div className="font-bold text-center">
+      {/* The card colour comes from the item (pastels, yellows, greys…), so the name
+          sits on its own light pill to stay readable whatever the colour is. */}
+      <div className="font-bold text-center leading-tight rounded-full bg-white/85 px-1 text-gray-900">
         {resolvedHebrew}
       </div>
       {secondaryText && (

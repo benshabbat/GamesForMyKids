@@ -49,7 +49,7 @@ const FeaturedGameContent = () => {
         <div className="relative bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 rounded-3xl p-8 shadow-2xl">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="relative bg-white/20 rounded-2xl p-6 backdrop-blur-sm">
-              <Link href={featuredGame.href} className="block">
+              <Link href={featuredGame.href} className="block" aria-label={featuredGame.title}>
                 <div className="bg-white/80 rounded-xl p-4 hover:bg-white/90 transition-[background-color,transform] duration-200 hover:scale-105">
                   <featuredGame.icon className="w-16 h-16 text-gray-700 mx-auto" />
                 </div>
@@ -64,12 +64,13 @@ const FeaturedGameContent = () => {
                 {featuredGame.description}
               </p>
               
-              <Link href={featuredGame.href}>
-                <button className="inline-flex items-center gap-2 bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-50 transition-[background-color,transform] duration-200 hover:scale-105 shadow-lg">
-                  <Star className="w-5 h-5 fill-current" />
-                  בואו נשחק!
-                  <ArrowRight className="w-5 h-5" />
-                </button>
+              <Link
+                href={featuredGame.href}
+                className="inline-flex items-center gap-2 bg-white text-orange-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-50 transition-[background-color,transform] duration-200 hover:scale-105 shadow-lg"
+              >
+                <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+                בואו נשחק!
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
               </Link>
             </div>
           </div>
