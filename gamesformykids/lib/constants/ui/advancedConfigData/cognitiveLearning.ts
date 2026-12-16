@@ -17,7 +17,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "purple" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -50,7 +50,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "cyan", to: "blue" },
-      stepsBg: "bg-cyan-100 bg-opacity-90",
+      stepsBg: "bg-cyan-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -83,7 +83,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -116,7 +116,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-100",
       itemsDescription: "text-pink-100",
       button: { from: "pink", to: "red" },
-      stepsBg: "bg-pink-100 bg-opacity-90",
+      stepsBg: "bg-pink-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -149,7 +149,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-700",
       itemsDescription: "text-purple-700",
       button: { from: "purple", to: "pink" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -182,7 +182,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-indigo-100",
       itemsDescription: "text-indigo-100",
       button: { from: "indigo", to: "purple" },
-      stepsBg: "bg-indigo-100 bg-opacity-90",
+      stepsBg: "bg-indigo-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -215,7 +215,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "cyan" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto",

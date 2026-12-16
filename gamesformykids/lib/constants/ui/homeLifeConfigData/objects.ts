@@ -17,7 +17,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -52,7 +52,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-100",
       itemsDescription: "text-pink-100",
       button: { from: "pink", to: "rose" },
-      stepsBg: "bg-pink-100 bg-opacity-90",
+      stepsBg: "bg-pink-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -87,7 +87,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-sky-100",
       itemsDescription: "text-sky-100",
       button: { from: "sky", to: "blue" },
-      stepsBg: "bg-sky-100 bg-opacity-90",
+      stepsBg: "bg-sky-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -115,7 +115,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "orange" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -143,7 +143,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -171,7 +171,7 @@ export const objectsConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-orange-600",
       itemsDescription: "text-gray-100",
       button: { from: "orange", to: "red" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",

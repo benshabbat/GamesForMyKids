@@ -17,7 +17,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-amber-100",
       itemsDescription: "text-amber-100",
       button: { from: "amber", to: "orange" },
-      stepsBg: "bg-amber-100 bg-opacity-90",
+      stepsBg: "bg-amber-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -45,7 +45,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-blue-100",
       itemsDescription: "text-blue-100",
       button: { from: "blue", to: "indigo" },
-      stepsBg: "bg-blue-100 bg-opacity-90",
+      stepsBg: "bg-blue-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -78,7 +78,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-green-100",
       itemsDescription: "text-green-100",
       button: { from: "green", to: "teal" },
-      stepsBg: "bg-green-100 bg-opacity-90",
+      stepsBg: "bg-green-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -111,7 +111,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-red-100",
       itemsDescription: "text-red-100",
       button: { from: "red", to: "yellow" },
-      stepsBg: "bg-red-100 bg-opacity-90",
+      stepsBg: "bg-red-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -144,7 +144,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "indigo" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",

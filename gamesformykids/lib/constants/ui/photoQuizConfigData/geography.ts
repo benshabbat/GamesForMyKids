@@ -6,7 +6,7 @@ const GEOGRAPHY_COLORS: GameUIConfig['colors'] = {
   subHeader: 'text-teal-100',
   itemsDescription: 'text-teal-100',
   button: { from: 'teal', to: 'cyan' },
-  stepsBg: 'bg-teal-100 bg-opacity-90',
+  stepsBg: 'bg-teal-100/90',
 };
 const GEOGRAPHY_GRID: GameUIConfig['grid'] = { className: 'grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto' };
 

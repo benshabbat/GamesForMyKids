@@ -17,7 +17,7 @@ export const creativeConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "amber" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -45,7 +45,7 @@ export const creativeConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-white",
       button: { from: "purple", to: "pink" },
-      stepsBg: "bg-white bg-opacity-90",
+      stepsBg: "bg-white/90",
     },
     grid: {
       className: "grid grid-cols-4 gap-6 max-w-4xl mx-auto",
@@ -115,7 +115,7 @@ export const creativeConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-pink-100",
       itemsDescription: "text-pink-100",
       button: { from: "pink", to: "rose" },
-      stepsBg: "bg-pink-100 bg-opacity-90",
+      stepsBg: "bg-pink-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",

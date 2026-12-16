@@ -17,7 +17,7 @@ export const socialEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "amber" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
@@ -45,7 +45,7 @@ export const socialEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "indigo" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto",

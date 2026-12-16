@@ -17,7 +17,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-purple-100",
       itemsDescription: "text-purple-100",
       button: { from: "purple", to: "pink" },
-      stepsBg: "bg-purple-100 bg-opacity-90",
+      stepsBg: "bg-purple-100/90",
     },
     grid: {
       className: "flex flex-wrap justify-center gap-4",
@@ -50,7 +50,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-yellow-100",
       itemsDescription: "text-yellow-100",
       button: { from: "yellow", to: "orange" },
-      stepsBg: "bg-yellow-100 bg-opacity-90",
+      stepsBg: "bg-yellow-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
@@ -83,7 +83,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       subHeader: "text-violet-100",
       itemsDescription: "text-violet-100",
       button: { from: "violet", to: "purple" },
-      stepsBg: "bg-violet-100 bg-opacity-90",
+      stepsBg: "bg-violet-100/90",
     },
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",

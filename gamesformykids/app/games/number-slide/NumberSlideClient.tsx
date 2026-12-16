@@ -15,7 +15,7 @@ export default function NumberSlideClient() {
       <p className="text-amber-700 text-sm mb-4" dir="rtl">הגע ל-{TARGET}!</p>
 
       {/* Score */}
-      <div className="bg-white bg-opacity-80 rounded-2xl px-6 py-2 mb-4 shadow">
+      <div className="bg-white/80 rounded-2xl px-6 py-2 mb-4 shadow">
         <p className="text-center text-xs text-gray-500 font-medium" dir="rtl">ניקוד</p>
         <p className="text-center text-3xl font-bold text-amber-700">{score}</p>
       </div>
@@ -48,7 +48,7 @@ export default function NumberSlideClient() {
 
       {/* Won */}
       {phase === 'won' && (
-        <div className="mt-6 text-center bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl max-w-xs">
+        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
           <div className="text-5xl mb-3">🎉</div>
           <p className="text-2xl font-bold text-green-700 mb-1" dir="rtl">כל הכבוד! הגעת ל-{TARGET}!</p>
           <p className="text-gray-600 text-sm mb-4" dir="rtl">ניקוד: {score}</p>
@@ -63,7 +63,7 @@ export default function NumberSlideClient() {
 
       {/* Game Over */}
       {phase === 'gameOver' && (
-        <div className="mt-6 text-center bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl max-w-xs">
+        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
           <div className="text-5xl mb-3">😢</div>
           <p className="text-2xl font-bold text-red-700 mb-1" dir="rtl">אין יותר מהלכים!</p>
           <p className="text-gray-600 text-sm mb-4" dir="rtl">ניקוד: {score}</p>

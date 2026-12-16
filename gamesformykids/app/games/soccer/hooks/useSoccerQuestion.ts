@@ -30,7 +30,7 @@ export function useSoccerQuestion(currentQuestion: SoccerQuestion | null = null)
     if (isAnswered) {
       if (idx === currentQuestion?.correctIndex) cls += 'bg-green-500 text-white ring-4 ring-green-300';
       else if (String(idx) === selected) cls += 'bg-red-400 text-white';
-      else cls += 'bg-white bg-opacity-50 text-gray-500';
+      else cls += 'bg-white/50 text-gray-500';
     } else {
       cls += 'bg-white text-gray-800 hover:bg-yellow-50 border-2 border-transparent hover:border-yellow-400';
     }
