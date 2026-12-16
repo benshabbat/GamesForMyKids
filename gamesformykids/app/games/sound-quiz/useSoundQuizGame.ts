@@ -5,6 +5,7 @@ import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import { SOUND_CLIPS, type SoundCategory, type SoundClip } from './data/soundClips';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { shuffle } from '@/lib/utils';
+import { useTimeout } from '@/hooks/shared/useTimeout';
 
 const ROUNDS = 15;
 const ADVANCE_DELAY_MS = 1800;
@@ -23,6 +24,9 @@ function buildRounds(pool: SoundClip[]): SoundRound[] {
 
 export function useSoundQuizGame() {
   const { phase, current, begin, answer, reset } = useQuizSession<SoundRound>('sound-quiz');
+  // Cancelled on restart and on unmount, so a pending advance never skips a
+  // question in the next session.
+  const advanceTimer = useTimeout();
   const [choicesRevealed, setChoicesRevealed] = useState(false);
 
   // Hide the choice grid again as soon as a new round loads
@@ -31,9 +35,10 @@ export function useSoundQuizGame() {
   }, [current]);
 
   const startGame = useCallback((cat: SoundCategory | 'all') => {
+    advanceTimer.clear();
     const pool = cat === 'all' ? SOUND_CLIPS : SOUND_CLIPS.filter((c) => c.category === cat);
     begin(buildRounds(pool));
-  }, [begin]);
+  }, [begin, advanceTimer]);
 
   const playSound = useCallback(() => {
     if (!current) return;
@@ -51,12 +56,13 @@ export function useSoundQuizGame() {
     const correct = clip.id === current.clip.id;
     answer(clip.id, correct);
     speakHebrew(correct ? `נָכוֹן! ${current.clip.name}` : `לֹא נָכוֹן. הַתְּשׁוּבָה הַנְּכוֹנָה הִיא ${current.clip.name}`);
-    setTimeout(() => useQuizGameStore.getState().nextQuestion(), ADVANCE_DELAY_MS);
-  }, [current, answer]);
+    advanceTimer.set(() => useQuizGameStore.getState().nextQuestion(), ADVANCE_DELAY_MS);
+  }, [current, answer, advanceTimer]);
 
   const restart = useCallback(() => {
+    advanceTimer.clear();
     reset(buildRounds(SOUND_CLIPS));
-  }, [reset]);
+  }, [reset, advanceTimer]);
 
   return { phase, current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart };
 }

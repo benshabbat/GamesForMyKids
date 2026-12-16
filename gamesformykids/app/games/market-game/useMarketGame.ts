@@ -51,7 +51,8 @@ export function useMarketGame() {
   useEffect(() => {
     if (customerId && phase === 'playing' && customerName && orderCount !== undefined && orderItemName) {
       const text = `${customerName} אוֹמֵר: אֲנִי רוֹצֶה ${numberWord(orderCount)} ${orderItemName}!`;
-      setTimeout(() => speakHebrew(text), 300);
+      const id = setTimeout(() => speakHebrew(text), 300);
+      return () => clearTimeout(id);
     }
   }, [customerId, phase, customerName, orderCount, orderItemName]);
 
