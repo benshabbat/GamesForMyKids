@@ -26,7 +26,7 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   DOOR_SLAM: { name: "door_slam", hebrew: "טריקת דלת", hebrewNikud: "טְרִיקַת דֶּלֶת", english: "Door Slam", emoji: "🚪", color: "bg-brown-600", sound: [196, 196, 196] },
   CLOCK_TICK: { name: "clock_tick", hebrew: "תקתוק שעון", hebrewNikud: "תַּקְתּוּק שָׁעוֹן", english: "Clock Tick", emoji: "🕐", color: "bg-yellow-500", sound: [698, 698, 698] },
   PHONE_RING: { name: "phone_ring", hebrew: "צלצול טלפון", hebrewNikud: "צִלְצוּל טֶלֶפוֹן", english: "Phone Ring", emoji: "📞", color: "bg-green-500", sound: [440, 554, 440] },
-  MICROWAVE_BEEP: { name: "microwave_beep", hebrew: "ביפ מיקרוגל", hebrewNikud: "בִּיפ מִיקְרוֹגַל", english: "Microwave Beep", emoji: "📱", color: "bg-gray-500", sound: [880, 880, 880] },
+  BELL_RING: { name: "bell_ring", hebrew: "צלצול פעמון", hebrewNikud: "צִלְצוּל פַּעֲמוֹן", english: "Bell Ring", emoji: "🔔", color: "bg-gray-500", sound: [880, 880, 880] },
 };
 
 export const SOUND_IMITATION_ITEMS = createItemsList(SOUND_IMITATION_CONSTANTS);
@@ -49,7 +49,7 @@ export const SOUND_IMITATION_PRONUNCIATIONS = {
   'door_slam': 'טְרִיקַת דֶּלֶת',
   'clock_tick': 'תַּקְתּוּק שָׁעוֹן',
   'phone_ring': 'צִלְצוּל טֶלֶפוֹן',
-  'microwave_beep': 'בִּיפ מִיקְרוֹגַל',
+  'bell_ring': 'צִלְצוּל פַּעֲמוֹן',
 } as const;
 
 export const SOUND_IMITATION_GAME_CONSTANTS = {

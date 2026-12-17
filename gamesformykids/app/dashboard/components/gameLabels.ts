@@ -14,7 +14,7 @@ export const GAME_LABELS: Record<string, { name: string; emoji: string }> = {
   building: { name: 'בנייה', emoji: '🏗️' },
   counting: { name: 'ספירה', emoji: '🔢' },
   'hebrew-letters': { name: 'אותיות עברית', emoji: 'א' },
-  bubbles: { name: 'בועות', emoji: '🫧' },
+  bubbles: { name: 'בועות', emoji: '🧼' },
   memory: { name: 'זיכרון', emoji: '🧠' },
   tetris: { name: 'טטריס', emoji: '🟦' },
 };

@@ -16,7 +16,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🦋', label: 'פרפר' },
     ],
   },
@@ -26,7 +26,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐟', label: 'ראשן' },
-      { emoji: '🦎', label: 'צפרדעון' },
+      { emoji: '🐸', label: 'צפרדעון' },
       { emoji: '🐸', label: 'צפרדע' },
     ],
   },
@@ -45,7 +45,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     name: 'תרנגולת',
     stages: [
       { emoji: '🥚', label: 'ביצה' },
-      { emoji: '🐣', label: 'פצחון' },
+      { emoji: '🐣', label: 'אפרוח בוקע' },
       { emoji: '🐤', label: 'אפרוח' },
       { emoji: '🐔', label: 'תרנגולת' },
     ],
@@ -54,7 +54,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     id: 5,
     name: 'עץ תפוח',
     stages: [
-      { emoji: '🌱', label: 'זרע' },
+      { emoji: '🌰', label: 'זרע' },
       { emoji: '🌳', label: 'עץ צעיר' },
       { emoji: '🍏', label: 'פרי ירוק' },
       { emoji: '🍎', label: 'תפוח בשל' },
@@ -66,7 +66,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🐝', label: 'דבורה' },
     ],
   },
@@ -75,7 +75,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     name: 'דג',
     stages: [
       { emoji: '🥚', label: 'ביצה' },
-      { emoji: '🐡', label: 'גור דגים' },
+      { emoji: '🐡', label: 'דגיג' },
       { emoji: '🐠', label: 'דג צעיר' },
       { emoji: '🐟', label: 'דג בוגר' },
     ],
@@ -96,7 +96,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🐞', label: 'פרת משה רבנו' },
     ],
   },
@@ -104,7 +104,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     id: 10,
     name: 'עגבנייה',
     stages: [
-      { emoji: '🌱', label: 'זרע' },
+      { emoji: '🌰', label: 'זרע' },
       { emoji: '🌿', label: 'שתיל' },
       { emoji: '🌼', label: 'פרח' },
       { emoji: '🍅', label: 'עגבנייה' },

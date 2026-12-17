@@ -20,7 +20,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-cyan-100/90",
     },
     grid: {
-      className: "grid grid-cols-4 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
+      className: "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
       showSpeaker: false,
     },
     metadata: {
@@ -85,7 +85,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
   },
 
   bubbles: {
-    title: "🫧 משחק בועות 💙",
+    title: "🧼 משחק בועות 💙",
     subTitle: "פוצץ בועות וכיף!",
     itemsTitle: "הבועות במשחק:",
     itemsDescription: "לחץ על הבועות כדי לפוצץ אותן!",

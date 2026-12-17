@@ -16,12 +16,12 @@ export const INGREDIENTS: Record<string, Ingredient> = {
   cucumber:  { name: 'cucumber',  emoji: '🥒', label: 'מלפפון',         plural: 'מלפפונים' },
   onion:     { name: 'onion',     emoji: '🧅', label: 'בצל',            plural: 'בצל' },
   pepper:    { name: 'pepper',    emoji: '🫑', label: 'פלפל',           plural: 'פלפל' },
-  oil:       { name: 'oil',       emoji: '🫙', label: 'שמן',            plural: 'שמן' },
+  oil:       { name: 'oil',       emoji: '🛢️', label: 'שמן',            plural: 'שמן' },
   bread:     { name: 'bread',     emoji: '🍞', label: 'לחם',            plural: 'לחם' },
   lettuce:   { name: 'lettuce',   emoji: '🥬', label: 'חסה',            plural: 'חסה' },
   milk:      { name: 'milk',      emoji: '🥛', label: 'חלב',            plural: 'חלב' },
   dough:     { name: 'dough',     emoji: '🫓', label: 'בצק',            plural: 'בצק' },
-  sauce:     { name: 'sauce',     emoji: '🍝', label: 'רוטב עגבניות',   plural: 'רוטב' },
+  sauce:     { name: 'sauce',     emoji: '🥫', label: 'רוטב עגבניות',   plural: 'רוטב' },
   sugar:     { name: 'sugar',     emoji: '🍬', label: 'סוכר',           plural: 'סוכר' },
 };
 

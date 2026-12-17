@@ -7,7 +7,7 @@ export const INSTRUMENT_CONSTANTS: Record<string, BaseGameItem> = {
   VIOLIN: { name: "violin", hebrew: "כינור", hebrewNikud: "כִּנּוֹר", english: "Violin", emoji: "🎻", color: "bg-amber-800", sound: [440, 554, 659] },
   DRUMS: { name: "drums", hebrew: "תופים", hebrewNikud: "תֻּפִּים", english: "Drums", emoji: "🥁", color: "bg-red-600", sound: [196, 247, 294] },
   TRUMPET: { name: "trumpet", hebrew: "חצוצרה", hebrewNikud: "חֲצוֹצְרָה", english: "Trumpet", emoji: "🎺", color: "bg-yellow-500", sound: [587, 740, 880] },
-  FLUTE: { name: "flute", hebrew: "חליל", hebrewNikud: "חָלִיל", english: "Flute", emoji: "🪈", color: "bg-gray-400", sound: [659, 831, 988] },
+  SAXOPHONE: { name: "saxophone", hebrew: "סקסופון", hebrewNikud: "סַקְסוֹפוֹן", english: "Saxophone", emoji: "🎷", color: "bg-gray-400", sound: [659, 831, 988] },
 };
 
 export const ALL_INSTRUMENTS = createItemsList(INSTRUMENT_CONSTANTS);

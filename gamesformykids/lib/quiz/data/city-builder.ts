@@ -16,12 +16,12 @@ export const CITY_BUILDER_QUESTIONS: CityBuilderQuestion[] = [
   { id: 5, question: 'מה זורח ביום ומאיר אותנו?', answer: 'שמש', emoji: '☀️', wrongOptions: ['ירח', 'כוכב', 'ענן'], category: 'טבע' },
   { id: 6, question: 'איזה פרי הוא צהוב וחמוץ?', answer: 'לימון', emoji: '🍋', wrongOptions: ['תפוח', 'בננה', 'ענב'], category: 'אוכל' },
   { id: 7, question: 'מה מרכיב את הגשם?', answer: 'מים', emoji: '🌧️', wrongOptions: ['חול', 'חלב', 'שמן'], category: 'מדע' },
-  { id: 8, question: 'כמה צבעים ביש בקשת בענן?', answer: 'שבעה', emoji: '🌈', wrongOptions: ['חמישה', 'שלושה', 'עשרה'], category: 'מדע' },
+  { id: 8, question: 'כמה צבעים יש בקשת בענן?', answer: 'שבעה', emoji: '🌈', wrongOptions: ['חמישה', 'שלושה', 'עשרה'], category: 'מדע' },
   { id: 9, question: 'איזה חיה קופצת הכי גבוה?', answer: 'קנגורו', emoji: '🦘', wrongOptions: ['פיל', 'דג', 'צב'], category: 'בעלי חיים' },
   { id: 10, question: 'מה הצמח שממנו מכינים שוקולד?', answer: 'קקאו', emoji: '🍫', wrongOptions: ['קפה', 'סוכר', 'חיטה'], category: 'טבע' },
   // גיאוגרפיה וישראל
   { id: 11, question: 'מה בירת ישראל?', answer: 'ירושלים', emoji: '🏙️', wrongOptions: ['תל אביב', 'חיפה', 'אילת'], category: 'ישראל' },
-  { id: 12, question: 'איזה ים נמצא בצפון ישראל?', answer: 'הכינרת', emoji: '🏞️', wrongOptions: ['ים המלח', 'הים התיכון', 'ים סוף'], category: 'ישראל' },
+  { id: 12, question: 'איזה אגם נמצא בצפון ישראל?', answer: 'הכינרת', emoji: '🏞️', wrongOptions: ['ים המלח', 'הים התיכון', 'ים סוף'], category: 'ישראל' },
   { id: 13, question: 'כמה ימים בשבוע?', answer: 'שבעה', emoji: '📅', wrongOptions: ['חמישה', 'שישה', 'שמונה'], category: 'ידע כללי' },
   { id: 14, question: 'כמה חודשים בשנה?', answer: 'שנים עשר', emoji: '🗓️', wrongOptions: ['עשרה', 'שמונה', 'ארבעה עשר'], category: 'ידע כללי' },
   { id: 15, question: 'מה הבניין הכי גבוה בעולם נקרא?', answer: 'בורג\'  ח\'ליפה', emoji: '🏗️', wrongOptions: ['מגדל אייפל', 'ביג בן', 'פירמידה'], category: 'גיאוגרפיה' },
@@ -41,6 +41,6 @@ export const CITY_BUILDER_QUESTIONS: CityBuilderQuestion[] = [
   { id: 26, question: 'מה עושים כשיש אש?', answer: 'מתקשרים ל-102', emoji: '🚒', wrongOptions: ['שותים מים', 'ישנים', 'מחכים'], category: 'בטיחות' },
   { id: 27, question: 'כמה שנות לימוד בבית ספר יסודי?', answer: 'שש', emoji: '🏫', wrongOptions: ['ארבע', 'שמונה', 'שלוש'], category: 'ידע כללי' },
   { id: 28, question: 'מה עושה שוטר?', answer: 'שומר על הסדר', emoji: '👮', wrongOptions: ['מבשל אוכל', 'בונה בתים', 'מרפא חולים'], category: 'מקצועות' },
-  { id: 29, question: 'מה צבע תנור אדום ברמזור?', answer: 'עצור!', emoji: '🚦', wrongOptions: ['לך!', 'היזהר', 'האט'], category: 'בטיחות' },
+  { id: 29, question: 'מה אומר אור אדום ברמזור?', answer: 'עצור!', emoji: '🚦', wrongOptions: ['לך!', 'היזהר', 'האט'], category: 'בטיחות' },
   { id: 30, question: 'מה נחוץ לצמח לגדול?', answer: 'מים ואור שמש', emoji: '🌱', wrongOptions: ['חול ואבנים', 'קרח ורוח', 'חשיכה ומלח'], category: 'טבע' },
 ];

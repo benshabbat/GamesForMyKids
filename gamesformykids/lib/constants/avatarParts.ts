@@ -26,7 +26,7 @@ export const AVATAR_PARTS: Record<AvatarArea, AvatarPart[]> = {
     { id: 'hr5', emoji: '⬜', label: 'שֵׂעָר לָבָן',     color: '#E8E8E8' },
     { id: 'hr6', emoji: '🟣', label: 'שֵׂעָר סָגֹל',   color: '#7B2FBE' },
     { id: 'hr7', emoji: '🌈', label: 'שֵׂעָר קֶשֶׁת',    color: '#FF6B9D' },
-    { id: 'hr8', emoji: '🩶', label: 'שֵׂעָר אָפֹר',   color: '#888888' },
+    { id: 'hr8', emoji: '🌫️', label: 'שֵׂעָר אָפֹר',   color: '#888888' },
   ],
   clothing: [
     { id: 'c1', emoji: '👕', label: 'חֻלְצָה כְּחֻלָּה' },

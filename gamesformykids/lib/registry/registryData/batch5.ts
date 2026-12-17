@@ -488,7 +488,7 @@ export const gamesRegistryBatch5: GameRegistration[] = [
     title: "ירי אותיות",
     description: "ירה בועות אל 3 אותיות זהות ופוצץ אותן — אות, צבע, כיף!",
     icon: Crosshair,
-    emoji: "🫧",
+    emoji: "🟣",
     color: "bg-indigo-600 hover:bg-indigo-700",
     href: "/games/letter-bubble-shooter",
     available: true,

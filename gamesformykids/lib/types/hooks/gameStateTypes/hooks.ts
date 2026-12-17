@@ -14,6 +14,12 @@ export interface UseGameOptionsProps {
   readonly levelThreshold?: number;
   /** When set, options are deduplicated so each wrong answer has a unique value for this field. */
   readonly uniqueByField?: keyof BaseGameItem;
+  /**
+   * When true, a wrong answer never shows the same emoji (+ digit) as the correct
+   * card. Needed for emoji cards that hide the Hebrew label; not for photo cards,
+   * whose emoji is only a fallback.
+   */
+  readonly distinctVisuals?: boolean;
 }
 
 export interface UseBaseGameConfig {
@@ -24,4 +30,6 @@ export interface UseBaseGameConfig {
   readonly customAudio?: (itemName: string) => Promise<void>;
   /** When set, options are deduplicated by this field (passed to useGameOptions). */
   readonly uniqueByField?: keyof BaseGameItem;
+  /** Passed to useGameOptions — see UseGameOptionsProps.distinctVisuals. */
+  readonly distinctVisuals?: boolean;
 }

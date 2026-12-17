@@ -6,7 +6,7 @@ export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
   SOFT_COTTON: { name: "soft_cotton", hebrew: "כותנה רכה", hebrewNikud: "כֻּתְנָה רַכָּה", english: "Soft Cotton", emoji: "🤍", color: "bg-white", sound: [698, 784, 880] },
   ROUGH_SANDPAPER: { name: "rough_sandpaper", hebrew: "נייר זכוכית מחוספס", hebrewNikud: "נְיַר זְכוּכִית מְחֻסְפָּס", english: "Rough Sandpaper", emoji: "🟫", color: "bg-yellow-700", sound: [196, 220, 247] },
   SMOOTH_GLASS: { name: "smooth_glass", hebrew: "זכוכית חלקה", hebrewNikud: "זְכוּכִית חֲלַקָּה", english: "Smooth Glass", emoji: "✨", color: "bg-blue-100", sound: [1046, 1175, 1319] },
-  BUMPY_BUBBLE: { name: "bumpy_bubble", hebrew: "בועות פיצוץ", hebrewNikud: "בּוּעוֹת פִּצּוּץ", english: "Bumpy Bubble Wrap", emoji: "🫧", color: "bg-cyan-300", sound: [440, 523, 622] },
+  SPONGE: { name: "sponge", hebrew: "ספוג", hebrewNikud: "סְפוֹג", english: "Sponge", emoji: "🧽", color: "bg-cyan-300", sound: [440, 523, 622] },
 
   // טמפרטורות
   ICE_COLD: { name: "ice_cold", hebrew: "קרח קר", hebrewNikud: "קֶרַח קַר", english: "Ice Cold", emoji: "🧊", color: "bg-blue-200", sound: [349, 415, 494] },
@@ -27,7 +27,7 @@ export const TOUCH_SENSES_PRONUNCIATIONS = {
   'soft_cotton': 'כֻּתְנָה רַכָּה',
   'rough_sandpaper': 'נְיַר זְכוּכִית מְחֻסְפָּס',
   'smooth_glass': 'זְכוּכִית חֲלַקָּה',
-  'bumpy_bubble': 'בּוּעוֹת פִּצּוּץ',
+  'sponge': 'סְפוֹג',
   'ice_cold': 'קֶרַח קַר',
   'warm_sun': 'שֶׁמֶשׁ חַמָּה',
   'cool_breeze': 'רוּחַ קְרִירָה',

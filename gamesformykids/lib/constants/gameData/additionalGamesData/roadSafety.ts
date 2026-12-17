@@ -8,10 +8,10 @@ export const ROAD_SAFETY_CONSTANTS: Record<string, BaseGameItem> = {
   CROSSWALK: { name: "crosswalk", hebrew: "מעבר חצייה", hebrewNikud: "מַעֲבַר חֲצִיָּה", english: "Crosswalk", emoji: "🚸", color: "bg-blue-500", sound: [392, 494, 587] },
   STOP_SIGN: { name: "stop-sign", hebrew: "תמרור עצור", hebrewNikud: "תַּמְרוּר עֲצוֹר", english: "Stop Sign", emoji: "🛑", color: "bg-red-600", sound: [196, 247, 294] },
   HELMET: { name: "helmet", hebrew: "קסדה", hebrewNikud: "קַסְדָּה", english: "Helmet", emoji: "⛑️", color: "bg-yellow-600", sound: [440, 550, 660] },
-  SEATBELT: { name: "seatbelt", hebrew: "חגורת בטיחות", hebrewNikud: "חֲגוֹרַת בְּטִיחוּת", english: "Seatbelt", emoji: "🔗", color: "bg-black", sound: [330, 415, 494] },
+  BUS_STOP: { name: "bus-stop", hebrew: "תחנת אוטובוס", hebrewNikud: "תַּחֲנַת אוֹטוֹבּוּס", english: "Bus Stop", emoji: "🚏", color: "bg-black", sound: [330, 415, 494] },
   PEDESTRIAN: { name: "pedestrian", hebrew: "הולך רגל", hebrewNikud: "הוֹלֵךְ רֶגֶל", english: "Pedestrian", emoji: "🚶", color: "bg-blue-400", sound: [523, 659, 784] },
   SCHOOL_ZONE: { name: "school-zone", hebrew: "אזור בית ספר", hebrewNikud: "אֵזוֹר בֵּית סֵפֶר", english: "School Zone", emoji: "🏫", color: "bg-green-600", sound: [262, 330, 392] },
-  SPEED_LIMIT: { name: "speed-limit", hebrew: "הגבלת מהירות", hebrewNikud: "הַגְבָּלַת מְהִירוּת", english: "Speed Limit", emoji: "⚠️", color: "bg-orange-500", sound: [587, 698, 831] },
+  WARNING_SIGN: { name: "warning-sign", hebrew: "תמרור אזהרה", hebrewNikud: "תַּמְרוּר אַזְהָרָה", english: "Warning Sign", emoji: "⚠️", color: "bg-orange-500", sound: [587, 698, 831] },
 };
 
 export const ROAD_SAFETY_ITEMS = createItemsList(ROAD_SAFETY_CONSTANTS);

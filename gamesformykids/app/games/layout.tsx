@@ -1,5 +1,4 @@
 import UniversalGameNavigation from '@/components/game/universal/navigation/UniversalGameNavigation';
-import SwipeNavigator from '@/components/game/shared/SwipeNavigator';
 import ScreenTimeOverlay from '@/components/game/shared/ScreenTimeOverlay';
 import ChampionshipOverlay from '@/components/game/shared/ChampionshipOverlay';
 import MascotCharacter from '@/components/game/shared/MascotCharacter';
@@ -20,8 +19,9 @@ export default function GamesLayout({ children }: GamesLayoutProps) {
       {/* Universal Game Navigation — fixed, floats above content */}
       <UniversalGameNavigation />
 
-      {/* RTL swipe gesture handler + first-visit hint */}
-      <SwipeNavigator />
+      {/* No swipe-to-switch gesture: a horizontal drag inside a game (sorting,
+          drawing, steering) kept sending children to another game. The arrow
+          buttons in UniversalGameNavigation are the only way to switch. */}
 
       {/* Screen time overlay — only renders when limit is set and reached */}
       <ScreenTimeOverlay />

@@ -27,7 +27,7 @@ export const FACTS = [
   { fact: 'ציפורים מטילות ביצים',         answer: true,  emoji: '🐦' },
   { fact: 'לדג יש רגליים',               answer: false, emoji: '🐠' },
   { fact: 'הלב שואב דם בגוף',            answer: true,  emoji: '❤️' },
-  { fact: 'ים שתייה מלוח',              answer: true,  emoji: '🌊' },
+  { fact: 'מי הים מלוחים',              answer: true,  emoji: '🌊' },
   { fact: 'קוף אוהב בננות',             answer: true,  emoji: '🐒' },
   { fact: 'לפרפר שלוש זוגות כנפיים',    answer: false, emoji: '🦋' },
   { fact: 'אריה הוא חיית בית',           answer: false, emoji: '🦁' },

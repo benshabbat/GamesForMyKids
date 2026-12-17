@@ -76,7 +76,7 @@ export const rhymingConfig = defineConfig({
   description: 'מצא את המילה שמתחרזת!', theme: 'violet',
   preview: (
     <div className="grid grid-cols-2 gap-2">
-      {['🐕 כלב ↔ גנב', '🏠 בית ↔ שיט', '☀️ שמש ↔ חמש', '👦 ילד ↔ גדל'].map(s => (
+      {['🐕 כלב ↔ גנב', '🏠 בית ↔ שיט', '☀️ שמש ↔ חמש', '👦 ילד ↔ שלד'].map(s => (
         <div key={s} className="bg-violet-50 rounded-xl px-2 py-1.5 text-xs font-medium text-violet-700 text-center">{s}</div>
       ))}
     </div>
@@ -161,7 +161,7 @@ export const finalLettersConfig = defineConfig({
   description: 'למד את חמש האותיות הסופיות בעברית!', theme: 'indigo',
   preview: (
     <div className="grid grid-cols-5 gap-1">
-      {['מ→ם', 'נ→ן', 'פ→ף', 'צ→ץ', 'כ→ך'].map(s => (
+      {['מ←ם', 'נ←ן', 'פ←ף', 'צ←ץ', 'כ←ך'].map(s => (
         <div key={s} className="bg-indigo-50 rounded-xl px-1 py-1.5 text-xs font-bold text-indigo-700 text-center">{s}</div>
       ))}
     </div>

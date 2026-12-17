@@ -59,6 +59,44 @@ export function generateOptions<T>(
 }
 
 /**
+ * What a child actually sees on an emoji card: the emoji plus the optional digit
+ * (coins and months share an emoji and differ only by their digit).
+ */
+export function cardVisualKey(item: { readonly emoji?: string; readonly digit?: string }): string {
+  return `${item.emoji ?? ''}|${item.digit ?? ''}`;
+}
+
+/**
+ * Like generateOptions, for decks whose cards show only an emoji (the Hebrew label
+ * is hidden). A wrong answer that looks exactly like the correct card would make
+ * the round unsolvable, so wrong answers must look different from it — and,
+ * where the pool allows, from each other.
+ */
+export function generateVisuallyDistinctOptions<T extends { readonly emoji?: string; readonly digit?: string }>(
+  correctItem: T,
+  allItems: readonly T[],
+  count: number = 4,
+  idField: keyof T = 'name' as keyof T
+): T[] {
+  const seen = new Set<string>([cardVisualKey(correctItem)]);
+  const distinct: T[] = [];
+  const repeats: T[] = [];
+  for (const item of shuffleArray([...allItems])) {
+    if (item[idField] === correctItem[idField]) continue;
+    const key = cardVisualKey(item);
+    if (key === cardVisualKey(correctItem)) continue;
+    if (seen.has(key)) {
+      repeats.push(item);
+    } else {
+      seen.add(key);
+      distinct.push(item);
+    }
+  }
+  const wrong = [...distinct, ...repeats].slice(0, count - 1);
+  return shuffleArray([correctItem, ...wrong]);
+}
+
+/**
  * Like generateOptions but guarantees one item per unique groupField value among wrong answers.
  * Used by geography-continents to ensure 4 options each from a different continent.
  */

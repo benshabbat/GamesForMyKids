@@ -71,13 +71,13 @@ export const SCENES: Scene[] = [
     items: [
       '🐠','🐟','🐡','🦈','🐙',
       '🦑','🦐','🦞','🦀','🐚',
-      '🪸','🐚','🐬','🐳','🐋',
+      '⚓','🐚','🐬','🐳','🐋',
       '🦭','🐊','🐢','🌊','💧',
     ],
     diffs: [
       { index: 0,  altEmoji: '🐡', hint: 'הדג שינה' },
       { index: 4,  altEmoji: '🦑', hint: 'התמנון שינה' },
-      { index: 9,  altEmoji: '🪸', hint: 'הצדפה שינתה' },
+      { index: 9,  altEmoji: '⭐', hint: 'הצדפה שינתה' },
       { index: 13, altEmoji: '🐋', hint: 'הדולפין שינה' },
       { index: 17, altEmoji: '🐟', hint: 'הצב שינה' },
     ],

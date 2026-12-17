@@ -22,7 +22,7 @@ export default function BubbleGame() {
       {/* כותרת המשחק */}
       <div className="relative z-10 p-4">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-purple-800 mb-2">🫧 משחק הבועות</h1>
+          <h1 className="text-3xl font-bold text-purple-800 mb-2">🧼 משחק הבועות</h1>
           <p className="text-lg text-purple-600">ניקוד: {score} | רמה: {level}</p>
         </div>
       </div>

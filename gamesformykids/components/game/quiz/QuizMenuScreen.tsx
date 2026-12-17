@@ -31,7 +31,7 @@ export function QuizMenuScreen({
 
   return (
     <div className={`min-h-screen bg-gradient-to-br ${t.gradient} flex flex-col items-center justify-center p-4`} dir="rtl">
-      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+      <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-w-md w-full text-center">
         <div className="text-8xl mb-6">{emoji}</div>
         <h1 className={`text-3xl font-bold ${t.text} mb-2`}>{title}</h1>
         <p className="text-gray-500 mb-5">{description}</p>

@@ -55,7 +55,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-orange-100/90",
     },
     grid: {
-      className: "grid grid-cols-4 md:grid-cols-6 gap-4 max-w-4xl mx-auto",
+      className: "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 max-w-4xl mx-auto",
       showSpeaker: false,
     },
     // ✨ הוספות עבור AutoGamePage
@@ -160,7 +160,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-indigo-100/90",
     },
     grid: {
-      className: "grid grid-cols-4 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
+      className: "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 max-w-4xl mx-auto",
       showSpeaker: false,
     },
     // ✨ הוספות עבור AutoGamePage

@@ -8,7 +8,7 @@ interface BubbleStartScreenProps {
 export default function BubbleStartScreen({ startGame }: BubbleStartScreenProps) {
   return (
     <GameMenuCard
-      emoji="🫧"
+      emoji="🧼"
       title="משחק הבועות"
       description="לחצו על הבועות כשהן מופיעות על המסך!"
       gradientClass="from-sky-200 via-blue-200 to-cyan-200"

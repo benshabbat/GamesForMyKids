@@ -9,10 +9,10 @@ export const FAIRY_TALE_CHARS_CONSTANTS: Record<string, BaseGameItem> = {
   WIZARD: { name: "wizard", hebrew: "קוסם", hebrewNikud: "קוֹסֵם", english: "Wizard", emoji: "🧙‍♂️", color: "bg-indigo-700", sound: [330, 415, 494] },
   FAIRY: { name: "fairy", hebrew: "פיה", hebrewNikud: "פֵּיָה", english: "Fairy", emoji: "🧚", color: "bg-pink-300", sound: [784, 932, 1047] },
   UNICORN: { name: "unicorn", hebrew: "חד קרן", hebrewNikud: "חַד קֶרֶן", english: "Unicorn", emoji: "🦄", color: "bg-gradient-to-br from-pink-400 to-purple-400", sound: [880, 988, 1109] },
-  GIANT: { name: "giant", hebrew: "ענק", hebrewNikud: "עֲנָק", english: "Giant", emoji: "🧌", color: "bg-green-700", sound: [131, 165, 196] },
+  WOLF: { name: "wolf", hebrew: "זאב", hebrewNikud: "זְאֵב", english: "Wolf", emoji: "🐺", color: "bg-green-700", sound: [131, 165, 196] },
   ELF: { name: "elf", hebrew: "אלף", hebrewNikud: "אֶלְף", english: "Elf", emoji: "🧝", color: "bg-emerald-500", sound: [587, 698, 831] },
   MERMAID: { name: "mermaid", hebrew: "בת ים", hebrewNikud: "בַּת יָם", english: "Mermaid", emoji: "🧜", color: "bg-cyan-500", sound: [440, 554, 659] },
-  KNIGHT: { name: "knight", hebrew: "אביר", hebrewNikud: "אַבִּיר", english: "Knight", emoji: "🪖", color: "bg-gray-600", sound: [392, 494, 587] },
+  KNIGHT: { name: "knight", hebrew: "אביר", hebrewNikud: "אַבִּיר", english: "Knight", emoji: "⚔️", color: "bg-gray-600", sound: [392, 494, 587] },
   GENIE: { name: "genie", hebrew: "ג'יני קסם", hebrewNikud: "גֶ'נִי קֶסֶם", english: "Genie", emoji: "🧞", color: "bg-blue-600", sound: [698, 880, 1047] },
 };
 

@@ -10,7 +10,7 @@ export default function BubbleShooterClient() {
   if (phase === 'menu') {
     return (
       <div className="min-h-screen bg-linear-to-br from-slate-900 to-indigo-950 flex flex-col items-center justify-center p-6 text-center">
-        <div className="text-7xl mb-4 motion-safe:animate-bounce">🫧</div>
+        <div className="text-7xl mb-4 motion-safe:animate-bounce">🟣</div>
         <h1 className="text-4xl font-bold text-white mb-3">ירי אותיות</h1>
         <p className="text-xl text-indigo-300 mb-2">ירה בועות אל עמודות של 3 אותיות זהות!</p>
         <div className="flex gap-6 mb-8 flex-wrap justify-center">

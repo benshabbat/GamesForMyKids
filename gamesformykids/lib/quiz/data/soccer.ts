@@ -68,10 +68,10 @@ export const SOCCER_QUESTIONS: SoccerQuestion[] = [
   },
   {
     id: 9, emoji: '🏟️', category: 'כללי',
-    question: 'מה השם של המגרש שעליו משחקים כדורגל?',
-    answers: ['שדה', 'רחוב', 'מגרש', 'אצטדיון'],
+    question: 'איך נקרא המבנה הגדול עם יציעים לקהל שבו משחקים כדורגל?',
+    answers: ['שדה', 'רחוב', 'אולם', 'אצטדיון'],
     correctIndex: 3,
-    funFact: 'כינוי נוסף: "קופסה" — כי הצלחת הגבולות יוצרות צורה מלבנית!'
+    funFact: 'ביציעים של אצטדיון גדול יושבים עשרות אלפי אוהדים!'
   },
   {
     id: 10, emoji: '🎽', category: 'כללי',
@@ -111,9 +111,9 @@ export const SOCCER_QUESTIONS: SoccerQuestion[] = [
   {
     id: 15, emoji: '👟', category: 'טכניקה',
     question: 'מה שמו של הנעל המיוחדת לכדורגל?',
-    answers: ['סניקרס', 'קריסי', "סוליות", 'קינגס'],
+    answers: ['סנדלים', 'נעלי בית', 'נעלי פקקים', 'מגפיים'],
     correctIndex: 2,
-    funFact: 'נעלי כדורגל עם סוליות (ספייקס) מספקות אחיזה טובה על הדשא!'
+    funFact: 'לנעלי כדורגל יש פקקים בסוליה שנותנים אחיזה טובה על הדשא!'
   },
   {
     id: 16, emoji: '🤲', category: 'חוקים',
@@ -137,6 +137,7 @@ export const SOCCER_QUESTIONS: SoccerQuestion[] = [
     funFact: 'אם התוצאה לא מוכרעת, משחקים 30 דקות נוספות ואם לא — בעיטות עונשין!'
   },
 ];
-
+
+
 export const SOCCER_CATEGORIES = ['הכל', 'כללי', 'שחקנים', 'קבוצות', 'חוקים', 'טכניקה'] as const;
 export type SoccerCategory = typeof SOCCER_CATEGORIES[number];

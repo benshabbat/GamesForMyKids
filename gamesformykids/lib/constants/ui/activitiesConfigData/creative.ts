@@ -48,7 +48,7 @@ export const creativeConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "grid grid-cols-4 gap-6 max-w-4xl mx-auto",
+      className: "grid grid-cols-3 sm:grid-cols-4 gap-6 max-w-4xl mx-auto",
     },
     // ✨ הוספות עבור AutoGamePage
     challengeTitle: "בנה את היצירה שלך!",

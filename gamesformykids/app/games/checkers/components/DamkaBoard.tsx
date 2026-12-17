@@ -30,11 +30,11 @@ export default function DamkaBoard() {
               <div
                 key={c}
                 onClick={() => selectCell({ row: r, col: c })}
-                className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center cursor-pointer ${bg} transition-colors`}
+                className={`size-[min(2.75rem,calc((100vw_-_3rem)/8))] sm:size-12 flex items-center justify-center cursor-pointer ${bg} transition-colors`}
               >
                 {cell.color && (
                   <div className={[
-                    'w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-lg font-bold shadow-md border-2',
+                    'size-4/5 sm:size-9 rounded-full flex items-center justify-center text-lg font-bold shadow-md border-2',
                     cell.color === 'player'
                       ? 'bg-red-500 border-red-300 text-white'
                       : 'bg-gray-100 border-gray-400 text-gray-800',

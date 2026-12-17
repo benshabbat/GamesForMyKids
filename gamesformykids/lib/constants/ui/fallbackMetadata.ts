@@ -443,7 +443,7 @@ export const FALLBACK_METADATA: Record<string, FallbackMeta> = {
     keywords: "לוח הכפל, כפל, מתמטיקה, גיל 7-10, תרגול כפל, טיימר, חשבון",
   },
   "number-bubbles": {
-    title: "🫧 בועות מספרים",
+    title: "💭 בועות מספרים",
     description: "פוצצו בועות לפי הסדר: 1, 2, 3! ספירה, זיהוי מספרים ומהירות לגיל 3-6.",
     keywords: "בועות מספרים, ספירה, זיהוי מספרים, גיל 3-6, מהירות, מספרים",
   },
