@@ -21,8 +21,8 @@ export const KITCHEN_CONSTANTS: Record<string, BaseGameItem> = {
   BOWL: { name: "bowl", hebrew: "קערה", hebrewNikud: "קְעָרָה", english: "Bowl", emoji: "🥣", color: "bg-blue-300", sound: [196, 247, 294] },
   OVEN: { name: "oven", hebrew: "תנור", hebrewNikud: "תַּנּוּר", english: "Oven", emoji: "🔥", color: "bg-red-600", sound: [659, 831, 988] },
   REFRIGERATOR: { name: "refrigerator", hebrew: "מקרר", hebrewNikud: "מְקָרֵר", english: "Refrigerator", emoji: "🧊", color: "bg-blue-600", sound: [277, 349, 415] },
-  MIXER: { name: "mixer", hebrew: "מיקסר", hebrewNikud: "מִיקְסֵר", english: "Mixer", emoji: "🥄", color: "bg-purple-500", sound: [415, 523, 622] },
-  CUTTING_BOARD: { name: "cutting_board", hebrew: "קרש חיתוך", hebrewNikud: "קֶרֶשׁ חִתּוּךְ", english: "Cutting Board", emoji: "🪓", color: "bg-yellow-700", sound: [220, 277, 330] },
+  MUG: { name: "mug", hebrew: "ספל", hebrewNikud: "סֵפֶל", english: "Mug", emoji: "☕", color: "bg-purple-500", sound: [415, 523, 622] },
+  SALT_SHAKER: { name: "salt_shaker", hebrew: "מלחייה", hebrewNikud: "מִלְחִיָּה", english: "Salt Shaker", emoji: "🧂", color: "bg-yellow-700", sound: [220, 277, 330] },
 };
 
 /**

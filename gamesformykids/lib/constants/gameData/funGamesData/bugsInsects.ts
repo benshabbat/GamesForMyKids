@@ -10,9 +10,9 @@ export const BUGS_INSECTS_CONSTANTS: Record<string, BaseGameItem> = {
   GRASSHOPPER: { name: "grasshopper", hebrew: "חגב", hebrewNikud: "חָגָב", english: "Grasshopper", emoji: "🦗", color: "bg-lime-600", sound: [330, 415, 494] },
   SPIDER: { name: "spider", hebrew: "עכביש", hebrewNikud: "עַכָּבִישׁ", english: "Spider", emoji: "🕷️", color: "bg-gray-700", sound: [196, 247, 294] },
   BEETLE: { name: "beetle", hebrew: "חיפושית", hebrewNikud: "חִפּוּשִׁית", english: "Beetle", emoji: "🪲", color: "bg-teal-700", sound: [262, 330, 392] },
-  DRAGONFLY: { name: "dragonfly", hebrew: "שפירית", hebrewNikud: "שַׁפִּירִית", english: "Dragonfly", emoji: "🪰", color: "bg-cyan-400", sound: [587, 698, 831] },
+  FLY: { name: "fly", hebrew: "זבוב", hebrewNikud: "זְבוּב", english: "Fly", emoji: "🪰", color: "bg-cyan-400", sound: [587, 698, 831] },
   SNAIL: { name: "snail", hebrew: "חילזון", hebrewNikud: "חִלָּזוֹן", english: "Snail", emoji: "🐌", color: "bg-orange-700", sound: [131, 165, 196] },
-  FIREFLY: { name: "firefly", hebrew: "גחלילית", hebrewNikud: "גַּחְלִילִית", english: "Firefly", emoji: "✨", color: "bg-yellow-300", sound: [698, 880, 1047] },
+  SCORPION: { name: "scorpion", hebrew: "עקרב", hebrewNikud: "עַקְרָב", english: "Scorpion", emoji: "🦂", color: "bg-yellow-300", sound: [698, 880, 1047] },
   MOSQUITO: { name: "mosquito", hebrew: "יתוש", hebrewNikud: "יַתּוּשׁ", english: "Mosquito", emoji: "🦟", color: "bg-slate-500", sound: [880, 988, 1109] },
 };
 

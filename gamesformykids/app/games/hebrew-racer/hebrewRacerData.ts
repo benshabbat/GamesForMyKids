@@ -29,7 +29,7 @@ export const RACER_QUESTIONS: RacerQuestion[] = [
   { id: 20, question: 'כַּמָּה זֶה 1 + 1?',                   answer: 'שתיים',  wrongOptions: ['שלוש',  'ארבע',   'אחת'],      emoji: '🔢' },
   { id: 21, question: 'מָה הָאוֹת שֶׁבָּאָה אַחֲרֵי א?',            answer: 'בֵּית',  wrongOptions: ['גִּימֶל','דָּלֶת','הֵא'],    emoji: '🔤' },
   { id: 22, question: 'כַּמָּה זֶה 5 + 5?',                   answer: 'עשר',    wrongOptions: ['שמונה', 'תשע',    'שתים עשרה'], emoji: '🔢' },
-  { id: 23, question: 'כַּמָּה עֵינַיִם יֵשׁ לְאָדָם?',             answer: 'שתיים',  wrongOptions: ['אחת',   'שלוש',   'ארבע'],     emoji: '👁️' },
+  { id: 23, question: 'כַּמָּה עֵינַיִם יֵשׁ לְאָדָם?',             answer: 'שתיים',  wrongOptions: ['אחת',   'שלוש',   'ארבע'],     emoji: '👀' },
   { id: 24, question: 'אֵיזֶה בַּעַל חַיִּים מְיָאוֹ?',             answer: 'חתול',   wrongOptions: ['כלב',   'פרה',    'כבשה'],     emoji: '🐱' },
   { id: 25, question: 'מָה עוֹשִׂים עִם סֵפֶר?',                answer: 'קוראים', wrongOptions: ['אוכלים','שותים',  'שרים'],     emoji: '📚' },
   { id: 26, question: 'מָה הַצֶּבַע שֶׁל שֶׁמֶשׁ?',                 answer: 'צהוב',   wrongOptions: ['כחול',  'ירוק',   'לבן'],      emoji: '☀️' },

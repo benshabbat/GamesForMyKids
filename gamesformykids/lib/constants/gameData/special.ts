@@ -93,11 +93,11 @@ export const CIRCUS_SHOW_CONSTANTS: Record<string, BaseGameItem> = {
   LION: { name: "lion", hebrew: "אריה", hebrewNikud: "אַרְיֵה", english: "Lion", emoji: "🦁", color: "bg-orange-600", sound: [262, 330, 392] },
   ACROBAT: { name: "acrobat", hebrew: "אקרובט", hebrewNikud: "אַקְרוֹבָּט", english: "Acrobat", emoji: "🤸", color: "bg-blue-500", sound: [523, 659, 784] },
   JUGGLER: { name: "juggler", hebrew: "להטוטן", hebrewNikud: "לַהֲטוּטָן", english: "Juggler", emoji: "🤹", color: "bg-green-500", sound: [392, 494, 587] },
-  TRAPEZE: { name: "trapeze", hebrew: "נדנדה", hebrewNikud: "נַדְנֵדָה", english: "Trapeze", emoji: "🎪", color: "bg-purple-500", sound: [349, 440, 523] },
+  MAGICIAN: { name: "magician", hebrew: "קוסם", hebrewNikud: "קוֹסֵם", english: "Magician", emoji: "🎩", color: "bg-purple-500", sound: [349, 440, 523] },
   BALLOON: { name: "balloon", hebrew: "בלון", hebrewNikud: "בָּלוֹן", english: "Balloon", emoji: "🎈", color: "bg-red-400", sound: [587, 740, 880] },
   POPCORN: { name: "popcorn", hebrew: "פופקורן", hebrewNikud: "פּוֹפְּקוֹרְן", english: "Popcorn", emoji: "🍿", color: "bg-yellow-400", sound: [330, 415, 494] },
   TICKET: { name: "ticket", hebrew: "כרטיס", hebrewNikud: "כַּרְטִיס", english: "Ticket", emoji: "🎫", color: "bg-blue-400", sound: [277, 349, 415] },
-  TENT: { name: "tent", hebrew: "אוהל", hebrewNikud: "אֹהֶל", english: "Tent", emoji: "⛺", color: "bg-orange-500", sound: [220, 277, 330] },
+  TENT: { name: "tent", hebrew: "אוהל", hebrewNikud: "אֹהֶל", english: "Tent", emoji: "🎪", color: "bg-orange-500", sound: [220, 277, 330] },
 };
 
 /**

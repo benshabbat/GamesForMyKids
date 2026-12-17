@@ -14,6 +14,7 @@ import { TIME_CLOCK_PRONUNCIATIONS } from "@/lib/constants/gameData/innovativeDa
 import { TOUCH_SENSES_PRONUNCIATIONS } from "@/lib/constants/gameData/innovativeData/touchSenses";
 import { PROFESSION_HEBREW_PRONUNCIATIONS } from "@/lib/constants/gameData/lifestyleData/professions";
 import { ADVANCED_WEATHER_PRONUNCIATIONS } from "@/lib/constants/gameData/worldData/weather";
+import { isPhotoCardGame } from "@/lib/constants/ui/photoCardGameTypes";
 
 const DIFFICULTY_BASE_COUNT: Record<string, number> = { easy: 3, medium: 4, hard: 6 };
 
@@ -51,5 +52,8 @@ export function useGenericGame(items: BaseGameItem[], gameType: GameType) {
       INCREMENT: 1,
       LEVEL_THRESHOLD: 3,
     },
+    // Emoji cards hide the Hebrew label, so two cards with the same emoji in one
+    // round would be indistinguishable. Photo cards show a picture instead.
+    distinctVisuals: !isPhotoCardGame(gameType),
   });
 }

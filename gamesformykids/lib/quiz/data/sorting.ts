@@ -36,12 +36,12 @@ export const SORTING_SETS: SortingSet[] = [
       name: 'רהיטים',
       emoji: '🪑',
       items: [
-        { name: 'שולחן', emoji: '🪑' },
-        { name: 'כסא', emoji: '💺' },
+        { name: 'כיסא', emoji: '🪑' },
+        { name: 'מראה', emoji: '🪞' },
         { name: 'מיטה', emoji: '🛏️' },
-        { name: 'ארון', emoji: '🚪' },
+        { name: 'שידה', emoji: '🗄️' },
         { name: 'ספה', emoji: '🛋️' },
-        { name: 'מדף', emoji: '📚' },
+        { name: 'ספרייה', emoji: '📚' },
       ],
     },
   },
@@ -118,7 +118,7 @@ export const SORTING_SETS: SortingSet[] = [
       emoji: '🔧',
       items: [
         { name: 'פטיש', emoji: '🔨' },
-        { name: 'מסמר', emoji: '📌' },
+        { name: 'בורג', emoji: '🔩' },
         { name: 'מפתח ברגים', emoji: '🔧' },
         { name: 'מסור', emoji: '🪚' },
         { name: 'מברג', emoji: '🪛' },
@@ -137,7 +137,7 @@ export const SORTING_SETS: SortingSet[] = [
         { name: 'טניס', emoji: '🎾' },
         { name: 'שחייה', emoji: '🏊' },
         { name: 'אופניים', emoji: '🚴' },
-        { name: 'קפיצה', emoji: '🏃' },
+        { name: 'ריצה', emoji: '🏃' },
       ],
     },
     categoryB: {
@@ -146,7 +146,7 @@ export const SORTING_SETS: SortingSet[] = [
       items: [
         { name: 'גיטרה', emoji: '🎸' },
         { name: 'תוף', emoji: '🥁' },
-        { name: 'חליל', emoji: '🎷' },
+        { name: 'סקסופון', emoji: '🎷' },
         { name: 'פסנתר', emoji: '🎹' },
         { name: 'כינור', emoji: '🎻' },
         { name: 'מיקרופון', emoji: '🎤' },

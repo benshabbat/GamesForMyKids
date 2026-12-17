@@ -11,9 +11,9 @@ export const BIRDS_CONSTANTS: Record<string, BaseGameItem> = {
   DUCK: { name: "duck", hebrew: "ברווז", hebrewNikud: "בַּרְוָז", english: "Duck", emoji: "🦆", color: "bg-yellow-500", sound: [262, 330, 392] },
   ROOSTER: { name: "rooster", hebrew: "תרנגול", hebrewNikud: "תַּרְנְגוֹל", english: "Rooster", emoji: "🐓", color: "bg-red-500", sound: [587, 698, 831] },
   SWAN: { name: "swan", hebrew: "ברבור", hebrewNikud: "בַּרְבּוּר", english: "Swan", emoji: "🦢", color: "bg-white", sound: [659, 784, 932] },
-  TOUCAN: { name: "toucan", hebrew: "טוקן", hebrewNikud: "טוּקָן", english: "Toucan", emoji: "🦜", color: "bg-orange-500", sound: [220, 277, 330] },
-  HUMMINGBIRD: { name: "hummingbird", hebrew: "יונק דבש", hebrewNikud: "יוֹנֵק דְּבַשׁ", english: "Hummingbird", emoji: "🐦", color: "bg-emerald-500", sound: [698, 880, 1047] },
-  CROW: { name: "crow", hebrew: "עורב", hebrewNikud: "עוֹרֵב", english: "Crow", emoji: "🐦‍⬛", color: "bg-gray-900", sound: [196, 247, 294] },
+  TURKEY: { name: "turkey", hebrew: "תרנגול הודו", hebrewNikud: "תַּרְנְגוֹל הוֹדּוּ", english: "Turkey", emoji: "🦃", color: "bg-orange-500", sound: [220, 277, 330] },
+  CHICK: { name: "chick", hebrew: "אפרוח", hebrewNikud: "אֶפְרוֹחַ", english: "Chick", emoji: "🐤", color: "bg-emerald-500", sound: [698, 880, 1047] },
+  DOVE: { name: "dove", hebrew: "יונה", hebrewNikud: "יוֹנָה", english: "Dove", emoji: "🕊️", color: "bg-sky-400", sound: [196, 247, 294] },
 };
 
 export const BIRDS_ITEMS = createItemsList(BIRDS_CONSTANTS);

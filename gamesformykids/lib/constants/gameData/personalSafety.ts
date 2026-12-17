@@ -42,12 +42,12 @@ export const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
     emoji: "⛑️",
     color: "bg-gradient-to-br from-yellow-400 to-orange-500",
   },
-  SEATBELT: {
-    name: "seatbelt",
-    hebrew: "חגורת בטיחות",
-    hebrewNikud: "חֲגוֹרַת בְּטִיחוּת",
-    english: "Seatbelt",
-    emoji: "🔒",
+  SAFETY_VEST: {
+    name: "safety-vest",
+    hebrew: "אפוד זוהר",
+    hebrewNikud: "אֲפוּד זוֹהֵר",
+    english: "Safety Vest",
+    emoji: "🦺",
     color: "bg-gradient-to-br from-gray-500 to-gray-700",
   },
   FIRE_EXTINGUISHER: {

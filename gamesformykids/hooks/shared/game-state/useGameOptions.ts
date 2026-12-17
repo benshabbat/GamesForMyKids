@@ -3,7 +3,12 @@
 import { useMemo } from "react";
 import { BaseGameItem } from "@/lib/types/core/base";
 import { UseGameOptionsProps } from "@/lib/types/hooks/game-state";
-import { generateOptions as generateGameOptions, generateUniqueGroupOptions, getRandomItem } from "@/lib/utils/game/gameUtils";
+import {
+  generateOptions as generateGameOptions,
+  generateUniqueGroupOptions,
+  generateVisuallyDistinctOptions,
+  getRandomItem,
+} from "@/lib/utils/game/gameUtils";
 import { GAME_CONSTANTS } from "@/lib/constants";
 
 /**
@@ -17,6 +22,7 @@ export function useGameOptions({
   increment = 1,
   levelThreshold = 3,
   uniqueByField,
+  distinctVisuals = false,
 }: UseGameOptionsProps) {
   
   const availableItems = useMemo(() => {
@@ -32,6 +38,9 @@ export function useGameOptions({
   const getOptionsForChallenge = (challenge: BaseGameItem) => {
     if (uniqueByField) {
       return generateUniqueGroupOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, uniqueByField);
+    }
+    if (distinctVisuals) {
+      return generateVisuallyDistinctOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, 'name');
     }
     return generateGameOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, 'name');
   };

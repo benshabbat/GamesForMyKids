@@ -14,9 +14,9 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
   EUROPE_CONTINENT: { name: "europe_continent", hebrew: "יבשת אירופה", hebrewNikud: "יַבֶּשֶׁת אֵירוֹפָּה", english: "Europe Continent", emoji: "🏰", color: "bg-blue-500", sound: [370, 440, 523] },
   AMERICA_CONTINENT: { name: "america_continent", hebrew: "יבשת אמריקה", hebrewNikud: "יַבֶּשֶׁת אַמֶרִיקָה", english: "America Continent", emoji: "🗽", color: "bg-purple-500", sound: [415, 494, 587] },
 
-  // אוקיינוסים
+  // ים והרים
   PACIFIC_OCEAN: { name: "pacific_ocean", hebrew: "האוקיינוס השקט", hebrewNikud: "הָאוֹקְיָנוֹס הַשָּׁקֵט", english: "Pacific Ocean", emoji: "🌊", color: "bg-blue-600", sound: [262, 311, 370] },
-  ATLANTIC_OCEAN: { name: "atlantic_ocean", hebrew: "האוקיינוס האטלנטי", hebrewNikud: "הָאוֹקְיָנוֹס הָאַטְלַנְטִי", english: "Atlantic Ocean", emoji: "🌊", color: "bg-blue-700", sound: [311, 370, 440] },
+  VOLCANO: { name: "volcano", hebrew: "הר געש", hebrewNikud: "הַר גַּעַשׁ", english: "Volcano", emoji: "🌋", color: "bg-red-700", sound: [311, 370, 440] },
 
   // סביבה ואקולוגיה
   CLEAN_AIR: { name: "clean_air", hebrew: "אוויר נקי", hebrewNikud: "אֲוִיר נָקִי", english: "Clean Air", emoji: "💨", color: "bg-cyan-300", sound: [523, 622, 740] },
@@ -35,7 +35,7 @@ export const CLIMATE_PLANET_PRONUNCIATIONS = {
   'europe_continent': 'יַבֶּשֶׁת אֵירוֹפָּה',
   'america_continent': 'יַבֶּשֶׁת אַמֶרִיקָה',
   'pacific_ocean': 'הָאוֹקְיָנוֹס הַשָּׁקֵט',
-  'atlantic_ocean': 'הָאוֹקְיָנוֹס הָאַטְלַנְטִי',
+  'volcano': 'הַר גַּעַשׁ',
   'clean_air': 'אֲוִיר נָקִי',
   'recycling_earth': 'מַחְזוֹר לִכְדוּר הָאָרֶץ',
 } as const;

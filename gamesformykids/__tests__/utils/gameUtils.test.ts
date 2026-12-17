@@ -4,6 +4,8 @@ import {
   randInt,
   getRandomItem,
   generateOptions,
+  generateVisuallyDistinctOptions,
+  cardVisualKey,
   delay,
 } from '@/lib/utils/game/gameUtils';
 import { getRandomFeedbackMessage } from '@/lib/utils/game/feedbackUtils';
@@ -144,6 +146,57 @@ describe('generateOptions', () => {
     const correct = allItems[0]!;
     const options = generateOptions(correct, allItems, allItems.length);
     expect(options).toHaveLength(allItems.length);
+  });
+});
+
+// ── generateVisuallyDistinctOptions ───────────────────────────────────────────
+
+describe('generateVisuallyDistinctOptions', () => {
+  // Relatives share faces, like the family deck.
+  const family = [
+    { name: 'father', emoji: '👨' },
+    { name: 'uncle', emoji: '👨' },
+    { name: 'mother', emoji: '👩' },
+    { name: 'aunt', emoji: '👩' },
+    { name: 'son', emoji: '👦' },
+    { name: 'grandpa', emoji: '👴' },
+  ];
+
+  it('never offers a wrong card that looks exactly like the correct one', () => {
+    for (let run = 0; run < 50; run++) {
+      const options = generateVisuallyDistinctOptions(family[0]!, family, 4);
+      expect(options).toHaveLength(4);
+      expect(options).toContainEqual(family[0]);
+      expect(options.filter((o) => o.emoji === '👨')).toHaveLength(1);
+    }
+  });
+
+  it('prefers wrong cards that look different from each other', () => {
+    for (let run = 0; run < 50; run++) {
+      const options = generateVisuallyDistinctOptions(family[0]!, family, 4);
+      expect(new Set(options.map((o) => o.emoji)).size).toBe(4);
+    }
+  });
+
+  it('treats the digit as part of the card (same coin emoji, different value)', () => {
+    const coins = [
+      { name: '10ag', emoji: '🪙', digit: '10' },
+      { name: '50ag', emoji: '🪙', digit: '50' },
+      { name: '1nis', emoji: '🪙', digit: '₪1' },
+      { name: '10nis', emoji: '🪙', digit: '₪10' },
+    ];
+    expect(cardVisualKey(coins[0]!)).not.toBe(cardVisualKey(coins[3]!));
+    expect(generateVisuallyDistinctOptions(coins[0]!, coins, 4)).toHaveLength(4);
+  });
+
+  it('returns fewer options rather than an unsolvable round', () => {
+    const lookAlikes = [
+      { name: 'a', emoji: '🐱' },
+      { name: 'b', emoji: '🐱' },
+      { name: 'c', emoji: '🐶' },
+    ];
+    const options = generateVisuallyDistinctOptions(lookAlikes[0]!, lookAlikes, 4);
+    expect(options.map((o) => o.name).sort()).toEqual(['a', 'c']);
   });
 });
 

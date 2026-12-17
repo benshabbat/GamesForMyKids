@@ -24,12 +24,12 @@ export const BODY_PARTS_CONSTANTS: Record<string, BaseGameItem> = {
   HAND: { name: "hand", hebrew: "יד", hebrewNikud: "יָד", english: "Hand", emoji: "✋", color: "bg-yellow-500", sound: [415, 523, 622] },
   FINGER: { name: "finger", hebrew: "אצבע", hebrewNikud: "אֶצְבַּע", english: "Finger", emoji: "👆", color: "bg-pink-500", sound: [220, 277, 330] },
   CHEST: { name: "chest", hebrew: "חזה", hebrewNikud: "חָזֶה", english: "Chest", emoji: "🫁", color: "bg-red-300", sound: [311, 392, 466] },
-  BACK: { name: "back", hebrew: "גב", hebrewNikud: "גַּב", english: "Back", emoji: "🔙", color: "bg-green-400", sound: [247, 311, 370] },
+  TOOTH: { name: "tooth", hebrew: "שן", hebrewNikud: "שֵׁן", english: "Tooth", emoji: "🦷", color: "bg-green-400", sound: [247, 311, 370] },
   STOMACH: { name: "stomach", hebrew: "בטן", hebrewNikud: "בֶּטֶן", english: "Stomach", emoji: "🤰", color: "bg-yellow-300", sound: [466, 587, 698] },
   LEG: { name: "leg", hebrew: "רגל", hebrewNikud: "רֶגֶל", english: "Leg", emoji: "🦵", color: "bg-blue-400", sound: [185, 233, 277] },
-  KNEE: { name: "knee", hebrew: "ברך", hebrewNikud: "בֶּרֶךְ", english: "Knee", emoji: "🦴", color: "bg-gray-400", sound: [698, 831, 932] },
+  TONGUE: { name: "tongue", hebrew: "לשון", hebrewNikud: "לָשׁוֹן", english: "Tongue", emoji: "👅", color: "bg-gray-400", sound: [698, 831, 932] },
   FOOT: { name: "foot", hebrew: "כף רגל", hebrewNikud: "כַּף רֶגֶל", english: "Foot", emoji: "🦶", color: "bg-brown-500", sound: [156, 196, 233] },
-  TOE: { name: "toe", hebrew: "אצבע רגל", hebrewNikud: "אֶצְבַּע רֶגֶל", english: "Toe", emoji: "🦶", color: "bg-pink-600", sound: [831, 988, 1175] },
+  BRAIN: { name: "brain", hebrew: "מוח", hebrewNikud: "מוֹחַ", english: "Brain", emoji: "🧠", color: "bg-pink-600", sound: [831, 988, 1175] },
 };
 
 /**

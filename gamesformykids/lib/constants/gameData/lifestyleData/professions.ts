@@ -12,7 +12,7 @@ export const PROFESSION_CONSTANTS: Record<string, ProfessionItem> = {
   ARTIST: { id: "artist", emoji: "👩‍🎨", name: "artist", hebrew: "אמנית", hebrewNikud: "אָמָּנִית", english: "Artist", description: "יוצרת ציורים ויצירות אמנות יפות", sound: [659, 784, 880], color: "bg-gradient-to-br from-purple-200 to-purple-300" },
   FARMER: { id: "farmer", emoji: "👩‍🌾", name: "farmer", hebrew: "חקלאית", hebrewNikud: "חַקְלָאִית", english: "Farmer", description: "מגדלת ירקות ופירות בשדה", sound: [294, 370, 440], color: "bg-gradient-to-br from-green-300 to-green-400" },
   MUSICIAN: { id: "musician", emoji: "👩‍🎤", name: "musician", hebrew: "מוזיקאית", hebrewNikud: "מוּזִיקָאִית", english: "Musician", description: "מנגנת ושרה שירים יפים", sound: [440, 523, 659], color: "bg-gradient-to-br from-pink-200 to-pink-300" },
-  VETERINARIAN: { id: "veterinarian", emoji: "🩺", name: "veterinarian", hebrew: "וטרינרית", hebrewNikud: "וֶטֶרִינָרִית", english: "Veterinarian", description: "מרפאה בעלי חיים ועוזרת להם", sound: [196, 247, 294], color: "bg-gradient-to-br from-teal-200 to-teal-300" },
+  SCIENTIST: { id: "scientist", emoji: "👩‍🔬", name: "scientist", hebrew: "מדענית", hebrewNikud: "מַדְעָנִית", english: "Scientist", description: "חוקרת ועורכת ניסויים במעבדה", sound: [196, 247, 294], color: "bg-gradient-to-br from-teal-200 to-teal-300" },
   DENTIST: { id: "dentist", emoji: "🦷", name: "dentist", hebrew: "רופאת שיניים", hebrewNikud: "רוֹפְאַת שִׁנַּיִם", english: "Dentist", description: "מטפלת בשיניים ושומרת עליהן", sound: [523, 622, 740], color: "bg-gradient-to-br from-cyan-200 to-cyan-300" },
 };
 
@@ -29,7 +29,7 @@ export const PROFESSION_HEBREW_PRONUNCIATIONS: Record<string, string> = {
   artist: "אָמָּנִית",
   farmer: "חַקְלָאִית",
   musician: "מוּזִיקָאִית",
-  veterinarian: "וֶטֶרִינָרִית",
+  scientist: "מַדְעָנִית",
   dentist: "רוֹפְאַת שִׁנַּיִם",
 };
 

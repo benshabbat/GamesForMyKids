@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { GAME_ITEMS_MAP } from '@/lib/constants/gameItemsMap';
+import { PHOTO_CARD_GAME_TYPES } from '@/lib/constants/ui/photoCardGameTypes';
+import { cardVisualKey } from '@/lib/utils/game/gameUtils';
+import type { GameType } from '@/lib/types/core/base';
 
 describe('GAME_ITEMS_MAP — data integrity', () => {
   it('every game type maps to a non-empty array', () => {
@@ -27,18 +30,25 @@ describe('GAME_ITEMS_MAP — data integrity', () => {
     }
   });
 
-  // In these decks the emoji is the only picture on the card, so two different
-  // answers drawn with the same emoji cannot be told apart by a child who can't read yet.
-  it.each(['advanced-weather', 'advanced-colors', 'medicine', 'weather', 'colors', 'emotions'] as const)(
-    '"%s" never draws two different answers with the same emoji',
-    (key) => {
-      const items = GAME_ITEMS_MAP[key] ?? [];
-      const byEmoji = new Map<string, Set<string>>();
-      for (const { emoji = '', hebrew } of items) {
-        byEmoji.set(emoji, (byEmoji.get(emoji) ?? new Set<string>()).add(hebrew));
-      }
-      const shared = [...byEmoji].filter(([, names]) => names.size > 1).map(([e, names]) => `${e}: ${[...names].join(', ')}`);
-      expect(shared).toEqual([]);
-    },
+  // Emoji cards hide the Hebrew label, so the emoji (+ digit) is the only cue a child
+  // who can't read yet has. Two answers drawn the same way can't be told apart.
+  // Photo decks show real pictures instead. In "family" relatives share faces
+  // (אבא / דוד); generateVisuallyDistinctOptions keeps look-alikes out of one round.
+  const SHARED_FACES_ALLOWED: ReadonlySet<string> = new Set(['family']);
+  const emojiDecks = Object.keys(GAME_ITEMS_MAP).filter(
+    (key) => !PHOTO_CARD_GAME_TYPES.has(key as GameType) && !SHARED_FACES_ALLOWED.has(key),
   );
+
+  it.each(emojiDecks)('"%s" never draws two different answers the same way', (key) => {
+    const items = GAME_ITEMS_MAP[key as GameType] ?? [];
+    const byVisual = new Map<string, string[]>();
+    for (const item of items) {
+      const visual = cardVisualKey(item);
+      byVisual.set(visual, [...(byVisual.get(visual) ?? []), item.hebrew]);
+    }
+    const shared = [...byVisual]
+      .filter(([, names]) => names.length > 1)
+      .map(([visual, names]) => `${visual}: ${names.join(', ')}`);
+    expect(shared).toEqual([]);
+  });
 });

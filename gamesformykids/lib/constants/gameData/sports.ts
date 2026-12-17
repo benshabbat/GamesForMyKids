@@ -20,7 +20,7 @@ export const SPORTS_CONSTANTS: Record<string, BaseGameItem> = {
   VOLLEYBALL: { name: "volleyball", hebrew: "כדורעף", hebrewNikud: "כַּדּוּרְעָף", english: "Volleyball", emoji: "🏐", color: "bg-purple-500", sound: [587, 698, 784] },
   BADMINTON: { name: "badminton", hebrew: "בדמינטון", hebrewNikud: "בֶּדְמִינְטוֹן", english: "Badminton", emoji: "🏸", color: "bg-pink-500", sound: [196, 247, 294] },
   BOXING: { name: "boxing", hebrew: "אגרוף", hebrewNikud: "אִגְרוּף", english: "Boxing", emoji: "🥊", color: "bg-gray-700", sound: [659, 831, 988] },
-  WRESTLING: { name: "wrestling", hebrew: "אבקות", hebrewNikud: "אֲבָקוּת", english: "Wrestling", emoji: "🤼", color: "bg-indigo-500", sound: [277, 349, 415] },
+  WRESTLING: { name: "wrestling", hebrew: "היאבקות", hebrewNikud: "הֵאָבְקוּת", english: "Wrestling", emoji: "🤼", color: "bg-indigo-500", sound: [277, 349, 415] },
   GYMNASTICS: { name: "gymnastics", hebrew: "התעמלות", hebrewNikud: "הִתְעַמְּלוּת", english: "Gymnastics", emoji: "🤸", color: "bg-pink-400", sound: [415, 523, 622] },
   WEIGHTLIFTING: { name: "weightlifting", hebrew: "הרמת משקולות", hebrewNikud: "הֲרָמַת מִשְׁקוֹלוֹת", english: "Weightlifting", emoji: "🏋️", color: "bg-gray-600", sound: [220, 277, 330] },
 };

@@ -16,6 +16,7 @@ import {
   speakStartMessage,
   getRandomItem,
   generateOptions,
+  generateVisuallyDistinctOptions,
 } from "@/lib/utils/game/gameUtils";
 import { GAME_CONSTANTS } from "@/lib/constants";
 import { useGameProgressStore, useGameStore } from "@/lib/stores";
@@ -27,7 +28,7 @@ import { trackEvent } from "@/lib/analytics/trackEvent";
  * מכיל את כל הלוגיקה הבסיסית המשותפת + שיפורים
  */
 export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBaseGameConfig) {
-  const { gameType, items, pronunciations, gameConstants, customAudio, uniqueByField } = config;
+  const { gameType, items, pronunciations, gameConstants, customAudio, uniqueByField, distinctVisuals = false } = config;
 
   // Mistakes from the last completed session — persists until the next startGame
   const [lastMistakeItems, setLastMistakeItems] = useState<T[]>([]);
@@ -99,6 +100,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     increment: gameConstants.INCREMENT,
     levelThreshold: gameConstants.LEVEL_THRESHOLD,
     ...(uniqueByField ? { uniqueByField } : {}),
+    distinctVisuals,
   });
 
   // פונקציות דיבור
@@ -161,7 +163,9 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     // Pick first challenge directly from lastMistakeItems (reviewItems update is async)
     const challenge = getRandomItem(lastMistakeItems) as T;
     const pool = lastMistakeItems as T[];
-    const newOptions = generateOptions(challenge, pool, GAME_CONSTANTS.OPTIONS_COUNT, 'name') as T[];
+    const newOptions = (distinctVisuals
+      ? generateVisuallyDistinctOptions(challenge, pool, GAME_CONSTANTS.OPTIONS_COUNT, 'name')
+      : generateOptions(challenge, pool, GAME_CONSTANTS.OPTIONS_COUNT, 'name')) as T[];
     await _beginSession(challenge, newOptions);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMistakeItems]);

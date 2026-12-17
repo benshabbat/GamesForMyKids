@@ -9,7 +9,7 @@ export const SUPERHEROES_CONSTANTS: Record<string, BaseGameItem> = {
   LASER_EYES: { name: "laser-eyes", hebrew: "עיני לייזר", hebrewNikud: "עֵינֵי לֵייזֶר", english: "Laser Eyes", emoji: "👁️", color: "bg-red-500", sound: [880, 988, 1109] },
   SHIELD: { name: "shield", hebrew: "מגן", hebrewNikud: "מָגֵן", english: "Shield", emoji: "🛡️", color: "bg-indigo-600", sound: [330, 415, 494] },
   WEB: { name: "web", hebrew: "רשת עכביש", hebrewNikud: "רֶשֶׁת עַכָּבִישׁ", english: "Spider Web", emoji: "🕸️", color: "bg-slate-600", sound: [392, 494, 587] },
-  CAPE: { name: "cape", hebrew: "גלימה", hebrewNikud: "גְּלִימָה", english: "Cape", emoji: "🦸‍♂️", color: "bg-purple-700", sound: [440, 554, 659] },
+  MAGNET: { name: "magnet", hebrew: "מגנט", hebrewNikud: "מַגְנֵט", english: "Magnet", emoji: "🧲", color: "bg-purple-700", sound: [440, 554, 659] },
   ICE: { name: "ice", hebrew: "קרח", hebrewNikud: "קֶרַח", english: "Ice Powers", emoji: "🧊", color: "bg-cyan-500", sound: [196, 247, 294] },
   FIRE: { name: "fire", hebrew: "אש", hebrewNikud: "אֵשׁ", english: "Fire Powers", emoji: "🔥", color: "bg-orange-500", sound: [587, 698, 831] },
   HEALING: { name: "healing", hebrew: "ריפוי", hebrewNikud: "רִיפּוּי", english: "Healing", emoji: "💚", color: "bg-green-500", sound: [523, 659, 784] },
