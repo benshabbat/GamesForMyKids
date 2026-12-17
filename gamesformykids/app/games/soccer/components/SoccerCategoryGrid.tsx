@@ -1,6 +1,6 @@
 'use client';
 
-import { SOCCER_CATEGORIES, type SoccerCategory } from '../data/soccer';
+import { SOCCER_CATEGORIES, type SoccerCategory } from '@/lib/quiz/data/soccer';
 import { CATEGORY_COLORS, CATEGORY_ICONS } from './SoccerShared';
 
 interface Props {

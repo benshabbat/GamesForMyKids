@@ -23,7 +23,7 @@ describe('word-search grid', () => {
   });
 
   it('has a pronunciation for every word and none for words that are not in a set', () => {
-    const words = new Set(WORD_SETS.flatMap((s) => s.words));
+    const words = new Set<string>(WORD_SETS.flatMap((s) => s.words));
     expect([...words].filter((w) => !(w in WORD_PRONUNCIATIONS))).toEqual([]);
     expect(Object.keys(WORD_PRONUNCIATIONS).filter((w) => !words.has(w))).toEqual([]);
   });

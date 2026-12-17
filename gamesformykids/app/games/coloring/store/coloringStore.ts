@@ -4,10 +4,8 @@
  * לחיצה על אזור → מצבע מיד בצבע הנבחר.
  */
 import { makeStore } from '@/lib/stores/createStore';
-import { PALETTE_COLORS, IMAGES, type ImageId } from '../constants';
+import { PALETTE_COLORS, type ImageId } from '../constants';
 import { IMAGE_COMPONENTS } from '../components/imageComponents';
-
-export { PALETTE_COLORS, IMAGES };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

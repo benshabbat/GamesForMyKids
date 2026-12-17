@@ -1,7 +1,7 @@
 'use client';
 
 import { useSoccerQuestion } from '../hooks/useSoccerQuestion';
-import type { SoccerQuestion } from '../data/soccer';
+import type { SoccerQuestion } from '@/lib/quiz/data/soccer';
 
 interface Props {
   current: SoccerQuestion;

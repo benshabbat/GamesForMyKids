@@ -2,7 +2,7 @@
 
 import { PitchBackground } from './SoccerShared';
 import SoccerCategoryGrid from './SoccerCategoryGrid';
-import type { SoccerCategory } from '../data/soccer';
+import type { SoccerCategory } from '@/lib/quiz/data/soccer';
 
 interface Props {
   onStart: (cat: SoccerCategory) => void;

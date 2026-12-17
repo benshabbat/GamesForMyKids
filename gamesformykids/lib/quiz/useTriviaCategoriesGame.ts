@@ -1,6 +1,7 @@
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
+import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { shuffle } from '@/lib/utils';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import {
@@ -9,8 +10,6 @@ import {
   type TriviaCatDifficulty,
   type TriviaCatQuestion,
 } from './data/trivia-categories';
-
-const QUESTIONS_PER_GAME = 10;
 
 export function useTriviaCategoriesGame() {
   const { phase, current, begin, answer, reset } = useQuizSession<TriviaCatQuestion>('trivia-categories');

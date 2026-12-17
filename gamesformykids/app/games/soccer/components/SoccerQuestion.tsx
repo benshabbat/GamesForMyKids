@@ -1,6 +1,6 @@
 'use client';
 
-import type { SoccerQuestion as SoccerQuestionData } from '../data/soccer';
+import type { SoccerQuestion as SoccerQuestionData } from '@/lib/quiz/data/soccer';
 import { PitchBackground, GoalAnimation } from './SoccerShared';
 import SoccerGameHeader from './SoccerGameHeader';
 import SoccerProgressBar from './SoccerProgressBar';

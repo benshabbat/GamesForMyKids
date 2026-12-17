@@ -3,7 +3,8 @@
  */
 
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { FAIRY_TALE_CHARS_CONSTANTS } from "@/lib/constants/gameData/funGamesData/fairyTaleChars";
 
 /**
  * ===============================================
@@ -69,16 +70,20 @@ export const MEMORY_GAME_CONSTANTS = {
  * נתוני אגדות קסם
  * ===============================================
  */
+// Magic fairy tales (retired as a duplicate of fairy-tale-chars) reuses that game's characters,
+// each with its own tone and sometimes its own colour.
+const fairyTaleChar = (name: string) => itemByName(FAIRY_TALE_CHARS_CONSTANTS, name);
+
 export const MAGIC_FAIRY_TALES_CONSTANTS: Record<string, BaseGameItem> = {
-  PRINCESS: { name: "princess", hebrew: "נסיכה", hebrewNikud: "נְסִיכָה", english: "Princess", emoji: "👸", color: "bg-pink-500", sound: [523, 659, 784] },
-  PRINCE: { name: "prince", hebrew: "נסיך", hebrewNikud: "נָסִיךְ", english: "Prince", emoji: "🤴", color: "bg-blue-500", sound: [440, 554, 659] },
-  FAIRY: { name: "fairy", hebrew: "פיה", hebrewNikud: "פֵּיָה", english: "Fairy", emoji: "🧚", color: "bg-purple-400", sound: [587, 740, 880] },
-  WIZARD: { name: "wizard", hebrew: "קוסם", hebrewNikud: "קוֹסֵם", english: "Wizard", emoji: "🧙", color: "bg-purple-600", sound: [330, 415, 494] },
-  DRAGON: { name: "dragon", hebrew: "דרקון", hebrewNikud: "דְּרָקוֹן", english: "Dragon", emoji: "🐉", color: "bg-red-600", sound: [220, 277, 330] },
+  PRINCESS: { ...fairyTaleChar("princess"), sound: [523, 659, 784] },
+  PRINCE: { ...fairyTaleChar("prince"), sound: [440, 554, 659] },
+  FAIRY: { ...fairyTaleChar("fairy"), color: "bg-purple-400", sound: [587, 740, 880] },
+  WIZARD: { ...fairyTaleChar("wizard"), emoji: "🧙", color: "bg-purple-600", sound: [330, 415, 494] },
+  DRAGON: { ...fairyTaleChar("dragon"), sound: [220, 277, 330] },
   CASTLE: { name: "castle", hebrew: "טירה", hebrewNikud: "טִירָה", english: "Castle", emoji: "🏰", color: "bg-gray-600", sound: [392, 494, 587] },
   CROWN: { name: "crown", hebrew: "כתר", hebrewNikud: "כֶּתֶר", english: "Crown", emoji: "👑", color: "bg-yellow-500", sound: [659, 831, 988] },
   MAGIC_WAND: { name: "magic_wand", hebrew: "שרביט קסם", hebrewNikud: "שַׁרְבִיט קֶסֶם", english: "Magic Wand", emoji: "🪄", color: "bg-purple-500", sound: [784, 988, 1175] },
-  UNICORN: { name: "unicorn", hebrew: "חד קרן", hebrewNikud: "חַד קֶרֶן", english: "Unicorn", emoji: "🦄", color: "bg-pink-400", sound: [523, 659, 784] },
+  UNICORN: { ...fairyTaleChar("unicorn"), color: "bg-pink-400", sound: [523, 659, 784] },
   CRYSTAL: { name: "crystal", hebrew: "גביש", hebrewNikud: "גָּבִישׁ", english: "Crystal", emoji: "💎", color: "bg-cyan-400", sound: [880, 1109, 1319] },
 };
 

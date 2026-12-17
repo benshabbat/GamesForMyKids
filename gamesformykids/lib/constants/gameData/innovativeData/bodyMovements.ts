@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
   // תנועות בסיסיות
@@ -23,20 +23,7 @@ export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const BODY_MOVEMENTS_ITEMS = createItemsList(BODY_MOVEMENTS_CONSTANTS);
 
-export const BODY_MOVEMENTS_PRONUNCIATIONS = {
-  'jump_high': 'קְפִי-צָה גְּבוֹ-הָה',
-  'dance_spin': 'רִי-קוּד וְסִי-בוּב',
-  'march_steps': 'צַעֲ-דֵי צְעִי-דָה',
-  'clap_hands': 'מְחִי-אוֹת כַּפַּיִם',
-  'tree_pose': 'תְּנוּ-חַת עֵץ',
-  'cat_stretch': 'מְתִי-חַת חָתוּל',
-  'butterfly_sit': 'יְשִׁי-בַת פַּרְפַּר',
-  'frog_squat': 'כְּרִי-עַת צְפַרְדֵעַ',
-  'monkey_swing': 'נִדְנוּד קוֹף',
-  'elephant_walk': 'הֲלִי-כַת פִּיל',
-  'bird_fly': 'טִי-סַת צִי-פּוֹר',
-  'robot_move': 'תְּנוּ-עַת רוֹ-בּוֹט',
-} as const;
+export const BODY_MOVEMENTS_PRONUNCIATIONS = createPronunciationDictionary(BODY_MOVEMENTS_CONSTANTS);
 
 export const BODY_MOVEMENTS_GAME_CONSTANTS = {
   gameConfig: {

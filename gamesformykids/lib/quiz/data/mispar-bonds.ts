@@ -31,6 +31,6 @@ export const MISPAR_BONDS_QUESTIONS: MisparBondsQuestion[] = [
   { id: 21, question: '5 + __ = 8',   sum: 8,  answer: 'שָׁלוֹשׁ',  emoji: '🌻', wrongOptions: ['שְׁתַּיִם','אַרְבַּע',  'אֶחָד']   },
   { id: 22, question: '__ + 2 = 6',   sum: 6,  answer: 'אַרְבַּע',  emoji: '🐸', wrongOptions: ['שָׁלוֹשׁ', 'חָמֵשׁ',    'שְׁתַּיִם'] },
   { id: 23, question: '3 + __ = 8',   sum: 8,  answer: 'חָמֵשׁ',    emoji: '🍇', wrongOptions: ['אַרְבַּע', 'שֵׁשׁ',     'שָׁלוֹשׁ'] },
-  { id: 24, question: '4 + __ = 10',  sum: 10, answer: 'שֵׁשׁ',     emoji: '🎭', wrongOptions: ['חָמֵשׁ',   'שֶׁבַע',    'אַרְבַּע'] },
+  { id: 24, question: '__ + 7 = 10',  sum: 10, answer: 'שָׁלוֹשׁ',  emoji: '🎭', wrongOptions: ['שְׁתַּיִם','אַרְבַּע',  'חָמֵשׁ']   },
   { id: 25, question: '__ + 4 = 11',  sum: 11, answer: 'שֶׁבַע',    emoji: '🦁', wrongOptions: ['שֵׁשׁ',    'שְׁמוֹנֶה', 'חָמֵשׁ']   },
 ];

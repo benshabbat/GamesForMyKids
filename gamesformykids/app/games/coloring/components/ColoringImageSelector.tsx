@@ -1,6 +1,7 @@
 'use client';
 
-import { useColoringStore, IMAGES } from '../store/coloringStore';
+import { useColoringStore } from '../store/coloringStore';
+import { IMAGES } from '../constants';
 
 export function ColoringImageSelector() {
   const currentImage = useColoringStore((s) => s.currentImage);

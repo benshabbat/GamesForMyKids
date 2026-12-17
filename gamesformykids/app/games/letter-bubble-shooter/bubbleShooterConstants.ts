@@ -1,3 +1,5 @@
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+
 export const COLS = 8;
 export const GRID_ROWS = 7;
 export const R = 26;
@@ -7,7 +9,8 @@ export const BOARD_W = COLS * DIA;
 export const SPEED = 0.65;
 export const MIN_MATCH = 3;
 
-export const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו'];
+/** The first six letters of the alphabet: one bubble color each. */
+export const LETTERS = HEBREW_ALPHABET.slice(0, 6);
 export const COLORS: Record<string, string> = {
   'א': '#3b82f6', 'ב': '#ef4444', 'ג': '#22c55e',
   'ד': '#f97316', 'ה': '#a855f7', 'ו': '#14b8a6',

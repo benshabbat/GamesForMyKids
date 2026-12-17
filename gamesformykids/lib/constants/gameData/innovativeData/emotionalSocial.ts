@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
   // רגשות מורכבים
@@ -23,20 +23,7 @@ export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const EMOTIONAL_SOCIAL_ITEMS = createItemsList(EMOTIONAL_SOCIAL_CONSTANTS);
 
-export const EMOTIONAL_SOCIAL_PRONUNCIATIONS = {
-  'excitement_joy': 'הִתְרַגְּשׁוּת וְשִׂמְחָה',
-  'nervous_butterfly': 'פַּרְפַּרִים בַּבֶּטֶן',
-  'proud_achievement': 'גַּאֲוָה בְּהִישַׁג',
-  'disappointed_sad': 'אַכְזָבָה וְעֶצֶב',
-  'shy_hiding': 'בַּיְשָׁנוּת וְהִתְחַבְּאוּת',
-  'confident_leader': 'בִּטָּחוֹן וּמַנְהִיגוּת',
-  'helpful_friend': 'חָבֵר עוֹזֵר',
-  'curious_explorer': 'סַקְרָן חוֹקֵר',
-  'active_listener': 'מַקְשִׁיב פָּעִיל',
-  'patient_waiter': 'סַבְלָן מַמְתִּין',
-  'empathy_caring': 'אֶמְפַּתְיָה וְאַכְפַּתִיּוּת',
-  'gratitude_thanks': 'הַכָּרַת טוֹבָה וְתוֹדָה',
-} as const;
+export const EMOTIONAL_SOCIAL_PRONUNCIATIONS = createPronunciationDictionary(EMOTIONAL_SOCIAL_CONSTANTS);
 
 export const EMOTIONAL_SOCIAL_GAME_CONSTANTS = {
   gameConfig: {

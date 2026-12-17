@@ -1,11 +1,10 @@
+import type { QuizQuestion } from '@/lib/types';
+
 export type TriviaCatCategory = 'טבע' | 'מדע' | 'ישראל' | 'בעלי חיים' | 'חגים' | 'ספורט';
 export type TriviaCatDifficulty = 'קל' | 'בינוני' | 'קשה';
 
-export interface TriviaCatQuestion {
+export interface TriviaCatQuestion extends QuizQuestion {
   id: string;
-  question: string;
-  answers: string[];
-  correctIndex: number;
   category: TriviaCatCategory;
   difficulty: TriviaCatDifficulty;
   funFact: string;

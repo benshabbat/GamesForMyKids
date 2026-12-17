@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
-import { useColoringStore, PALETTE_COLORS } from './store/coloringStore';
+import { useColoringStore } from './store/coloringStore';
+import { PALETTE_COLORS } from './constants';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 export function useColoringPalette() {

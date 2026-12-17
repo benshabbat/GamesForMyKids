@@ -1,4 +1,5 @@
 import type { BaseGameItem } from '@/lib/types/core/base';
+import { createPronunciationDictionary } from '@/lib/constants/core';
 
 export const ISRAELI_COINS: BaseGameItem[] = [
   {
@@ -63,11 +64,4 @@ export const ISRAELI_COINS: BaseGameItem[] = [
   },
 ];
 
-export const COINS_PRONUNCIATIONS: Record<string, string> = {
-  'coin-10ag': 'עֲשָׂרָה אֲגוֹרוֹת',
-  'coin-50ag': 'חֲמִישִׁים אֲגוֹרוֹת',
-  'coin-1nis': 'שֶׁקֶל אֶחָד',
-  'coin-2nis': 'שְׁנֵי שְׁקָלִים',
-  'coin-5nis': 'חֲמִישָׁה שְׁקָלִים',
-  'coin-10nis': 'עֲשָׂרָה שְׁקָלִים',
-};
+export const COINS_PRONUNCIATIONS = createPronunciationDictionary(ISRAELI_COINS);
