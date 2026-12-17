@@ -2,15 +2,15 @@
 
 import { useLetterDefender } from './useLetterDefender';
 import DefenderGrid from './components/DefenderGrid';
-import { WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
+import { START_LIVES, WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 
 export default function LetterDefenderClient() {
   const {
-    phase, wave, lives, score, enemies, towers, targetWord,
-    enemiesToSpawn, startGame, restartGame, toggleTower,
+    phase, wave, lives, score, enemies, targetWord, feedback,
+    enemiesToSpawn, startGame, restartGame, tapEnemy,
   } = useLetterDefender();
 
   const totalWaves = WAVE_DATA.length;
@@ -18,7 +18,10 @@ export default function LetterDefenderClient() {
   const { saveGameResultRef } = useGameCompletion('letter-defender');
   usePhaseGameCompletion(
     phase, saveGameResultRef,
-    () => ({ score: useLetterDefenderStore.getState().score, level: 1 }),
+    () => {
+      const s = useLetterDefenderStore.getState();
+      return { score: s.score, level: s.wave + 1 };
+    },
     ['gameOver'],
   );
 
@@ -28,11 +31,11 @@ export default function LetterDefenderClient() {
         <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
           <div className="text-6xl mb-4">🏰</div>
           <h1 className="text-2xl font-black text-emerald-800 mb-2">מגן האותיות</h1>
-          <p className="text-gray-600 text-sm mb-6">הצב מגדלים כדי לעצור את המילים השגויות — הגן על המילה הנכונה!</p>
+          <p className="text-gray-600 text-sm mb-6">מילים צועדות אל הטירה — רק המילה הנכונה מוזמנת!</p>
           <div className="text-sm text-gray-500 mb-6 space-y-1 text-right">
-            <p>🏰 לחץ על תא ריק להצבת מגדל</p>
-            <p>🔴 עצור את המילים השגויות</p>
-            <p>💔 3 חיים — אל תתן להן לעבור!</p>
+            <p>👆 לחצו על מילה שגויה כדי לעצור אותה</p>
+            <p>✅ את המילה הנכונה תנו להגיע לטירה 🏰</p>
+            <p>💔 מילה שגויה שנכנסת, או לחיצה על המילה הנכונה — עולה לב</p>
           </div>
           <button
             onClick={startGame}
@@ -72,10 +75,10 @@ export default function LetterDefenderClient() {
     <div className="min-h-screen bg-linear-to-br from-emerald-50 to-teal-100 flex flex-col items-center p-3" dir="rtl">
       {/* HUD */}
       <div className="w-full max-w-2xl flex items-center justify-between mb-3 px-1">
-        <LivesDisplay lives={lives} />
+        <LivesDisplay lives={lives} max={START_LIVES} size="text-lg" />
         <div className="text-center">
           <div className="text-xs text-emerald-600 font-semibold">גל {wave + 1} / {totalWaves}</div>
-          <div className="text-sm font-black text-emerald-800">הגן על: <span className="text-red-600">{targetWord}</span></div>
+          <div className="text-sm font-black text-emerald-800">המילה הנכונה: <span className="text-emerald-600 text-lg">{targetWord}</span></div>
         </div>
         <div className="text-right">
           <div className="text-xs text-gray-400">ניקוד</div>
@@ -85,23 +88,25 @@ export default function LetterDefenderClient() {
 
       {/* Grid */}
       <div className="w-full max-w-135 flex justify-center">
-        <DefenderGrid
-          enemies={enemies}
-          towers={towers}
-          onCellClick={toggleTower}
-        />
+        <DefenderGrid enemies={enemies} onTap={tapEnemy} />
       </div>
 
-      {/* Wave status */}
-      <div className="mt-3 text-center text-sm text-gray-500">
-        {enemiesToSpawn.length > 0
-          ? `${enemiesToSpawn.length} אויבים ממתינים`
-          : enemies.some(e => !e.dying)
-            ? 'עצור אותם!'
-            : '⏳ מתחיל גל הבא...'}
+      {/* Feedback / wave status — fixed height so the board does not jump */}
+      <div className="mt-3 h-7 text-center font-bold" role="status" aria-live="polite">
+        {feedback ? (
+          <span className={feedback.ok ? 'text-emerald-700' : 'text-red-600'}>{feedback.text}</span>
+        ) : (
+          <span className="text-sm font-normal text-gray-500">
+            {enemiesToSpawn.length > 0
+              ? `עוד ${enemiesToSpawn.length} מילים בדרך`
+              : enemies.some(e => !e.outcome)
+                ? 'עצרו רק את המילים השגויות!'
+                : '⏳ מתחיל גל הבא...'}
+          </span>
+        )}
       </div>
 
-      <p className="mt-2 text-xs text-gray-400">לחץ על תא ריק להצבת מגדל 🏰 / לחץ שוב להסרה</p>
+      <p className="mt-1 text-xs text-gray-400">לחצו על מילה שגויה כדי לעצור אותה</p>
     </div>
   );
 }
