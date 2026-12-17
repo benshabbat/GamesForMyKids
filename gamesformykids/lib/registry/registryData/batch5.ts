@@ -33,6 +33,7 @@ import {
   Dot,
   Sparkles,
   Grid3x3,
+  Timer,
 } from "lucide-react";
 import type { GameRegistration } from "@/lib/types/games/base";
 
@@ -102,7 +103,7 @@ export const gamesRegistryBatch5: GameRegistration[] = [
     title: "תלייה עברית",
     description: "נחש מילים עבריות לפני שהדמות מתמוטטת — 4 קטגוריות!",
     icon: HelpCircle,
-    emoji: "🎯",
+    emoji: "❓",
     color: "bg-violet-600 hover:bg-violet-700",
     href: "/games/hangman",
     available: true,
@@ -317,7 +318,7 @@ export const gamesRegistryBatch5: GameRegistration[] = [
     title: "מחלק קבוצות",
     description: "הזן שמות, בחר מספר קבוצות — הכלי יחלק בהגינות עם ערבוב פישר-ייטס!",
     icon: Users,
-    emoji: "🎯",
+    emoji: "👥",
     color: "bg-teal-500 hover:bg-teal-600",
     href: "/games/team-picker",
     available: true,
@@ -341,7 +342,7 @@ export const gamesRegistryBatch5: GameRegistration[] = [
     id: "timer",
     title: "טיימר כיתתי",
     description: "טיימר ספירה לאחור לכיתה — בחר זמן מראש או הזן מותאם, עם התראה ב-10 שניות וחגיגה בסיום!",
-    icon: Zap,
+    icon: Timer,
     emoji: "⏱️",
     color: "bg-indigo-500 hover:bg-indigo-600",
     href: "/games/timer",
@@ -595,7 +596,7 @@ export const gamesRegistryBatch5: GameRegistration[] = [
     title: "ניקוד חי",
     description: "גרור את הניקוד הנכון לתוך האות — לימוד הברות עברית באינטראקציה!",
     icon: Type,
-    emoji: "ּ◌",
+    emoji: "בָּ",
     color: "bg-violet-500 hover:bg-violet-600",
     href: "/games/nikud-drag",
     available: true,

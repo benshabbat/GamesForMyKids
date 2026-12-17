@@ -1,27 +1,14 @@
 "use client";
 
-import { ComponentType, createElement, isValidElement, ReactNode, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Home, ArrowLeft, ArrowRight } from "lucide-react";
 import { useUniversalGameNavigation } from "./useUniversalGameNavigation";
 import { ROUTES } from "@/lib/constants/routes";
+import GameIcon from "@/components/game/GameIcon";
 
 interface UniversalGameNavigationProps {
   showHomeButton?: boolean;
-}
-
-function renderIcon(
-  icon: ComponentType<{ className?: string }> | ReactNode,
-  className: string = "w-4 h-4 md:w-5 md:h-5"
-) {
-  try {
-    if (typeof icon === "function") return createElement(icon, { className });
-    if (isValidElement(icon)) return icon;
-    return null;
-  } catch (error) {
-    console.warn("Error rendering icon:", error);
-    return null;
-  }
 }
 
 export default function UniversalGameNavigation({
@@ -50,7 +37,7 @@ export default function UniversalGameNavigation({
             aria-label={`משחק קודם: ${navigation.previous.title}`}
           >
             <ArrowRight className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
-            {navigation.previous.icon && renderIcon(navigation.previous.icon)}
+            <GameIcon game={navigation.previous} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
             <span className="hidden lg:inline">
               {navigation.previous.title}
             </span>
@@ -92,7 +79,7 @@ export default function UniversalGameNavigation({
             aria-label={`משחק הבא: ${navigation.next.title}`}
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
-            {navigation.next.icon && renderIcon(navigation.next.icon)}
+            <GameIcon game={navigation.next} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
             <span className="hidden lg:inline">{navigation.next.title}</span>
           </Link>
         )}

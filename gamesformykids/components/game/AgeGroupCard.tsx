@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Users, Award } from 'lucide-react';
 import { useFeaturedGameStore } from '@/lib/stores/featuredGameStore';
+import GameIcon from './GameIcon';
 
 export default function AgeGroupCard({ ageKey }: { ageKey: string }) {
   const ageGroup = useFeaturedGameStore((s) => s.ageGroups[ageKey]);
@@ -26,7 +27,11 @@ export default function AgeGroupCard({ ageKey }: { ageKey: string }) {
               <div className="flex items-center p-2.5 md:p-3 bg-gradient-to-r from-gray-50 to-gray-100/50 dark:from-gray-700 dark:to-gray-700/50 rounded-xl hover:from-purple-50 hover:to-blue-50 dark:hover:from-gray-600 dark:hover:to-gray-600 transition-shadow duration-300 cursor-pointer shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-600">
                 <div className="flex-shrink-0 ms-3">
                   <div className="bg-gradient-to-br from-purple-100 to-blue-100 dark:from-purple-900/50 dark:to-blue-900/50 p-1.5 rounded-lg">
-                    <game.icon className="w-6 h-6 md:w-7 md:h-7 text-purple-600 dark:text-purple-300" />
+                    <GameIcon
+                      game={game}
+                      emojiClassName="block text-2xl md:text-3xl"
+                      iconClassName="w-6 h-6 md:w-7 md:h-7 text-purple-600 dark:text-purple-300"
+                    />
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">

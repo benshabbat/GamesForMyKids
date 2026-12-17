@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Star, ArrowRight } from 'lucide-react';
 import { useFeaturedGameContent } from './useFeaturedGameContent';
+import GameIcon from '@/components/game/GameIcon';
 
 const FeaturedGameContent = () => {
   const { featuredGame } = useFeaturedGameContent();
@@ -51,7 +52,11 @@ const FeaturedGameContent = () => {
             <div className="relative bg-white/20 rounded-2xl p-6 backdrop-blur-sm">
               <Link href={featuredGame.href} className="block" aria-label={featuredGame.title}>
                 <div className="bg-white/80 rounded-xl p-4 hover:bg-white/90 transition-[background-color,transform] duration-200 hover:scale-105">
-                  <featuredGame.icon className="w-16 h-16 text-gray-700 mx-auto" />
+                  <GameIcon
+                    game={featuredGame}
+                    emojiClassName="block text-6xl text-center"
+                    iconClassName="w-16 h-16 text-gray-700 mx-auto"
+                  />
                 </div>
               </Link>
             </div>
