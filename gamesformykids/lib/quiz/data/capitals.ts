@@ -27,6 +27,6 @@ export const CAPITAL_QUESTIONS: CapitalQuestion[] = [
   { id: 17, country: 'טורקיה',     flag: '🇹🇷', capital: 'אנקרה',         wrongOptions: ['איסטנבול', 'איזמיר', 'בורסה'] },
   { id: 18, country: 'פולין',      flag: '🇵🇱', capital: 'ורשה',          wrongOptions: ['קרקוב', 'גדנסק', 'פוזנן'] },
   { id: 19, country: 'הולנד',      flag: '🇳🇱', capital: 'אמסטרדם',       wrongOptions: ['רוטרדם', 'האג', 'אוטרכט'] },
-  { id: 20, country: 'שבדיה',      flag: '🇸🇪', capital: 'שטוקהולם',      wrongOptions: ['גטבורג', 'מלמו', 'אופסאלה'] },
+  { id: 20, country: 'שוודיה',     flag: '🇸🇪', capital: 'שטוקהולם',      wrongOptions: ['גטבורג', 'מלמו', 'אופסאלה'] },
 ];
 

@@ -1,4 +1,4 @@
-import { ALL_LETTERS } from './basicData/letters';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 
 // Normalized waypoint coordinates: [x, y] where 0,0 = top-left, 100,100 = bottom-right
 // Each letter may have 1-2 strokes (arrays of waypoints)
@@ -12,10 +12,9 @@ export interface HebrewLetterPath {
   strokes: Array<Array<[number, number]>>;
 }
 
-// The glyph's spoken name comes from the letters deck, so tracing and the letters game say the same name.
+// The glyph's spoken name comes from the shared alphabet, so every letter game says the same name.
 function tracedLetter(char: string, color: string, strokes: HebrewLetterPath['strokes']): HebrewLetterPath {
-  const name = ALL_LETTERS.find((letter) => letter.hebrew === char)?.hebrewNikud;
-  if (!name) throw new Error(`No letter named "${char}" in the letters deck`);
+  const name = hebrewLetterName(char);
   return { char, name, sound: name, color, strokes };
 }
 

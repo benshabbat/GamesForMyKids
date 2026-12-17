@@ -10,7 +10,7 @@ type Place = Pick<BaseGameItem, 'hebrew' | 'hebrewNikud' | 'english'>;
 
 /**
  * A flags-deck country as a geography card. `overrides` keeps what this game has always shown
- * or spoken differently: the English "UK" / "USA", and its own pointing of India, Turkey and Sweden.
+ * differently: the English "UK" / "USA".
  */
 const flagCard = (iso: string, flagName: string, overrides: Partial<BaseGameItem> = {}): BaseGameItem => {
   const { name: _name, color: _color, ...country } = itemByName(FLAGS_ITEMS, flagName);
@@ -37,17 +37,17 @@ const COUNTRIES: { flag: BaseGameItem; capital: Place; continent: Place }[] = [
   { flag: flagCard('mx', 'mexico'), capital: { hebrew: 'מקסיקו סיטי', hebrewNikud: 'מֶקְסִיקוֹ סִיטִי', english: 'Mexico City' }, continent: AMERICAS },
   { flag: flagCard('cn', 'china'), capital: { hebrew: 'בייג\'ינג', hebrewNikud: 'בֵּייגִ\'ינְג', english: 'Beijing' }, continent: ASIA },
   { flag: flagCard('jp', 'japan'), capital: { hebrew: 'טוקיו', hebrewNikud: 'טוֹקְיוֹ', english: 'Tokyo' }, continent: ASIA },
-  { flag: flagCard('in', 'india', { hebrewNikud: 'הוֹדוּ' }), capital: { hebrew: 'ניו דלהי', hebrewNikud: 'נְיוּ דֶּלְהִי', english: 'New Delhi' }, continent: ASIA },
+  { flag: flagCard('in', 'india'), capital: { hebrew: 'ניו דלהי', hebrewNikud: 'נְיוּ דֶּלְהִי', english: 'New Delhi' }, continent: ASIA },
   { flag: flagCard('ru', 'russia'), capital: { hebrew: 'מוסקבה', hebrewNikud: 'מוֹסְקְבָה', english: 'Moscow' }, continent: EUROPE },
   { flag: flagCard('au', 'australia'), capital: { hebrew: 'קנברה', hebrewNikud: 'קָנְבֶּרָה', english: 'Canberra' }, continent: OCEANIA },
   { flag: flagCard('eg', 'egypt'), capital: { hebrew: 'קהיר', hebrewNikud: 'קָהִיר', english: 'Cairo' }, continent: AFRICA },
   { flag: flagCard('za', 'south-africa'), capital: { hebrew: 'פרטוריה', hebrewNikud: 'פְּרֶטוֹרְיָה', english: 'Pretoria' }, continent: AFRICA },
   { flag: { name: 'ng', hebrew: 'ניגריה', hebrewNikud: 'נִיגֶרְיָה', english: 'Nigeria', emoji: '🇳🇬', id: 'ng' }, capital: { hebrew: 'אבוג\'ה', hebrewNikud: 'אָבּוּגָ\'ה', english: 'Abuja' }, continent: AFRICA },
-  { flag: flagCard('tr', 'turkey', { hebrewNikud: 'טוּרְקִיָה' }), capital: { hebrew: 'אנקרה', hebrewNikud: 'אַנְקָרָה', english: 'Ankara' }, continent: ASIA },
+  { flag: flagCard('tr', 'turkey'), capital: { hebrew: 'אנקרה', hebrewNikud: 'אַנְקָרָה', english: 'Ankara' }, continent: ASIA },
   { flag: flagCard('gr', 'greece'), capital: { hebrew: 'אתונה', hebrewNikud: 'אָתוּנָה', english: 'Athens' }, continent: EUROPE },
   { flag: flagCard('pt', 'portugal'), capital: { hebrew: 'ליסבון', hebrewNikud: 'לִיסְבּוֹן', english: 'Lisbon' }, continent: EUROPE },
   { flag: flagCard('nl', 'netherlands'), capital: { hebrew: 'אמסטרדם', hebrewNikud: 'אַמְסְטֶרְדָּם', english: 'Amsterdam' }, continent: EUROPE },
-  { flag: flagCard('se', 'sweden', { hebrewNikud: 'שְׁוֶודְיָה' }), capital: { hebrew: 'שטוקהולם', hebrewNikud: 'שְׁטוֹקְהוֹלְם', english: 'Stockholm' }, continent: EUROPE },
+  { flag: flagCard('se', 'sweden'), capital: { hebrew: 'שטוקהולם', hebrewNikud: 'שְׁטוֹקְהוֹלְם', english: 'Stockholm' }, continent: EUROPE },
 ];
 
 // ─── Geography: Flags mode ────────────────────────────────────────────────────

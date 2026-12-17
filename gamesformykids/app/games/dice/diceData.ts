@@ -1,4 +1,4 @@
-import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+import { HEBREW_ALPHABET, hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 
 export type DiceType = 'numbers' | 'letters' | 'colors' | 'animals';
 
@@ -21,7 +21,7 @@ export const DICE_TYPES: Record<DiceType, DiceDefinition> = {
     faces: HEBREW_ALPHABET.slice(0, 6),
     label: 'אותיות',
     emoji: '🔤',
-    tts: ['אָלֶף', 'בֵּית', 'גִּימֶל', 'דָּלֶת', 'הֵא', 'וָאו'],
+    tts: HEBREW_ALPHABET.slice(0, 6).map(hebrewLetterName),
   },
   colors: {
     faces: ['🔴', '🟠', '🟡', '🟢', '🔵', '🟣'],

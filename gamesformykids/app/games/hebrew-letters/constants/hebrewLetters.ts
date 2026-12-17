@@ -1,5 +1,11 @@
 import { HEBREW_LETTER_NAMES } from '@/lib/constants/hebrewAlphabet';
 
+type AlphabetLetter = keyof typeof HEBREW_LETTER_NAMES;
+
+/** The letter's shared name without niqqud, for display: 'בֵּית' → 'בית'. */
+const displayName = (letter: AlphabetLetter): string =>
+  HEBREW_LETTER_NAMES[letter].replace(/[\u0591-\u05C7]/g, '');
+
 export interface HebrewLetter {
   letter: string;
   name: string;
@@ -17,7 +23,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'א',
     name: 'alef',
-    pronunciation: 'אלף',
+    pronunciation: displayName('א'),
     pronunciationNikud: HEBREW_LETTER_NAMES['א'],
     examples: ['אבא', 'אמא', 'אריה', 'אוטובוס'],
     description: 'האות הראשונה באלפבית העברי. האות א היא אות שקטה.',
@@ -26,7 +32,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ב',
     name: 'bet',
-    pronunciation: 'בית',
+    pronunciation: displayName('ב'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ב'],
     examples: ['בית', 'בננה', 'ברווז', 'בובה'],
     description: 'האות השנייה באלפבית. יכולה להיות עם או בלי דגש.',
@@ -35,7 +41,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ג',
     name: 'gimel',
-    pronunciation: 'גימל',
+    pronunciation: displayName('ג'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ג'],
     examples: ['גמל', 'גיטרה', 'גלידה', 'גן'],
     description: 'האות השלישית באלפבית. נשמעת כמו G באנגלית.',
@@ -44,7 +50,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ד',
     name: 'dalet',
-    pronunciation: 'דלת',
+    pronunciation: displayName('ד'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ד'],
     examples: ['דלת', 'דג', 'דובי', 'דבש'],
     description: 'האות הרביעית באלפבית. נשמעת כמו D באנגלית.',
@@ -53,7 +59,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ה',
     name: 'he',
-    pronunciation: 'הא',
+    pronunciation: displayName('ה'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ה'],
     examples: ['הר', 'היפופוטם', 'המבורגר', 'הגה'],
     description: 'האות החמישית באלפבית. נשמעת כמו H באנגלית.',
@@ -62,7 +68,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ו',
     name: 'vav',
-    pronunciation: 'וו',
+    pronunciation: displayName('ו'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ו'],
     examples: ['ורד', 'וילון', 'ויטמין', 'וופל'],
     description: 'האות השישית באלפבית. יכולה להיות עיצור או תנועה.',
@@ -71,7 +77,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ז',
     name: 'zayin',
-    pronunciation: 'זין',
+    pronunciation: displayName('ז'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ז'],
     examples: ['זברה', 'זית', 'זהב', 'זכוכית'],
     description: 'האות השביעית באלפבית. נשמעת כמו Z באנגלית.',
@@ -80,7 +86,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ח',
     name: 'het',
-    pronunciation: 'חית',
+    pronunciation: displayName('ח'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ח'],
     examples: ['חתול', 'חלב', 'חם', 'חלון'],
     description: 'האות השמינית באלפבית. צליל גרוני ייחודי לעברית.',
@@ -89,7 +95,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ט',
     name: 'tet',
-    pronunciation: 'טית',
+    pronunciation: displayName('ט'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ט'],
     examples: ['טלפון', 'טבעת', 'טיגריס', 'טוב'],
     description: 'האות התשיעית באלפבית. נשמעת כמו T באנגלית.',
@@ -98,7 +104,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'י',
     name: 'yud',
-    pronunciation: 'יוד',
+    pronunciation: displayName('י'),
     pronunciationNikud: HEBREW_LETTER_NAMES['י'],
     examples: ['יד', 'ילד', 'יער', 'יפה'],
     description: 'האות העשירית באלפבית. האות הקטנה ביותר.',
@@ -107,7 +113,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'כ',
     name: 'kaf',
-    pronunciation: 'כף',
+    pronunciation: displayName('כ'),
     pronunciationNikud: HEBREW_LETTER_NAMES['כ'],
     examples: ['כלב', 'כוכב', 'כסא', 'כדור'],
     finalForm: 'ך',
@@ -117,7 +123,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ל',
     name: 'lamed',
-    pronunciation: 'למד',
+    pronunciation: displayName('ל'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ל'],
     examples: ['לב', 'לחם', 'ליצן', 'לבנה'],
     description: 'האות השתיים עשרה באלפבית. האות הגבוהה ביותר.',
@@ -126,7 +132,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'מ',
     name: 'mem',
-    pronunciation: 'מם',
+    pronunciation: displayName('מ'),
     pronunciationNikud: HEBREW_LETTER_NAMES['מ'],
     examples: ['מים', 'מכונית', 'מוזיקה', 'מתנה'],
     finalForm: 'ם',
@@ -136,7 +142,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'נ',
     name: 'nun',
-    pronunciation: 'נון',
+    pronunciation: displayName('נ'),
     pronunciationNikud: HEBREW_LETTER_NAMES['נ'],
     examples: ['נחש', 'נר', 'נעל', 'נהר'],
     finalForm: 'ן',
@@ -146,7 +152,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ס',
     name: 'samech',
-    pronunciation: 'סמך',
+    pronunciation: displayName('ס'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ס'],
     examples: ['סוס', 'ספר', 'סלט', 'סבא'],
     description: 'האות החמש עשרה באלפבית. צורה עגולה וסגורה.',
@@ -155,7 +161,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ע',
     name: 'ayin',
-    pronunciation: 'עין',
+    pronunciation: displayName('ע'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ע'],
     examples: ['עין', 'עץ', 'עכבר', 'עוגה'],
     description: 'האות השש עשרה באלפבית. צליל גרוני ייחודי.',
@@ -164,7 +170,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'פ',
     name: 'pe',
-    pronunciation: 'פא',
+    pronunciation: displayName('פ'),
     pronunciationNikud: HEBREW_LETTER_NAMES['פ'],
     examples: ['פיל', 'פרח', 'פיצה', 'פנס'],
     finalForm: 'ף',
@@ -174,7 +180,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'צ',
     name: 'tsadi',
-    pronunciation: 'צדיק',
+    pronunciation: displayName('צ'),
     pronunciationNikud: HEBREW_LETTER_NAMES['צ'],
     examples: ['צב', 'צבע', 'צחוק', 'ציפור'],
     finalForm: 'ץ',
@@ -184,7 +190,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ק',
     name: 'quf',
-    pronunciation: 'קוף',
+    pronunciation: displayName('ק'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ק'],
     examples: ['קוף', 'קפה', 'קיץ', 'קשת'],
     description: 'האות התשע עשרה באלפבית. נשמעת כמו K באנגלית.',
@@ -193,7 +199,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ר',
     name: 'resh',
-    pronunciation: 'ריש',
+    pronunciation: displayName('ר'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ר'],
     examples: ['רכבת', 'רגל', 'רוח', 'רחוב'],
     description: 'האות העשרים באלפבית. נשמעת כמו R באנגלית.',
@@ -202,7 +208,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ש',
     name: 'shin',
-    pronunciation: 'שין',
+    pronunciation: displayName('ש'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ש'],
     examples: ['שמש', 'שולחן', 'שמלה', 'שיר'],
     description: 'האות העשרים ואחת באלפבית. נשמעת כמו Sh באנגלית.',
@@ -211,7 +217,7 @@ export const hebrewLetters: HebrewLetter[] = [
   {
     letter: 'ת',
     name: 'tav',
-    pronunciation: 'תו',
+    pronunciation: displayName('ת'),
     pronunciationNikud: HEBREW_LETTER_NAMES['ת'],
     examples: ['תפוח', 'תנין', 'תיק', 'תמונה'],
     description: 'האות האחרונה באלפבית העברי. נשמעת כמו T באנגלית.',
