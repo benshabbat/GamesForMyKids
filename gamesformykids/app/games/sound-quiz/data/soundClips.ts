@@ -29,10 +29,9 @@ export const SOUND_CLIPS: SoundClip[] = [
   { id: 'i3',  name: 'גיטרה',   emoji: '🎸', soundText: 'לָה לָה לָה',       category: 'instruments' },
   { id: 'i4',  name: 'פסנתר',   emoji: '🎹', soundText: 'דִינג דִינג דִינג', category: 'instruments' },
   { id: 'i5',  name: 'כינור',   emoji: '🎻', soundText: 'לִי לִי לִי',       category: 'instruments' },
-  { id: 'i6',  name: 'מפוחית',  emoji: '🎵', soundText: 'וּאָה וּאָה',        category: 'instruments' },
-  { id: 'i7',  name: 'חליל',    emoji: '🪈', soundText: 'פְרִי פְרִי פְרִי', category: 'instruments' },
-  { id: 'i8',  name: 'מרימבה',  emoji: '🎶', soundText: 'בּוּם בּוּם טִינג', category: 'instruments' },
-  { id: 'i9',  name: 'מצילות',  emoji: '🔔', soundText: 'טִינג טִינג',        category: 'instruments' },
+  { id: 'i6',  name: 'סקסופון', emoji: '🎷', soundText: 'דוּ דוּ דוּ',        category: 'instruments' },
+  { id: 'i7',  name: 'בנג\'ו',   emoji: '🪕', soundText: 'טְוַנְג טְוַנְג',     category: 'instruments' },
+  { id: 'i9',  name: 'פעמון',   emoji: '🔔', soundText: 'דִּינְג דּוֹנְג',      category: 'instruments' },
   { id: 'i10', name: 'אקורדיון', emoji: '🪗', soundText: 'לָה לָה לָלָה',     category: 'instruments' },
 
   // ── טבע ────────────────────────────────────────────────────────────────────
@@ -51,13 +50,13 @@ export const SOUND_CLIPS: SoundClip[] = [
   { id: 'h1',  name: 'שעון',    emoji: '⏰', soundText: 'טִיק טָק טִיק טָק',  category: 'household' },
   { id: 'h2',  name: 'טלפון',   emoji: '📱', soundText: 'טְרִינג טְרִינג',     category: 'household' },
   { id: 'h3',  name: 'דלת',     emoji: '🚪', soundText: 'דַּנג קּלִיק',          category: 'household' },
-  { id: 'h4',  name: 'שואב אבק',emoji: '🧹', soundText: 'ווּּוּוּ ווּּוּוּ',     category: 'household' },
+  { id: 'h4',  name: 'מטאטא',   emoji: '🧹', soundText: 'שְׁשְׁ שְׁשְׁ',          category: 'household' },
   { id: 'h5',  name: 'מקלדת',   emoji: '⌨️', soundText: 'טַק טַק טַק',         category: 'household' },
   { id: 'h6',  name: 'כיריים',  emoji: '🍳', soundText: 'שִׁיש שִׁיש שִׁיש',    category: 'household' },
   { id: 'h7',  name: 'חשמלית',  emoji: '🚋', soundText: 'דִינג דוֹנג',           category: 'household' },
-  { id: 'h8',  name: 'מיקסר',   emoji: '🥣', soundText: 'וּוּוּוּוּ',             category: 'household' },
+  { id: 'h8',  name: 'מצלמה',   emoji: '📷', soundText: 'קְלִיק קְלִיק',          category: 'household' },
   { id: 'h9',  name: 'מקלחת',   emoji: '🚿', soundText: 'שׁ שׁ שׁ שׁ',           category: 'household' },
-  { id: 'h10', name: 'מכונת כביסה', emoji: '🫧', soundText: 'גּוּרגּוּר שְׁ שְׁ', category: 'household' },
+  { id: 'h10', name: 'מכונת כביסה', emoji: '🧺', soundText: 'גּוּרגּוּר שְׁ שְׁ', category: 'household' },
 ];
 
 export const CATEGORY_LABELS: Record<SoundCategory, string> = {

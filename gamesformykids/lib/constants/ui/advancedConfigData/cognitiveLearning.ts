@@ -122,7 +122,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       className: "flex flex-wrap justify-center gap-4",
     },
     challengeTitle: "איזה צבע שמעת?",
-    challengeIcon: "🎨💎🪸🟣",
+    challengeIcon: "🎨💎🐚🟣",
     challengeDescription: "בחר את הצבע הנכון!",
     itemLabel: "צבע",
     tip: "💡 טיפ: תשמע את השם!",

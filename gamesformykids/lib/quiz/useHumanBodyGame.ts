@@ -5,12 +5,27 @@ import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { shuffle } from '@/lib/utils';
 
+/**
+ * The question asks for an organ's job, so every choice must be a job sentence.
+ * wrongOptions names organs; their jobs become the wrong answers (topped up with
+ * other organs' jobs when a named organ has no question of its own).
+ */
+export function buildBodyChoices(current: BodyQuestion, all: readonly BodyQuestion[], count = 4): string[] {
+  const others = all.filter((q) => q.id !== current.id && q.function !== current.function);
+  const named = current.wrongOptions
+    .map((part) => others.find((q) => q.part === part)?.function)
+    .filter((fn): fn is string => !!fn);
+  const fill = shuffle(others.map((q) => q.function).filter((fn) => !named.includes(fn)));
+  const wrong = [...new Set([...named, ...fill])].slice(0, count - 1);
+  return shuffle([current.function, ...wrong]);
+}
+
 export function useHumanBodyGame() {
   const { phase, current, begin, answer, reset } = useQuizSession<BodyQuestion>('human-body');
   const [category, setCategory] = useState<BodyCategory>('הכל');
 
   const choices = useMemo<string[]>(
-    () => (current ? shuffle([current.function, ...current.wrongOptions]) : []),
+    () => (current ? buildBodyChoices(current, BODY_QUESTIONS) : []),
     [current],
   );
 

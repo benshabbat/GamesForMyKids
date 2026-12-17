@@ -5,8 +5,10 @@ const byName = (name: string) => SOUND_CLIPS.find((c) => c.name === name);
 
 describe('sound-quiz clip data', () => {
   it('uses proper Hebrew instrument names', () => {
-    expect(byName('חליל')).toBeDefined();
-    expect(byName('מרימבה')).toBeDefined();
+    // The flute (🪈, Emoji 15) and marimba (no emoji of its own) were swapped
+    // for instruments every device can draw.
+    expect(byName('סקסופון')?.emoji).toBe('🎷');
+    expect(byName('בנג\'ו')?.emoji).toBe('🪕');
     expect(byName('פלוט')).toBeUndefined();
     expect(byName('מרמבה')).toBeUndefined();
   });

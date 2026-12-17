@@ -19,7 +19,7 @@ export const SHAPES_3D: Shape3DQuestion[] = [
   { id: 3,  shape: 'גליל',            emoji: '🥫', faces: 3,  edges: 2,  vertices: 0,  realExample: 'פחית שתייה',    description: '2 מעגלים עם מלבן מסביב',          wrongOptions: ['קובייה', 'כדור', 'מנסרה'] },
   { id: 4,  shape: 'חרוט',            emoji: '🍦', faces: 2,  edges: 1,  vertices: 1,  realExample: 'גלידת קרם',     description: 'עיגול בסיס עם צד מחודד',          wrongOptions: ['גליל', 'פירמידה', 'כדור'] },
   { id: 5,  shape: 'פירמידה',         emoji: '🔺', faces: 5,  edges: 8,  vertices: 5,  realExample: 'פירמידה של מצרים', description: 'בסיס ריבועי עם 4 משולשים',     wrongOptions: ['קובייה', 'מנסרה', 'חרוט'] },
-  { id: 6,  shape: 'מנסרה משולשת',    emoji: '🔷', faces: 5,  edges: 9,  vertices: 6,  realExample: 'אוהל עם בסיס',  description: '2 משולשים ו-3 מלבנים',           wrongOptions: ['קובייה', 'פירמידה', 'גליל'] },
+  { id: 6,  shape: 'מנסרה משולשת',    emoji: '⛺', faces: 5,  edges: 9,  vertices: 6,  realExample: 'אוהל עם בסיס',  description: '2 משולשים ו-3 מלבנים',           wrongOptions: ['קובייה', 'פירמידה', 'גליל'] },
   { id: 7,  shape: 'תיבה',            emoji: '📦', faces: 6,  edges: 12, vertices: 8,  realExample: 'קופסת נעליים',  description: '6 פנים מלבניים (לאו בהכרח ריבועים)', wrongOptions: ['קובייה', 'פירמידה', 'גליל'] },
   { id: 8,  shape: 'כדורי (ספירה)',   emoji: '🌐', faces: 0,  edges: 0,  vertices: 0,  realExample: 'כדור הארץ',     description: 'גוף סגור ועגול מכל כיוון',        wrongOptions: ['גליל', 'חרוט', 'קובייה'] },
 ];

@@ -32,7 +32,7 @@ export const SCENES: Scene[] = [
       { id: 'saucepan',       emoji: '🍲', label: 'סִיר',          category: 'כלי בישול',  x: 18, y: 30 },
       { id: 'pan',            emoji: '🥘', label: 'מַחֲבַת',         category: 'כלי בישול',  x: 38, y: 38 },
       { id: 'ladle',          emoji: '🥄', label: 'כַּף',           category: 'כלי בישול',  x: 58, y: 42 },
-      { id: 'cutting-board',  emoji: '🪵', label: 'קֶרֶשׁ חִתּוּךְ',   category: 'כלי בישול',  x: 15, y: 52 },
+      { id: 'bowl',           emoji: '🥣', label: 'קְעָרָה',         category: 'כלי בישול',  x: 15, y: 52 },
       { id: 'apple',          emoji: '🍎', label: 'תַּפּוּחַ',         category: 'פירות',      x: 72, y: 22 },
       { id: 'banana',         emoji: '🍌', label: 'בָּנָנָה',         category: 'פירות',      x: 82, y: 38 },
       { id: 'grapes',         emoji: '🍇', label: 'עֲנָבִים',        category: 'פירות',      x: 62, y: 18 },
@@ -96,7 +96,7 @@ export const SCENES: Scene[] = [
   {
     id: 'playground',
     title: 'הגן',
-    emoji: '🛝',
+    emoji: '🌳',
     bg: 'from-sky-100 to-blue-100',
     objects: [
       { id: 'p-ball',     emoji: '⚽', label: 'כַּדּוּר',       category: 'משחקים',    x: 20, y: 30 },
@@ -116,11 +116,11 @@ export const SCENES: Scene[] = [
       { id: 'p-cat',      emoji: '🐈', label: 'חָתוּל',       category: 'בעלי חיים', x: 42, y: 60 },
       { id: 'p-butterfly',emoji: '🦋', label: 'פַּרְפַּר',       category: 'בעלי חיים', x: 72, y: 45 },
       { id: 'p-bench',    emoji: '🪑', label: 'סַפְסָל',       category: 'ריהוט',    x: 80, y: 55 },
-      { id: 'p-swing',    emoji: '🛝', label: 'מַגְלֵשָׁה',      category: 'ריהוט',    x: 35, y: 45 },
+      { id: 'p-swing',    emoji: '🎠', label: 'קָרוּסֶלָה',     category: 'ריהוט',    x: 35, y: 45 },
       { id: 'p-sandbox',  emoji: '🏖️', label: 'אַרְגַּז חוֹל',  category: 'ריהוט',    x: 65, y: 72 },
       { id: 'p-fountain', emoji: '⛲', label: 'מִזְרָקָה',      category: 'ריהוט',    x: 18, y: 42 },
       { id: 'p-ice-cream',emoji: '🍦', label: 'גְּלִידָה',      category: 'אוכל',     x: 88, y: 68 },
-      { id: 'p-snack',    emoji: '🧆', label: 'חָטִיף',       category: 'אוכל',     x: 78, y: 75 },
+      { id: 'p-snack',    emoji: '🧆', label: 'פָלָאפֶל',      category: 'אוכל',     x: 78, y: 75 },
     ],
     prompts: [
       { text: 'מְצָא 6 מִשְׂחָקִים', category: 'משחקים', count: 6 },

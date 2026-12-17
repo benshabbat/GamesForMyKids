@@ -16,7 +16,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🦋', label: 'פרפר' },
     ],
   },
@@ -66,7 +66,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🐝', label: 'דבורה' },
     ],
   },
@@ -96,7 +96,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     stages: [
       { emoji: '🥚', label: 'ביצה' },
       { emoji: '🐛', label: 'זחל' },
-      { emoji: '🫘', label: 'גולם' },
+      { emoji: '🟤', label: 'גולם' },
       { emoji: '🐞', label: 'פרת משה רבנו' },
     ],
   },

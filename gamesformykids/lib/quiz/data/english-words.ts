@@ -21,7 +21,7 @@ export const ENGLISH_WORDS: EnglishWord[] = [
   { id: 10, category: 'גוף',     emoji: '👁️', hebrew: 'עין',      english: 'eye',      wrongOptions: ['ear', 'nose', 'mouth'] },
   { id: 11, category: 'גוף',     emoji: '👂', hebrew: 'אוזן',     english: 'ear',      wrongOptions: ['eye', 'nose', 'hair'] },
   { id: 12, category: 'גוף',     emoji: '👃', hebrew: 'אף',       english: 'nose',     wrongOptions: ['mouth', 'chin', 'face'] },
-  { id: 13, category: 'בית',     emoji: '🗄️', hebrew: 'שולחן',    english: 'table',    wrongOptions: ['chair', 'bed', 'door'] },
+  { id: 13, category: 'בית',     emoji: '🪑', hebrew: 'כיסא',     english: 'chair',    wrongOptions: ['table', 'bed', 'door'] },
   { id: 14, category: 'בית',     emoji: '🚪', hebrew: 'דלת',      english: 'door',     wrongOptions: ['wall', 'window', 'floor'] },
   { id: 15, category: 'בית',     emoji: '🛏️', hebrew: 'מיטה',     english: 'bed',      wrongOptions: ['sofa', 'chair', 'desk'] },
   { id: 16, category: 'צבעים',   emoji: '🔴', hebrew: 'אדום',     english: 'red',      wrongOptions: ['blue', 'green', 'pink'] },
