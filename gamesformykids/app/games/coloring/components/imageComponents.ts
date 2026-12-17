@@ -34,7 +34,7 @@ export const IMAGE_COMPONENTS: Record<ImageId, ImageMeta> = {
   },
   flower: {
     kind: 'regions', Component: FlowerImage, regions: flowerRegions, names: flowerRegionNames,
-    groups: [{ id: 'flower-petals-all', name: 'כל העלים', members: ['flower-petal-0', 'flower-petal-60', 'flower-petal-120', 'flower-petal-180', 'flower-petal-240', 'flower-petal-300'] }],
+    groups: [{ id: 'flower-petals-all', name: 'כל עלי הכותרת', members: ['flower-petal-0', 'flower-petal-60', 'flower-petal-120', 'flower-petal-180', 'flower-petal-240', 'flower-petal-300'] }],
   },
   fish: { kind: 'regions', Component: FishImage, regions: fishRegions, names: fishRegionNames },
   tree: {

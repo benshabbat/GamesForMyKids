@@ -11,7 +11,7 @@ export default createScoreBestResultScreen(
     scoreTextClass: 'text-orange-600',
     scoreLabelClass: 'text-orange-400',
     restartLabel: '🔄 שוב!',
-    shareTextFn: (score) => `🤓 קיבלתי ${score} נקודות באימוג'י מתמטיקה!`,
+    shareTextFn: (score) => `🤓 קיבלתי ${score} נקודות במשחק מתמטיקה עם אמוג'י!`,
   },
   useEmojiMathGame,
 );

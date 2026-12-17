@@ -4,6 +4,7 @@ import { useChessStore } from '../store/useChessStore';
 import ChessTitleCard from './ChessTitleCard';
 import ChessScoreCards from './ChessScoreCards';
 import ChessPieceLegend from './ChessPieceLegend';
+import { DifficultyPicker } from '@/components/game/shared/DifficultyPicker';
 
 export default function ChessMenu() {
   const playerScore = useChessStore((s) => s.playerScore);
@@ -16,6 +17,8 @@ export default function ChessMenu() {
       <ChessTitleCard />
 
       {hasHistory && <ChessScoreCards />}
+
+      <DifficultyPicker labelClassName="text-amber-200" />
 
       <button
         onClick={startGame}

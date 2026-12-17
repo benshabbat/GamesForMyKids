@@ -1,10 +1,10 @@
 'use client';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useTzedakahStore } from './tzedakahStore';
-import { GamesRegistry } from '@/lib/registry/gamesRegistry';
-import { useRouter } from 'next/navigation';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export function useCharityCoinGame() {
   const { isMobile, gameWidth, gameHeight, basketX, basketWidth, basketHeight,
@@ -16,21 +16,24 @@ export function useCharityCoinGame() {
       collectedCoins: s.collectedCoins, coins: s.coins,
     })));
 
-  const { startGame, moveBasket, stepBasket, setIsMobile, tickCoins, spawnCoin, timerTick } =
+  const { startGame, moveBasket, stepBasket, setViewportWidth, tickCoins, spawnCoin, timerTick } =
     useTzedakahStore(useShallow((s) => ({
       startGame: s.startGame, moveBasket: s.moveBasket, stepBasket: s.stepBasket,
-      setIsMobile: s.setIsMobile, tickCoins: s.tickCoins, spawnCoin: s.spawnCoin,
+      setViewportWidth: s.setViewportWidth, tickCoins: s.tickCoins, spawnCoin: s.spawnCoin,
       timerTick: s.timerTick,
     })));
 
-  const router = useRouter();
+  // Save once per game: playing → time is up.
+  const phase = gameStarted ? 'playing' : gameTime <= 0 ? 'result' : 'menu';
+  const { saveGameResultRef } = useGameCompletion('tzedakah');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level: 1 }), ['result']);
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
+    const check = () => setViewportWidth(window.innerWidth);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
-  }, [setIsMobile]);
+  }, [setViewportWidth]);
 
   useEffect(() => {
     if (!gameStarted) return;
@@ -55,24 +58,21 @@ export function useCharityCoinGame() {
     ArrowRight: () => stepBasket(1),
   }, gameStarted && !isMobile);
 
-  const nextGame = useMemo(() => {
-    const all = GamesRegistry.getAllGameRegistrations()
-      .filter(g => g.available).sort((a, b) => a.order - b.order);
-    const idx = all.findIndex(g => g.id === 'tzedakah');
-    return idx < all.length - 1 ? all[idx + 1] : all[0];
-  }, []);
+  // Pointer x inside the play field: the field's border (clientLeft) is not part of it.
+  const fieldX = (el: HTMLElement, clientX: number) => clientX - el.getBoundingClientRect().left - el.clientLeft;
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    moveBasket(e.clientX - rect.left - basketWidth / 2);
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    moveBasket(fieldX(e.currentTarget, e.clientX) - basketWidth / 2);
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    e.preventDefault();
-    const rect = e.currentTarget.getBoundingClientRect();
-    moveBasket(e.touches[0]!.clientX - rect.left - basketWidth / 2);
+  // Used for touchstart too, so a tap puts the basket under the finger without having to drag.
+  // No preventDefault: React touch listeners are passive (it only logs a warning) and the
+  // field's touch-action: none already stops the page from scrolling.
+  const handleTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    if (touch) moveBasket(fieldX(e.currentTarget, touch.clientX) - basketWidth / 2);
   };
 
   return { isMobile, gameWidth, gameHeight, basketX, basketWidth, basketHeight, gameStarted,
-           score, gameTime, collectedCoins, coins, startGame, handleMouseMove, handleTouchMove, nextGame, router };
+           score, gameTime, collectedCoins, coins, startGame, handleMouseMove, handleTouchMove };
 }

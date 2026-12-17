@@ -79,7 +79,9 @@ function TetrisGame(){
         </div>
 
         {/* Mobile Layout */}
-        <div className="lg:hidden flex flex-col items-center w-full max-w-sm px-4">
+        {/* No extra side padding (the wrapper already has p-4) and 20px cells below 360px:
+            the 24px-cell board is ~302px wide and did not fit a 320px phone. */}
+        <div className="lg:hidden flex flex-col items-center w-full max-w-sm">
           {/* Mobile Info Panel */}
           <MobileInfoPanel />
 

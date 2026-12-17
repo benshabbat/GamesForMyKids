@@ -14,7 +14,7 @@ export default function PuzzlePieceItem({ piece }: { piece: PuzzlePiece }) {
       onTouchStart={(e) => handleTouchStart(e, piece)}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      title={`חלק ${piece.id} - מיועד לעמדה: ${piece.expectedPosition.row},${piece.expectedPosition.col}`}
+      title="גררו את החלק למקום שלו בלוח"
       style={{ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', WebkitTapHighlightColor: 'transparent' }}
     >
       <Image

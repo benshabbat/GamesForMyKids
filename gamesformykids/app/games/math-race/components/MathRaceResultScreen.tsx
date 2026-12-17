@@ -1,11 +1,12 @@
 'use client';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 import { StatCell, StatGrid } from '@/components/game/shared/StatGrid';
+import { percentOf } from '@/lib/utils/arcadeMedal';
 import { useMathRaceStore } from '../mathRaceStore';
 
 export default function MathRaceResultScreen() {
   const { score, best, correct, total, startGame } = useMathRaceStore();
-  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const accuracy = percentOf(correct, total);
 
   return (
     <GameResultCard

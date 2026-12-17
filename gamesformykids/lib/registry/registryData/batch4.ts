@@ -522,7 +522,7 @@ export const gamesRegistryBatch4: GameRegistration[] = [
   {
     id: "letter-defender",
     title: "מגן האותיות",
-    description: "הצב מגדלים כדי לעצור מילים שגויות — הגן על האיות הנכון!",
+    description: "עצרו את המילים המתחזות ותנו למילה הנכונה להגיע לטירה — תרגול קריאה!",
     icon: Layers,
     emoji: "🏰",
     color: "bg-emerald-600 hover:bg-emerald-700",

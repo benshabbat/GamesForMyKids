@@ -27,6 +27,9 @@ export default function MergeCanvas() {
   }, []);
 
   const tick = useCallback((ctx: CanvasRenderingContext2D) => {
+    // The target can be reached (or the board overflow) mid-frame; never end a finished game twice.
+    if (useNumberMergeStore.getState().phase !== 'playing') return;
+
     // Physics step
     const { balls: newBalls, merges } = stepPhysics(ballsRef.current);
     ballsRef.current = newBalls;
@@ -40,6 +43,8 @@ export default function MergeCanvas() {
       announceEquation(half, half, m.value);
       triggerMergeFlash(m.x, m.y, m.value);
     }
+
+    if (useNumberMergeStore.getState().phase !== 'playing') return;
 
     // Check overflow (a settled ball reaches the top)
     if (hasOverflow(newBalls)) {
@@ -66,12 +71,16 @@ export default function MergeCanvas() {
     useNumberMergeStore.getState().setDropX(clampedX);
   }, [canvasRef]);
 
-  const handleDrop = useCallback(() => {
+  // A finger tap has no pointermove before it, so aim at the tapped spot first and then drop —
+  // otherwise on a phone every ball fell where the previous one did. pointerdown covers mouse
+  // and touch; a separate onClick would drop a second ball after a long press.
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    handlePointerMove(e);
     if (dropCooldownRef.current) return;
     dropCooldownRef.current = true;
     useNumberMergeStore.getState().dropBall();
     setTimeout(() => { dropCooldownRef.current = false; }, 600);
-  }, []);
+  }, [handlePointerMove]);
 
   return (
     <canvas
@@ -84,8 +93,7 @@ export default function MergeCanvas() {
       className="w-full max-w-xs rounded-2xl shadow-2xl cursor-crosshair touch-none"
       style={{ imageRendering: 'pixelated' }}
       onPointerMove={handlePointerMove}
-      onClick={handleDrop}
-      onPointerDown={handleDrop}
+      onPointerDown={handlePointerDown}
     />
   );
 }

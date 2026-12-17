@@ -11,8 +11,6 @@ interface DrawingStore {
 
   // Game state
   isGameStarted: boolean;
-  timeRemaining: number;
-  isTimerRunning: boolean;
   isMobileDevice: boolean;
 
   // Canvas ops (registered by useDrawingCanvas)
@@ -31,11 +29,9 @@ interface DrawingStore {
 
   // Game actions
   setIsGameStarted: (started: boolean) => void;
-  setTimeRemaining: (time: number) => void;
-  setIsTimerRunning: (running: boolean) => void;
   setIsMobileDevice: (mobile: boolean) => void;
-  startGame: (timeLimit?: number) => void;
-  stopGame: (defaultTimeLimit?: number) => void;
+  startGame: () => void;
+  stopGame: () => void;
 }
 
 export const useDrawingStore = makeStore<DrawingStore>('DrawingStore', (set) => ({
@@ -47,8 +43,6 @@ export const useDrawingStore = makeStore<DrawingStore>('DrawingStore', (set) => 
 
   // Game state
   isGameStarted: false,
-  timeRemaining: 300,
-  isTimerRunning: false,
   isMobileDevice: false,
 
   // Canvas ops (registered by useDrawingCanvas on mount)
@@ -67,19 +61,7 @@ export const useDrawingStore = makeStore<DrawingStore>('DrawingStore', (set) => 
 
   // Game actions
   setIsGameStarted: (started) => set({ isGameStarted: started }),
-  setTimeRemaining: (time) => set({ timeRemaining: time }),
-  setIsTimerRunning: (running) => set({ isTimerRunning: running }),
   setIsMobileDevice: (mobile) => set({ isMobileDevice: mobile }),
-  startGame: (timeLimit) =>
-    set((state) => ({
-      isGameStarted: true,
-      isTimerRunning: true,
-      timeRemaining: timeLimit ?? state.timeRemaining,
-    })),
-  stopGame: (defaultTimeLimit = 300) =>
-    set({
-      isGameStarted: false,
-      isTimerRunning: false,
-      timeRemaining: defaultTimeLimit,
-    }),
+  startGame: () => set({ isGameStarted: true }),
+  stopGame: () => set({ isGameStarted: false }),
 }));

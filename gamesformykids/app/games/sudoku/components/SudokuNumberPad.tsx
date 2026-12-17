@@ -13,7 +13,7 @@ export default function SudokuNumberPad({ size, hintsLeft, canPlay, onInput, onH
   const hintTitle = !canPlay
     ? undefined
     : hintsLeft <= 0
-      ? 'נגמרו הרמזים להיום'
+      ? 'נגמרו הרמזים'
       : 'ממלא את התא הנבחר במספר הנכון';
 
   return (

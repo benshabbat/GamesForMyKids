@@ -18,7 +18,7 @@ export default function MemoryGameBoard() {
     <div className="relative">
       {isGamePaused && <PauseOverlay />}
 
-      <div className={`grid ${gridCols} gap-4 max-w-2xl mx-auto ${isGamePaused ? 'blur-sm' : ''}`}>
+      <div className={`grid ${gridCols} gap-2 sm:gap-4 max-w-2xl mx-auto ${isGamePaused ? 'blur-sm' : ''}`}>
         {cards.map((_, index) => {
           const card = getCardDisplayData(index);
           return (

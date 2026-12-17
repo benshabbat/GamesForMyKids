@@ -17,6 +17,10 @@ export function useStoryAgent() {
   const historyRef = useRef<HistoryEntry[]>([]);
   const lastChoiceRef = useRef<string | undefined>(undefined);
   const imageRequestIdRef = useRef(0);
+  // Bumped on every story request and on returning to the menu, so a reply that
+  // arrives late (child went back to the menu, or tapped start twice) is dropped
+  // instead of pulling the child back into an abandoned story.
+  const storyRequestIdRef = useRef(0);
 
   const fetchImage = useCallback(async (prompt: string) => {
     const requestId = ++imageRequestIdRef.current;
@@ -41,6 +45,7 @@ export function useStoryAgent() {
   }, []);
 
   const requestNext = useCallback(async (userChoice: string | undefined) => {
+    const requestId = ++storyRequestIdRef.current;
     lastChoiceRef.current = userChoice;
     setPhase('loading');
     setError(null);
@@ -51,6 +56,7 @@ export function useStoryAgent() {
         body: JSON.stringify({ history: historyRef.current, userChoice }),
       });
       const data: StoryAgentResponse = await res.json();
+      if (requestId !== storyRequestIdRef.current) return;
       if (!data.success || !data.agentResponse) {
         setError(data.error ?? 'שגיאה לא צפויה, נסה שוב');
         setPhase('error');
@@ -61,13 +67,20 @@ export function useStoryAgent() {
         { role: 'user', parts: [{ text: userChoice ?? 'התחל סיפור חדש' }] },
         { role: 'model', parts: [{ text: JSON.stringify(data.agentResponse) }] },
       ];
-      setCurrent(data.agentResponse);
+      // A non-ending reply with no usable choices would leave the child on a
+      // page with no buttons at all — close the story instead.
+      const choices = data.agentResponse.choices.filter(
+        (c): c is string => typeof c === 'string' && c.trim() !== '',
+      );
+      const isEnding = data.agentResponse.isEnding || choices.length === 0;
+      setCurrent({ ...data.agentResponse, choices, isEnding });
       if (data.actionTriggered === 'awardPointsToUser' && data.actionData) {
         setPointsAwarded(data.actionData.newPointsBalance);
       }
-      setPhase(data.agentResponse.isEnding ? 'ending' : 'story');
+      setPhase(isEnding ? 'ending' : 'story');
       fetchImage(data.agentResponse.imagePrompt);
     } catch {
+      if (requestId !== storyRequestIdRef.current) return;
       setError('בעיה בחיבור לשרת, נסה שוב');
       setPhase('error');
     }
@@ -92,6 +105,7 @@ export function useStoryAgent() {
     historyRef.current = [];
     lastChoiceRef.current = undefined;
     imageRequestIdRef.current++;
+    storyRequestIdRef.current++;
     setPhase('menu');
     setCurrent(null);
     setPointsAwarded(null);

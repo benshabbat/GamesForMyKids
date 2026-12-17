@@ -21,7 +21,7 @@ export default function NumberBubblesHUD() {
           <p className="text-2xl font-black text-sky-600">רמה {level}</p>
         </div>
         <div>
-          <p className="text-2xl font-black text-teal-600">{elapsed}s</p>
+          <p className="text-2xl font-black text-teal-600">{elapsed} שנ׳</p>
           <p className="text-xs text-teal-400">זמן</p>
         </div>
       </div>

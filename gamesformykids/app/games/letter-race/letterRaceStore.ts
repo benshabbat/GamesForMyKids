@@ -7,7 +7,7 @@ import { shuffle, getRandomItem } from '@/lib/utils';
 
 export const GAME_TIME = 30;
 
-const DIFFICULTY_TIME = { easy: 45, medium: 30, hard: 20 } as const;
+export const DIFFICULTY_TIME = { easy: 45, medium: 30, hard: 20 } as const;
 
 // ── Word-letter dataset ─────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'מכונית', emoji: '🚗', letter: 'מ' },
   { word: 'נחש', emoji: '🐍', letter: 'נ' },
   { word: 'ספל', emoji: '☕', letter: 'ס' },
-  { word: 'עיט', emoji: '🦅', letter: 'ע' },
+  { word: 'עוגה', emoji: '🎂', letter: 'ע' },
   { word: 'פיל', emoji: '🐘', letter: 'פ' },
   { word: 'צב', emoji: '🐢', letter: 'צ' },
   { word: 'קוף', emoji: '🐒', letter: 'ק' },
@@ -35,7 +35,7 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'שמש', emoji: '☀️', letter: 'ש' },
   { word: 'תפוח', emoji: '🍎', letter: 'ת' },
   { word: 'אוטובוס', emoji: '🚌', letter: 'א' },
-  { word: 'ברדלס', emoji: '🐆', letter: 'ב' },
+  { word: 'בננה', emoji: '🍌', letter: 'ב' },
   { word: 'גזר', emoji: '🥕', letter: 'ג' },
   { word: 'דבורה', emoji: '🐝', letter: 'ד' },
   { word: 'הליקופטר', emoji: '🚁', letter: 'ה' },
@@ -86,6 +86,8 @@ interface State {
   score:    number;
   best:     number;
   timeLeft: number;
+  /** Seconds the round started with (depends on difficulty) — the time bar is a share of it. */
+  duration: number;
   feedback: 'correct' | 'wrong' | null;
   streak:   number;
   total:    number;
@@ -94,13 +96,15 @@ interface State {
 
 interface Actions {
   startGame:    () => void;
+  /** Stops the countdown and returns to the menu (the player left mid-round). */
+  abandonGame:  () => void;
   tap:          (choice: string) => void;
   nextQuestion: () => void;
 }
 
 const INITIAL: State = {
   phase: 'menu', q: makeLetterQ(), score: 0, best: 0,
-  timeLeft: GAME_TIME, feedback: null, streak: 0, total: 0, correct: 0,
+  timeLeft: GAME_TIME, duration: GAME_TIME, feedback: null, streak: 0, total: 0, correct: 0,
 };
 
 export const useLetterRaceStore = makePersistStore<State & Actions>(
@@ -123,8 +127,14 @@ export const useLetterRaceStore = makePersistStore<State & Actions>(
       startGame: () => {
         const diff = useGameDifficulty.getState().difficulty;
         timer.stop();
-        set({ ...INITIAL, phase: 'playing', best: get().best, q: makeLetterQ(), timeLeft: DIFFICULTY_TIME[diff] }, false, 'letterRace/startGame');
+        const duration = DIFFICULTY_TIME[diff];
+        set({ ...INITIAL, phase: 'playing', best: get().best, q: makeLetterQ(), timeLeft: duration, duration }, false, 'letterRace/startGame');
         timer.start();
+      },
+
+      abandonGame: () => {
+        timer.stop();
+        set({ ...INITIAL, best: get().best, q: makeLetterQ() }, false, 'letterRace/abandonGame');
       },
 
       tap: (choice: string) => {
@@ -141,6 +151,9 @@ export const useLetterRaceStore = makePersistStore<State & Actions>(
       },
 
       nextQuestion: () => {
+        // Only an answered question moves on (the feedback timer can fire from more than one
+        // mounted copy of the game hook).
+        if (get().feedback === null) return;
         set({ feedback: null, q: makeLetterQ() }, false, 'letterRace/nextQ');
       },
     };

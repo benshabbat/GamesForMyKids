@@ -20,14 +20,15 @@ export default function Bubble({ id, x, y, size, color, speed, frequency, onPop 
 
   return (
     <div
-      className="absolute cursor-pointer transform hover:scale-110 transition-transform duration-200"
+      className="absolute cursor-pointer touch-manipulation transform hover:scale-110 transition-transform duration-200"
       style={{
         left: position.x,
         top: position.y,
         width: size,
         height: size,
       }}
-      onClick={handleClick}
+      // pointerdown (not click) so a quick tap on a moving bubble pops it at once on touch screens
+      onPointerDown={handleClick}
     >
       <div
         className="w-full h-full rounded-full shadow-lg animate-pulse"

@@ -13,7 +13,7 @@ export const LEVELS: ArithmeticLevel[] = [
   { id: 1, label: 'חיבור קל',     operations: ['+'],          maxNum: 10  },
   { id: 2, label: 'חיבור וחיסור', operations: ['+', '-'],     maxNum: 20  },
   { id: 3, label: 'חיבור מתקדם',  operations: ['+'],          maxNum: 50  },
-  { id: 4, label: 'חיסור מתקדם',  operations: ['+', '-'],     maxNum: 50  },
+  { id: 4, label: 'חיסור מתקדם',  operations: ['-'],          maxNum: 50  },
   { id: 5, label: 'כפל קל',       operations: ['×'],          maxNum: 10  },
   { id: 6, label: 'הכל ביחד',     operations: ['+', '-', '×'], maxNum: 12 },
 ];

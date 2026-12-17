@@ -1,5 +1,5 @@
 'use client';
-import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+import { HEBREW_ALPHABET, toRegularLetter } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 import { shuffle } from '@/lib/utils';
 
@@ -17,7 +17,11 @@ interface WordClickerState {
   words: string[];
   wordIndex: number;
   currentLetterIndex: number;
+  /** Words built without a single wrong tap — every word is finished eventually, so counting
+   *  finished words would always give a perfect score. */
   score: number;
+  /** Whether the current word has had a wrong tap. */
+  wordHadMistake: boolean;
   floatingLetters: FloatingLetter[];
   feedback: 'correct' | 'wrong' | null;
   wordComplete: boolean;
@@ -60,7 +64,10 @@ function buildFloatingLetters(word: string): FloatingLetter[] {
   }));
 
   const distractors: FloatingLetter[] = [];
-  const pool = HEBREW_ALPHABET.filter(l => !word.includes(l));
+  // Leave out the regular form of a final letter in the word too: offering מ next to the ם of
+  // שלום turns the round into a final-letter trick question for a young child.
+  const inWord = new Set([...word].map(toRegularLetter));
+  const pool = HEBREW_ALPHABET.filter(l => !inWord.has(l));
   const shuffledPool = shuffle(pool).slice(0, 3);
   shuffledPool.forEach((letter, i) => {
     distractors.push({
@@ -82,6 +89,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
   wordIndex: 0,
   currentLetterIndex: 0,
   score: 0,
+  wordHadMistake: false,
   floatingLetters: [],
   feedback: null,
   wordComplete: false,
@@ -95,6 +103,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
       wordIndex: 0,
       currentLetterIndex: 0,
       score: 0,
+      wordHadMistake: false,
       floatingLetters: buildFloatingLetters(firstWord),
       feedback: null,
       wordComplete: false,
@@ -102,7 +111,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
   },
 
   tapLetter: (id: string) => {
-    const { words, wordIndex, currentLetterIndex, floatingLetters, score, wordComplete } = get();
+    const { words, wordIndex, currentLetterIndex, floatingLetters, score, wordComplete, wordHadMistake } = get();
     // The finished word stays on screen for a pause before nextWord(); taps during it must be
     // ignored, otherwise re-tapping the last letter completes (and scores) the word again.
     if (wordComplete) return;
@@ -117,7 +126,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
       const wordDone = nextIndex >= word.length;
 
       if (wordDone) {
-        set({ feedback: 'correct', score: score + 1, wordComplete: true });
+        set({ feedback: 'correct', score: wordHadMistake ? score : score + 1, wordComplete: true });
       } else {
         const updatedLetters = floatingLetters.map(l => ({
           ...l,
@@ -130,7 +139,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
       const updatedLetters = floatingLetters.map(l =>
         l.id === id ? { ...l, shaking: true } : l
       );
-      set({ floatingLetters: updatedLetters, feedback: 'wrong' });
+      set({ floatingLetters: updatedLetters, feedback: 'wrong', wordHadMistake: true });
     }
   },
 
@@ -146,6 +155,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
       wordIndex: nextWordIndex,
       currentLetterIndex: 0,
       floatingLetters: buildFloatingLetters(nextWord),
+      wordHadMistake: false,
       feedback: null,
       wordComplete: false,
     });
@@ -164,6 +174,7 @@ export const useWordClickerStore = create<WordClickerState & WordClickerActions>
     wordIndex: 0,
     currentLetterIndex: 0,
     score: 0,
+    wordHadMistake: false,
     floatingLetters: [],
     feedback: null,
     wordComplete: false,

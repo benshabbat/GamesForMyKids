@@ -10,6 +10,10 @@ import {
   initializeSpeech,
 } from "./voiceSelector";
 
+// Incremented every time a speak() actually starts. Delayed cancels / timeouts / end events
+// compare against it so they never touch an utterance that started after them.
+let speakSeq = 0;
+
 // פונקציית דיבור משותפת (משופרת)
 export async function speak(
   text: string,
@@ -21,9 +25,10 @@ export async function speak(
   }
 
   // אם כבר מדבר, אל תתחיל דיבור נוסף
-  if (isSpeaking) {
+  if (isSpeaking && !options.interrupt) {
     return false;
   }
+  const mySeq = ++speakSeq;
 
   // השתמש בהגדרות מותאמות
   const { lang, rate, pitch, volume } = getOptimizedSpeechSettings(options);
@@ -37,10 +42,13 @@ export async function speak(
 
     // השהייה מינימלית - מקבועים מרכזיים
     await new Promise((resolve) => setTimeout(resolve, AUDIO_CONSTANTS.SPEECH.CANCEL_DELAY));
+    // A newer speak() (interrupt) took over while we waited
+    if (mySeq !== speakSeq) return false;
 
     // בדיקה נוספת - מקבועים מרכזיים
     if (window.speechSynthesis.speaking) {
       await new Promise((resolve) => setTimeout(resolve, AUDIO_CONSTANTS.SPEECH.VERIFICATION_DELAY));
+      if (mySeq !== speakSeq) return false;
     }
 
     // יצירת אובייקט דיבור חדש
@@ -69,7 +77,8 @@ export async function speak(
       const finishSpeaking = (success: boolean) => {
         if (!resolved) {
           resolved = true;
-          setIsSpeaking(false);
+          // Only the latest utterance owns the shared speaking flag
+          if (mySeq === speakSeq) setIsSpeaking(false);
           resolve(success);
         }
       };
@@ -91,8 +100,8 @@ export async function speak(
       const timeout = Math.max(8000, text.length * 100); // לפחות 8 שניות או 100ms לכל תו
       setTimeout(() => {
         if (!resolved) {
-          // Speech timeout, cancelling
-          window.speechSynthesis.cancel();
+          // Speech timeout, cancelling (never cancel a newer utterance)
+          if (mySeq === speakSeq) window.speechSynthesis.cancel();
           finishSpeaking(false);
         }
       }, timeout);
@@ -103,14 +112,18 @@ export async function speak(
   } catch (error) {
     // טיפול בשגיאות בלתי צפויות
     console.error("Speech failed with error:", error);
-    setIsSpeaking(false);
+    if (mySeq === speakSeq) setIsSpeaking(false);
     return false;
   }
 }
 
 // פונקציות ספציפיות לעברית ואנגלית
-export async function speakHebrew(text: string): Promise<boolean> {
+export async function speakHebrew(
+  text: string,
+  options: Pick<SpeechOptions, "interrupt"> = {}
+): Promise<boolean> {
   return speak(text, {
+    ...options,
     lang: "he-IL",
     rate: AUDIO_CONSTANTS.SPEECH.HEBREW_RATE,
     pitch: AUDIO_CONSTANTS.SPEECH.DEFAULT_PITCH,
@@ -135,8 +148,10 @@ export function cancelSpeech(): void {
     setIsSpeaking(false);
 
     // השהייה קצרה כדי לוודא שהביטול הושלם
+    const seqAtCancel = speakSeq;
     setTimeout(() => {
-      if (window.speechSynthesis.speaking) {
+      // Skip if a speak() started after this cancel — it would be killed
+      if (seqAtCancel === speakSeq && window.speechSynthesis.speaking) {
         // Speech still active after cancel, forcing stop
         window.speechSynthesis.cancel();
       }

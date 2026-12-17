@@ -3,6 +3,7 @@
 import { RotateCcw, Eye, Settings, Upload, Shuffle } from 'lucide-react';
 import { usePuzzleGame } from '../usePuzzleGame';
 import HelpModalShell from '@/components/shared/overlays/HelpModalShell';
+import { isPuzzleDebugEnabled } from '../constants/debugConfig';
 
 export default function CustomHelpModal() {
   const { showHelp, toggleHelp } = usePuzzleGame();
@@ -40,17 +41,18 @@ export default function CustomHelpModal() {
             <div className="flex items-center gap-2"><Shuffle className="w-4 h-4" /><span><strong>ערבב חלקים:</strong> מערבב סדר</span></div>
             <div className="flex items-center gap-2"><RotateCcw className="w-4 h-4" /><span><strong>התחל מחדש:</strong> מאפס משחק</span></div>
             <div className="flex items-center gap-2"><Eye className="w-4 h-4" /><span><strong>רמזים:</strong> עזרות ויזואליות</span></div>
-            <div className="flex items-center gap-2"><Settings className="w-4 h-4" /><span><strong>ניפוי באגים:</strong> מידע טכני</span></div>
+            {isPuzzleDebugEnabled() && (
+              <div className="flex items-center gap-2"><Settings className="w-4 h-4" /><span><strong>ניפוי באגים:</strong> מידע טכני</span></div>
+            )}
           </div>
         </div>
         <div className="bg-orange-50 p-4 rounded-lg">
           <h3 className="font-bold text-orange-800 mb-2">⌨️ קיצורי מקלדת:</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-orange-700">
-            <div><strong>H:</strong> הפעל/כבה רמזים</div>
-            <div><strong>D:</strong> הפעל/כבה מצב ניפוי באגים</div>
+            <div><strong>Shift+H:</strong> הפעל/כבה רמזים</div>
+            {isPuzzleDebugEnabled() && <div><strong>D:</strong> הפעל/כבה מצב ניפוי באגים</div>}
             <div><strong>S:</strong> ערבב חלקים</div>
-            <div><strong>R:</strong> התחל מחדש</div>
-            <div><strong>?:</strong> פתח/סגור עזרה</div>
+            <div><strong>H:</strong> פתח/סגור עזרה</div>
             <div><strong>Escape:</strong> סגור עזרה</div>
           </div>
         </div>

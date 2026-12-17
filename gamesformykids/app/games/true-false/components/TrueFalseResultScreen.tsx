@@ -11,7 +11,7 @@ export default createScoreBestResultScreen(
     scoreTextClass: 'text-teal-600',
     scoreLabelClass: 'text-teal-400',
     restartLabel: '🔄 שוב!',
-    shareTextFn: (score) => `🧠 קיבלתי ${score} נקודות בנכון או שקר!`,
+    shareTextFn: (score) => `🧠 קיבלתי ${score} נקודות במשחק נכון או לא נכון!`,
   },
   useTrueFalseGame,
 );

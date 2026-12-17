@@ -14,8 +14,8 @@ export default function TeamPickerClient() {
   const {
     namesInput, setNamesInput,
     numTeams, setNumTeams,
-    teams, setTeams,
-    error, divide, reshuffle,
+    teams,
+    error, divide, reshuffle, editNames,
   } = useTeamPicker();
 
   return (
@@ -89,7 +89,7 @@ export default function TeamPickerClient() {
                   <span>{color.emoji}</span>
                   <span>קבוצה {i + 1}</span>
                   <span className={`${color.badge} text-white text-xs px-2 py-0.5 rounded-full me-auto`}>
-                    {team.length} חברים
+                    {team.length === 1 ? 'חבר אחד' : `${team.length} חברים`}
                   </span>
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export default function TeamPickerClient() {
               🔀 ערבב שוב
             </button>
             <button
-              onClick={() => setTeams(null)}
+              onClick={editNames}
               className="flex-1 py-3 bg-white text-gray-600 font-bold rounded-2xl shadow hover:shadow-md transition-all border border-gray-200"
             >
               ✏️ ערוך שמות

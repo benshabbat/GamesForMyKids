@@ -1,14 +1,20 @@
 import type { TimedMathConfig } from '@/components/game/shared/TimedMathGame';
 import { Equation as Eq } from '@/components/game/shared/Equation';
 import { useMultiplicationGameStore, stopMultiplicationTimer } from './multiplicationGameStore';
+import { useMultiplicationGame } from './useMultiplicationGame';
 import {
   LEVELS, QUESTIONS_PER_LEVEL, MIXED_LEVEL, MultiplicationQuestion, getTimeForLevel,
 } from './data/tables';
 import { isLevelMastered } from './masteryStorage';
 
 export const MULTIPLICATION_CONFIG: TimedMathConfig<number, MultiplicationQuestion> = {
-  useStore: useMultiplicationGameStore,
+  useStore: useMultiplicationGame,
   stopTimer: stopMultiplicationTimer,
+  // The store outlives the page: come back to the table picker, not to last visit's result screen.
+  onMount: () => {
+    stopMultiplicationTimer();
+    useMultiplicationGameStore.setState({ phase: 'menu', question: null, selected: null, isCorrect: null });
+  },
   totalQuestions: QUESTIONS_PER_LEVEL,
   timePerQuestion: getTimeForLevel,
 

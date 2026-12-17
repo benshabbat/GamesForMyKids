@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import type { CraftStep as CraftStepType } from '@/lib/constants/craftProjects';
 
 interface Props {
@@ -17,8 +17,13 @@ interface Props {
 export default function CraftStep({
   step, stepNumber, totalSteps, projectName, projectColor, onNext, onPrev, onBack,
 }: Props) {
+  const readStep = () => {
+    void speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`, { interrupt: true });
+  };
+
   useEffect(() => {
-    speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`);
+    void speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`, { interrupt: true });
+    return () => cancelSpeech();
   }, [stepNumber, step.instruction]);
 
   const progress = (stepNumber / totalSteps) * 100;
@@ -30,7 +35,7 @@ export default function CraftStep({
       <div className="w-full max-w-md space-y-4">
         {/* Header */}
         <div className="flex items-center gap-3">
-          <button onClick={onBack} className="text-gray-500 hover:text-gray-700 text-lg">← חזרה</button>
+          <button onClick={onBack} className="text-gray-500 hover:text-gray-700 text-lg px-3 py-2 min-h-11 shrink-0">← חזרה</button>
           <span className="font-bold text-gray-700 text-lg">{projectName}</span>
         </div>
 
@@ -50,8 +55,8 @@ export default function CraftStep({
           <div className="text-8xl">{step.emoji}</div>
           <p className="text-xl font-semibold text-gray-800 leading-relaxed">{step.instruction}</p>
           <button
-            onClick={() => speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`)}
-            className="text-blue-500 text-sm hover:text-blue-700 flex items-center gap-1 mx-auto"
+            onClick={readStep}
+            className="text-blue-500 text-base hover:text-blue-700 flex items-center gap-1 mx-auto px-4 py-2 min-h-11 rounded-xl"
           >
             🔊 שמע שוב
           </button>

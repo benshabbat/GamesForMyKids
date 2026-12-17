@@ -6,6 +6,7 @@ import {
   getRandomPosition,
   getBlockColor,
   getBlockProperties,
+  getBlockFootprint,
   rotateBlock,
   shuffleBlocks,
 } from '../utils';
@@ -18,7 +19,6 @@ export type BlockGameSlice = {
   selectedBlock: Block | null;
   canvasEl: HTMLDivElement | null;
   pendingSound: 'create' | 'rotate' | 'magic' | null;
-  saveSuccess: boolean;
   startGame: () => void;
   createBlock: (shape: ShapeType) => void;
   handleDoubleClick: (block: Block) => void;
@@ -28,7 +28,6 @@ export type BlockGameSlice = {
   deselectBlock: () => void;
   clearAll: () => void;
   magicShuffle: () => void;
-  saveCreation: () => void;
   setCanvasElement: (el: HTMLDivElement | null) => void;
 };
 
@@ -40,15 +39,20 @@ export const createBlockSlice: StateCreator<BuildingStore, [], [], BlockGameSlic
   selectedBlock: null,
   canvasEl: null,
   pendingSound: null,
-  saveSuccess: false,
 
   startGame: () => set({ isPlaying: true }),
 
   createBlock: (shape) => {
-    const { blocks, selectedTool, selectedColor, selectedSize } = get();
-    const position = getRandomPosition();
+    const { blocks, selectedTool, selectedColor, selectedSize, canvasEl } = get();
     const color = getBlockColor(selectedTool, selectedColor);
     const properties = getBlockProperties(selectedTool);
+    const footprint = getBlockFootprint({ shape, scale: properties.scale, size: selectedSize });
+    const position = getRandomPosition(
+      canvasEl?.clientWidth || undefined,
+      canvasEl?.clientHeight || undefined,
+      footprint.width,
+      footprint.height,
+    );
 
     const newBlock: Block = {
       id: generateBlockId(),
@@ -115,10 +119,6 @@ export const createBlockSlice: StateCreator<BuildingStore, [], [], BlockGameSlic
     set({ blocks: shuffledBlocks, pendingSound: 'magic' });
     blocks.forEach((block) => get().createParticles(block.x, block.y, block.color));
     get().addScore(blocks.length * 5);
-  },
-
-  saveCreation: () => {
-    set({ saveSuccess: true });
   },
 
   setCanvasElement: (el) => set({ canvasEl: el }),

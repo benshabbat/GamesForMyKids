@@ -10,7 +10,7 @@ export default function CanvasToolbar() {
     drawingState,
     undoLastStroke,
     clearCanvas,
-    resetCanvas,
+    fullReset,
     downloadCanvas,
     toggleGuide,
   } = useWritingCanvasContext();
@@ -43,7 +43,7 @@ export default function CanvasToolbar() {
       </Button>
 
       <Button
-        onClick={() => { resetCanvas(); clearCanvas(); }}
+        onClick={fullReset}
         variant="outline"
         size="sm"
         className="flex items-center gap-2 hover:bg-red-100 transition-colors"

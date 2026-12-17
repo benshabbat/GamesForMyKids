@@ -44,7 +44,7 @@ export default function JokesBrowserClient() {
 
       {/* Header */}
       <div className="w-full max-w-sm flex justify-between items-center mb-4">
-        <button onClick={backToMenu} className="text-gray-500 underline text-sm">⬅ קטגוריות</button>
+        <button onClick={backToMenu} className="text-gray-500 underline text-base px-3 py-2 min-h-11">⬅ קטגוריות</button>
         <span className="text-sm text-gray-400">{currentIndex + 1} / {totalInCategory}</span>
       </div>
 
@@ -55,7 +55,7 @@ export default function JokesBrowserClient() {
           {current.setup}
         </p>
         <button onClick={readSetup}
-          className="text-gray-400 text-sm underline mb-2">
+          className="text-gray-500 text-base underline mb-2 px-4 py-2 min-h-11">
           🔊 שמע שוב
         </button>
 
@@ -76,7 +76,7 @@ export default function JokesBrowserClient() {
 
       {/* Navigation */}
       <div dir="ltr" className="flex gap-4 w-full max-w-sm mb-3">
-        <button onClick={prevJoke}
+        <button onClick={prevJoke} aria-label="הבדיחה הקודמת"
           className="flex-1 bg-white border-2 border-gray-200 font-bold py-3 rounded-2xl text-xl active:scale-95 transition-transform shadow">
           ←
         </button>
@@ -90,7 +90,7 @@ export default function JokesBrowserClient() {
       {revealed && (
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
           className="w-full max-w-sm block text-center bg-[#25d366] text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-          📲 שתף בWhatsApp
+          📲 שתף ב-WhatsApp
         </a>
       )}
     </div>

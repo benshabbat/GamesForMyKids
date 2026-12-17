@@ -23,7 +23,9 @@ export default function LetterCanvas({ letter, difficulty, onComplete }: Props) 
         width={CANVAS_SIZE}
         height={CANVAS_SIZE}
         className="touch-none rounded-2xl shadow-lg border-2 border-gray-200 bg-white cursor-crosshair"
-        style={{ maxWidth: '100%', width: CANVAS_SIZE, height: CANVAS_SIZE }}
+        // Square at any width: a fixed CSS height with a shrinking width squashed the letter on
+        // phones narrower than the canvas (the card leaves ~240px at 320px wide).
+        style={{ width: '100%', maxWidth: CANVAS_SIZE, height: 'auto', aspectRatio: '1 / 1' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

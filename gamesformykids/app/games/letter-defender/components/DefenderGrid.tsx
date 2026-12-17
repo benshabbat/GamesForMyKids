@@ -1,84 +1,100 @@
 'use client';
 
 import { PATH, GRID_ROWS, GRID_COLS, isOnPath } from '../letterDefenderStore';
-import type { Enemy, Tower } from '../letterDefenderStore';
+import type { Enemy, EnemyOutcome } from '../letterDefenderStore';
 
 interface Props {
   enemies: Enemy[];
-  towers: Tower[];
-  onCellClick: (row: number, col: number) => void;
+  onTap: (id: number) => void;
 }
 
+// Every word looks the same while it walks, so only reading tells the real word apart.
+const OUTCOME_STYLE: Record<EnemyOutcome, { bg: string; border: string; scale: string }> = {
+  zapped:  { bg: '#fee2e2', border: '#ef4444', scale: 'scale(0) rotate(90deg)' },
+  mistake: { bg: '#fee2e2', border: '#ef4444', scale: 'scale(1.3)' },
+  home:    { bg: '#dcfce7', border: '#22c55e', scale: 'scale(1.3)' },
+  escaped: { bg: '#fee2e2', border: '#ef4444', scale: 'scale(1.3)' },
+};
 
-export default function DefenderGrid({ enemies, towers, onCellClick }: Props) {
+export default function DefenderGrid({ enemies, onTap }: Props) {
   // Cells are positioned in percent, so the board scales to the container (max 540px, fits phones).
   const cellW = 100 / GRID_COLS;
   const cellH = 100 / GRID_ROWS;
-  const cellStyle = (r: number, c: number, inset = 0) => ({
-    top: `${r * cellH + inset * cellH}%`,
-    left: `${c * cellW + inset * cellW}%`,
-    width: `${cellW * (1 - 2 * inset)}%`,
-    height: `${cellH * (1 - 2 * inset)}%`,
+  const cellStyle = (r: number, c: number) => ({
+    top: `${r * cellH}%`,
+    left: `${c * cellW}%`,
+    width: `${cellW}%`,
+    height: `${cellH}%`,
   });
 
   return (
-    <div
-      className="relative w-full max-w-135 rounded-2xl overflow-hidden border-2 border-gray-300 shadow-inner"
-      style={{ aspectRatio: `${GRID_COLS} / ${GRID_ROWS}`, background: '#e8f4e8' }}
-    >
-      {/* Path cells */}
-      {PATH.map(([r, c], i) => (
-        <div
-          key={`p${r}-${c}`}
-          className="absolute bg-amber-100 border border-amber-300 flex items-center justify-center text-xs text-amber-400 select-none"
-          style={cellStyle(r, c)}
-        >
-          {i === 0 && <span className="text-green-600 font-bold text-sm">▶</span>}
-          {i === PATH.length - 1 && <span className="text-red-500 font-bold text-sm">🏁</span>}
-        </div>
-      ))}
+    <div className="relative w-full max-w-135" style={{ aspectRatio: `${GRID_COLS} / ${GRID_ROWS}` }}>
+      {/* The board is clipped to its rounded frame; the words are not, so a word on an edge cell
+          that is wider than the cell is not cut off. A ring (not a border) keeps both layers aligned. */}
+      <div
+        className="absolute inset-0 rounded-2xl overflow-hidden ring-2 ring-gray-300 shadow-inner"
+        style={{ background: '#e8f4e8' }}
+      >
+        {/* Grass */}
+        {Array.from({ length: GRID_ROWS }, (_, r) =>
+          Array.from({ length: GRID_COLS }, (_, c) =>
+            isOnPath(r, c) ? null : (
+              <div key={`g${r}-${c}`} className="absolute border border-green-100 bg-green-50" style={cellStyle(r, c)} />
+            ),
+          ),
+        )}
 
-      {/* Non-path cells — clickable for tower placement */}
-      {Array.from({ length: GRID_ROWS }, (_, r) =>
-        Array.from({ length: GRID_COLS }, (_, c) => {
-          if (isOnPath(r, c)) return null;
-          const hasTower = towers.some(t => t.row === r && t.col === c);
-          return (
-            <div
-              key={`c${r}-${c}`}
-              onClick={() => onCellClick(r, c)}
-              className={`absolute border border-gray-200 flex items-center justify-center cursor-pointer select-none transition-colors duration-150 ${hasTower ? 'bg-blue-100 border-blue-300' : 'bg-green-50 hover:bg-green-100'}`}
-              style={cellStyle(r, c)}
-            >
-              {hasTower && <span className="text-2xl">🏰</span>}
-            </div>
-          );
-        })
-      )}
+        {/* Path */}
+        {PATH.map(([r, c], i) => (
+          <div
+            key={`p${r}-${c}`}
+            className="absolute bg-amber-100 border border-amber-300 flex items-center justify-center select-none"
+            style={cellStyle(r, c)}
+          >
+            {i === 0 && <span className="text-green-600 font-bold text-sm">▶</span>}
+            {i === PATH.length - 1 && <span className="text-xl">🏰</span>}
+          </div>
+        ))}
+      </div>
 
-      {/* Enemies */}
+      {/* Words */}
       {enemies.map(enemy => {
         const idx = Math.min(enemy.pathIndex, PATH.length - 1);
         const pos = PATH[idx];
         if (!pos) return null;
         const [r, c] = pos;
+        const done = enemy.outcome ? OUTCOME_STYLE[enemy.outcome] : null;
+        // Centred on its cell and as wide as the word needs: a phone's cell (~30px) is narrower
+        // than a 3-letter word, and words walk two cells apart, so a wider box never overlaps.
         return (
-          <div
+          <button
             key={enemy.id}
-            className="absolute flex items-center justify-center rounded-lg border-2 font-bold text-xs select-none"
+            type="button"
+            // Pointer-down, not click: the word may step to the next cell between press and release.
+            onPointerDown={() => onTap(enemy.id)}
+            // Keyboard activation (Enter/Space) arrives as a click with detail 0
+            onClick={(e) => { if (e.detail === 0) onTap(enemy.id); }}
+            disabled={!!enemy.outcome}
+            aria-label={enemy.label}
+            className="absolute flex items-center justify-center rounded-lg border-2 px-1.5 font-black text-sm sm:text-base whitespace-nowrap select-none touch-manipulation cursor-pointer"
             style={{
-              ...cellStyle(r, c, 0.09),
+              top: `${(r + 0.5) * cellH}%`,
+              left: `${(c + 0.5) * cellW}%`,
+              minWidth: `${cellW * 0.92}%`,
+              height: `${cellH * 0.92}%`,
+              // Override the site-wide 44px button minimum: taller than a cell, rows would overlap
+              minHeight: 0,
               transition: 'top 0.8s ease, left 0.8s ease, opacity 0.5s, transform 0.5s',
-              opacity: enemy.dying ? 0 : 1,
-              transform: enemy.dying ? 'scale(0) rotate(90deg)' : 'scale(1)',
-              background: 'linear-gradient(135deg, #fee2e2, #fecaca)',
-              borderColor: '#f87171',
-              color: '#b91c1c',
+              opacity: done ? 0 : 1,
+              transform: `translate(-50%, -50%) ${done?.scale ?? 'scale(1)'}`,
+              background: done?.bg ?? '#ffffff',
+              borderColor: done?.border ?? '#64748b',
+              color: '#1e293b',
               zIndex: 10,
             }}
           >
             {enemy.label}
-          </div>
+          </button>
         );
       })}
     </div>

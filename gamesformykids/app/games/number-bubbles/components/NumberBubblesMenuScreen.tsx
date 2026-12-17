@@ -19,7 +19,7 @@ export default function NumberBubblesMenuScreen() {
       startLabel="🔢 התחל!"
     >
       {best && (
-        <p className="text-yellow-600 font-bold mb-2">🏆 שיא: רמה {best.level} ב-{best.time}s</p>
+        <p className="text-yellow-600 font-bold mb-2">🏆 שיא: רמה {best.level} ב-{best.time} שנ׳</p>
       )}
     </GameMenuCard>
   );

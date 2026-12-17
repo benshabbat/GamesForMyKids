@@ -1,10 +1,12 @@
 'use client';
 import { useEffect } from 'react';
-import { useLetterDefenderStore } from './letterDefenderStore';
+import { WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 
-const TICK_MS  = 900;   // ms between each enemy step
-const SPAWN_MS = 1800;  // ms between enemy spawns
+const TICK_MS     = 900;   // ms between each step along the path
+const SPAWN_MS    = 1800;  // ms between new words
+const EXIT_MS     = 600;   // exit animation before a word is removed from the board
+const FEEDBACK_MS = 1400;  // how long the ✅ / ❌ message stays
 
 export function useLetterDefender() {
   const phase          = useLetterDefenderStore(s => s.phase);
@@ -12,24 +14,25 @@ export function useLetterDefender() {
   const targetWord     = useLetterDefenderStore(s => s.targetWord);
   const enemies        = useLetterDefenderStore(s => s.enemies);
   const enemiesToSpawn = useLetterDefenderStore(s => s.enemiesToSpawn);
-  const lastShotCount  = useLetterDefenderStore(s => s.lastShotCount);
-  const { tick, spawnNext, pruneDying, advanceWave } = useLetterDefenderStore();
+  const removals       = useLetterDefenderStore(s => s.removals);
+  const feedback       = useLetterDefenderStore(s => s.feedback);
+  const { tick, spawnNext, pruneDying, advanceWave, clearFeedback } = useLetterDefenderStore();
 
-  // TTS: announce target word at start of each wave
+  // Announce the word to let through at the start of each wave
   useEffect(() => {
     if (phase === 'playing' && targetWord) {
-      speak(`הָגֵן עַל הַמִּלָּה ${targetWord}!`);
+      speak(`תְּנוּ לַמִּלָּה ${WAVE_DATA[wave]?.spoken ?? targetWord} לְהַגִּיעַ הַבַּיְתָה!`);
     }
   }, [wave, phase, targetWord]);
 
-  // Game tick — advance enemies one step
+  // Game tick — every word steps one cell along the path
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = setInterval(tick, TICK_MS);
     return () => clearInterval(id);
   }, [phase, tick]);
 
-  // Enemy spawner
+  // Spawner
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = setInterval(() => {
@@ -38,19 +41,24 @@ export function useLetterDefender() {
     return () => clearInterval(id);
   }, [phase, enemiesToSpawn, spawnNext]);
 
-  // Remove dying enemies after their death animation (600 ms)
+  // Remove words that left play once their exit animation has run
   useEffect(() => {
-    if (lastShotCount === 0) return;
-    const id = setTimeout(pruneDying, 600);
+    if (removals === 0) return;
+    const id = setTimeout(pruneDying, EXIT_MS);
     return () => clearTimeout(id);
-  }, [lastShotCount, pruneDying]);
+  }, [removals, pruneDying]);
 
-  // Wave completion: all enemies dead and none left to spawn
+  useEffect(() => {
+    if (!feedback) return;
+    const id = setTimeout(clearFeedback, FEEDBACK_MS);
+    return () => clearTimeout(id);
+  }, [feedback, clearFeedback]);
+
+  // Wave completion: nothing left to spawn and every word has left play
   useEffect(() => {
     if (phase !== 'playing') return;
     if (enemiesToSpawn.length > 0) return;
-    if (enemies.some(e => !e.dying)) return;
-    // Delay slightly so last enemy death animation plays
+    if (enemies.some(e => !e.outcome)) return;
     const id = setTimeout(advanceWave, 800);
     return () => clearTimeout(id);
   }, [phase, enemies, enemiesToSpawn, advanceWave]);

@@ -62,7 +62,7 @@ const GameBoard = ({ displayBoard }: GameBoardProps) => {
             return (
               <div
                 key={`${y}-${x}`}
-                className={`w-6 h-6 lg:w-7 lg:h-7 rounded-md border border-gray-600/50 ${isEmpty ? '' : 'transform transition duration-150'} ${isClearing ? 'animate-pulse' : ''}`}
+                className={`w-5 h-5 min-[360px]:w-6 min-[360px]:h-6 lg:w-7 lg:h-7 rounded-md border border-gray-600/50 ${isEmpty ? '' : 'transform transition duration-150'} ${isClearing ? 'animate-pulse' : ''}`}
                 style={{
                   background: isClearing
                     ? '#ffffff'

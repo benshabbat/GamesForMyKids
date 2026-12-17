@@ -39,7 +39,9 @@ export default function NumberSlideBoard({ grid, onTouchStart, onTouchEnd }: Pro
   return (
     <div
       dir="ltr"
-      className="grid grid-cols-4 gap-2 p-3 rounded-2xl bg-gray-300 select-none touch-none"
+      // Tiles fill the four equal tracks. A fixed 60px tile did not fit: 4×60 + 3×8 gap = 264px,
+      // but the board only has 280 − 2×12 padding = 256px inside, so tiles overflowed their tracks.
+      className="grid grid-cols-4 grid-rows-4 gap-2 p-3 rounded-2xl bg-gray-300 select-none touch-none"
       style={{ width: 280, height: 280 }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -48,7 +50,6 @@ export default function NumberSlideBoard({ grid, onTouchStart, onTouchEnd }: Pro
         <div
           key={i}
           className={`flex items-center justify-center rounded-xl font-bold transition-colors duration-150 ${tileColor(value)} ${fontSize(value)}`}
-          style={{ width: 60, height: 60 }}
         >
           {value !== 0 ? value : ''}
         </div>

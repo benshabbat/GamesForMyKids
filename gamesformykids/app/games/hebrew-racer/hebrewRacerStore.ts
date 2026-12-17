@@ -74,20 +74,20 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
   },
 
   answerQuestion: (choice: string) => {
-    const { currentQuestion, lives, checkpoint, score } = get();
-    if (!currentQuestion) return;
+    const { phase, currentQuestion, lives, checkpoint, score } = get();
+    // One answer per question: a quick second tap must not cost (or earn) a second time.
+    if (phase !== 'question' || !currentQuestion) return;
 
     const isCorrect = choice === currentQuestion.answer;
     const newCheckpoint = isCorrect ? checkpoint + 1 : checkpoint;
     const newLives = isCorrect ? lives : lives - 1;
     const newScore = isCorrect ? score + 10 : score;
     const won = newCheckpoint >= TOTAL_CHECKPOINTS;
-    const lost = newLives <= 0;
 
-    const newPhase: Phase = (won || lost) ? 'result' : (isCorrect ? 'jumping' : 'crashing');
-
+    // Even the race-ending answer gets its jump/crash feedback first; resumeRacing then
+    // sees the race is over (won or out of lives) and moves on to the result screen.
     set({
-      phase: newPhase,
+      phase: isCorrect ? 'jumping' : 'crashing',
       checkpoint: newCheckpoint,
       lives: newLives,
       score: newScore,

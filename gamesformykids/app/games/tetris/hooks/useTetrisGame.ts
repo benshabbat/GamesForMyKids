@@ -20,7 +20,9 @@ export const useTetrisGame = () => {
 
   const { saveGameResultRef } = useGameCompletion('tetris');
   const startTimeRef = useRef(0);
-  const prevGameOverRef = useRef(false);
+  // Starts true when the page opens on a finished game (the store outlives the page), so that
+  // old game over is not saved a second time, with a duration counted from 1970.
+  const prevGameOverRef = useRef(phase === 'gameover');
   const prevPhaseRef = useRef(phase);
 
   // אופטימיזציה למובייל — התחלה לאחר טעינה מלאה

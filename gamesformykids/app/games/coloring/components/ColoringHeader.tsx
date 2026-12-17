@@ -7,7 +7,7 @@ export function ColoringHeader() {
         🎨 צביעת תמונות
       </h1>
       <p className="text-purple-600 text-sm">
-        בחר צבע ולחץ על איזה חלק בציור לצביעה
+        בחרו צבע ולחצו על חלק בציור כדי לצבוע אותו
       </p>
     </div>
   );

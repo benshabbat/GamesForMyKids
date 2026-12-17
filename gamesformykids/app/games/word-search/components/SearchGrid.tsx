@@ -25,6 +25,10 @@ export default function SearchGrid({ grid, placed, found, onSelect }: Props) {
   return (
     <div
       ref={containerRef}
+      // Column 0 must be the LEFT cell, as cellFromPoint counts columns from the left edge. The
+      // page is RTL, which on its own lays the grid out mirrored: the finger then selected the
+      // letters on the opposite side. Words run in all 8 directions, so LTR costs no reading.
+      dir="ltr"
       className="relative w-full aspect-square select-none touch-none cursor-crosshair"
       {...pointerHandlers}
     >

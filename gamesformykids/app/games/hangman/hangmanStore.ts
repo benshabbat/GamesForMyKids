@@ -1,10 +1,28 @@
 'use client';
-import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+import { HEBREW_ALPHABET, toRegularLetter } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 import { WORD_CATEGORIES, CATEGORY_NAMES, type WordEntry } from './data/wordCategories';
 import { getRandomItem } from '@/lib/utils';
 
-const MAX_WRONG = 6;
+export const MAX_WRONG = 6;
+
+// The on-screen alphabet has only regular letters, so a guess of מ must also reveal a final ם
+// (and כ→ך, נ→ן, פ→ף, צ→ץ). Comparing raw characters left every word ending in a final letter
+// impossible to finish.
+/** Whether guessing `letter` (a regular form) uncovers at least one letter of `word`. */
+export function wordHasLetter(word: string, letter: string): boolean {
+  return [...word].some((ch) => toRegularLetter(ch) === letter);
+}
+
+/** Whether every letter of `word` has been uncovered by the guesses so far. */
+export function isWordRevealed(word: string, guessed: ReadonlySet<string>): boolean {
+  return [...word].every((ch) => guessed.has(toRegularLetter(ch)));
+}
+
+/** The word as shown to the player: guessed letters in their written form, '_' for the rest. */
+export function maskWord(word: string, guessed: ReadonlySet<string>): string[] {
+  return [...word].map((ch) => (guessed.has(toRegularLetter(ch)) ? ch : '_'));
+}
 
 type Phase = 'menu' | 'playing' | 'won' | 'lost';
 
@@ -48,16 +66,16 @@ export const useHangmanStore = create<State & Actions>((set, get) => ({
   },
 
   guessLetter: (letter) => {
-    const { entry, guessed, wrongCount, score, streak } = get();
-    if (guessed.has(letter)) return;
+    const { phase, entry, guessed, wrongCount, score, streak } = get();
+    if (phase !== 'playing' || guessed.has(letter)) return;
 
     const newGuessed = new Set(guessed);
     newGuessed.add(letter);
 
-    const isCorrect = entry.word.includes(letter);
+    const isCorrect = wordHasLetter(entry.word, letter);
     const newWrong = isCorrect ? wrongCount : wrongCount + 1;
 
-    const allRevealed = entry.word.split('').every(ch => newGuessed.has(ch));
+    const allRevealed = isWordRevealed(entry.word, newGuessed);
 
     if (allRevealed) {
       const bonus = (MAX_WRONG - newWrong) * 10;

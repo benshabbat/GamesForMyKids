@@ -5,12 +5,20 @@ import { useDragSortDrag } from './useDragSortDrag';
 import { DragSortMenuScreen } from './components/DragSortMenuScreen';
 import { DragSortResultScreen } from './components/DragSortResultScreen';
 import { DragSortPlayScreen } from './components/DragSortPlayScreen';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+
+const useDragSortGame = createPhaseGameHook(
+  useDragSortStore,
+  'drag-sort',
+  (s) => ({ score: s.score, level: s.levelIndex + 1 }),
+  ['result'],
+);
 
 export default function DragSortClient() {
   const {
     phase, currentLevel, itemStates, score, errors, levelIndex,
     startLevel, restart, goToMenu,
-  } = useDragSortStore();
+  } = useDragSortGame();
 
   const { drag, hoverZone, toast, zoneRefs, ghostRef, handlePointerDown } = useDragSortDrag();
 
@@ -36,7 +44,6 @@ export default function DragSortClient() {
     <DragSortPlayScreen
       currentLevel={currentLevel}
       itemStates={itemStates}
-      score={score}
       drag={drag}
       hoverZone={hoverZone}
       toast={toast}

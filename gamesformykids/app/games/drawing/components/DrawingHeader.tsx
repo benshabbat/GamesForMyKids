@@ -16,17 +16,6 @@ export default function DrawingHeader() {
             ? '💡 געו במסך וגררו כדי לצייר או למחוק'
             : '💡 לחצו וגררו עם העכבר כדי לצייר או למחוק'}
         </p>
-        {!isMobileDevice && (
-          <details className="mt-3">
-            <summary className="text-xs text-gray-400 cursor-pointer hover:text-gray-600">
-              ⌨️ קיצורי מקלדת
-            </summary>
-            <div className="text-xs text-gray-500 mt-2 space-y-1 bg-gray-50 p-3 rounded-lg">
-              <div>E - מחק | D - ציור | Ctrl+C - נקה הכל</div>
-              <div>+ להגדיל מברשת | - להקטין מברשת</div>
-            </div>
-          </details>
-        )}
       </div>
     </div>
   );

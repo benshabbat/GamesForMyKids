@@ -30,3 +30,17 @@ export function finalRotationFor(
   const delta = (targetAngle - currentMod + 360) % 360;
   return currentRotation + fullSpins * 360 + delta;
 }
+
+/**
+ * Label font size (px, in canvas units) for a wheel of `segments`. Many segments mean narrow
+ * slices, but single letters or numbers (the 22-letter alphabet preset) still fit at 16px —
+ * 10px letters were too small for a child to read.
+ */
+export function wheelFontSize(segments: readonly string[]): number {
+  const n = segments.length;
+  const shortLabels = segments.every((s) => s.length <= 2);
+  if (n > 18) return shortLabels ? 16 : 10;
+  if (n > 12) return shortLabels ? 18 : 12;
+  if (n > 8) return 14;
+  return 18;
+}

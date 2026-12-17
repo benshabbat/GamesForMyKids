@@ -71,10 +71,10 @@ describe('damka AI levels', () => {
     expect(DEFAULT_AI_LEVEL).toBe('easy');
   });
 
-  it('easy and normal both return legal moves from the opening', () => {
+  it('every level returns legal moves from the opening', () => {
     const b = makeInitialBoard();
     const legal = getAllMoves(b, 'computer');
-    for (const level of ['easy', 'normal'] as const) {
+    for (const level of ['easy', 'medium', 'hard'] as const) {
       expect(legal).toContainEqual(bestComputerMove(b, level));
     }
   });

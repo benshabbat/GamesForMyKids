@@ -1,5 +1,6 @@
 'use client';
 import { create } from 'zustand';
+import { shuffle } from '@/lib/utils';
 
 // ─── Grid geometry ────────────────────────────────────────────────────────────
 export const GRID_ROWS = 5;
@@ -18,24 +19,40 @@ export function isOnPath(row: number, col: number) {
 }
 
 // ─── Wave data ────────────────────────────────────────────────────────────────
+// Each enemy is a real word one letter away from the target word, so the
+// child sees look-alike words rather than made-up letter strings.
 export const WAVE_DATA = [
-  { targetWord: 'בית',  enemyWords: ['בין','ביד','בות','דית','ביץ'] },
-  { targetWord: 'שמש',  enemyWords: ['שמן','שמג','שמך','שמס','שמם'] },
-  { targetWord: 'ילד',  enemyWords: ['ילם','ילב','ילג','ילן','ילה'] },
-  { targetWord: 'כלב',  enemyWords: ['כלם','כלג','כלה','כמב','כלף'] },
-  { targetWord: 'אמא',  enemyWords: ['אמה','אמב','אמן','אמג','אמם'] },
+  { targetWord: 'שמש', spoken: 'שֶׁמֶשׁ', enemyWords: ['שמן','שמח','שמר','חמש','שמע'] },
+  { targetWord: 'כלב', spoken: 'כֶּלֶב', enemyWords: ['חלב','כלה','כלי','שלב','כתב'] },
+  { targetWord: 'פרח', spoken: 'פֶּרַח', enemyWords: ['פרה','פרק','קרח','ירח','פרס'] },
+  { targetWord: 'גמל', spoken: 'גָּמָל', enemyWords: ['גמר','גמד','נמל','גדל','גיל'] },
+  { targetWord: 'ספר', spoken: 'סֵפֶר', enemyWords: ['ספל','ספה','כפר','ספן','סגר'] },
 ];
 
+// ─── Rules ────────────────────────────────────────────────────────────────────
+// The words walk the path to the castle. The child taps the look-alike words to stop them
+// and lets the real word through — so reading the word decides every move.
+export const START_LIVES = 5;
+/** Copies of the real word mixed into each wave. */
+export const TARGET_COPIES = 3;
+export const POINTS = { zap: 10, home: 10 } as const;
+
 // ─── Types ────────────────────────────────────────────────────────────────────
+export type EnemyOutcome = 'zapped' | 'home' | 'mistake' | 'escaped';
 export interface Enemy {
   id: number;
   pathIndex: number;
   label: string;
-  dying: boolean;
+  /** The real word — let it reach the castle. */
+  isTarget: boolean;
+  /** Set once the word leaves play; it stays on the board for its exit animation. */
+  outcome: EnemyOutcome | null;
 }
-export interface Tower {
-  row: number;
-  col: number;
+export interface Feedback {
+  text: string;
+  ok: boolean;
+  /** Changes on every event, so the same message twice still re-triggers. */
+  seq: number;
 }
 
 interface State {
@@ -44,84 +61,98 @@ interface State {
   lives: number;
   score: number;
   enemies: Enemy[];
-  towers: Tower[];
   targetWord: string;
   enemiesToSpawn: string[];
-  lastShotCount: number;
+  feedback: Feedback | null;
+  /** Bumped whenever a word leaves play, to schedule removing it after its animation. */
+  removals: number;
 }
 interface Actions {
   startGame: () => void;
   restartGame: () => void;
-  toggleTower: (row: number, col: number) => void;
+  tapEnemy: (id: number) => void;
   spawnNext: () => void;
   tick: () => void;
   pruneDying: () => void;
   advanceWave: () => void;
+  clearFeedback: () => void;
 }
 
 let nextId = 0;
+let feedbackSeq = 0;
+const feedback = (text: string, ok: boolean): Feedback => ({ text, ok, seq: ++feedbackSeq });
 
 const INITIAL: State = {
   phase: 'idle',
   wave: 0,
-  lives: 3,
+  lives: START_LIVES,
   score: 0,
   enemies: [],
-  towers: [],
   targetWord: WAVE_DATA[0]?.targetWord ?? '',
   enemiesToSpawn: [],
-  lastShotCount: 0,
+  feedback: null,
+  removals: 0,
 };
+
+/** The wave's look-alike words with a few copies of the real word, in random order. */
+export function buildWaveWords(waveIndex: number): string[] {
+  const data = WAVE_DATA[waveIndex];
+  if (!data) return [];
+  return shuffle([...data.enemyWords, ...Array<string>(TARGET_COPIES).fill(data.targetWord)]);
+}
 
 function buildInitialWave(waveIndex: number): Partial<State> {
   const data = WAVE_DATA[waveIndex];
   if (!data) return {};
   return {
     targetWord: data.targetWord,
-    enemiesToSpawn: [...data.enemyWords],
+    enemiesToSpawn: buildWaveWords(waveIndex),
     enemies: [],
   };
 }
 
+const freshGame = (): Partial<State> => {
+  nextId = 0;
+  return { ...INITIAL, phase: 'playing', ...buildInitialWave(0), wave: 0 };
+};
+
 export const useLetterDefenderStore = create<State & Actions>((set, get) => ({
   ...INITIAL,
 
-  startGame: () => {
-    nextId = 0;
-    set({
-      ...INITIAL,
-      phase: 'playing',
-      ...buildInitialWave(0),
-      wave: 0,
-      towers: [],
-    });
-  },
+  startGame: () => set(freshGame()),
+  restartGame: () => set(freshGame()),
 
-  restartGame: () => {
-    nextId = 0;
-    set({
-      ...INITIAL,
-      phase: 'playing',
-      ...buildInitialWave(0),
-      wave: 0,
-      towers: [],
-    });
-  },
+  tapEnemy: (id) => {
+    const { phase, enemies, lives, score, removals } = get();
+    if (phase !== 'playing') return;
+    const enemy = enemies.find(e => e.id === id);
+    if (!enemy || enemy.outcome) return;
 
-  toggleTower: (row, col) => {
-    if (isOnPath(row, col)) return;
-    const towers = get().towers;
-    const exists = towers.some(t => t.row === row && t.col === col);
-    set({ towers: exists ? towers.filter(t => !(t.row === row && t.col === col)) : [...towers, { row, col }] });
+    if (enemy.isTarget) {
+      const left = lives - 1;
+      set({
+        enemies: enemies.map(e => (e.id === id ? { ...e, outcome: 'mistake' as const } : e)),
+        lives: Math.max(0, left),
+        feedback: feedback(`אוי! ${enemy.label} היא המילה הנכונה`, false),
+        removals: removals + 1,
+        ...(left <= 0 ? { phase: 'gameOver' as const } : {}),
+      });
+      return;
+    }
+    set({
+      enemies: enemies.map(e => (e.id === id ? { ...e, outcome: 'zapped' as const } : e)),
+      score: score + POINTS.zap,
+      feedback: feedback(`עצרת את ${enemy.label}!`, true),
+      removals: removals + 1,
+    });
   },
 
   spawnNext: () => {
-    const { enemiesToSpawn, enemies } = get();
-    if (enemiesToSpawn.length === 0) return;
+    const { enemiesToSpawn, enemies, targetWord } = get();
     const [label, ...rest] = enemiesToSpawn;
     if (!label) return;
     set({
-      enemies: [...enemies, { id: nextId++, pathIndex: 0, label, dying: false }],
+      enemies: [...enemies, { id: nextId++, pathIndex: 0, label, isTarget: label === targetWord, outcome: null }],
       enemiesToSpawn: rest,
     });
   },
@@ -130,37 +161,37 @@ export const useLetterDefenderStore = create<State & Actions>((set, get) => ({
     const state = get();
     if (state.phase !== 'playing') return;
 
-    const active = state.enemies.filter(e => !e.dying);
-    const moved  = active.map(e => ({ ...e, pathIndex: e.pathIndex + 1 }));
-
-    const reached  = moved.filter(e => e.pathIndex >= PATH.length);
-    const still    = moved.filter(e => e.pathIndex < PATH.length);
-    const lives    = state.lives - reached.length;
-    let   score    = state.score;
-
-    const shot = new Set<number>();
-    for (const tower of state.towers) {
-      for (const enemy of still) {
-        if (shot.has(enemy.id)) continue;
-        const pos = PATH[enemy.pathIndex];
-        if (!pos) continue;
-        const dist = Math.abs(pos[0] - tower.row) + Math.abs(pos[1] - tower.col);
-        if (dist <= 2) { shot.add(enemy.id); score += 10; }
+    let { lives, score } = state;
+    let fb: Feedback | null = null;
+    let arrived = 0;
+    const enemies = state.enemies.map((e) => {
+      if (e.outcome) return e;
+      const pathIndex = e.pathIndex + 1;
+      if (pathIndex < PATH.length) return { ...e, pathIndex };
+      arrived++;
+      if (e.isTarget) {
+        score += POINTS.home;
+        fb = feedback(`🏰 ${e.label} הגיעה הביתה!`, true);
+        return { ...e, outcome: 'home' as const };
       }
-    }
-
-    const surviving = still.map(e => shot.has(e.id) ? { ...e, dying: true } : e);
+      lives -= 1;
+      fb = feedback(`💔 ${e.label} התגנבה לטירה`, false);
+      return { ...e, outcome: 'escaped' as const };
+    });
 
     if (lives <= 0) {
-      set({ phase: 'gameOver', lives: 0, score, enemies: surviving });
+      set({ phase: 'gameOver', lives: 0, score, enemies, feedback: fb ?? state.feedback });
       return;
     }
-
-    set({ lives, score, enemies: surviving, lastShotCount: shot.size });
+    set({
+      lives, score, enemies,
+      ...(fb ? { feedback: fb } : {}),
+      ...(arrived ? { removals: state.removals + 1 } : {}),
+    });
   },
 
   pruneDying: () => {
-    set(s => ({ enemies: s.enemies.filter(e => !e.dying), lastShotCount: 0 }));
+    set(s => ({ enemies: s.enemies.filter(e => !e.outcome) }));
   },
 
   advanceWave: () => {
@@ -172,4 +203,6 @@ export const useLetterDefenderStore = create<State & Actions>((set, get) => ({
     }
     set({ wave: next, ...buildInitialWave(next) });
   },
+
+  clearFeedback: () => set({ feedback: null }),
 }));

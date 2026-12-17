@@ -17,9 +17,13 @@ interface Props {
 export default function SudokuBoard({
   puzzle, given, size, boxRows, boxCols, selected, errorCell, lockedCell, onSelect,
 }: Props) {
-  // clamp() keeps cells at a real touch-target size (44px+) on tablets/desktop
-  // while still fitting a 9-wide board on a narrow phone screen.
-  const cellSize = size === 9 ? 'clamp(38px, 9vw, 50px)' : 'clamp(46px, 13vw, 62px)';
+  // Cells grow up to 50px / 62px on tablets and desktop, and shrink with the screen so the
+  // board always fits a phone: 100vw minus the page padding (2×16px) and the board's own
+  // padding (2×4px), with a few px to spare. A fixed 38px minimum made the 9×9 board 350px
+  // wide — wider than a 320–375px phone.
+  const cellSize = size === 9
+    ? 'min(50px, calc((100vw - 48px) / 9))'
+    : 'min(62px, calc((100vw - 48px) / 6))';
 
   return (
     <div

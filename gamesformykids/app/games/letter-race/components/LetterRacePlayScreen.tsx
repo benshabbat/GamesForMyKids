@@ -1,9 +1,9 @@
 'use client';
-import { useLetterRaceGame, GAME_TIME } from '../useLetterRaceGame';
+import { useLetterRaceGame } from '../useLetterRaceGame';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 
 export default function LetterRacePlayScreen() {
-  const { q, score, timeLeft, feedback, streak, correct, total, tap, accuracy } = useLetterRaceGame();
+  const { q, score, timeLeft, duration, feedback, streak, correct, total, tap, accuracy } = useLetterRaceGame();
 
   const timeColor = timeLeft > 10 ? 'bg-violet-500' : timeLeft > 5 ? 'bg-yellow-400' : 'bg-orange-400';
 
@@ -19,7 +19,7 @@ export default function LetterRacePlayScreen() {
         <div className="bg-white rounded-full h-3 shadow-inner">
           <div
             className={`h-3 rounded-full transition-[width] duration-1000 ${timeColor}`}
-            style={{ width: `${(timeLeft / GAME_TIME) * 100}%` }}
+            style={{ width: `${Math.min(100, (timeLeft / duration) * 100)}%` }}
           />
         </div>
       </div>

@@ -31,7 +31,7 @@ export default function CharityGameHeader() {
           <h3 className={`font-bold text-purple-800 mb-3 ${isMobile ? 'text-lg' : 'text-xl'}`}>
             למה חשובה צדקה?
           </h3>
-          <p className={`text-gray-700 leading-relaxed ${isMobile ? 'text-xs' : 'text-sm'}`}>
+          <p className={`text-gray-700 leading-relaxed ${isMobile ? 'text-sm' : 'text-base'}`}>
             צדקה היא מצווה חשובה שמלמדת אותנו לעזור לאחרים ולחלוק מהטוב שלנו.
             במשחק הזה אתם עוזרים לאסוף מטבעות לקופת הצדקה ולומדים על חשיבות הנתינה והעזרה לזולת.
           </p>

@@ -32,7 +32,7 @@ export default function EncyclopediaCategoryGrid() {
           className="w-full bg-linear-to-r from-yellow-400 to-amber-500 text-white rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-transform"
         >
           <span className="text-3xl">⭐</span>
-          <span className="text-xl font-bold">המאסף שלי</span>
+          <span className="text-xl font-bold">האוסף שלי</span>
           {collection.size > 0 && (
             <span className="bg-white text-amber-600 rounded-full px-3 py-0.5 font-bold text-sm">
               {collection.size}

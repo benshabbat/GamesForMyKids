@@ -28,7 +28,9 @@ function resolveCollision(balls: Ball[]): { balls: Ball[]; merges: { x: number; 
       // Same value touching → merge
       toRemove.add(a.id);
       toRemove.add(b.id);
-      const newVal = Math.min(a.value + b.value, 10);
+      // The real sum — capping it at 10 made two 6s (or two 10s) "merge" into a 10 while the game
+      // announced 5 + 5 = 10. Big values keep the size of a 10 (see RADIUS_FOR_VALUE).
+      const newVal = a.value + b.value;
       const nx = (a.x + b.x) / 2;
       const ny = (a.y + b.y) / 2;
       const merged: Ball = {

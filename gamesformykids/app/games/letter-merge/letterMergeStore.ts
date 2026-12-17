@@ -1,14 +1,18 @@
 'use client';
-import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+import { HEBREW_ALPHABET, hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { create } from 'zustand';
 
 export const ALEF_BET = HEBREW_ALPHABET;
-const LETTER_NAMES: Record<string, string> = {
-  'א':'אָלֶף','ב':'בֵּית','ג':'גִּימֶל','ד':'דָּלֶת','ה':'הֵא','ו':'וָו','ז':'זַיִן','ח':'חֵית',
-  'ט':'טֵית','י':'יוֹד','כ':'כַּף','ל':'לָמֶד','מ':'מֵם','נ':'נוּן','ס':'סָמֶך','ע':'עַיִן',
-  'פ':'פֵּא','צ':'צָדִי','ק':'קוֹף','ר':'רֵישׁ','ש':'שִׁין','ת':'תָּו',
-};
 const MAX_HEIGHT = 7;
+
+/**
+ * Reaching this letter wins. Letters only merge with the one under them in the same column, so a
+ * column works like a binary counter: building letter n out of the starting letters (א–ד) needs
+ * up to n−3 letters stacked at once. With 7 rows the very best a column can ever make is about י,
+ * so the old target ת could never be reached; ח takes ~64 well-placed drops.
+ */
+export const WIN_LETTER = 'ח';
+export const WIN_LETTER_NAME = 'חֵית';
 
 function nextLetter(letter: string): string | null {
   const idx = ALEF_BET.indexOf(letter);
@@ -70,7 +74,8 @@ export const useLetterMergeStore = create<LetterMergeState & LetterMergeActions>
   startGame: () => set({ phase: 'playing', ...freshBoardState() }),
 
   dropLetter: (colIndex: number) => {
-    const { columns, nextLetterVal, score, maxLetterReached } = get();
+    const { phase, columns, nextLetterVal, score, maxLetterReached } = get();
+    if (phase !== 'playing') return;
     const col = columns[colIndex];
     if (!col || col.length >= MAX_HEIGHT) return;
 
@@ -93,7 +98,7 @@ export const useLetterMergeStore = create<LetterMergeState & LetterMergeActions>
           const mergedIdx = ALEF_BET.indexOf(merged);
           totalScore += (mergedIdx + 1) * 10;
           if (mergedIdx > ALEF_BET.indexOf(newMax)) newMax = merged;
-          if (merged === 'ת') { won = true; merging = false; }
+          if (mergedIdx >= ALEF_BET.indexOf(WIN_LETTER)) { won = true; merging = false; }
         }
       }
     }
@@ -107,7 +112,7 @@ export const useLetterMergeStore = create<LetterMergeState & LetterMergeActions>
       score: totalScore,
       maxLetterReached: newMax,
       lastMerged: lastMergedLetter,
-      speakText: lastMergedLetter ? (LETTER_NAMES[lastMergedLetter] ?? lastMergedLetter) : null,
+      speakText: lastMergedLetter ? hebrewLetterName(lastMergedLetter) : null,
       ...(won || gameOver ? { phase: 'result', won } : {}),
     });
   },

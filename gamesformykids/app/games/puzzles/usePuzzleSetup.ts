@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePuzzleStore } from './store/puzzleStore';
 import { useGameAudio } from '@/hooks/shared/audio/useGameAudio';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { isPuzzleDebugEnabled } from './constants/debugConfig';
 
 function useRouterBridge() {
   // bridge removed — UniversalGameNavigation handles routing
@@ -35,15 +36,16 @@ function usePuzzleCompletionSave() {
   }, [isCompleted, saveGameResultRef]);
 }
 
+// There is deliberately no reset shortcut: a single stray key press would wipe the
+// child's progress with no confirmation. Resetting is done with the on-screen button.
 function useKeyboardShortcuts() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { gameStarted, showHelp, resetGame, toggleHints, toggleHelp, toggleDebug, shufflePieces } =
+      const { gameStarted, showHelp, toggleHints, toggleHelp, toggleDebug, shufflePieces } =
         usePuzzleStore.getState();
       switch (event.key.toLowerCase()) {
-        case 'r':      if (gameStarted) resetGame(); break;
         case 'h':      if (event.shiftKey) { toggleHints(); } else { toggleHelp(); } break;
-        case 'd':      toggleDebug(); break;
+        case 'd':      if (isPuzzleDebugEnabled()) toggleDebug(); break;
         case 's':      if (gameStarted) shufflePieces(); break;
         case 'escape': if (showHelp) toggleHelp(); break;
       }

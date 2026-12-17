@@ -125,6 +125,7 @@ export const useMemoryStore = makeStore<MemoryStoreState & MemoryStoreActions>(
         animal: card.item,
         isFlipped: card.isFlipped,
         isMatched: card.isMatched,
+        timesFlipped: 0,
       }));
 
       const { players } = get();
@@ -135,6 +136,7 @@ export const useMemoryStore = makeStore<MemoryStoreState & MemoryStoreActions>(
           cards,
           timeLeft: config.timeLimit,
           phase: 'playing' as MemoryPhase,
+          isGamePaused: false,
           timer: 0,
           flippedCards: [],
           matchedPairs: [],
@@ -159,7 +161,7 @@ export const useMemoryStore = makeStore<MemoryStoreState & MemoryStoreActions>(
           : gameStats;
 
       const updatedCards = [...cards];
-      updatedCards[cardIndex] = { ...card!, isFlipped: true };
+      updatedCards[cardIndex] = { ...card!, isFlipped: true, timesFlipped: (card!.timesFlipped ?? 0) + 1 };
 
       set(
         { flippedCards: [...flippedCards, cardIndex], cards: updatedCards, gameStats: updatedStats },

@@ -23,7 +23,7 @@ export default function CanvasDrawArea() {
     onTouchEnd,
   } = useWritingCanvasContext();
 
-  const { showLetterGuide, canvasWidth: width, canvasHeight: height } = drawingState;
+  const { showLetterGuide } = drawingState;
 
   return (
     <div className="relative bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-2">
@@ -32,9 +32,8 @@ export default function CanvasDrawArea() {
         aria-label="אזור כתיבת האות — ציירו את האות באצבע או בעכבר"
         tabIndex={0}
         ref={canvasRef}
-        width={width}
-        height={height}
-        className="border-2 border-dashed border-green-300 rounded-lg cursor-crosshair bg-white shadow-inner"
+        // No width/height attributes: useWritingCanvas sizes the bitmap (see the note there).
+        className="block mx-auto border-2 border-dashed border-green-300 rounded-lg cursor-crosshair bg-white shadow-inner"
         style={CANVAS_STYLE}
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}

@@ -1,6 +1,7 @@
 import { makeStore } from '@/lib/stores/createStore';
 import type { Board, DamkaMove, GamePhase, Pos, Side } from './damkaTypes';
 
+import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import { makeInitialBoard, getAllMoves, applyMove, bestComputerMove, nextNoCaptureCount, isDrawByNoCapture } from './damkaLogic';
 
 // ── Store ──────────────────────────────────────────────────────────────────
@@ -46,7 +47,7 @@ export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
       const { phase, currentTurn, board, playerScore, computerScore, noCaptureMoves } = get();
       if (phase !== 'playing' || currentTurn !== 'computer') return;
 
-      const move = bestComputerMove(board);
+      const move = bestComputerMove(board, useGameDifficulty.getState().difficulty);
       if (!move) {
         set(
           { phase: 'won', playerScore: playerScore + 1, message: '🎉 ניצחת! למחשב אין מהלכים!' },

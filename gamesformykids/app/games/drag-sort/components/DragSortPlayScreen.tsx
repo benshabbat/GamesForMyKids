@@ -4,13 +4,15 @@ import type { ItemState } from '../dragSortStore';
 type DragState = { item: DragItem; x: number; y: number };
 type Toast = { text: string; ok: boolean };
 
+// Whole class names so Tailwind generates them (a template like `grid-cols-${n}` is invisible to it).
+const CATEGORY_COLS: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3' };
+
 export function DragSortPlayScreen({
-  currentLevel, itemStates, score,
+  currentLevel, itemStates,
   drag, hoverZone, toast, zoneRefs, ghostRef, onPointerDown,
 }: {
   currentLevel: DragLevel;
   itemStates: Record<string, ItemState>;
-  score: number;
   drag: DragState | null;
   hoverZone: string | null;
   toast: Toast | null;
@@ -19,14 +21,14 @@ export function DragSortPlayScreen({
   onPointerDown: (e: React.PointerEvent<HTMLDivElement>, item: DragItem) => void;
 }) {
   const unplaced = currentLevel.items.filter(i => !itemStates[i.id]?.placed);
-  const catCols = currentLevel.categories.length <= 3 ? `grid-cols-${currentLevel.categories.length}` : 'grid-cols-2 md:grid-cols-4';
+  const catCols = CATEGORY_COLS[currentLevel.categories.length] ?? 'grid-cols-2 md:grid-cols-4';
 
   return (
     <div dir="rtl" className="min-h-screen flex flex-col select-none" style={{ background: 'linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-white/80 backdrop-blur">
         <span className="text-lg font-black text-purple-700">🗂️ {currentLevel.title}</span>
-        <span className="text-sm font-semibold text-gray-500">✅ {score} / {currentLevel.items.length}</span>
+        <span className="text-sm font-semibold text-gray-500">✅ {currentLevel.items.length - unplaced.length} / {currentLevel.items.length}</span>
       </div>
 
       {/* Toast feedback */}

@@ -8,7 +8,7 @@ interface DiceCountSelectorProps {
 
 export default function DiceCountSelector({ count, disabled, onSelect }: DiceCountSelectorProps) {
   return (
-    <div className="flex items-center gap-4 bg-white/20 rounded-2xl px-6 py-3">
+    <div className="flex flex-wrap items-center justify-center gap-2 bg-white/20 rounded-2xl px-4 py-3">
       <span className="text-white font-bold">מספר קוביות:</span>
       {DICE_COUNTS.map((n) => (
         <button

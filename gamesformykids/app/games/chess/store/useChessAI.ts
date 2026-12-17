@@ -13,6 +13,7 @@ import { useChessStore } from './useChessStore';
 import { applyMove, isInCheck, isInsufficientMaterial } from '../logic/chessBoardUtils';
 import { getAllValidMoves } from '../logic/chessMoveGen';
 import { bestComputerMove } from '../logic/chessAI';
+import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import { buildRecord } from './chessRecordUtils';
 import { useAiTurnTimer } from '@/hooks/shared/useAiTurnTimer';
 
@@ -22,7 +23,7 @@ function playComputerMove() {
   const s = useChessStore.getState();
   if (s.turn !== 'b' || (s.phase !== 'playing' && s.phase !== 'check')) return;
 
-  const move = bestComputerMove(s.board, s.castling, s.enPassant);
+  const move = bestComputerMove(s.board, s.castling, s.enPassant, useGameDifficulty.getState().difficulty);
   if (!move) {
     const mated = isInCheck(s.board, 'b');
     useChessStore.setState({

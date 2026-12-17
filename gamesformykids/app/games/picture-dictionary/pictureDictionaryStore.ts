@@ -11,6 +11,7 @@ export interface DictionaryItem extends BaseGameItem {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   animals: 'חיות', fruits: 'פירות', vegetables: 'ירקות', clothing: 'בגדים',
+  colors: 'צבעים', 'smells-tastes': 'ריחות וטעמים',
   weather: 'מזג אוויר', house: 'בית', instruments: 'כלי נגינה', professions: 'מקצועות',
   emotions: 'רגשות', sports: 'ספורט', kitchen: 'מטבח', 'body-parts': 'חלקי גוף',
   family: 'משפחה', dinosaurs: 'דינוזאורים', 'world-food': 'מזון עולמי',

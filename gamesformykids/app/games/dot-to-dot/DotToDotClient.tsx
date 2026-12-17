@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import { useDotToDot } from './useDotToDot';
 import DotToDotMenu from './components/DotToDotMenu';
 import DotToDotBoard from './components/DotToDotBoard';
@@ -33,11 +32,6 @@ export default function DotToDotClient() {
       {phase === 'complete' ? (
         <div className="flex flex-col items-center gap-3">
           <h2 className="text-2xl font-black text-yellow-300">🎉 כל הכבוד!</h2>
-          {picture.imageSrc && (
-            <div className="relative w-48 h-48 rounded-2xl overflow-hidden bg-white shadow-xl">
-              <Image src={picture.imageSrc} alt={picture.title} fill sizes="192px" className="object-contain" />
-            </div>
-          )}
           <div className="flex gap-3">
             <button
               onClick={reset}

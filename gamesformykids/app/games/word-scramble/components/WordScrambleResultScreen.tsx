@@ -15,7 +15,7 @@ export default function WordScrambleResultScreen() {
       buttonClass="from-green-500 to-emerald-600"
       onRestart={onRestart}
       restartLabel="🔄 שחק שוב"
-      shareText={`📝 קיבלתי ${score} נקודות בחילופי מילים!`}
+      shareText={`📝 קיבלתי ${score} נקודות במילים מבולבלות!`}
     >
       <StatGrid>
         <StatCell label="ניקוד" value={score} bgClass="bg-green-50" textClass="text-green-600" labelClass="text-green-400" />

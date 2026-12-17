@@ -31,33 +31,51 @@ export function useWritingCanvas({ width, height, backgroundColor }: UseWritingC
     resetCanvas,
   } = useHebrewLettersStore();
 
-  // אתחול לוגי כשה-hook נוצר
-  useEffect(() => {
-    initializeCanvas(width, height, backgroundColor);
-  }, [initializeCanvas, width, height, backgroundColor]);
+  // Logical (CSS px) size of the drawing surface — `width` capped to the space it really has.
+  const logicalSizeRef = useRef({ width, height });
 
-  // אתחול DOM של הקנבס — runs only when canvas dimensions or background change
+  // Size the canvas once per mount / size change. This effect owns the bitmap size: the <canvas>
+  // gets no width/height attributes from React, because re-applying them (the store's size
+  // differs from this step's on its first visit) wiped the bitmap and reset the context —
+  // strokes became 1px black and, on phones (devicePixelRatio 2–3), landed at a fraction of the
+  // finger's position.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Fit the width to the container instead of letting CSS shrink an 800px canvas into a
+    // phone screen, which squashed the letter guide and the strokes sideways.
+    const parent = canvas.parentElement;
+    let fitWidth = width;
+    if (parent && parent.clientWidth > 0) {
+      const cs = window.getComputedStyle(parent);
+      const inner = parent.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      if (inner > 0) fitWidth = Math.min(width, Math.floor(inner));
+    }
+    logicalSizeRef.current = { width: fitWidth, height };
+
     const dpr = window.devicePixelRatio || 1;
-    canvas.width  = width  * dpr;
+    canvas.width  = fitWidth * dpr;
     canvas.height = height * dpr;
-    canvas.style.width  = `${width}px`;
+    canvas.style.width  = `${fitWidth}px`;
     canvas.style.height = `${height}px`;
     ctx.scale(dpr, dpr);
 
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+    const { currentStrokeColor, currentStrokeWidth } = useHebrewLettersStore.getState().drawingState;
+    ctx.strokeStyle = currentStrokeColor;
+    ctx.lineWidth = currentStrokeWidth;
 
     ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, fitWidth, height);
 
     contextRef.current = ctx;
-  }, [width, height, backgroundColor]);
+    // The guide overlay sizes itself from the store.
+    initializeCanvas(fitWidth, height, backgroundColor);
+  }, [initializeCanvas, width, height, backgroundColor]);
 
   // עדכון צבע/עובי על שינוי state
   useEffect(() => {
@@ -82,8 +100,7 @@ export function useWritingCanvas({ width, height, backgroundColor }: UseWritingC
   const startDrawing = (x: number, y: number) => {
     const ctx = contextRef.current;
     if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
-    const imageData = ctx.getImageData(0, 0, width * dpr, height * dpr);
+    const imageData = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
     saveCanvasState(imageData);
     startDrawingStore(x, y);
     ctx.beginPath();
@@ -112,7 +129,16 @@ export function useWritingCanvas({ width, height, backgroundColor }: UseWritingC
     if (!ctx) return;
     clearCanvasState();
     ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, logicalSizeRef.current.width, logicalSizeRef.current.height);
+  };
+
+  // Back to default colour/width/guide, keeping this canvas's real size (the store's defaults are
+  // 800×400, which would mis-size the guide overlay).
+  const fullReset = () => {
+    resetCanvas();
+    const { width: w, height: h } = logicalSizeRef.current;
+    initializeCanvas(w, h, backgroundColor);
+    clearCanvas();
   };
 
   const undoLastStroke = () => {
@@ -168,7 +194,7 @@ export function useWritingCanvas({ width, height, backgroundColor }: UseWritingC
     drawingState,
     strokeColors: STROKE_COLORS,
     strokeWidths: STROKE_WIDTHS,
-    resetCanvas,
+    fullReset,
     getMousePos,
     getTouchPos,
     startDrawing,

@@ -89,7 +89,8 @@ export const createPracticeSlice: StateCreator<HebrewLettersStore, [['zustand/de
   completeLetter: () => {
     const { currentLetter, learningStats, showEncouragement } = get();
     if (!currentLetter) return;
-    const letterName = currentLetter.letter;
+    // Keyed by name ('alef') — that is what the hub's progress badges and stats look up.
+    const letterName = currentLetter.name;
     const sessionTime = learningStats.sessionStartTime
       ? Date.now() - learningStats.sessionStartTime
       : 0;

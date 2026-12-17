@@ -23,7 +23,7 @@ export function DragSortResultScreen({
         <div className="bg-purple-50 rounded-2xl p-4 grid grid-cols-3 gap-3 mb-5">
           <div>
             <div className="text-2xl font-black text-purple-700">{score}</div>
-            <div className="text-xs text-gray-500">נכון</div>
+            <div className="text-xs text-gray-500">בניסיון ראשון</div>
           </div>
           <div>
             <div className="text-2xl font-black text-gray-600">{total}</div>

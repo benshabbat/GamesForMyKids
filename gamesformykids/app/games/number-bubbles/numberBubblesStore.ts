@@ -1,5 +1,6 @@
 import { makeStore } from '@/lib/stores/createStore';
 import type { PhaseResults as Phase } from '@/lib/types';
+import { shuffle } from '@/lib/utils';
 
 // ── Data helpers ───────────────────────────────────────────────────────────
 
@@ -10,17 +11,47 @@ const BUBBLE_COLORS = [
   'bg-fuchsia-400','bg-amber-400','bg-emerald-400',
 ];
 
-interface Bubble { id: number; num: number; x: number; y: number; color: string; popped: boolean; }
+export interface Bubble { id: number; num: number; x: number; y: number; color: string; popped: boolean; }
 
-function makeBubbles(count: number, startId: number): Bubble[] {
-  return Array.from({ length: count }, (_, i) => i + 1).map((n, i) => ({
-    id:     startId + i,
-    num:    n,
-    x:      5 + Math.random() * 75,
-    y:      5 + Math.random() * 80,
-    color:  BUBBLE_COLORS[n % BUBBLE_COLORS.length]!,
-    popped: false,
-  }));
+/**
+ * Bubbles sit in distinct cells of this grid (x/y are the cell centre, as % of the play area,
+ * plus a small jitter). Fully random positions let a later bubble cover an earlier one
+ * completely — the child could then never tap the number that is due, and the round was stuck.
+ */
+const GRID_COLS = 5;
+const GRID_ROWS = 7;
+/** Every bubble needs its own cell, so later levels stop growing at this many bubbles. */
+export const MAX_BUBBLES = GRID_COLS * GRID_ROWS;
+/** Max offset from the cell centre, as a fraction of the cell — small enough that a neighbour never hides a number. */
+const JITTER = 0.1;
+
+/** Number of bubbles in level `lvl`: 8, 11, 14, … capped at MAX_BUBBLES. */
+export function bubbleCount(lvl: number): number {
+  return Math.min(5 + lvl * 3, MAX_BUBBLES);
+}
+
+export function makeBubbles(count: number, startId: number): Bubble[] {
+  const cells = shuffle(Array.from({ length: MAX_BUBBLES }, (_, i) => i)).slice(0, Math.min(count, MAX_BUBBLES));
+  const jitter = () => (Math.random() * 2 - 1) * JITTER;
+  return cells.map((cell, i) => {
+    const n = i + 1;
+    return {
+      id:     startId + i,
+      num:    n,
+      x:      ((cell % GRID_COLS) + 0.5 + jitter()) / GRID_COLS * 100,
+      y:      (Math.floor(cell / GRID_COLS) + 0.5 + jitter()) / GRID_ROWS * 100,
+      color:  BUBBLE_COLORS[n % BUBBLE_COLORS.length]!,
+      popped: false,
+    };
+  });
+}
+
+type Best = { level: number; time: number } | null;
+
+/** Best result so far: the highest level, and for the same level the fastest time. */
+export function betterBest(best: Best, level: number, time: number): Best {
+  if (!best || level > best.level || (level === best.level && time < best.time)) return { level, time };
+  return best;
 }
 
 // ── Store ──────────────────────────────────────────────────────────────────
@@ -31,7 +62,7 @@ interface NumberBubblesState {
   bubbles:       Bubble[];
   next:          number;
   elapsed:       number;
-  best:          { level: number; time: number } | null;
+  best:          Best;
   wrong:         boolean;
   nextBubbleId:  number;
 }
@@ -55,33 +86,18 @@ export const useNumberBubblesStore = makeStore<NumberBubblesState & NumberBubble
   (set, get) => ({
     ...INITIAL,
 
-    startGame: () => {
-      const id = get().nextBubbleId;
-      const count = 5 + 3;
-      set(
-        { phase: 'playing', level: 1, bubbles: makeBubbles(count, id), next: 1, elapsed: 0, wrong: false, nextBubbleId: id + count },
-        false, 'bubbles/startRound',
-      );
-    },
+    startGame: () => get().startRound(1),
 
     startRound: (lvl: number) => {
       const id = get().nextBubbleId;
-      const count = 5 + lvl * 3;
+      const count = bubbleCount(lvl);
       set(
         { phase: 'playing', level: lvl, bubbles: makeBubbles(count, id), next: 1, elapsed: 0, wrong: false, nextBubbleId: id + count },
         false, 'bubbles/startRound',
       );
     },
 
-    nextLevel: () => {
-      const { level, nextBubbleId } = get();
-      const lvl = level + 1;
-      const count = 5 + lvl * 3;
-      set(
-        { phase: 'playing', level: lvl, bubbles: makeBubbles(count, nextBubbleId), next: 1, elapsed: 0, wrong: false, nextBubbleId: nextBubbleId + count },
-        false, 'bubbles/startRound',
-      );
-    },
+    nextLevel: () => get().startRound(get().level + 1),
 
     tick: (elapsed) => set({ elapsed }, false, 'bubbles/tick'),
 
@@ -100,8 +116,7 @@ export const useNumberBubblesStore = makeStore<NumberBubblesState & NumberBubble
       const allPopped = updated.every(b => b.popped);
 
       if (allPopped) {
-        const newBest = best && best.time <= elapsed && best.level >= level ? best : { level, time: elapsed };
-        set({ bubbles: updated, next: next + 1, phase: 'results', best: newBest }, false, 'bubbles/complete');
+        set({ bubbles: updated, next: next + 1, phase: 'results', best: betterBest(best, level, elapsed) }, false, 'bubbles/complete');
       } else {
         set({ bubbles: updated, next: next + 1 }, false, 'bubbles/pop');
       }

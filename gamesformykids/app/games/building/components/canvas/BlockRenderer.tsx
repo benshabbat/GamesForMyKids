@@ -11,6 +11,7 @@ interface BlockRendererProps {
 export default function BlockRenderer({ blockId }: BlockRendererProps) {
   const block = useBuildingStore((s) => s.blocks.find((b) => b.id === blockId));
   const selectedBlock = useBuildingStore((s) => s.selectedBlock);
+  const draggedBlockId = useBuildingStore((s) => s.dragState.draggedBlock?.id);
   const handleMouseDown = useBuildingStore((s) => s.handleMouseDown);
   const handleTouchStart = useBuildingStore((s) => s.handleTouchStart);
   const handleDoubleClick = useBuildingStore((s) => s.handleDoubleClick);
@@ -19,7 +20,7 @@ export default function BlockRenderer({ blockId }: BlockRendererProps) {
 
   if (!block) return null;
 
-  const isDragged = selectedBlock?.id === block.id;
+  const isDragged = draggedBlockId === block.id;
   const isSelected = selectedBlock?.id === block.id;
 
   return (
@@ -54,7 +55,7 @@ export default function BlockRenderer({ blockId }: BlockRendererProps) {
       
       {/* Main block interaction */}
       <div
-        className="absolute inset-0 touch-manipulation"
+        className="absolute inset-0 touch-none"
         onMouseDown={(e) => handleMouseDown(e, block)}
         onTouchStart={(e) => handleTouchStart?.(e, block)}
         onDoubleClick={() => handleDoubleClick(block)}

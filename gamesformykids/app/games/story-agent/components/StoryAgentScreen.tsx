@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import type { StoryResponse } from '@/app/api/story-agent/route';
 import type { StoryAgentPhase } from '../useStoryAgent';
 
@@ -32,7 +32,7 @@ export default function StoryAgentScreen({
   useEffect(() => {
     if (current && current.storyText !== spokenRef.current) {
       spokenRef.current = current.storyText;
-      speakHebrew(current.storyText);
+      void speakHebrew(current.storyText, { interrupt: true });
     }
   }, [current]);
 
@@ -44,7 +44,7 @@ export default function StoryAgentScreen({
     >
       <div className="bg-gradient-to-l from-indigo-500 to-purple-500 text-white px-4 py-3 flex items-center gap-3 shadow-md">
         <button
-          onClick={onMenu}
+          onClick={() => { cancelSpeech(); onMenu(); }}
           className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 transition-colors"
         >
           ← תפריט
@@ -53,8 +53,8 @@ export default function StoryAgentScreen({
         <h2 className="font-bold text-lg flex-1">סיפור קסום</h2>
         {current && (
           <button
-            onClick={() => speakHebrew(current.storyText)}
-            className="text-white/80 hover:text-white text-xl"
+            onClick={() => void speakHebrew(current.storyText, { interrupt: true })}
+            className="w-11 h-11 flex items-center justify-center rounded-xl text-white/80 hover:text-white hover:bg-white/20 text-xl"
             aria-label="קרא שוב"
           >
             🔊
@@ -111,7 +111,7 @@ export default function StoryAgentScreen({
                     <p className="text-amber-600 font-bold">⭐ צברת {pointsAwarded} נקודות!</p>
                   )}
                   <button
-                    onClick={onMenu}
+                    onClick={() => { cancelSpeech(); onMenu(); }}
                     className="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-2xl transition-colors"
                   >
                     🏠 סיפור חדש

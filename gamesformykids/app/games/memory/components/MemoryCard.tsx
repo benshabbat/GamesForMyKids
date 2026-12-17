@@ -23,8 +23,8 @@ export default function MemoryCard({ card, onClick }: MemoryCardProps) {
       className={`
         aspect-square rounded-3xl cursor-pointer transition duration-500 transform hover:scale-105 shadow-xl hover:shadow-2xl relative overflow-hidden
         ${card.isFlipped || card.isMatched
-          ? "bg-gradient-to-br from-white to-gray-50 border-8 border-white"
-          : "bg-gradient-to-br from-purple-400 via-pink-400 to-indigo-400 hover:from-purple-500 hover:via-pink-500 hover:to-indigo-500 border-8 border-white"}
+          ? "bg-gradient-to-br from-white to-gray-50 border-4 sm:border-8 border-white"
+          : "bg-gradient-to-br from-purple-400 via-pink-400 to-indigo-400 hover:from-purple-500 hover:via-pink-500 hover:to-indigo-500 border-4 sm:border-8 border-white"}
         ${card.isMatched ? "ring-4 ring-green-400 ring-offset-4 scale-105" : ""}
         ${card.isFlipped && !card.isMatched ? "animate-bounce-gentle" : ""}
       `}
@@ -39,7 +39,7 @@ export default function MemoryCard({ card, onClick }: MemoryCardProps) {
       <div className="w-full h-full flex items-center justify-center relative z-10">
         {card.isFlipped || card.isMatched ? (
           <span className={`
-            text-5xl md:text-7xl transition duration-500
+            text-4xl sm:text-5xl md:text-7xl transition duration-500
             ${card.isMatched ? "animate-bounce" : ""}
             filter drop-shadow-lg
           `}>
@@ -47,8 +47,8 @@ export default function MemoryCard({ card, onClick }: MemoryCardProps) {
           </span>
         ) : (
           <div className="text-center text-white">
-            <span className="text-4xl md:text-5xl filter drop-shadow-lg">❓</span>
-            <div className="text-sm mt-2 opacity-90 font-bold">לחץ</div>
+            <span className="text-3xl sm:text-4xl md:text-5xl filter drop-shadow-lg">❓</span>
+            <div className="hidden sm:block text-sm mt-2 opacity-90 font-bold">לחצו</div>
           </div>
         )}
       </div>

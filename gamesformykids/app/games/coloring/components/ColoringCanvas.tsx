@@ -44,12 +44,12 @@ export function ColoringCanvas({ isFullscreen = false }: ColoringCanvasProps) {
       {showDone && (
         <div className="absolute inset-0 bg-white/90 rounded-3xl flex flex-col items-center justify-center z-10">
           <div className="text-6xl mb-2">🌟</div>
-          <p className="text-2xl font-bold text-purple-700">כל הכבוד! צוין!</p>
+          <p className="text-2xl font-bold text-purple-700">כל הכבוד! מצוין!</p>
           <button
             onClick={clearImage}
             className="mt-4 bg-purple-500 text-white px-6 py-2 rounded-full font-bold hover:bg-purple-600 transition-colors"
           >
-            צבע שוב
+            צבעו שוב
           </button>
         </div>
       )}

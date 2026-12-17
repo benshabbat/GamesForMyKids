@@ -84,8 +84,10 @@ export const useWordScrambleStore = makeStore<WordScrambleState & WordScrambleAc
     },
 
     pickLetter: (srcIdx: number) => {
-      const { phase, letters, picked, words, wIdx, score, lives } = get();
-      if (phase !== 'playing') return;
+      const { phase, letters, picked, words, wIdx, score, lives, correct, shake } = get();
+      // Out of lives the round is only waiting to show the results; a solved or shaking word is
+      // only waiting for its animation — no more picks count.
+      if (phase !== 'playing' || lives <= 0 || correct || shake) return;
 
       const letter = letters[srcIdx];
       if (!letter || letter.picked) return;
@@ -106,7 +108,10 @@ export const useWordScrambleStore = makeStore<WordScrambleState & WordScrambleAc
     },
 
     advanceWord: () => {
-      const { words, wIdx } = get();
+      // Only a solved word advances — the timer that calls this can fire twice (the game hook is
+      // mounted by more than one screen), and a second call must not skip the next word.
+      const { words, wIdx, correct } = get();
+      if (!correct) return;
       const nextIdx = wIdx + 1;
       if (nextIdx >= words.length) {
         set({ phase: 'results' }, false, 'wordScramble/results');
@@ -129,9 +134,9 @@ export const useWordScrambleStore = makeStore<WordScrambleState & WordScrambleAc
     goToResults: () => set({ phase: 'results' }, false, 'wordScramble/results'),
 
     unpick: (pIdx: number) => {
-      const { picked, letters } = get();
+      const { picked, letters, correct, shake } = get();
       const p = picked[pIdx];
-      if (!p) return;
+      if (!p || correct || shake) return;
       set(
         {
           letters: letters.map(l => l.idx === p.srcIdx ? { ...l, picked: false } : l),

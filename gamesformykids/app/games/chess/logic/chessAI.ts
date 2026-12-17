@@ -1,3 +1,4 @@
+import type { DifficultyLevel } from '@/lib/types/games/base';
 import { type Color, type PieceType, type Board, type Pos, type CastleRights, type ChessMove } from './chessTypes';
 import { isInCheck, applyMove } from './chessBoardUtils';
 import { getAllValidMoves } from './chessMoveGen';
@@ -59,14 +60,15 @@ function minimax(
 }
 
 // ─────────────────────── Public API ──────────────────────────
-type AiLevel = 'easy' | 'normal';
-/** Young children play this by default: shallow search, and often a random good-enough move. */
+/** The site-wide difficulty picked in the menu (⭐ / ⭐⭐ / ⭐⭐⭐). */
+type AiLevel = DifficultyLevel;
+/** The gentlest level, used when no level is passed. */
 export const DEFAULT_AI_LEVEL: AiLevel = 'easy';
 
-const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 0, normal: 2 };
-/** Easy level: chance of choosing randomly among the top few moves instead of the best. */
-const EASY_RANDOM_CHANCE = 0.4;
-const EASY_TOP_MOVES = 3;
+const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 0, medium: 0, hard: 2 };
+/** Chance of choosing randomly among the top few moves instead of the best one. */
+const RANDOM_CHANCE: Record<AiLevel, number> = { easy: 0.5, medium: 0.4, hard: 0 };
+const RANDOM_TOP_MOVES: Record<AiLevel, number> = { easy: 5, medium: 3, hard: 1 };
 
 export function bestComputerMove(
   b: Board,
@@ -82,8 +84,8 @@ export function bestComputerMove(
     return { m, s: minimax(nb, SEARCH_DEPTH[level], -Infinity, Infinity, false, nc, nep) };
   });
   scored.sort((x, y) => y.s - x.s);
-  if (level === 'easy' && rng() < EASY_RANDOM_CHANCE) {
-    const top = scored.slice(0, EASY_TOP_MOVES);
+  if (RANDOM_CHANCE[level] > 0 && rng() < RANDOM_CHANCE[level]) {
+    const top = scored.slice(0, RANDOM_TOP_MOVES[level]);
     return top[Math.floor(rng() * top.length)]!.m;
   }
   return scored[0]!.m;

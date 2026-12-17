@@ -14,17 +14,28 @@ import { PRACTICE_STEPS } from '../constants/hebrewLettersConstants';
 export const useHebrewLetterPractice = (letterData: HebrewLetter) => {
   const practiceState = useHebrewLettersStore((s) => s.practiceState);
   const isAudioEnabled = useHebrewLettersStore((s) => s.isAudioEnabled);
+  const isLetterCompleted = useHebrewLettersStore((s) => s.completedLetters.has(letterData.name));
   const {
     startPracticeSession,
     endPracticeSession,
     selectLetter,
     completeCurrentStep,
+    completeLetter,
     nextStep,
     previousStep,
     jumpToStep,
     playLetterSound,
     toggleAudio,
   } = useHebrewLettersStore();
+
+  const isLastStep = practiceState.currentStep === PRACTICE_STEPS.length - 1;
+  /** "Done with this step": marks it, then moves on — or, on the last step, completes the letter
+   *  (which is what fills the hub's progress badge and the stats page). */
+  const finishStep = () => {
+    completeCurrentStep();
+    if (isLastStep) completeLetter();
+    else nextStep();
+  };
 
   // הפעלת session בעת mount, ניקוי ב-unmount
   useEffect(() => {
@@ -47,11 +58,13 @@ export const useHebrewLetterPractice = (letterData: HebrewLetter) => {
       stepName: practiceState.currentStep.toString(),
       isCompleted: practiceState.completedSteps.has(practiceState.currentStep),
       isFirst: practiceState.currentStep === 0,
-      isLast: practiceState.currentStep === PRACTICE_STEPS.length - 1,
+      isLast: isLastStep,
     },
     overallProgress: getOverallProgress(practiceState),
+    isLetterCompleted,
 
     // Actions
+    finishStep,
     completeCurrentStep,
     nextStep,
     previousStep,

@@ -11,6 +11,10 @@ export interface FeedbackSlice {
   speak: (message: string) => Promise<void>;
 }
 
+// One pending "hide" timer: a new message cancels the previous one, so an older timer can't
+// wipe a newer message early.
+let hideTimer: ReturnType<typeof setTimeout> | null = null;
+
 export const createFeedbackSlice: StateCreator<PuzzleStore, [], [], FeedbackSlice> = (set) => ({
   feedbackMessage: '',
   feedbackType: '',
@@ -19,7 +23,9 @@ export const createFeedbackSlice: StateCreator<PuzzleStore, [], [], FeedbackSlic
     set({ feedbackMessage: message, feedbackType: type });
     const { audioContext } = useGameAudioStore.getState();
     if (type === 'success') playSuccessSound(audioContext);
-    setTimeout(() => {
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      hideTimer = null;
       set({ feedbackMessage: '', feedbackType: '' });
     }, type === 'success' ? 2000 : 1500);
   },

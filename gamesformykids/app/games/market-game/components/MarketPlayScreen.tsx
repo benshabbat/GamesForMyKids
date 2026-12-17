@@ -1,8 +1,7 @@
 'use client';
 
-import { useMarketStore, type Customer } from '../marketStore';
-import { ITEMS_FOR_SHELF, numberWord } from '../marketData';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import type { Customer } from '../marketStore';
+import { ITEMS_FOR_SHELF } from '../marketData';
 
 interface MarketPlayScreenProps {
   customer: Customer;
@@ -13,13 +12,15 @@ interface MarketPlayScreenProps {
   feedback: 'none' | 'correct' | 'wrong';
   onAddToCart: (itemId: string) => void;
   onRemoveFromCart: (itemId: string) => void;
+  onClearCart: () => void;
+  onRepeatOrder: () => void;
   onConfirmSale: () => void;
   onRestart: () => void;
 }
 
 export default function MarketPlayScreen({
   customer, cart, score, customersServed, totalCustomers, feedback,
-  onAddToCart, onRemoveFromCart, onConfirmSale, onRestart,
+  onAddToCart, onRemoveFromCart, onClearCart, onRepeatOrder, onConfirmSale, onRestart,
 }: MarketPlayScreenProps) {
   const cartTotal = Object.values(cart).reduce((a, b) => a + b, 0);
   const cartForOrder = cart[customer.order.item.id] ?? 0;
@@ -30,7 +31,7 @@ export default function MarketPlayScreen({
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-4" dir="rtl">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
-        <button onClick={onRestart} className="text-sm text-orange-600 font-medium">← תפריט</button>
+        <button onClick={onRestart} className="text-sm text-orange-600 font-medium px-3 py-2 -ms-3">← תפריט</button>
         <div className="font-bold text-orange-800">לקוח {customersServed + 1}/{totalCustomers}</div>
         <div className="text-sm font-bold text-green-700 bg-white px-3 py-1 rounded-full shadow">✅ {score}</div>
       </div>
@@ -43,11 +44,11 @@ export default function MarketPlayScreen({
       {/* Customer + Order */}
       <div
         className="bg-white rounded-2xl p-4 mb-4 shadow-md border-2 border-orange-200 cursor-pointer flex items-center gap-4"
-        onClick={() => speakHebrew(`אֲנִי רוֹצֶה ${numberWord(customer.order.count)} ${customer.order.item.name}!`)}
+        onClick={onRepeatOrder}
       >
         <div className="text-5xl">{customer.emoji}</div>
         <div>
-          <div className="font-bold text-gray-800 text-lg">{customer.name} אומר/ת:</div>
+          <div className="font-bold text-gray-800 text-lg">{customer.name} {customer.female ? 'אומרת' : 'אומר'}:</div>
           <div className="text-xl font-bold text-orange-700 mt-1">
             {'🛍️ '}
             {customer.order.count}× {customer.order.item.emoji} {customer.order.item.name}
@@ -59,7 +60,7 @@ export default function MarketPlayScreen({
       {/* Feedback overlay */}
       {feedback !== 'none' && (
         <div className={`text-center text-3xl font-bold py-3 rounded-xl mb-3 ${feedback === 'correct' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-          {feedback === 'correct' ? '✅ נכון! כל הכבוד!' : `❌ לא נכון! צריך ${customer.order.count}`}
+          {feedback === 'correct' ? '✅ נכון! כל הכבוד!' : `❌ לא נכון! צריך בדיוק ${customer.order.count} ${customer.order.item.emoji}`}
         </div>
       )}
 
@@ -97,12 +98,8 @@ export default function MarketPlayScreen({
         <div className="flex items-center justify-between mb-2">
           <div className="text-sm font-bold text-blue-800">⚖️ מאזניים</div>
           <button
-            onClick={() => {
-              const { cart: c } = useMarketStore.getState();
-              const newCart = Object.fromEntries(Object.entries(c).filter(([, v]) => v > 0));
-              useMarketStore.setState({ cart: newCart });
-            }}
-            className="text-xs text-red-500 hover:text-red-700"
+            onClick={onClearCart}
+            className="text-xs text-red-500 hover:text-red-700 px-3 py-2 -me-3"
           >
             נקה הכל
           </button>

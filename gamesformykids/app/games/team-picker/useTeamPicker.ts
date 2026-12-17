@@ -1,13 +1,18 @@
 'use client';
 import { useState, useCallback } from 'react';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/speaker';
 import { shuffle } from '@/lib/utils';
 
-function splitIntoTeams(names: string[], numTeams: number): string[][] {
+export function splitIntoTeams(names: string[], numTeams: number): string[][] {
   const shuffled = shuffle(names);
   const teams: string[][] = Array.from({ length: numTeams }, () => []);
   shuffled.forEach((name, i) => { teams[i % numTeams]!.push(name); });
   return teams;
+}
+
+/** All teams in one sentence: "קבוצה 1: דן, מיה. קבוצה 2: …". */
+export function teamsAnnouncement(teams: string[][]): string {
+  return teams.map((team, i) => `קְבוּצָה ${i + 1}: ${team.join(', ')}`).join('. ');
 }
 
 export function useTeamPicker() {
@@ -25,23 +30,24 @@ export function useTeamPicker() {
     setError('');
     const result = splitIntoTeams(names, numTeams);
     setTeams(result);
-    let delay = 300;
-    result.forEach((team, i) => {
-      setTimeout(() => speakHebrew(`קְבוּצָה ${i + 1}: ${team.join(', ')}`), delay);
-      delay += team.length * 600 + 800;
-    });
+    // One utterance for all teams. The old per-team timers guessed how long each team took to
+    // read; speech refuses to start while something is still being said, so later teams were
+    // often skipped, and after "ערבב שוב" the old teams kept being read over the new ones.
+    void speakHebrew(teamsAnnouncement(result), { interrupt: true });
   }, [namesInput, numTeams]);
 
-  const reshuffle = useCallback(() => {
+  const editNames = useCallback(() => {
+    cancelSpeech();
     setTeams(null);
-    setTimeout(divide, 50);
-  }, [divide]);
+  }, []);
 
   return {
     namesInput, setNamesInput,
     numTeams, setNumTeams,
-    teams, setTeams,
+    teams,
     error,
-    divide, reshuffle,
+    divide,
+    reshuffle: divide,
+    editNames,
   };
 }

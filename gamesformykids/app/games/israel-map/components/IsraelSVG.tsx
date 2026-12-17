@@ -4,7 +4,7 @@ import type { Location } from '../data/locations';
 
 // Simplified Israel outline in SVG viewBox "0 0 200 385"
 // North (Dan) at y≈5, South (Eilat) at y≈375, West (coast) at x≈22, East at x≈165
-const ISRAEL_PATH = `
+export const ISRAEL_PATH = `
   M 30,20
   C 40,15 65,5 100,5
   L 145,8
@@ -108,9 +108,11 @@ export default function IsraelSVG({ current, foundIds, allLocations, onTap, last
         );
       })}
 
-      {/* Current target marker */}
-      {current && (
-        <g>
+      {/* Current target marker — feedback only. While the child is still looking
+          (lastResult === null) nothing is drawn at the answer's location, otherwise
+          the pulsing dot would give the answer away. */}
+      {current && lastResult !== null && (
+        <g data-testid="target-marker">
           {/* fill/stroke use currentColor driven by the text-green-600/text-red-600
               classes below so the [data-colorblind="true"] CSS override in globals.css
               (which remaps those exact classes to the Paul Tol palette) applies here too —
@@ -119,11 +121,11 @@ export default function IsraelSVG({ current, foundIds, allLocations, onTap, last
             cx={current.x}
             cy={current.y}
             r={current.radius}
-            fill={lastResult === 'correct' || lastResult === 'wrong' ? 'currentColor' : 'none'}
-            stroke={lastResult === 'correct' || lastResult === 'wrong' ? 'currentColor' : 'none'}
+            fill="currentColor"
+            stroke="currentColor"
             strokeWidth="1.5"
             opacity="0.5"
-            className={lastResult === 'correct' ? 'text-green-600' : lastResult === 'wrong' ? 'text-red-600' : ''}
+            className={lastResult === 'correct' ? 'text-green-600' : 'text-red-600'}
           />
           <circle
             cx={current.x}

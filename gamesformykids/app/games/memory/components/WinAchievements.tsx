@@ -5,7 +5,7 @@ import { getWinAchievements } from "../stores/memoryDisplayHelpers";
 export default function WinAchievements() {
   const score = useMemoryStore((s) => s.gameStats.score);
   const moves = useMemoryStore((s) => s.gameStats.moves);
-  const streak = useMemoryStore((s) => s.gameStats.streak);
+  const streak = useMemoryStore((s) => s.gameStats.bestStreak);
   const perfectMatches = useMemoryStore((s) => s.gameStats.perfectMatches);
   const timeLeft = useMemoryStore((s) => s.timeLeft);
   const totalPairs = useMemoryStore((s) => s.getDifficultyConfig().pairs);

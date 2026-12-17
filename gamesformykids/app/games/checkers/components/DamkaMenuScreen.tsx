@@ -1,6 +1,7 @@
 'use client';
 
 import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import { DifficultyPicker } from '@/components/game/shared/DifficultyPicker';
 import { useDamkaStore } from '../damkaStore';
 
 export default function DamkaMenuScreen() {
@@ -24,6 +25,7 @@ export default function DamkaMenuScreen() {
           <span>⚪ מחשב: {computerScore}</span>
         </div>
       )}
+      <DifficultyPicker />
       <div className="bg-amber-50 rounded-2xl p-4 text-gray-600 text-sm space-y-1">
         <p className="font-bold text-gray-700 mb-2">כללים:</p>
         <p>🔴 האסימונים שלך = אדום (מלמטה↑)</p>

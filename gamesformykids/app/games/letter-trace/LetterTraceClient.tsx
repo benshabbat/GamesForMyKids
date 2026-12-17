@@ -5,14 +5,24 @@ import { useLetterTraceStore } from './letterTraceStore';
 import LetterTraceMenu from './components/LetterTraceMenu';
 import LetterCanvas from './components/LetterCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
-
-const SUCCESS_THRESHOLD = 0.60;
+import { SUCCESS_THRESHOLD } from './components/useLetterCanvas';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export default function LetterTraceClient() {
   const { phase, difficulty, letters, currentIndex, score, total, startGame, nextLetter, restart } =
     useLetterTraceStore();
   const resultRef = useRef<number | null>(null);
   const current = letters[currentIndex];
+
+  // The store calls its playing phase 'tracing'; the completion tracker watches for 'playing'.
+  const { saveGameResultRef } = useGameCompletion('letter-trace');
+  usePhaseGameCompletion(
+    phase === 'tracing' ? 'playing' : phase,
+    saveGameResultRef,
+    () => ({ score, level: difficulty === 'free' ? 2 : 1 }),
+    ['result'],
+  );
 
   const handleComplete = useCallback(
     (accuracy: number) => {
@@ -45,7 +55,7 @@ export default function LetterTraceClient() {
         <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
           <div className="text-6xl mb-4">🏆</div>
           <h2 className="text-3xl font-extrabold text-green-800 mb-2">כל הכבוד!</h2>
-          <p className="text-gray-600 mb-2">סיימת את כל 22 האותיות!</p>
+          <p className="text-gray-600 mb-2">סיימת את כל {letters.length} האותיות!</p>
           <div className="text-5xl font-black text-green-600 mb-6">{pct}%</div>
           <div className="text-gray-500 text-sm mb-6">
             {score} מתוך {total} אותיות הצלחת

@@ -12,6 +12,8 @@ export type Level = {
   start: { row: number; col: number };
   letters: LetterTile[];
   targetWord: string;
+  /** `targetWord` with nikud, for the spoken "well done" — TTS misreads several of these words bare (ספר, חרב, ארי). */
+  targetWordNikud: string;
   maxCommands: number;
   hint: string;
 };
@@ -21,13 +23,13 @@ export const LEVELS: Level[] = [
   {
     id: 1, gridSize: 4, start: { row: 3, col: 0 },
     letters: [{ row: 3, col: 1, letter: 'א' }, { row: 3, col: 2, letter: 'ב' }],
-    targetWord: 'אב', maxCommands: 4,
+    targetWord: 'אב', targetWordNikud: 'אָב', maxCommands: 4,
     hint: 'לך ימינה פעמיים',
   },
   {
     id: 2, gridSize: 4, start: { row: 0, col: 0 },
     letters: [{ row: 0, col: 2, letter: 'ג' }, { row: 2, col: 2, letter: 'ד' }],
-    targetWord: 'גד', maxCommands: 6,
+    targetWord: 'גד', targetWordNikud: 'גָּד', maxCommands: 6,
     hint: 'לך ימינה ואז למטה',
   },
   {
@@ -37,7 +39,7 @@ export const LEVELS: Level[] = [
       { row: 2, col: 2, letter: 'ל' },
       { row: 2, col: 3, letter: 'ד' },
     ],
-    targetWord: 'ילד', maxCommands: 4,
+    targetWord: 'ילד', targetWordNikud: 'יֶלֶד', maxCommands: 4,
     hint: 'לך ימינה שלוש פעמים',
   },
   // Level 4-6: L-shapes
@@ -48,7 +50,7 @@ export const LEVELS: Level[] = [
       { row: 1, col: 2, letter: 'מ' },
       { row: 1, col: 3, letter: 'ש' },
     ],
-    targetWord: 'שמש', maxCommands: 6,
+    targetWord: 'שמש', targetWordNikud: 'שֶׁמֶשׁ', maxCommands: 6,
     hint: 'ימינה, למעלה, ימינה שוב',
   },
   {
@@ -58,7 +60,7 @@ export const LEVELS: Level[] = [
       { row: 2, col: 1, letter: 'ר' },
       { row: 2, col: 3, letter: 'י' },
     ],
-    targetWord: 'ארי', maxCommands: 8,
+    targetWord: 'ארי', targetWordNikud: 'אֲרִי', maxCommands: 8,
     hint: 'שמאלה, למטה, ימינה',
   },
   {
@@ -68,7 +70,7 @@ export const LEVELS: Level[] = [
       { row: 2, col: 2, letter: 'ב' },
       { row: 2, col: 4, letter: 'ש' },
     ],
-    targetWord: 'דבש', maxCommands: 8,
+    targetWord: 'דבש', targetWordNikud: 'דְּבַשׁ', maxCommands: 8,
     hint: 'ימינה, למעלה, ימינה שוב',
   },
   // Level 7-9: zigzag
@@ -79,7 +81,7 @@ export const LEVELS: Level[] = [
       { row: 2, col: 2, letter: 'ל' },
       { row: 2, col: 0, letter: 'ב' },
     ],
-    targetWord: 'כלב', maxCommands: 8,
+    targetWord: 'כלב', targetWordNikud: 'כֶּלֶב', maxCommands: 8,
     hint: 'שמאלה, למטה, שמאלה',
   },
   {
@@ -89,7 +91,7 @@ export const LEVELS: Level[] = [
       { row: 1, col: 1, letter: 'פ' },
       { row: 1, col: 4, letter: 'ר' },
     ],
-    targetWord: 'ספר', maxCommands: 10,
+    targetWord: 'ספר', targetWordNikud: 'סֵפֶר', maxCommands: 10,
     hint: 'שמאלה, למעלה, ימינה',
   },
   {
@@ -99,7 +101,7 @@ export const LEVELS: Level[] = [
       { row: 2, col: 3, letter: 'ר' },
       { row: 2, col: 5, letter: 'ב' },
     ],
-    targetWord: 'חרב', maxCommands: 10,
+    targetWord: 'חרב', targetWordNikud: 'חֶרֶב', maxCommands: 10,
     hint: 'ימינה, למעלה, ימינה',
   },
   // Level 10: 4-letter word
@@ -111,7 +113,7 @@ export const LEVELS: Level[] = [
       { row: 3, col: 4, letter: 'ב' },
       { row: 1, col: 4, letter: 'ה' },
     ],
-    targetWord: 'אהבה', maxCommands: 10,
+    targetWord: 'אהבה', targetWordNikud: 'אַהֲבָה', maxCommands: 10,
     hint: 'ימינה, למעלה, ימינה, למעלה',
   },
 ];

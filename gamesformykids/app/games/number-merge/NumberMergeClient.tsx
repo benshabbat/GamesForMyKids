@@ -1,6 +1,8 @@
 'use client';
+import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { useNumberMergeStore, type Difficulty } from './numberMergeStore';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 
 const MergeCanvas = dynamic(() => import('./components/MergeCanvas'), { ssr: false });
 
@@ -10,12 +12,27 @@ const DIFFICULTY_LABELS: Record<Difficulty, { label: string; desc: string; emoji
   hard:   { label: 'קשה',   desc: 'הגע ל-1000', emoji: '⭐⭐⭐', color: 'bg-red-400 hover:bg-red-500' },
 };
 
-export default function NumberMergeClient() {
-  const { phase, score, targetScore, highScore, difficulty, gameOver, mergeFlash, startGame, restart, clearMergeFlash } = useNumberMergeStore();
+const DIFFICULTY_LEVEL: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 
-  if (mergeFlash) {
-    setTimeout(clearMergeFlash, 800);
-  }
+// Saves the score once per game, on playing → result (target reached or board full).
+const useNumberMergeGame = createPhaseGameHook(
+  useNumberMergeStore,
+  'number-merge',
+  (s) => ({ score: s.score, level: DIFFICULTY_LEVEL[s.difficulty] }),
+  ['result'],
+);
+
+export default function NumberMergeClient() {
+  const { phase, score, targetScore, highScore, difficulty, gameOver, mergeFlash, startGame, restart, clearMergeFlash } = useNumberMergeGame();
+
+  // Hide each "+points" flash 800ms after it appears. (Scheduling this during render added a new
+  // timer on every re-render, and an older timer could hide a newer flash early.)
+  const flashId = mergeFlash?.id;
+  useEffect(() => {
+    if (flashId === undefined) return;
+    const id = setTimeout(clearMergeFlash, 800);
+    return () => clearTimeout(id);
+  }, [flashId, clearMergeFlash]);
 
   if (phase === 'menu') {
     return (
@@ -51,7 +68,7 @@ export default function NumberMergeClient() {
         </div>
 
         <div className="bg-white/70 rounded-xl p-4 w-full max-w-xs text-sm text-gray-600 text-center">
-          <p>🖱️ הזז את העכבר ולחץ כדי לשחרר מספר</p>
+          <p>👆 לחץ על הלוח במקום שבו המספר ייפול</p>
           <p>🔢 שני מספרים זהים שנוגעים — מתמזגים!</p>
         </div>
       </div>

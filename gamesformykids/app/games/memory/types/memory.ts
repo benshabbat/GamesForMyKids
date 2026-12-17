@@ -14,13 +14,17 @@ export interface MemoryCard {
   animal: AnimalData;
   isFlipped: boolean;
   isMatched: boolean;
+  /** How many times this card has been turned face up (perfect-match detection). */
+  timesFlipped?: number;
 }
 
 export interface GameStats {
   moves: number;
   score: number;
+  /** Pairs matched at the first chance — when one of the two cards was just seen for the first time. */
   perfectMatches: number;
   streak: number;
+  bestStreak: number;
 }
 
 export type MemoryPhase = 'menu' | 'playing' | 'won' | 'timeout';
