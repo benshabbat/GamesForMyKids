@@ -28,7 +28,7 @@ export default function DailyChallenge() {
             <Link
               href={reg.href}
               onClick={markDone}
-              className="shrink-0 bg-white text-emerald-600 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-emerald-50 active:scale-95 transition-transform"
+              className="shrink-0 bg-white text-emerald-700 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-emerald-50 active:scale-95 transition-transform"
             >
               שחק עכשיו
             </Link>

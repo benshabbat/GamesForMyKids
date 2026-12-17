@@ -3,7 +3,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Animals game', () => {
   test('menu page loads with title', async ({ page }) => {
     await page.goto('/games/animals');
-    await expect(page.getByText('בעלי חיים')).toBeVisible({ timeout: 10_000 });
+    // The start screen's own heading — the loading screen before it also names the
+    // game ("בעלי חיים"), so plain text matching would pass before the menu loads.
+    await expect(page.getByRole('heading', { level: 1, name: /משחק חיות/ })).toBeVisible({ timeout: 10_000 });
   });
 
   test('shows start screen with difficulty and start buttons', async ({ page }) => {

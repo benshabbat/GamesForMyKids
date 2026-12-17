@@ -15,9 +15,9 @@ export default function SimpleGameInstructions({
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 mb-8 shadow-xl">
-      <h3 className="text-2xl font-bold text-purple-800 dark:text-purple-300 mb-6 text-center">
+      <h2 className="text-2xl font-bold text-purple-800 dark:text-purple-300 mb-6 text-center">
         {title}
-      </h3>
+      </h2>
 
       {variant === "detailed" ? (
         <ol className="space-y-4">

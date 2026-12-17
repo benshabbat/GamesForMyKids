@@ -17,8 +17,6 @@ export interface HomePageState {
   selectedCategory: string | null;
   showAllGames: boolean;
   showFavorites: boolean;
-  isLoading: boolean;
-  shouldShowLoader: boolean;
 }
 
 // ── Actions ────────────────────────────────────────────────
@@ -28,20 +26,12 @@ export interface HomePageActions {
   showFavoritesView: () => void;
   showCategoriesView: () => void;
   backToCategories: () => void;
-  setIsLoading: (loading: boolean) => void;
-  setShouldShowLoader: (show: boolean) => void;
 }
 
 export const useHomePageStore = makeStore<HomePageState & HomePageActions>('HomePageStore', (set) => ({
       selectedCategory: null,
       showAllGames: false,
       showFavorites: false,
-      isLoading: false,
-      shouldShowLoader: false,
-
-      setIsLoading: (loading) => set({ isLoading: loading }, false, 'homePage/setIsLoading'),
-      setShouldShowLoader: (show) =>
-        set({ shouldShowLoader: show }, false, 'homePage/setShouldShowLoader'),
 
       selectCategory: (key) =>
         set({ selectedCategory: key, showAllGames: false, showFavorites: false }, false, 'homePage/selectCategory'),
