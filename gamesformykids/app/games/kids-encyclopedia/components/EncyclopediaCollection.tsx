@@ -30,7 +30,7 @@ export default function EncyclopediaCollection() {
           >
             ← חזרה
           </button>
-          <h2 className="text-2xl font-bold text-amber-800">⭐ המאסף שלי</h2>
+          <h2 className="text-2xl font-bold text-amber-800">⭐ האוסף שלי</h2>
           <span className="bg-amber-400 text-white rounded-full px-3 py-0.5 font-bold">
             {collectedEntries.length}
           </span>

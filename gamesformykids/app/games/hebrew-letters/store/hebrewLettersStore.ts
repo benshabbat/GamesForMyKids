@@ -87,7 +87,7 @@ export const selectLettersCompletionPercent = (s: HebrewLettersState): number =>
 export function getLetterProgress(letterName: string): number {
   const { completedLetters, currentLetter, practiceState } = useHebrewLettersStore.getState();
   if (completedLetters.has(letterName)) return 100;
-  if (currentLetter?.letter === letterName) {
+  if (currentLetter?.name === letterName) {
     return Math.round((practiceState.completedSteps.size / PRACTICE_STEPS.length) * 100);
   }
   return 0;

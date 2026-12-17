@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { WHEEL_COLORS } from '../useSpinner';
+import { wheelFontSize } from '../spinnerMath';
 
 interface Props {
   segments: string[];
@@ -29,6 +30,7 @@ export default function SpinnerWheel({ segments, rotation, size = 320 }: Props) 
     ctx.clearRect(0, 0, w, h);
 
     const segAngle = (2 * Math.PI) / n;
+    const fontSize = wheelFontSize(segments);
     // rotation=0: segment 0 starts at top (12 o'clock)
     // We rotate CCW by PI/2 so that 0° = top in canvas coords
     const baseAngle = (rotation * Math.PI) / 180 - Math.PI / 2;
@@ -61,7 +63,6 @@ export default function SpinnerWheel({ segments, rotation, size = 320 }: Props) 
       ctx.rotate(a1 + segAngle / 2);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const fontSize = n > 18 ? 10 : n > 12 ? 12 : n > 8 ? 14 : 18;
       ctx.font = `bold ${fontSize}px Arial, sans-serif`;
       ctx.fillStyle = '#1a202c';
       ctx.shadowColor = 'rgba(255,255,255,0.6)';
@@ -90,14 +91,16 @@ export default function SpinnerWheel({ segments, rotation, size = 320 }: Props) 
   }, [segments, rotation, size]);
 
   return (
-    <div className="relative inline-block select-none">
+    // Drawn at `size` px but shown at most the available width, so the wheel shrinks on a
+    // phone narrower than size + page padding instead of running off the screen.
+    <div className="relative w-full select-none" style={{ maxWidth: size }}>
       <canvas
         role="img"
         aria-label="גלגל ההגרלה"
         ref={canvasRef}
         width={size}
         height={size}
-        className="rounded-full"
+        className="block w-full h-auto rounded-full"
       />
       {/* Downward pointer fixed at top */}
       <div

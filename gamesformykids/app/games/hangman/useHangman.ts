@@ -1,26 +1,33 @@
 'use client';
-import { useHangmanStore } from './hangmanStore';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+import { useHangmanStore, MAX_WRONG, maskWord, wordHasLetter } from './hangmanStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
+
+// Each finished word (won or lost) saves the running score of the session.
+const useBase = createPhaseGameHook(
+  useHangmanStore,
+  'hangman',
+  (s) => ({ score: s.score, level: 1 }),
+  ['won', 'lost'],
+);
 
 export function useHangman() {
-  const state = useHangmanStore();
+  const state = useBase();
 
   const handleGuess = (letter: string) => {
     const { entry, guessed } = useHangmanStore.getState();
     if (guessed.has(letter)) return;
     state.guessLetter(letter);
-    const correct = entry.word.includes(letter);
-    if (correct) speakHebrew(letter);
+    // Say the letter's pointed name: a bare glyph is mispronounced by TTS.
+    if (wordHasLetter(entry.word, letter)) speakHebrew(hebrewLetterName(letter));
   };
-
-  const wordDisplay = state.entry.word.split('').map(ch =>
-    state.guessed.has(ch) ? ch : '_'
-  );
 
   return {
     ...state,
-    wordDisplay,
+    wordDisplay: maskWord(state.entry.word, state.guessed),
+    isGuessCorrect: (letter: string) => wordHasLetter(state.entry.word, letter),
     handleGuess,
-    maxWrong: 6,
+    maxWrong: MAX_WRONG,
   };
 }

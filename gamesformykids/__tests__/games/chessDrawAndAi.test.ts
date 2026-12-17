@@ -123,9 +123,9 @@ describe('chess AI levels', () => {
     expect(lessGood?.to).not.toEqual({ row: 3, col: 6 });
   });
 
-  it('normal level takes a hanging queen', () => {
+  it('hard level takes a hanging queen', () => {
     const position = board({ '0,4': 'bK', '7,4': 'wK', '3,3': 'bR', '3,6': 'wQ' });
-    const move = bestComputerMove(position, NO_CASTLING, null, 'normal');
+    const move = bestComputerMove(position, NO_CASTLING, null, 'hard');
     expect(move?.to).toEqual({ row: 3, col: 6 });
   });
 });

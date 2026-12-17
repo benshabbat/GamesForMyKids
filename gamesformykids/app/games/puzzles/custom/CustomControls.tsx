@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { RotateCcw, Eye, Settings, Shuffle, Upload } from 'lucide-react';
 import { usePuzzleGame } from '../usePuzzleGame';
+import { isPuzzleDebugEnabled } from '../constants/debugConfig';
 import DifficultySelector from '../shared/DifficultySelector';
 
 export default function CustomControls() {
@@ -56,18 +57,20 @@ export default function CustomControls() {
             <span className="hidden sm:inline">רמזים</span>
             <span className="sm:hidden">💡</span>
           </button>
-          <button
-            onClick={toggleDebug}
-            className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-200 transform hover:scale-105 font-medium ${
-              debugMode
-                ? 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white'
-                : 'bg-gradient-to-r from-gray-400 to-gray-500 hover:from-gray-500 hover:to-gray-600 text-white'
-            }`}
-          >
-            <Settings className="w-5 h-5" />
-            <span className="hidden sm:inline">ניפוי באגים</span>
-            <span className="sm:hidden">🔧</span>
-          </button>
+          {isPuzzleDebugEnabled() && (
+            <button
+              onClick={toggleDebug}
+              className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-200 transform hover:scale-105 font-medium ${
+                debugMode
+                  ? 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white'
+                  : 'bg-gradient-to-r from-gray-400 to-gray-500 hover:from-gray-500 hover:to-gray-600 text-white'
+              }`}
+            >
+              <Settings className="w-5 h-5" />
+              <span className="hidden sm:inline">ניפוי באגים</span>
+              <span className="sm:hidden">🔧</span>
+            </button>
+          )}
         </div>
         <DifficultySelector />
       </div>

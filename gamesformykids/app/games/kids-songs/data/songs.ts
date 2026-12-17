@@ -21,11 +21,11 @@ export const SONGS: SongData[] = [
     color: 'from-indigo-400 to-purple-600',
     lines: [
       'כוכב כוכב קטן',
-      'מה אתה שם שם בחשכן',
+      'מה אתה עושה שם בשמיים',
       'מעלה מעלה באוויר',
-      'כמו יהלום שמבהיר',
+      'כמו יהלום מבהיק',
       'כוכב כוכב קטן',
-      'מה אתה שם שם בחשכן',
+      'מה אתה עושה שם בשמיים',
     ],
     questions: [
       {
@@ -159,7 +159,7 @@ export const SONGS: SongData[] = [
     ],
     questions: [
       {
-        question: 'מה דולקים בשבת לפי השיר?',
+        question: 'מה דולק בשבת לפי השיר?',
         options: ['נרות', 'מנגל', 'פנס', 'מדורה'],
         correctIndex: 0,
       },
@@ -216,7 +216,7 @@ export const SONGS: SongData[] = [
         correctIndex: 0,
       },
       {
-        question: 'מה זורחת בשמים?',
+        question: 'מה זורח בשמיים?',
         options: ['השמש', 'הירח', 'הכוכב', 'הברק'],
         correctIndex: 0,
       },

@@ -1,3 +1,4 @@
+import type { DifficultyLevel } from '@/lib/types/games/base';
 import type { Board, Cell, DamkaMove, Pos, Side } from './damkaTypes';
 
 // ── Board helpers ──────────────────────────────────────────────────────────
@@ -125,13 +126,14 @@ function minimax(b: Board, depth: number, alpha: number, beta: number, isMax: bo
 
 // ── AI difficulty ──────────────────────────────────────────────────────────
 
-type AiLevel = 'easy' | 'normal';
-/** Young children play this by default: a shallow search that sometimes picks a near-best move. */
+/** The site-wide difficulty picked in the menu (⭐ / ⭐⭐ / ⭐⭐⭐). */
+type AiLevel = DifficultyLevel;
+/** The gentlest level, used when no level is passed. */
 export const DEFAULT_AI_LEVEL: AiLevel = 'easy';
 
-const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 1, normal: 3 };
-/** Moves scoring within this many men of the best are all "good enough" for the easy level. */
-const EASY_SCORE_TOLERANCE = 1;
+const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 1, medium: 1, hard: 3 };
+/** Moves scoring within this many men of the best are all "good enough"; hard always plays the best. */
+const SCORE_TOLERANCE: Record<AiLevel, number> = { easy: 2, medium: 1, hard: 0 };
 
 export function bestComputerMove(
   b: Board,
@@ -145,8 +147,8 @@ export function bestComputerMove(
     s: minimax(applyMove(b, m), SEARCH_DEPTH[level], -Infinity, Infinity, false),
   }));
   const bestScore = Math.max(...scored.map(x => x.s));
-  if (level === 'normal') return scored.find(x => x.s === bestScore)!.m;
-  const nearBest = scored.filter(x => x.s >= bestScore - EASY_SCORE_TOLERANCE);
+  if (level === 'hard') return scored.find(x => x.s === bestScore)!.m;
+  const nearBest = scored.filter(x => x.s >= bestScore - SCORE_TOLERANCE[level]);
   return nearBest[Math.floor(rng() * nearBest.length)]!.m;
 }
 

@@ -82,7 +82,7 @@ export const createDragSlice: StateCreator<PuzzleStore, [], [], DragSlice> = (se
       if (gridIndex >= 0) {
         if (showDebug) showFeedback(`מנסה לשים חלק ${touchState.draggedPiece.id} במקום ${gridIndex}`, 'success');
         const success = handleDropLogic(touchState.draggedPiece, gridIndex);
-        if (showDebug) showFeedback(success ? '✅ החלק נשם בהצלחה!' : '❌ החלק לא במקום הנכון', success ? 'success' : 'error');
+        if (showDebug) showFeedback(success ? '✅ החלק הונח בהצלחה!' : '❌ החלק לא במקום הנכון', success ? 'success' : 'error');
       } else if (showDebug) {
         showFeedback('לא נמצא אינדקס grid תקין', 'error');
       }

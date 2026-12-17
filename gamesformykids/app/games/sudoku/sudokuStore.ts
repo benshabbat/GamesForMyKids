@@ -5,10 +5,16 @@ import { SIZE_CONFIGS, type Size, type Difficulty, type SudokuGrid } from './sud
 type Phase = 'idle' | 'generating' | 'playing' | 'won';
 export interface CellPos { row: number; col: number }
 
-const MAX_HINTS = 3;
+export const MAX_HINTS = 3;
 
 function isComplete(puzzle: SudokuGrid): boolean {
   return puzzle.every((row) => row.every((v) => v !== 0));
+}
+
+/** Score of a solved puzzle: the cells the child filled in themselves (blank cells minus hints used). */
+export function solvedScore(given: boolean[][], hintsLeft: number): number {
+  const blanks = given.reduce((sum, row) => sum + row.filter((g) => !g).length, 0);
+  return Math.max(0, blanks - (MAX_HINTS - hintsLeft));
 }
 
 interface State {

@@ -35,7 +35,7 @@ export default function NumberSlideClient() {
         <div className="mt-6 text-center">
           <p className="text-amber-800 text-base mb-4 max-w-xs" dir="rtl">
             הזז את האריחים עם מקשי החצים או החלקה.<br/>
-            אריחים זהים מתמזגים וסוכמים! הגע ל-{TARGET}!
+            שני אריחים זהים מתחברים לאריח אחד כפול! הגע ל-{TARGET}!
           </p>
           <button
             onClick={startGame}

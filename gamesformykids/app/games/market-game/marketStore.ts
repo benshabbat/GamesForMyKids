@@ -2,14 +2,10 @@
 
 import { create } from 'zustand';
 import { getRandomItem } from '@/lib/utils';
+import { CUSTOMERS, ITEMS_FOR_SHELF, type MarketItem } from './marketData';
 
+export type { MarketItem };
 export type Difficulty = 'easy' | 'medium' | 'hard';
-
-export interface MarketItem {
-  id: string;
-  name: string;
-  emoji: string;
-}
 
 export interface CustomerOrder {
   item: MarketItem;
@@ -20,6 +16,7 @@ export interface Customer {
   id: number;
   emoji: string;
   name: string;
+  female: boolean;
   order: CustomerOrder;
   timeLeft: number;
   maxTime: number;
@@ -27,22 +24,8 @@ export interface Customer {
 
 type Phase = 'menu' | 'playing' | 'result';
 
-const ITEMS: MarketItem[] = [
-  { id: 'apple',  name: 'תפוח',  emoji: '🍎' },
-  { id: 'banana', name: 'בננה',  emoji: '🍌' },
-  { id: 'orange', name: 'תפוז',  emoji: '🍊' },
-  { id: 'grape',  name: 'ענב',   emoji: '🍇' },
-  { id: 'carrot', name: 'גזר',   emoji: '🥕' },
-  { id: 'tomato', name: 'עגבנייה', emoji: '🍅' },
-  { id: 'lemon',  name: 'לימון', emoji: '🍋' },
-  { id: 'watermelon', name: 'אבטיח', emoji: '🍉' },
-];
-
-const CUSTOMER_EMOJIS = ['👦', '👧', '👴', '👵', '🧒', '🧑', '👱', '🧔'];
-const CUSTOMER_NAMES = ['יעל', 'נועם', 'תום', 'מיה', 'ארי', 'לי', 'עדן', 'איתי'];
-
 function randomItem() {
-  return getRandomItem(ITEMS)!;
+  return getRandomItem(ITEMS_FOR_SHELF)!;
 }
 
 function getMaxCount(difficulty: Difficulty) {
@@ -58,14 +41,13 @@ function getCustomerTime(difficulty: Difficulty) {
 }
 
 function buildCustomer(difficulty: Difficulty, id: number): Customer {
-  const idx = Math.floor(Math.random() * CUSTOMER_EMOJIS.length);
+  const profile = getRandomItem(CUSTOMERS)!;
   const max = getMaxCount(difficulty);
   const count = Math.floor(Math.random() * max) + 1;
   const t = getCustomerTime(difficulty);
   return {
     id,
-    emoji: CUSTOMER_EMOJIS[idx]!,
-    name: CUSTOMER_NAMES[idx]!,
+    ...profile,
     order: { item: randomItem(), count },
     timeLeft: t,
     maxTime: t,
@@ -89,6 +71,7 @@ interface MarketActions {
   startGame: (difficulty: Difficulty) => void;
   addToCart: (itemId: string) => void;
   removeFromCart: (itemId: string) => void;
+  clearCart: () => void;
   confirmSale: () => void;
   advanceCustomer: () => void;
   tickTimer: () => void;
@@ -140,12 +123,20 @@ export const useMarketStore = create<MarketState & MarketActions>((set, get) => 
     set({ cart: next });
   },
 
+  clearCart: () => {
+    if (get().confirming) return;
+    set({ cart: {} });
+  },
+
   confirmSale: () => {
     const { customer, cart, score, confirming } = get();
     if (!customer || confirming) return;
 
+    // Exactly what was ordered and nothing else — otherwise filling the cart with a bit of
+    // everything counted as a correct sale.
     const cartCount = cart[customer.order.item.id] ?? 0;
-    const correct = cartCount === customer.order.count;
+    const cartTotal = Object.values(cart).reduce((a, b) => a + b, 0);
+    const correct = cartCount === customer.order.count && cartTotal === cartCount;
 
     set({ feedback: correct ? 'correct' : 'wrong', score: correct ? score + 1 : score, confirming: true });
   },
@@ -171,8 +162,10 @@ export const useMarketStore = create<MarketState & MarketActions>((set, get) => 
   },
 
   tickTimer: () => {
-    const { customer, difficulty, customersServed, totalCustomers, nextCustomerId } = get();
-    if (!customer) return;
+    const { customer, difficulty, customersServed, totalCustomers, nextCustomerId, confirming } = get();
+    // The clock stops while a sale's feedback is showing. Running out of time in that window
+    // advanced to a new customer and then advanceCustomer advanced again, skipping one.
+    if (!customer || confirming) return;
     const newTime = customer.timeLeft - 1;
     if (newTime <= 0) {
       const served = customersServed + 1;

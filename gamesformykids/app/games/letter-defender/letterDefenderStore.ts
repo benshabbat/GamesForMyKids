@@ -18,12 +18,14 @@ export function isOnPath(row: number, col: number) {
 }
 
 // ─── Wave data ────────────────────────────────────────────────────────────────
+// Each enemy is a real word one letter away from the target word, so the
+// child sees look-alike words rather than made-up letter strings.
 export const WAVE_DATA = [
-  { targetWord: 'בית',  enemyWords: ['בין','ביד','בות','דית','ביץ'] },
-  { targetWord: 'שמש',  enemyWords: ['שמן','שמג','שמך','שמס','שמם'] },
-  { targetWord: 'ילד',  enemyWords: ['ילם','ילב','ילג','ילן','ילה'] },
-  { targetWord: 'כלב',  enemyWords: ['כלם','כלג','כלה','כמב','כלף'] },
-  { targetWord: 'אמא',  enemyWords: ['אמה','אמב','אמן','אמג','אמם'] },
+  { targetWord: 'שמש', spoken: 'שֶׁמֶשׁ', enemyWords: ['שמן','שמח','שמר','חמש','שמע'] },
+  { targetWord: 'כלב', spoken: 'כֶּלֶב', enemyWords: ['חלב','כלה','כלי','שלב','כתב'] },
+  { targetWord: 'פרח', spoken: 'פֶּרַח', enemyWords: ['פרה','פרק','קרח','ירח','פרס'] },
+  { targetWord: 'גמל', spoken: 'גָּמָל', enemyWords: ['גמר','גמד','נמל','גדל','גיל'] },
+  { targetWord: 'ספר', spoken: 'סֵפֶר', enemyWords: ['ספל','ספה','כפר','ספן','סגר'] },
 ];
 
 // ─── Types ────────────────────────────────────────────────────────────────────

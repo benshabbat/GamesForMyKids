@@ -48,7 +48,7 @@ export const createDropSlice: StateCreator<PuzzleStore, [], [], DropSlice> = (se
       if (navigator.vibrate) navigator.vibrate(100);
     } else {
       showFeedback('לא במקום הנכון, אבל אפשר לנסות שוב 🔄', 'error');
-      speak('לֹא בַּמָּקוֹם הַנָּכוֹן, נַסֵּה לְמָקוֹם אַחֵר');
+      speak('לֹא בַּמָּקוֹם הַנָּכוֹן, נַסּוּ מָקוֹם אַחֵר');
       if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
     }
 

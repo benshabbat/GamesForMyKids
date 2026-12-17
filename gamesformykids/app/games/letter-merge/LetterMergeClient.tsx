@@ -1,6 +1,14 @@
 'use client';
-import { useLetterMergeStore } from './letterMergeStore';
+import { useLetterMergeStore, WIN_LETTER, WIN_LETTER_NAME } from './letterMergeStore';
 import LetterMergeScreen from './components/LetterMergeScreen';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+
+const useLetterMergeGame = createPhaseGameHook(
+  useLetterMergeStore,
+  'letter-merge',
+  (s) => ({ score: s.score, level: 1 }),
+  ['result'],
+);
 
 function LetterMergeMenu({ onStart }: { onStart: () => void }) {
   return (
@@ -20,7 +28,7 @@ function LetterMergeMenu({ onStart }: { onStart: () => void }) {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-2xl">🏆</span>
-            <span className="text-gray-700">הגע לתָּו כדי לנצח!</span>
+            <span className="text-gray-700">הגע לאות {WIN_LETTER} ({WIN_LETTER_NAME}) כדי לנצח!</span>
           </div>
         </div>
       </div>
@@ -38,7 +46,7 @@ function LetterMergeResult({ score, won, onRestart }: { score: number; won: bool
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-blue-100 to-purple-100 p-6" dir="rtl">
       <div className="text-7xl mb-4">{won ? '🏆' : '😅'}</div>
-      <h2 className="text-3xl font-black text-blue-800 mb-2">{won ? 'ניצחת! הגעת לתָּו!' : 'המשחק נגמר'}</h2>
+      <h2 className="text-3xl font-black text-blue-800 mb-2">{won ? `ניצחת! הגעת לאות ${WIN_LETTER}!` : 'המשחק נגמר'}</h2>
       <p className="text-blue-600 text-xl font-bold mb-6">ניקוד: {score}</p>
       <button
         onClick={onRestart}
@@ -51,7 +59,7 @@ function LetterMergeResult({ score, won, onRestart }: { score: number; won: bool
 }
 
 export default function LetterMergeClient() {
-  const { phase, score, won, startGame, reset } = useLetterMergeStore();
+  const { phase, score, won, startGame, reset } = useLetterMergeGame();
   if (phase === 'idle')   return <LetterMergeMenu onStart={startGame} />;
   if (phase === 'result') return <LetterMergeResult score={score} won={won} onRestart={reset} />;
   return <LetterMergeScreen />;

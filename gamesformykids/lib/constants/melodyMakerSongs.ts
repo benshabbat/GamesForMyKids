@@ -9,20 +9,20 @@ interface MelodyMakerSong {
 export const MELODY_MAKER_SONGS: MelodyMakerSong[] = [
   {
     id: 'yeled-katan',
-    title: 'ילד קטן',
-    emoji: '👦',
+    title: 'כוכב קטן',
+    emoji: '⭐',
     notes: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0],
   },
   {
     id: 'nikolai',
-    title: 'ניקולאי',
-    emoji: '🎵',
+    title: 'למרי היה כבש',
+    emoji: '🐑',
     notes: [2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 2, 4, 4],
   },
   {
     id: 'roshi-roshi',
-    title: 'ראשי ראשי',
-    emoji: '🎶',
+    title: 'שוט שוט סירה',
+    emoji: '🚣',
     notes: [0, 0, 0, 1, 2, 2, 1, 2, 3, 4],
   },
 ];

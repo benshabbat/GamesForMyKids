@@ -2,6 +2,7 @@
 
 import { Home, RotateCcw, Eye, Settings } from 'lucide-react';
 import { usePuzzleGame } from '../usePuzzleGame';
+import { isPuzzleDebugEnabled } from '../constants/debugConfig';
 
 export default function SimpleControls() {
   const {
@@ -40,18 +41,20 @@ export default function SimpleControls() {
         <span className="hidden sm:inline">רמזים {hintsEnabled ? 'פעיל' : 'כבוי'}</span>
         <span className="sm:hidden">{hintsEnabled ? '👁️' : '👁️‍🗨️'}</span>
       </button>
-      <button
-        onClick={toggleDebug}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 ${
-          debugMode
-            ? 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white'
-            : 'bg-gradient-to-r from-gray-300 to-gray-400 hover:from-gray-400 hover:to-gray-500 text-gray-700'
-        }`}
-      >
-        <Settings className="w-4 h-4" />
-        <span className="hidden sm:inline">ניפוי באגים {debugMode ? 'פעיל' : 'כבוי'}</span>
-        <span className="sm:hidden">{debugMode ? '⚙️' : '🔧'}</span>
-      </button>
+      {isPuzzleDebugEnabled() && (
+        <button
+          onClick={toggleDebug}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+            debugMode
+              ? 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white'
+              : 'bg-gradient-to-r from-gray-300 to-gray-400 hover:from-gray-400 hover:to-gray-500 text-gray-700'
+          }`}
+        >
+          <Settings className="w-4 h-4" />
+          <span className="hidden sm:inline">ניפוי באגים {debugMode ? 'פעיל' : 'כבוי'}</span>
+          <span className="sm:hidden">{debugMode ? '⚙️' : '🔧'}</span>
+        </button>
+      )}
     </div>
   );
 }

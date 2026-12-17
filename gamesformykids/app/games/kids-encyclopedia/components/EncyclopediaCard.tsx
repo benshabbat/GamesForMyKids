@@ -3,7 +3,10 @@
 import { useEffect } from 'react';
 import { ENCYCLOPEDIA_ENTRIES, ENCYCLOPEDIA_CATEGORIES } from '@/lib/constants/encyclopediaData';
 import { useEncyclopediaStore } from '../encyclopediaStore';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
+
+// Indexing an emoji string ('🌟✨⭐'[i]) splits 🌟's surrogate pair — use an array.
+const FACT_ICONS = ['🌟', '✨', '⭐'] as const;
 
 export default function EncyclopediaCard() {
   const selectedEntryId = useEncyclopediaStore((s) => s.selectedEntryId);
@@ -20,14 +23,16 @@ export default function EncyclopediaCard() {
   useEffect(() => {
     if (!entry) return;
     const text = `${entry.name}. ${entry.facts.join('. ')}`;
-    speakHebrew(text);
+    void speakHebrew(text, { interrupt: true });
+    // Stop reading the card aloud when the child goes back.
+    return () => cancelSpeech();
   }, [entry]);
 
   if (!entry) return null;
 
   const handleSpeak = () => {
     const text = `${entry.name}. ${entry.facts.join('. ')}`;
-    speakHebrew(text);
+    void speakHebrew(text, { interrupt: true });
   };
 
   const handlePrint = () => {
@@ -75,7 +80,7 @@ export default function EncyclopediaCard() {
             <ul className="space-y-3 mb-6">
               {entry.facts.map((fact, i) => (
                 <li key={i} className="flex gap-3 text-gray-700 text-lg">
-                  <span className="text-2xl shrink-0">{'🌟✨⭐'[i]}</span>
+                  <span className="text-2xl shrink-0">{FACT_ICONS[i] ?? '⭐'}</span>
                   <span>{fact}</span>
                 </li>
               ))}

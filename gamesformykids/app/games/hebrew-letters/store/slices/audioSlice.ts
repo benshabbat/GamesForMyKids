@@ -34,9 +34,11 @@ export const createAudioSlice: StateCreator<HebrewLettersStore, [['zustand/devto
   playLetterSound: (letter) => {
     const { isAudioEnabled, currentLetter, speakText } = get();
     if (!isAudioEnabled) return;
-    const letterToSpeak = letter ?? currentLetter?.letter ?? '';
-    const pronunciation = currentLetter?.pronunciation ?? letter ?? '';
-    speakText(`הָאוֹת ${letterToSpeak}, ${pronunciation}`);
+    // Say the letter's name once, pointed — a bare letter character is read unpredictably.
+    const name = currentLetter && (!letter || letter === currentLetter.letter)
+      ? currentLetter.pronunciationNikud
+      : letter ?? '';
+    speakText(`הָאוֹת ${name}`);
   },
 
   playEncouragementSound: () => {

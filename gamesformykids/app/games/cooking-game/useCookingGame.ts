@@ -1,35 +1,39 @@
 'use client';
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/speaker';
 import { shuffle } from '@/lib/utils/game/cardUtils';
 import { getRandomItem } from '@/lib/utils';
 
-interface Ingredient { name: string; emoji: string; label: string; plural: string; }
+// `one` / `many` are the counted noun (with a unit for things you cannot count,
+// e.g. "כף שמן"), and `fem` is that noun's gender — Hebrew numbers agree with it
+// ("שתי ביצים", "שני מלפפונים"). The old masculine-only number words produced
+// "שניים עגבניות", "שלושה ביצים", "3 גבינה".
+interface Ingredient { name: string; emoji: string; label: string; one: string; many: string; fem: boolean; }
 
-const INGREDIENTS: Record<string, Ingredient> = {
-  egg:       { name: 'egg',       emoji: '🥚', label: 'ביצה',          plural: 'ביצים' },
-  tomato:    { name: 'tomato',    emoji: '🍅', label: 'עגבנייה',        plural: 'עגבניות' },
-  cheese:    { name: 'cheese',    emoji: '🧀', label: 'גבינה',          plural: 'גבינה' },
-  flour:     { name: 'flour',     emoji: '🌾', label: 'קמח',            plural: 'קמח' },
-  chocolate: { name: 'chocolate', emoji: '🍫', label: 'שוקולד',         plural: 'שוקולד' },
-  butter:    { name: 'butter',    emoji: '🧈', label: 'חמאה',           plural: 'חמאה' },
-  cucumber:  { name: 'cucumber',  emoji: '🥒', label: 'מלפפון',         plural: 'מלפפונים' },
-  onion:     { name: 'onion',     emoji: '🧅', label: 'בצל',            plural: 'בצל' },
-  pepper:    { name: 'pepper',    emoji: '🫑', label: 'פלפל',           plural: 'פלפל' },
-  oil:       { name: 'oil',       emoji: '🛢️', label: 'שמן',            plural: 'שמן' },
-  bread:     { name: 'bread',     emoji: '🍞', label: 'לחם',            plural: 'לחם' },
-  lettuce:   { name: 'lettuce',   emoji: '🥬', label: 'חסה',            plural: 'חסה' },
-  milk:      { name: 'milk',      emoji: '🥛', label: 'חלב',            plural: 'חלב' },
-  dough:     { name: 'dough',     emoji: '🫓', label: 'בצק',            plural: 'בצק' },
-  sauce:     { name: 'sauce',     emoji: '🥫', label: 'רוטב עגבניות',   plural: 'רוטב' },
-  sugar:     { name: 'sugar',     emoji: '🍬', label: 'סוכר',           plural: 'סוכר' },
+export const INGREDIENTS: Record<string, Ingredient> = {
+  egg:       { name: 'egg',       emoji: '🥚', label: 'ביצה',         one: 'ביצה',         many: 'ביצים',         fem: true },
+  tomato:    { name: 'tomato',    emoji: '🍅', label: 'עגבנייה',      one: 'עגבנייה',      many: 'עגבניות',       fem: true },
+  cheese:    { name: 'cheese',    emoji: '🧀', label: 'גבינה',        one: 'פרוסת גבינה',  many: 'פרוסות גבינה',  fem: true },
+  flour:     { name: 'flour',     emoji: '🌾', label: 'קמח',          one: 'כוס קמח',      many: 'כוסות קמח',     fem: true },
+  chocolate: { name: 'chocolate', emoji: '🍫', label: 'שוקולד',       one: 'קוביית שוקולד', many: 'קוביות שוקולד', fem: true },
+  butter:    { name: 'butter',    emoji: '🧈', label: 'חמאה',         one: 'כף חמאה',      many: 'כפות חמאה',     fem: true },
+  cucumber:  { name: 'cucumber',  emoji: '🥒', label: 'מלפפון',       one: 'מלפפון',       many: 'מלפפונים',      fem: false },
+  onion:     { name: 'onion',     emoji: '🧅', label: 'בצל',          one: 'בצל',          many: 'בצלים',         fem: false },
+  pepper:    { name: 'pepper',    emoji: '🫑', label: 'פלפל',         one: 'פלפל',         many: 'פלפלים',        fem: false },
+  oil:       { name: 'oil',       emoji: '🫒', label: 'שמן',          one: 'כף שמן',       many: 'כפות שמן',      fem: true },
+  bread:     { name: 'bread',     emoji: '🍞', label: 'לחם',          one: 'פרוסת לחם',    many: 'פרוסות לחם',    fem: true },
+  lettuce:   { name: 'lettuce',   emoji: '🥬', label: 'חסה',          one: 'עלה חסה',      many: 'עלי חסה',       fem: false },
+  milk:      { name: 'milk',      emoji: '🥛', label: 'חלב',          one: 'כוס חלב',      many: 'כוסות חלב',     fem: true },
+  dough:     { name: 'dough',     emoji: '🫓', label: 'בצק',          one: 'כדור בצק',     many: 'כדורי בצק',     fem: false },
+  sauce:     { name: 'sauce',     emoji: '🥫', label: 'רוטב עגבניות', one: 'כף רוטב',      many: 'כפות רוטב',     fem: true },
+  sugar:     { name: 'sugar',     emoji: '🍬', label: 'סוכר',         one: 'כף סוכר',      many: 'כפות סוכר',     fem: true },
 };
 
 interface RecipeStep { ingredient: string; count: number; }
 
 interface Recipe { name: string; emoji: string; color: string; steps: RecipeStep[]; }
 
-const RECIPES: Recipe[] = [
+export const RECIPES: Recipe[] = [
   { name: 'פיצה', emoji: '🍕', color: '#ef4444',
     steps: [{ ingredient: 'dough', count: 1 }, { ingredient: 'sauce', count: 2 }, { ingredient: 'cheese', count: 3 }, { ingredient: 'tomato', count: 2 }] },
   { name: 'עוגת שוקולד', emoji: '🎂', color: '#92400e',
@@ -44,15 +48,30 @@ const RECIPES: Recipe[] = [
     steps: [{ ingredient: 'bread', count: 2 }, { ingredient: 'cheese', count: 1 }, { ingredient: 'tomato', count: 2 }, { ingredient: 'lettuce', count: 1 }] },
 ];
 
-function ingredientLabel(key: string, count: number): string {
+/** The counted noun, singular or plural: "ביצה" / "ביצים", "כף שמן" / "כפות שמן". */
+export function ingredientLabel(key: string, count: number): string {
   const ing = INGREDIENTS[key];
   if (!ing) return key;
-  return count > 1 ? ing.plural : ing.label;
+  return count > 1 ? ing.many : ing.one;
 }
 
-function countWord(n: number): string {
-  const words = ['', 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה'];
+/** Stand-alone number ("עוד שתיים!", "עוד שלושה!"). */
+export function countWord(n: number, fem = false): string {
+  const words = fem
+    ? ['', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש']
+    : ['', 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה'];
   return words[n] ?? String(n);
+}
+
+/** Number + noun with gender agreement: "ביצה אחת", "שתי ביצים", "שני מלפפונים". */
+export function amountPhrase(key: string, count: number): string {
+  const ing = INGREDIENTS[key];
+  if (!ing) return `${count} ${key}`;
+  if (count === 1) return `${ing.one} ${ing.fem ? 'אחת' : 'אחד'}`;
+  const before = ing.fem
+    ? ['', 'אחת', 'שתי', 'שלוש', 'ארבע', 'חמש']
+    : ['', 'אחד', 'שני', 'שלושה', 'ארבעה', 'חמישה'];
+  return `${before[count] ?? count} ${ing.many}`;
 }
 
 const SHELF_SIZE = 6;
@@ -67,6 +86,7 @@ export function useCookingGame() {
   const [wrongFlash, setWrongFlash] = useState(false);
   const [score, setScore] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const speakTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Refs for stale-closure–free handleIngredientTap
   const phaseRef = useRef<Phase>('menu');
@@ -93,8 +113,9 @@ export function useCookingGame() {
     if (!step) return;
     setTapped(0);
     buildShelf(step.ingredient);
-    const ing = ingredientLabel(step.ingredient, step.count);
-    setTimeout(() => speakHebrew(`הוֹסֵף ${countWord(step.count)} ${ing}!`), 200);
+    const amount = amountPhrase(step.ingredient, step.count);
+    if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+    speakTimerRef.current = setTimeout(() => void speakHebrew(`הוֹסֵף ${amount}!`, { interrupt: true }), 200);
   }, [buildShelf]);
 
   const startGame = useCallback(() => {
@@ -119,7 +140,7 @@ export function useCookingGame() {
 
     if (key !== step.ingredient) {
       setWrongFlash(true);
-      speakHebrew('לֹא נָכוֹן, נַסֵּה שׁוּב!');
+      void speakHebrew('לֹא נָכוֹן, נַסֵּה שׁוּב!', { interrupt: true });
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setWrongFlash(false), 600);
       return;
@@ -131,12 +152,11 @@ export function useCookingGame() {
 
     if (newTapped < step.count) {
       const remaining = step.count - newTapped;
-      speakHebrew(`עוֹד ${countWord(remaining)}!`);
+      void speakHebrew(`עוֹד ${countWord(remaining, INGREDIENTS[step.ingredient]?.fem)}!`, { interrupt: true });
       return;
     }
 
-    const ing = INGREDIENTS[step.ingredient];
-    speakHebrew(`כֵּן! ${ing ? ingredientLabel(step.ingredient, step.count) : ''}!`);
+    void speakHebrew(`כֵּן! ${amountPhrase(step.ingredient, step.count)}!`, { interrupt: true });
     setScore(s => s + 10 * step.count);
     setPhase('step-done');
     phaseRef.current = 'step-done';
@@ -152,12 +172,17 @@ export function useCookingGame() {
       } else {
         setPhase('recipe-done');
         phaseRef.current = 'recipe-done';
-        setTimeout(() => speakHebrew(`הֵכַנְתָּ ${recipe.name}! מְעֻלֶּה!`), 100);
+        if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+        speakTimerRef.current = setTimeout(() => void speakHebrew(`הֵכַנְתָּ ${recipe.name}! מְעֻלֶּה!`, { interrupt: true }), 100);
       }
     }, 1200);
   }, [beginStep]);
 
-  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+  useEffect(() => () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+    cancelSpeech();
+  }, []);
 
   return {
     phase, recipeIdx, stepIdx, tapped, shelf, wrongFlash, score,
@@ -165,6 +190,6 @@ export function useCookingGame() {
     startGame, beginStep, handleIngredientTap,
     recipe: RECIPES[recipeIdx] ?? null,
     step: RECIPES[recipeIdx]?.steps[stepIdx] ?? null,
-    RECIPES, INGREDIENTS, ingredientLabel, countWord,
+    RECIPES, INGREDIENTS, ingredientLabel, countWord, amountPhrase,
   };
 }

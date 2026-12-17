@@ -21,7 +21,7 @@ const MEDAL_DATA = {
 export default function TypingRaceClient() {
   const {
     phase, words, currentIndex, currentWord, typedCount,
-    errorCount, wordTimes, hasError, avgTimeMs, medal,
+    errorCount, wordTimes, hasError, avgTimeMs, medal, accuracy,
     startGame, typeKey, restart, goToMenu,
   } = useTypingRaceGame();
 
@@ -86,7 +86,7 @@ export default function TypingRaceClient() {
               <div className="text-xs text-white/80">שגיאות</div>
             </div>
           </div>
-          <p className="text-sm text-gray-500 mb-5">ממוצע {avgSec} שניות למילה</p>
+          <p className="text-sm text-gray-500 mb-5">ממוצע {avgSec} שניות למילה · דיוק {accuracy}%</p>
           <div className="flex flex-col gap-3">
             <button
               onClick={restart}

@@ -9,12 +9,13 @@ interface Props {
 
 export default function XylophoneKeys({ onTap, flashingKey, highlightKey }: Props) {
   return (
-    <div className="flex gap-2 justify-center items-end w-full px-2 select-none" dir="ltr">
+    <div className="flex gap-1 sm:gap-2 justify-center items-end w-full sm:px-2 select-none" dir="ltr">
       {NOTE_COLORS.map((color, i) => {
         const isFlashing = flashingKey === i;
         const isHighlighted = highlightKey === i;
+        // Like a real xylophone: the higher the note, the shorter the bar (low do → high do).
         const heightClass = [
-          'h-40', 'h-36', 'h-32', 'h-28', 'h-36', 'h-32', 'h-28', 'h-40',
+          'h-40', 'h-38', 'h-36', 'h-34', 'h-32', 'h-30', 'h-28', 'h-26',
         ][i] ?? 'h-32';
         return (
           <button

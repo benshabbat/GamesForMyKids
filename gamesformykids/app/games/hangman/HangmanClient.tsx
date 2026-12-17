@@ -23,7 +23,7 @@ const CATEGORY_EMOJIS: Record<string, string> = {
 export default function HangmanClient() {
   const {
     phase, categoryName, entry, wordDisplay, guessed, wrongCount, score, streak,
-    alphabet, maxWrong,
+    alphabet, maxWrong, isGuessCorrect,
     startGame, handleGuess, nextWord, resetGame,
   } = useHangman();
 
@@ -106,7 +106,7 @@ export default function HangmanClient() {
   }
 
   // playing
-  const wrongLetters = Array.from(guessed).filter(l => !entry.word.includes(l));
+  const wrongLetters = Array.from(guessed).filter(l => !isGuessCorrect(l));
   const faceParts = WRONG_PARTS.slice(0, wrongCount);
 
   return (
@@ -145,11 +145,11 @@ export default function HangmanClient() {
       <p className="text-white/70 text-sm text-center">{entry.hint}</p>
 
       {/* Word display */}
-      <div className="flex gap-2 flex-wrap justify-center">
+      <div className="flex gap-1 sm:gap-2 flex-wrap justify-center">
         {wordDisplay.map((ch, i) => (
           <div
             key={i}
-            className={`w-10 h-12 flex items-end justify-center border-b-4 font-extrabold text-2xl ${
+            className={`w-8 sm:w-10 h-12 flex items-end justify-center border-b-4 font-extrabold text-xl sm:text-2xl ${
               ch === '_' ? 'border-white/40 text-transparent' : 'border-white text-white'
             }`}
           >
@@ -169,8 +169,8 @@ export default function HangmanClient() {
       <div className="flex flex-wrap justify-center gap-1.5 max-w-lg">
         {alphabet.map(letter => {
           const isGuessed = guessed.has(letter);
-          const isWrong = isGuessed && !entry.word.includes(letter);
-          const isCorrect = isGuessed && entry.word.includes(letter);
+          const isWrong = isGuessed && !isGuessCorrect(letter);
+          const isCorrect = isGuessed && isGuessCorrect(letter);
           return (
             <button
               key={letter}

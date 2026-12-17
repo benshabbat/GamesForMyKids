@@ -1,9 +1,13 @@
 'use client';
 import { useState, useCallback, useRef } from 'react';
 import { MAZE_WORDS, type MazeDifficulty } from '@/lib/constants/wordMazeWords';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { shuffle } from '@/lib/utils/game/cardUtils';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
+import { useTimeout } from '@/hooks/shared/useTimeout';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export const GRID_SIZE = 13;
 export const CELL_SIZE = 34;
@@ -64,6 +68,11 @@ function bfsOrder(grid: Grid): [number, number][] {
 
 type Phase = 'menu' | 'playing' | 'win';
 
+const LEVEL_NUMBER: Record<MazeDifficulty, number> = { easy: 1, medium: 2, hard: 3 };
+/** Pause on the finished word before the win screen. */
+const WIN_DELAY_MS = 800;
+const BOUNCE_MS = 400;
+
 export function useWordMaze() {
   const [phase, setPhase] = useState<Phase>('menu');
   const [targetWord, setTargetWord] = useState('');
@@ -79,6 +88,13 @@ export function useWordMaze() {
   const nextIdxRef = useRef(0);
   const targetWordRef = useRef('');
   const phaseRef = useRef<Phase>('menu');
+  // Owned timeouts: cancelled on unmount, and the win one also when a new word starts or the
+  // player goes back to the menu — otherwise a late "win" would replace the screen they chose.
+  const winTimer = useTimeout();
+  const bounceTimer = useTimeout();
+
+  const { saveGameResultRef } = useGameCompletion('word-maze');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level: LEVEL_NUMBER[level] }), ['win']);
 
   const startGame = useCallback((lvl?: MazeDifficulty) => {
     const actualLevel = lvl ?? level;
@@ -96,6 +112,9 @@ export function useWordMaze() {
       return { row, col, letter: char, index: i, collected: false };
     });
 
+    winTimer.clear();
+    bounceTimer.clear();
+    setBouncing(false);
     gridRef.current = grid;
     playerRef.current = { row: 1, col: 1 };
     lettersRef.current = letters;
@@ -108,8 +127,9 @@ export function useWordMaze() {
     setTargetWord(word);
     setNextLetterIndex(0);
     setPhase('playing');
-    speakHebrew(`מְצָא אֶת הָאוֹתִיּוֹת שֶׁל הַמִּלָּה: ${chars.join(' ')}`);
-  }, [level]);
+    // Letters are spoken by their pointed names: a bare glyph is mispronounced by TTS.
+    speakHebrew(`מְצָא אֶת הָאוֹתִיּוֹת שֶׁל הַמִּלָּה: ${chars.map(hebrewLetterName).join(', ')}`);
+  }, [level, winTimer, bounceTimer]);
 
   const movePlayer = useCallback((dr: number, dc: number) => {
     if (phaseRef.current !== 'playing') return;
@@ -124,7 +144,7 @@ export function useWordMaze() {
     if (hit) {
       if (hit.index === nextIdxRef.current) {
         hit.collected = true;
-        speakHebrew(hit.letter);
+        speakHebrew(hebrewLetterName(hit.letter));
         const newNext = nextIdxRef.current + 1;
         nextIdxRef.current = newNext;
         setNextLetterIndex(newNext);
@@ -134,16 +154,16 @@ export function useWordMaze() {
           speakHebrew(targetWordRef.current + '! כָּל הַכָּבוֹד!');
           setScore(s => s + 1);
           setWordsCompleted(w => w + 1);
-          setTimeout(() => setPhase('win'), 800);
+          winTimer.set(() => setPhase('win'), WIN_DELAY_MS);
         }
       } else {
         // Wrong order — bounce back
         playerRef.current = { row, col };
         setBouncing(true);
-        setTimeout(() => setBouncing(false), 400);
+        bounceTimer.set(() => setBouncing(false), BOUNCE_MS);
       }
     }
-  }, []);
+  }, [winTimer, bounceTimer]);
 
   // Keyboard input
   useKeyboardControls({
@@ -160,7 +180,11 @@ export function useWordMaze() {
   }, [level, startGame]);
 
   const restart = useCallback(() => startGame(), [startGame]);
-  const backToMenu = useCallback(() => { phaseRef.current = 'menu'; setPhase('menu'); }, []);
+  const backToMenu = useCallback(() => {
+    winTimer.clear();
+    phaseRef.current = 'menu';
+    setPhase('menu');
+  }, [winTimer]);
 
   return {
     phase, targetWord, nextLetterIndex, score, level, wordsCompleted, bouncing,

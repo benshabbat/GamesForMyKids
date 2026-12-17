@@ -6,6 +6,8 @@ export interface SpeechOptions {
   rate?: number;
   pitch?: number;
   volume?: number;
+  /** Stop whatever is being read and speak this text instead (default: drop it if already speaking). */
+  interrupt?: boolean;
 }
 
 // מצב גלובלי פשוט

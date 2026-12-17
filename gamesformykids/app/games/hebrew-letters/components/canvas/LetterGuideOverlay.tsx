@@ -3,9 +3,8 @@
 import { useLetterGuideOverlay } from './useLetterGuideOverlay';
 import { useWritingCanvasContext } from './WritingCanvasContext';
 
+// Its CSS size is set in px by useLetterGuideOverlay to the drawing canvas's logical size.
 const OVERLAY_BASE_STYLE = {
-  width: '100%',
-  height: '100%',
   borderRadius: '0.5rem',
 } as const;
 
@@ -28,7 +27,8 @@ export default function LetterGuideOverlay() {
       ref={canvasRef}
       width={width}
       height={height}
-      className={`absolute top-0 left-0 pointer-events-none transition duration-1000 ${
+      // Sits exactly over the drawing canvas, which is centred inside the p-2 frame.
+      className={`absolute top-2 left-1/2 -translate-x-1/2 pointer-events-none transition duration-1000 ${
         isAnimating ? 'scale-105 opacity-90' : 'scale-100'
       }`}
       style={{ ...OVERLAY_BASE_STYLE, filter: isAnimating ? 'brightness(1.1)' : 'brightness(1)' }}

@@ -38,7 +38,7 @@ export default function WinStatsGrid() {
       <StatBox
         bgClass="bg-white/80"
         icon={<Star className="w-6 h-6 mx-auto mb-1 text-yellow-600" />}
-        value={Math.max(gameStats.streak, 0)}
+        value={gameStats.bestStreak}
         label="רצף הכי טוב"
         textClass="text-lg font-bold text-yellow-600"
       />

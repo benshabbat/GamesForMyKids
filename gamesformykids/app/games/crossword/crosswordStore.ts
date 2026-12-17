@@ -3,7 +3,7 @@
 import { create } from 'zustand';
 import { CROSSWORD_PUZZLES } from './data/puzzles';
 import type { CrosswordState, CrosswordActions } from './crosswordTypes';
-import { buildGrid, getCell } from './crosswordLogic';
+import { buildGrid, evaluateGrid, getCell } from './crosswordLogic';
 
 export const useCrosswordStore = create<CrosswordState & CrosswordActions>((set, get) => ({
   phase: 'menu',
@@ -62,8 +62,8 @@ export const useCrosswordStore = create<CrosswordState & CrosswordActions>((set,
   },
 
   typeLetter: (letter) => {
-    const { selectedClue, selectedCell, grid, puzzle, completedClues } = get();
-    if (!selectedClue || !selectedCell || !puzzle) return;
+    const { phase, selectedClue, selectedCell, grid, puzzle } = get();
+    if (phase !== 'playing' || !selectedClue || !selectedCell || !puzzle) return;
 
     const newGrid = grid.map((r) => r.map((c) => ({ ...c })));
     const { row, col } = selectedCell;
@@ -79,111 +79,63 @@ export const useCrosswordStore = create<CrosswordState & CrosswordActions>((set,
     if (!targetCell) return;
     targetCell.letter = letter;
 
-    // Advance cursor to next cell in word
-    let nextRow = row;
-    let nextCol = col;
-    for (let i = pos + 1; i < selectedClue.answer.length; i++) {
-      const nr = selectedClue.direction === 'down' ? selectedClue.row + i : selectedClue.row;
-      const nc = selectedClue.direction === 'across' ? selectedClue.col + i : selectedClue.col;
-      const nc2 = getCell(newGrid, nr, nc);
-      if (nc2 && !nc2.letter) {
-        nextRow = nr;
-        nextCol = nc;
-        break;
-      }
-    }
+    // Move to the next cell of the word, even one a crossing answer already filled: a child
+    // types the whole word letter by letter, and skipping a filled cell would shift the rest of
+    // their letters one cell along. The last cell keeps the cursor.
+    const isLast = pos === selectedClue.answer.length - 1;
+    const nextRow = !isLast && selectedClue.direction === 'down' ? row + 1 : row;
+    const nextCol = !isLast && selectedClue.direction === 'across' ? col + 1 : col;
 
-    // Check if word is complete and correct
-    let wordComplete = true;
-    let wordCorrect = true;
-    for (let i = 0; i < selectedClue.answer.length; i++) {
-      const r = selectedClue.direction === 'down' ? selectedClue.row + i : selectedClue.row;
-      const c = selectedClue.direction === 'across' ? selectedClue.col + i : selectedClue.col;
-      const cell = getCell(newGrid, r, c);
-      if (!cell || !cell.letter) { wordComplete = false; break; }
-      if (cell.letter !== selectedClue.answer[i]) wordCorrect = false;
-    }
-
-    const newCompleted = new Set(completedClues);
-    if (wordComplete && wordCorrect) {
-      for (let i = 0; i < selectedClue.answer.length; i++) {
-        const r = selectedClue.direction === 'down' ? selectedClue.row + i : selectedClue.row;
-        const c = selectedClue.direction === 'across' ? selectedClue.col + i : selectedClue.col;
-        const cell = getCell(newGrid, r, c);
-        if (cell) cell.correct = true;
-      }
-      newCompleted.add(selectedClue.number);
-    }
-
-    const allDone = puzzle.clues.every((c) => newCompleted.has(c.number));
+    const { grid: checked, completed } = evaluateGrid(puzzle, newGrid);
+    const allDone = puzzle.clues.every((c) => completed.has(c.number));
 
     set({
-      grid: newGrid,
+      grid: checked,
       selectedCell: { row: nextRow, col: nextCol },
-      completedClues: newCompleted,
-      score: newCompleted.size,
+      completedClues: completed,
+      score: completed.size,
       phase: allDone ? 'result' : 'playing',
     });
   },
 
   deleteLastLetter: () => {
-    const { selectedClue, selectedCell, grid } = get();
-    if (!selectedClue || !selectedCell) return;
+    const { selectedClue, selectedCell, grid, puzzle } = get();
+    if (!selectedClue || !selectedCell || !puzzle) return;
 
     const newGrid = grid.map((r) => r.map((c) => ({ ...c })));
     const { row, col } = selectedCell;
     const cell = getCell(newGrid, row, col);
+    let cursor = selectedCell;
 
     if (cell?.letter) {
       cell.letter = '';
-      set({ grid: newGrid });
-      return;
-    }
-
-    const pos =
-      selectedClue.direction === 'across'
-        ? col - selectedClue.col
-        : row - selectedClue.row;
-
-    if (pos > 0) {
+    } else {
+      const pos =
+        selectedClue.direction === 'across'
+          ? col - selectedClue.col
+          : row - selectedClue.row;
+      if (pos <= 0) return;
       const prevRow = selectedClue.direction === 'down' ? selectedClue.row + pos - 1 : row;
       const prevCol = selectedClue.direction === 'across' ? selectedClue.col + pos - 1 : col;
       const prevCell = getCell(newGrid, prevRow, prevCol);
       if (prevCell) prevCell.letter = '';
-      set({ grid: newGrid, selectedCell: { row: prevRow, col: prevCol } });
+      cursor = { row: prevRow, col: prevCol };
     }
+
+    // Erasing a letter of a finished word un-finishes it (and any word crossing there).
+    const { grid: checked, completed } = evaluateGrid(puzzle, newGrid);
+    set({ grid: checked, selectedCell: cursor, completedClues: completed, score: completed.size });
   },
 
   checkWord: () => {
-    const { selectedClue, grid, completedClues, puzzle } = get();
-    if (!selectedClue || !puzzle) return;
-
-    const newGrid = grid.map((r) => r.map((c) => ({ ...c })));
-    let wordComplete = true;
-    let wordCorrect = true;
-
-    for (let i = 0; i < selectedClue.answer.length; i++) {
-      const r = selectedClue.direction === 'down' ? selectedClue.row + i : selectedClue.row;
-      const c = selectedClue.direction === 'across' ? selectedClue.col + i : selectedClue.col;
-      const cell = getCell(newGrid, r, c);
-      if (!cell || !cell.letter) { wordComplete = false; break; }
-      const correct = cell.letter === selectedClue.answer[i];
-      cell.correct = correct ? true : false;
-      if (!correct) wordCorrect = false;
-    }
-
-    const newCompleted = new Set(completedClues);
-    if (wordComplete && wordCorrect) {
-      newCompleted.add(selectedClue.number);
-    }
-
-    const allDone = puzzle.clues.every((c) => newCompleted.has(c.number));
-
+    const { grid, puzzle } = get();
+    if (!puzzle) return;
+    const { grid: checked, completed } = evaluateGrid(puzzle, grid);
     set({
-      grid: newGrid,
-      completedClues: newCompleted,
-      score: newCompleted.size,
-      phase: allDone ? 'result' : 'playing',
+      grid: checked,
+      completedClues: completed,
+      score: completed.size,
+      phase: puzzle.clues.every((c) => completed.has(c.number)) ? 'result' : 'playing',
     });
   },
 

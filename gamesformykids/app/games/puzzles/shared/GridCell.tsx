@@ -17,7 +17,7 @@ export default function GridCell({ index, row, col, piece }: GridCellProps) {
 
   return (
     <div
-      className={`puzzle-grid-cell aspect-square border-2 rounded-lg relative overflow-hidden transition duration-200 min-h-[60px] min-w-[60px] ${
+      className={`puzzle-grid-cell aspect-square min-w-0 border-2 rounded-lg relative overflow-hidden transition duration-200 ${
         piece
           ? 'border-gray-300 bg-gray-100'
           : 'border-dashed border-gray-400 bg-gray-50 hover:bg-blue-50 hover:border-blue-300'
@@ -40,10 +40,13 @@ export default function GridCell({ index, row, col, piece }: GridCellProps) {
             }`}
             draggable={!piece.isCorrect}
             onDragStart={(e) => handleDragStart(e, piece)}
-            onTouchStart={(e) => { e.stopPropagation(); handleTouchStart(e, piece); }}
-            onTouchMove={(e) => { e.stopPropagation(); handleTouchMove(e); }}
-            onTouchEnd={(e) => { e.stopPropagation(); handleTouchEnd(e); }}
-            style={{ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
+            // A correct piece is locked in place for touch too, like draggable={false} for the mouse
+            {...(piece.isCorrect ? {} : {
+              onTouchStart: (e: React.TouchEvent) => { e.stopPropagation(); handleTouchStart(e, piece); },
+              onTouchMove: (e: React.TouchEvent) => { e.stopPropagation(); handleTouchMove(e); },
+              onTouchEnd: (e: React.TouchEvent) => { e.stopPropagation(); handleTouchEnd(e); },
+            })}
+            style={{ touchAction: piece.isCorrect ? 'manipulation' : 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
             unoptimized
           />
           {piece.isCorrect && (

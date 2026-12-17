@@ -48,7 +48,7 @@ export const DRAG_LEVELS: DragLevel[] = [
   },
   {
     id: 'habitat',
-    title: 'בית גר — ים / יבשה / אוויר',
+    title: 'איפה הם חיים? — ים / יבשה / אוויר',
     categories: [
       { id: 'sea',  label: 'ים',    emoji: '🌊', bg: 'bg-blue-50',  border: 'border-blue-400',  text: 'text-blue-700'  },
       { id: 'land', label: 'יבשה', emoji: '🌿', bg: 'bg-green-50', border: 'border-green-400', text: 'text-green-700' },
@@ -66,7 +66,7 @@ export const DRAG_LEVELS: DragLevel[] = [
       { id: 'eagle',    label: 'נֶשֶׁר',     emoji: '🦅', categoryId: 'sky'  },
       { id: 'parrot',   label: 'תֻּכִּי',    emoji: '🦜', categoryId: 'sky'  },
       { id: 'owl',      label: 'יַנְשׁוּף',   emoji: '🦉', categoryId: 'sky'  },
-      { id: 'duck',     label: 'בַּרְוָז',   emoji: '🦆', categoryId: 'sky'  },
+      { id: 'dove',     label: 'יוֹנָה',    emoji: '🕊️', categoryId: 'sky'  },
     ],
   },
   {
@@ -94,9 +94,9 @@ export const DRAG_LEVELS: DragLevel[] = [
   },
   {
     id: 'transport-medium',
-    title: 'תחבורה — כביש / ים / אוויר',
+    title: 'תחבורה — יבשה / ים / אוויר',
     categories: [
-      { id: 'road', label: 'כביש',  emoji: '🛣️', bg: 'bg-gray-100',  border: 'border-gray-400',  text: 'text-gray-700'  },
+      { id: 'road', label: 'יבשה',  emoji: '🛣️', bg: 'bg-gray-100',  border: 'border-gray-400',  text: 'text-gray-700'  },
       { id: 'sea2', label: 'ים',    emoji: '🌊', bg: 'bg-blue-50',   border: 'border-blue-400',  text: 'text-blue-700'  },
       { id: 'air',  label: 'אוויר', emoji: '✈️', bg: 'bg-sky-50',    border: 'border-sky-400',   text: 'text-sky-700'   },
     ],
@@ -158,7 +158,7 @@ export const DRAG_LEVELS: DragLevel[] = [
       { id: 'butterfly', label: 'פַּרְפַּר',     emoji: '🦋', categoryId: 'insect' },
       { id: 'ant',       label: 'נְמָלָה',     emoji: '🐜', categoryId: 'insect' },
       { id: 'bee',       label: 'דְּבוֹרָה',    emoji: '🐝', categoryId: 'insect' },
-      { id: 'ladybug',   label: 'פָּרַת מֹשֶׁה',  emoji: '🐞', categoryId: 'insect' },
+      { id: 'ladybug',   label: 'פָּרַת מֹשֶׁה רַבֵּנוּ', emoji: '🐞', categoryId: 'insect' },
     ],
   },
 ];

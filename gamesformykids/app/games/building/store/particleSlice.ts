@@ -10,6 +10,9 @@ export type ParticleSlice = {
   clearParticles: () => void;
 };
 
+// Unique particle keys even when several bursts start in the same millisecond (magic shuffle)
+let particleSeq = 0;
+
 export const createParticleSlice: StateCreator<BuildingStore, [], [], ParticleSlice> = (set) => ({
   particles: [],
 
@@ -20,7 +23,7 @@ export const createParticleSlice: StateCreator<BuildingStore, [], [], ParticleSl
       y: y + 30,
       velocity: () => ({ vx: (Math.random() - 0.5) * 8, vy: Math.random() * -8 - 2 }),
       life: 30,
-      extra: (i) => ({ id: `particle-${Date.now()}-${i}`, color, size: Math.random() * 4 + 2 }),
+      extra: () => ({ id: `particle-${++particleSeq}`, color, size: Math.random() * 4 + 2 }),
     });
     set((s) => ({ particles: [...s.particles, ...newParticles] }));
   },

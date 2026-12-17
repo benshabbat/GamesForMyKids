@@ -1,4 +1,6 @@
 import { Block, ToolType } from './types';
+import { CANVAS_CONFIG } from './constants';
+import { playTone } from '@/lib/utils/audio/playTone';
 
 // Enhanced ID generator with prefix
 export const generateBlockId = (() => {
@@ -6,16 +8,30 @@ export const generateBlockId = (() => {
   return () => `building-block-${id++}`;
 })();
 
-// Smart positioning to avoid overlap
-export const getRandomPosition = () => {
-  const padding = 50;
-  const maxWidth = 400;
-  const maxHeight = 300;
-  
+// Random spot where the whole block fits inside the building area (the area is only ~290px wide
+// on a phone, so a fixed 400px range would drop blocks off-screen where they can't be reached).
+export const getRandomPosition = (
+  areaWidth = 400,
+  areaHeight = 300,
+  blockWidth: number = CANVAS_CONFIG.BLOCK_SIZE,
+  blockHeight: number = CANVAS_CONFIG.BLOCK_SIZE,
+) => {
+  const padding = 10;
+  const spanX = Math.max(0, areaWidth - blockWidth - padding * 2);
+  const spanY = Math.max(0, areaHeight - blockHeight - padding * 2);
+
   return {
-    x: Math.random() * (maxWidth - padding * 2) + padding,
-    y: Math.random() * (maxHeight - padding * 2) + padding
+    x: padding + Math.random() * spanX,
+    y: padding + Math.random() * spanY,
   };
+};
+
+/** On-screen width/height of a block, including the selection border and padding around it. */
+export const getBlockFootprint = (block: Pick<Block, 'shape' | 'scale' | 'size'>) => {
+  const side = CANVAS_CONFIG.BLOCK_SIZE * block.scale * block.size;
+  const frame = 10; // 3px border + 2px padding on each side (BlockRenderer)
+  if (block.shape === 'rectangle') return { width: side * 1.3 + frame, height: side * 0.7 + frame };
+  return { width: side + frame, height: side + frame };
 };
 
 // Color selection logic
@@ -70,8 +86,10 @@ export const shuffleBlocks = (blocks: Block[]): Block[] =>
     shadow: true
   }));
 
-// Audio feedback system
-export const playSound = (soundEnabled: boolean, _soundType: 'create' | 'rotate' | 'magic' = 'create') => {
-  if (!soundEnabled || typeof window === 'undefined') return;
-  
+// Audio feedback system — one short tone per action, only when the sound toggle is on
+const SOUND_FREQUENCIES = { create: 523.25, rotate: 659.25, magic: 783.99 } as const;
+
+export const playSound = (soundEnabled: boolean, soundType: 'create' | 'rotate' | 'magic' = 'create') => {
+  if (!soundEnabled) return;
+  playTone(SOUND_FREQUENCIES[soundType], 200);
 };

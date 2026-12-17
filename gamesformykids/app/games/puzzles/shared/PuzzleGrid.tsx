@@ -11,12 +11,13 @@ export default function PuzzleGrid() {
   const puzzleTitle = selectedPuzzle ? `🎯 ${selectedPuzzle.name}` : '🎯 לוח הפאזל';
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-xl">
+    <div className="bg-white rounded-2xl p-3 sm:p-6 shadow-xl">
       <h3 className="text-xl font-bold text-center mb-4 text-gray-800">{puzzleTitle}</h3>
       <div
-        className="grid gap-2 mx-auto bg-gray-200 p-4 rounded-lg shadow-inner"
+        className="grid gap-1.5 sm:gap-2 mx-auto bg-gray-200 p-2 sm:p-4 rounded-lg shadow-inner"
         style={{
-          gridTemplateColumns: `repeat(${gridSide}, 1fr)`,
+          // minmax(0, 1fr) so the cells shrink to fit a 320px screen instead of overflowing it
+          gridTemplateColumns: `repeat(${gridSide}, minmax(0, 1fr))`,
           maxWidth: 'min(400px, 90vw)',
           width: '100%',
           direction: 'ltr',

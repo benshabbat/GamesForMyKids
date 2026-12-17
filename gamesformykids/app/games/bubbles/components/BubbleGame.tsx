@@ -19,13 +19,23 @@ export default function BubbleGame() {
         background: 'linear-gradient(180deg, #87CEEB 0%, #98D8E8 25%, #ADD8E6 50%, #B0E0E6 75%, #E0F6FF 100%)',
       }}
     >
-      {/* כותרת המשחק */}
-      <div className="relative z-10 p-4">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-purple-800 mb-2">🧼 משחק הבועות</h1>
-          <p className="text-lg text-purple-600">ניקוד: {score} | רמה: {level}</p>
+      {/* שורת כותרת: עצירה, כותרת וניקוד — בזרימה רגילה כדי שלא יחפפו במסך צר */}
+      <header className="relative z-20 p-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="w-full sm:w-auto sm:flex-1 sm:order-2 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-purple-800">🧼 משחק הבועות</h1>
+          <p className="text-base sm:text-lg text-purple-600">ניקוד: {score} | רמה: {level}</p>
         </div>
-      </div>
+        <button
+          onClick={stopGame}
+          className="sm:order-1 shrink-0 px-5 py-2.5 bg-blue-500 text-white rounded-full font-bold hover:bg-blue-600 transition-colors shadow-lg"
+        >
+          עצור משחק
+        </button>
+        <div className="sm:order-3 shrink-0 bg-white/80 rounded-2xl px-3 py-1.5 shadow-lg text-center">
+          <div className="text-sm sm:text-lg font-bold text-blue-800">בועות שפוצצו:</div>
+          <div className="text-xl sm:text-2xl font-bold text-blue-600">{poppedCount}</div>
+        </div>
+      </header>
 
       {/* אזור המשחק */}
       <div className="absolute inset-0 pointer-events-none">
@@ -45,28 +55,12 @@ export default function BubbleGame() {
         ))}
       </div>
 
-      {/* סטטיסטיקות נוספות */}
-      <div className="absolute top-20 end-4 z-20 bg-white/80 rounded-2xl p-4 shadow-lg">
-        <div className="text-center">
-          <div className="text-lg font-bold text-blue-800">בועות פוצצו:</div>
-          <div className="text-2xl font-bold text-blue-600">{poppedCount}</div>
-        </div>
-      </div>
-
       {/* הוראות משחק */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20 pointer-events-none w-max max-w-[90%]">
         <div className="bg-yellow-100 border-2 border-yellow-300 rounded-lg p-3 text-center">
-          <p className="text-yellow-800 font-semibold">💡 לחץ על הבועות לפוצץ אותן!</p>
+          <p className="text-yellow-800 font-semibold">💡 לחצו על הבועות כדי לפוצץ אותן!</p>
         </div>
       </div>
-
-      {/* כפתור עצירה */}
-      <button
-        onClick={stopGame}
-        className="absolute top-4 start-4 z-20 px-6 py-3 bg-blue-500 text-white rounded-full font-bold hover:bg-blue-600 transition-colors shadow-lg"
-      >
-        עצור משחק
-      </button>
 
       {/* אפקטים ויזואליים נוספים */}
       <div className="absolute inset-0 pointer-events-none">

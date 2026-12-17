@@ -19,6 +19,8 @@ interface Props {
 export default function HebrewLetterPractice({ letterData }: Props) {
   const {
     currentStepInfo,
+    isLetterCompleted,
+    finishStep,
     goToStep,
     getCurrentInstructions,
     getStepTabStyle,
@@ -35,7 +37,7 @@ export default function HebrewLetterPractice({ letterData }: Props) {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex justify-between items-center mb-6"
+          className="flex flex-wrap justify-between items-center gap-2 mb-6"
         >
           <Link href="/games/hebrew-letters">
             <Button variant="outline" className="flex items-center gap-2">
@@ -44,8 +46,8 @@ export default function HebrewLetterPractice({ letterData }: Props) {
             </Button>
           </Link>
           
-          {/* Step Navigation Tabs */}
-          <div className="flex gap-2">
+          {/* Step Navigation Tabs — on a phone they get a row of their own and wrap */}
+          <div className="flex flex-wrap justify-center gap-2 order-last w-full md:order-none md:w-auto">
             {practiceSteps.map((step, index) => (
               <button
                 key={index}
@@ -116,6 +118,18 @@ export default function HebrewLetterPractice({ letterData }: Props) {
         {currentStepInfo.stepIndex === 2 && (
           <LetterWritingStep />
         )}
+
+        <div className="flex justify-center mb-6">
+          <Button
+            onClick={finishStep}
+            disabled={currentStepInfo.isLast && isLetterCompleted}
+            className="bg-green-500 hover:bg-green-600 text-white text-lg font-bold px-8 py-6 rounded-2xl shadow-lg"
+          >
+            {currentStepInfo.isLast
+              ? (isLetterCompleted ? `🏆 סיימת את האות ${letterData.letter}!` : '🏁 סיימתי את האות!')
+              : '✅ סיימתי — לשלב הבא'}
+          </Button>
+        </div>
 
         {/* רכיב עידוד */}
         <LetterEncouragement />

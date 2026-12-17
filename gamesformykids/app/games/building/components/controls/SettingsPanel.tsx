@@ -1,7 +1,8 @@
 'use client';
 
-import { Volume2, VolumeX, Save } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { useBuildingStore } from '@/app/games/building/store/buildingStore';
+import { SHAPE_ICONS } from '@/app/games/building/constants';
 
 export default function SettingsPanel() {
   const soundEnabled = useBuildingStore((s) => s.soundEnabled);
@@ -14,7 +15,6 @@ export default function SettingsPanel() {
   const setAnimationMode = useBuildingStore((s) => s.setAnimationMode);
   const handleSizeChange = useBuildingStore((s) => s.handleSizeChange);
   const updateSelectedBlockSize = useBuildingStore((s) => s.updateSelectedBlockSize);
-  const saveCreation = useBuildingStore((s) => s.saveCreation);
 
   return (
     <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-3 md:p-4">
@@ -36,7 +36,7 @@ export default function SettingsPanel() {
             showGrid ? 'bg-blue-500 text-white' : 'bg-gray-500 text-white'
           }`}
         >
-          רשת: {showGrid ? 'ON' : 'OFF'}
+          רשת: {showGrid ? 'פועלת' : 'כבויה'}
         </button>
         
         <button
@@ -45,7 +45,7 @@ export default function SettingsPanel() {
             animationMode ? 'bg-purple-500 text-white' : 'bg-gray-500 text-white'
           }`}
         >
-          אנימציה: {animationMode ? 'ON' : 'OFF'}
+          אנימציה: {animationMode ? 'פועלת' : 'כבויה'}
         </button>
         
         {/* Size Control */}
@@ -75,8 +75,8 @@ export default function SettingsPanel() {
             <label htmlFor="building-selected-shape-size" className="text-white font-bold text-xs md:text-sm block mb-1 md:mb-2 text-center">
               גודל צורה נבחרת: {selectedBlock.size.toFixed(1)}x
             </label>
-            <div className="text-center text-xs text-white/80 mb-1 md:mb-2">
-              {selectedBlock.shape} {selectedBlock.color}
+            <div className="text-center text-lg mb-1 md:mb-2" aria-hidden="true">
+              {SHAPE_ICONS[selectedBlock.shape]}
             </div>
             <input
               id="building-selected-shape-size"
@@ -94,14 +94,6 @@ export default function SettingsPanel() {
             </div>
           </div>
         )}
-        
-        <button
-          onClick={saveCreation}
-          className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-2 md:px-3 rounded-xl shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-1 md:gap-2 text-sm md:text-base touch-manipulation"
-        >
-          <Save className="w-3 h-3 md:w-4 md:h-4" />
-          שמור
-        </button>
       </div>
     </div>
   );

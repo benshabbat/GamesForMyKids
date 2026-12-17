@@ -5,7 +5,6 @@ import {
   ShapeCreator,
   ActionButtons,
   SettingsPanel,
-  ParticleSystem,
   BuildingGameHeader,
   BuildingCanvas,
   BuildingGameInstructions,
@@ -29,7 +28,6 @@ export default function BuildingGameClient() {
         <div className="absolute top-32 right-20 text-2xl md:text-4xl opacity-20 animate-bounce" style={{ animationDelay: '1s' }}>🎨</div>
         <div className="absolute bottom-20 left-32 text-3xl md:text-5xl opacity-20 animate-bounce" style={{ animationDelay: '2s' }}>🏗️</div>
       </div>
-      <ParticleSystem />
       <div className="max-w-7xl mx-auto relative z-10">
         <BuildingGameHeader />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4 mb-4 md:mb-6">

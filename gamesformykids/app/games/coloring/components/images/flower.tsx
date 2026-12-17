@@ -48,7 +48,7 @@ export const flowerRegions = [
 ];
 export const flowerRegionNames: Record<string, string> = {
   'flower-stem': 'גבעול',
-  'flower-petal-0': 'עלה 1', 'flower-petal-60': 'עלה 2', 'flower-petal-120': 'עלה 3',
-  'flower-petal-180': 'עלה 4', 'flower-petal-240': 'עלה 5', 'flower-petal-300': 'עלה 6',
+  'flower-petal-0': 'עלה כותרת 1', 'flower-petal-60': 'עלה כותרת 2', 'flower-petal-120': 'עלה כותרת 3',
+  'flower-petal-180': 'עלה כותרת 4', 'flower-petal-240': 'עלה כותרת 5', 'flower-petal-300': 'עלה כותרת 6',
   'flower-center': 'מרכז',
 };

@@ -23,7 +23,7 @@ components/
 - **ColorPicker** - color palette selection, shows the current color
 - **ShapeCreator** - available shapes + tool selection (normal, magic, rainbow)
 - **ActionButtons** - game action buttons (magic shuffle, clear, undo, redo) via the store's history slice
-- **SettingsPanel** - sound/grid/animation toggles, save functionality
+- **SettingsPanel** - sound/grid/animation toggles, shape size controls
 
 ### ui/
 - **BuildingGameHeader** - game title, score, and achievements

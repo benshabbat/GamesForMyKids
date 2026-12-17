@@ -1,8 +1,19 @@
 'use client';
 import { useEffect } from 'react';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+import { percentOf } from '@/lib/utils/arcadeMedal';
 import { useTypingRaceStore } from './typingRaceStore';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { TYPING_WORD_PRONUNCIATIONS } from './typingWordBank';
+
+const LEVEL_NUMBER = { easy: 1, medium: 2, hard: 3 } as const;
+
+/** Saved score: typing accuracy in percent (letters typed right out of all key presses). */
+export function typingAccuracy(words: string[], errorCount: number): number {
+  const letters = words.reduce((n, w) => n + w.length, 0);
+  return percentOf(letters, letters + errorCount);
+}
 
 export function useTypingRaceGame() {
   const phase         = useTypingRaceStore(s => s.phase);
@@ -16,6 +27,12 @@ export function useTypingRaceGame() {
   const { startGame, typeKey, clearError, restart, goToMenu } = useTypingRaceStore();
 
   const currentWord = words[currentIndex] ?? '';
+
+  const { saveGameResultRef } = useGameCompletion('typing-race');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({
+    score: typingAccuracy(words, errorCount),
+    level: LEVEL_NUMBER[level],
+  }));
 
   useEffect(() => {
     if (phase === 'playing' && currentWord) {
@@ -38,6 +55,7 @@ export function useTypingRaceGame() {
   return {
     phase, words, currentIndex, currentWord, typedCount,
     errorCount, wordTimes, hasError, level, avgTimeMs, medal,
+    accuracy: typingAccuracy(words, errorCount),
     startGame, typeKey, restart, goToMenu,
   };
 }

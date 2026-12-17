@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import type { Story, StoryNode } from '@/lib/constants/stories/stories';
 
 interface Props {
@@ -19,7 +19,7 @@ export default function StoryPage({ story, node, phase, onChoice, onReadAgain, o
     // Auto-speak when node changes (avoid double-speak on re-render)
     if (node.id !== spokenRef.current) {
       spokenRef.current = node.id;
-      speakHebrew(node.text);
+      void speakHebrew(node.text, { interrupt: true });
     }
   }, [node.id, node.text]);
 
@@ -32,7 +32,7 @@ export default function StoryPage({ story, node, phase, onChoice, onReadAgain, o
       {/* Top bar */}
       <div className={`bg-gradient-to-l ${story.color} text-white px-4 py-3 flex items-center gap-3 shadow-md`}>
         <button
-          onClick={onMenu}
+          onClick={() => { cancelSpeech(); onMenu(); }}
           className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 transition-colors"
         >
           ← תפריט
@@ -40,9 +40,9 @@ export default function StoryPage({ story, node, phase, onChoice, onReadAgain, o
         <span className="text-2xl">{story.emoji}</span>
         <h2 className="font-bold text-lg flex-1">{story.title}</h2>
         <button
-          onClick={() => speakHebrew(node.text)}
-          className="text-white/80 hover:text-white text-xl"
-          aria-label="קרא שוב"
+          onClick={() => void speakHebrew(node.text, { interrupt: true })}
+          className="w-11 h-11 flex items-center justify-center rounded-xl text-white/80 hover:text-white hover:bg-white/20 text-xl"
+          aria-label="הקראה חוזרת"
         >
           🔊
         </button>
@@ -74,7 +74,7 @@ export default function StoryPage({ story, node, phase, onChoice, onReadAgain, o
                   📖 קרא שוב
                 </button>
                 <button
-                  onClick={onMenu}
+                  onClick={() => { cancelSpeech(); onMenu(); }}
                   className="flex-1 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-2xl transition-colors"
                 >
                   🏠 תפריט

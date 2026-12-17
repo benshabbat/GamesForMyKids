@@ -1,6 +1,9 @@
 'use client';
 import type { DotToDotPicture } from '../types';
 
+/** Radius (in viewBox units) of the invisible tap target around the next dot. */
+const NEXT_DOT_HIT_RADIUS = 24;
+
 interface Props {
   picture: DotToDotPicture;
   connected: number;
@@ -27,12 +30,15 @@ export default function DotToDotBoard({ picture, connected, onDotClick }: Props)
       role="img"
       aria-label={picture.title}
     >
-      {picture.imageSrc && (
+      {/* The picture is the reward, so like the emoji below it is only revealed once
+          every dot is connected — drawn behind the dots it would give the answer away. */}
+      {isComplete && picture.imageSrc && (
         <image
           href={picture.imageSrc}
           x={0} y={0}
           width={vbWidth} height={vbHeight}
           preserveAspectRatio="xMidYMid meet"
+          data-testid="picture-reveal"
         />
       )}
 
@@ -45,7 +51,7 @@ export default function DotToDotBoard({ picture, connected, onDotClick }: Props)
         />
       ))}
 
-      {isComplete && (
+      {isComplete && !picture.imageSrc && (
         <text
           x={centroidX}
           y={centroidY}
@@ -85,6 +91,20 @@ export default function DotToDotBoard({ picture, connected, onDotClick }: Props)
           </g>
         );
       })}
+
+      {/* Finger-sized tap target for the dot to tap next, drawn last so it sits on top of
+          neighbouring dots (a 10-unit dot is only ~20px wide on a phone). */}
+      {!isComplete && points[connected] && (
+        <circle
+          cx={points[connected].x}
+          cy={points[connected].y}
+          r={NEXT_DOT_HIT_RADIUS}
+          fill="transparent"
+          className="cursor-pointer"
+          onClick={() => onDotClick(connected)}
+          data-testid="next-dot-hit"
+        />
+      )}
     </svg>
   );
 }

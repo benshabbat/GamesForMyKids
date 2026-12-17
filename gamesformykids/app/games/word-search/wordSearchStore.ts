@@ -46,53 +46,70 @@ function canPlace(grid: string[][], letters: string[], row: number, col: number,
   return true;
 }
 
-function buildGrid(words: string[]): { grid: string[][]; placed: PlacedWord[] } {
-  const grid: string[][] = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
-  const placed: PlacedWord[] = [];
+type Placement = { row: number; col: number; dir: Dir };
 
-  for (const word of words) {
-    const letters = word.split('');
-    let success = false;
-    for (let attempt = 0; attempt < 100; attempt++) {
-      const dir = getRandomItem(DIRECTIONS)!;
-      const row = Math.floor(Math.random() * GRID_SIZE);
-      const col = Math.floor(Math.random() * GRID_SIZE);
-      if (canPlace(grid, letters, row, col, dir)) {
-        const cells: Array<[number, number]> = [];
-        letters.forEach((ch, i) => {
-          const r = row + i * dir[0];
-          const c = col + i * dir[1];
-          grid[r]![c] = ch;
-          cells.push([r, c]);
-        });
-        placed.push({ word, cells });
-        success = true;
-        break;
+/** Every position and direction where `letters` fits the grid as it stands. */
+function placementsFor(grid: string[][], letters: string[]): Placement[] {
+  const out: Placement[] = [];
+  for (let row = 0; row < GRID_SIZE; row++) {
+    for (let col = 0; col < GRID_SIZE; col++) {
+      for (const dir of DIRECTIONS) {
+        if (canPlace(grid, letters, row, col, dir)) out.push({ row, col, dir });
       }
     }
-    if (!success) {
-      // fallback: place horizontally starting from row 0
-      const r = placed.length % GRID_SIZE;
-      letters.forEach((ch, i) => {
-        if (i < GRID_SIZE) grid[r]![i] = ch;
-      });
-      placed.push({ word, cells: letters.map((_, i) => [r, i] as [number, number]).slice(0, GRID_SIZE) });
+  }
+  return out;
+}
+
+/** Writes `word` at a random spot where it fits and returns its cells, or null when it fits nowhere. */
+function placeWord(grid: string[][], word: string): PlacedWord | null {
+  const letters = [...word];
+  const options = placementsFor(grid, letters);
+  if (options.length === 0) return null;
+  const { row, col, dir } = getRandomItem(options);
+  const cells = letters.map((ch, i): [number, number] => {
+    const r = row + i * dir[0];
+    const c = col + i * dir[1];
+    grid[r]![c] = ch;
+    return [r, c];
+  });
+  return { word, cells };
+}
+
+function emptyGrid(): string[][] {
+  return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
+}
+
+const MAX_BUILD_ATTEMPTS = 50;
+
+/**
+ * Lays every word out on the grid, overlapping only where letters agree, then fills the rest
+ * with random letters. A word is never written over another one: when a layout dead-ends the
+ * whole grid is rebuilt, and in the (practically impossible) case that no attempt fits them
+ * all, the words that did not fit are left out of `placed` so the round can still be finished.
+ */
+export function buildGrid(words: string[]): { grid: string[][]; placed: PlacedWord[] } {
+  let grid = emptyGrid();
+  let placed: PlacedWord[] = [];
+  for (let attempt = 0; attempt < MAX_BUILD_ATTEMPTS; attempt++) {
+    grid = emptyGrid();
+    placed = [];
+    for (const word of words) {
+      const pw = placeWord(grid, word);
+      if (pw) placed.push(pw);
     }
+    if (placed.length === words.length) break;
   }
 
   // Fill empty cells with random Hebrew letters
-  for (let r = 0; r < GRID_SIZE; r++) {
+  for (const row of grid) {
     for (let c = 0; c < GRID_SIZE; c++) {
-      if (!grid[r]![c]) {
-        grid[r]![c] = HEBREW_ALPHABET[Math.floor(Math.random() * HEBREW_ALPHABET.length)]!;
-      }
+      if (!row[c]) row[c] = getRandomItem(HEBREW_ALPHABET);
     }
   }
 
   return { grid, placed };
 }
-
-function cellKey(r: number, c: number) { return `${r},${c}`; }
 
 export const useWordSearchStore = create<State & Actions>((set, get) => ({
   phase: 'menu',
@@ -108,24 +125,29 @@ export const useWordSearchStore = create<State & Actions>((set, get) => ({
     set({ phase: 'playing', theme, grid, placed, found: new Set(), score: 0 });
   },
 
+  // A selection counts when its letters spell a word still to be found, read either way — not
+  // only on the exact cells the word was placed on. Short words also turn up inside longer ones
+  // (אח inside אחות, דוד inside דודה) or by chance among the filler letters, and a child who
+  // finds one there has found the word.
   submitSelection: (cells) => {
-    const { placed, found, score } = get();
-    const selKeys = cells.map(([r, c]) => cellKey(r, c));
-    const selStr = selKeys.join('|');
-    const selStrRev = [...selKeys].reverse().join('|');
+    const { phase, grid, placed, found, score } = get();
+    if (phase !== 'playing' || cells.length < 2) return false;
+    const letters = cells.map(([r, c]) => grid[r]?.[c] ?? '').join('');
+    const reversed = [...letters].reverse().join('');
 
-    for (const pw of placed) {
-      if (found.has(pw.word)) continue;
-      const pwKeys = pw.cells.map(([r, c]) => cellKey(r, c)).join('|');
-      if (pwKeys === selStr || pwKeys === selStrRev) {
-        const newFound = new Set(found);
-        newFound.add(pw.word);
-        const allFound = newFound.size >= placed.length;
-        set({ found: newFound, score: score + 50, phase: allFound ? 'result' : 'playing' });
-        return true;
-      }
-    }
-    return false;
+    const match = placed.find((pw) => !found.has(pw.word) && (pw.word === letters || pw.word === reversed));
+    if (!match) return false;
+
+    const newFound = new Set(found);
+    newFound.add(match.word);
+    set({
+      // Highlight the word where the child found it.
+      placed: placed.map((pw) => (pw === match ? { ...pw, cells: [...cells] } : pw)),
+      found: newFound,
+      score: score + 50,
+      phase: newFound.size >= placed.length ? 'result' : 'playing',
+    });
+    return true;
   },
 
   resetGame: () => {

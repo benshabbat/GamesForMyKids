@@ -1,6 +1,6 @@
 'use client';
 import { useSpeakQueuedText } from '@/hooks/shared/audio/useSpeakQueuedText';
-import { useLetterMergeStore, ALEF_BET } from '../letterMergeStore';
+import { useLetterMergeStore, ALEF_BET, WIN_LETTER } from '../letterMergeStore';
 
 const LETTER_COLORS: Record<number, string> = {
   0: 'bg-blue-200 text-blue-800',
@@ -42,7 +42,7 @@ export default function LetterMergeScreen() {
       {/* Header */}
       <div className="flex justify-between w-full max-w-sm mb-3 px-1">
         <span className="text-blue-700 font-black text-lg">⭐ {score}</span>
-        <span className="text-blue-500 text-sm font-bold">מזג אותיות — הגע לתָּו!</span>
+        <span className="text-blue-500 text-sm font-bold">מזג אותיות — הגע לאות {WIN_LETTER}!</span>
       </div>
 
       {/* Next letter preview */}
@@ -55,12 +55,12 @@ export default function LetterMergeScreen() {
 
       {/* Game board */}
       <div className="bg-white rounded-2xl p-3 shadow-lg w-full max-w-sm">
-        <div className="flex gap-2 justify-center">
+        <div className="flex gap-1.5 sm:gap-2 justify-center">
           {columns.map((col, colIdx) => (
             <button
               key={colIdx}
               onClick={() => dropLetter(colIdx)}
-              className="flex flex-col-reverse gap-1 items-center w-14 min-h-48 bg-blue-50 rounded-xl p-1 hover:bg-blue-100 active:scale-95 transition-all"
+              className="flex flex-col-reverse gap-1 items-center w-12 sm:w-14 min-h-48 bg-blue-50 rounded-xl p-1 hover:bg-blue-100 active:scale-95 transition-all"
             >
               {col.map((letter, rowIdx) => (
                 <div

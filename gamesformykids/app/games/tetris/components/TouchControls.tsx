@@ -107,6 +107,24 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
   // פריסה למובייל
   return (
     <div className="mt-6 w-full max-w-xs">
+      {/* Paused / game-over messages sit right under the board, above the controls,
+          so they are on screen on a phone without scrolling */}
+      {/* Paused Message */}
+      {isPaused && (
+        <div className="bg-gradient-to-br from-indigo-400/20 to-slate-500/20 backdrop-blur-lg border-2 border-indigo-400/50 rounded-xl p-4 text-center mb-4 shadow-2xl">
+          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">⏸️ המשחק מושהה</h3>
+          <p className="text-white/80 text-sm">לחץ על ▶️ כדי להמשיך</p>
+        </div>
+      )}
+
+      {/* Game Over Message */}
+      {gameOver && (
+        <div className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-lg border-2 border-red-400/50 rounded-xl p-4 text-center mb-4 shadow-2xl">
+          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">🎯 המשחק הסתיים!</h3>
+          <p className="text-yellow-300 text-lg font-bold drop-shadow-lg">הניקוד שלך: {score.toLocaleString()}</p>
+        </div>
+      )}
+
       {/* Rotate + Pause */}
       <div className="flex justify-center items-center gap-3 mb-4">
         <button
@@ -165,22 +183,6 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
       >
         {gameOver ? '🔄 משחק חדש' : isGameRunning || isPaused ? '🔄 התחל מחדש' : '▶️ התחל לשחק'}
       </button>
-
-      {/* Paused Message */}
-      {isPaused && (
-        <div className="bg-gradient-to-br from-indigo-400/20 to-slate-500/20 backdrop-blur-lg border-2 border-indigo-400/50 rounded-xl p-4 text-center mt-4 shadow-2xl">
-          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">⏸️ המשחק מושהה</h3>
-          <p className="text-white/80 text-sm">לחץ על ▶️ כדי להמשיך</p>
-        </div>
-      )}
-
-      {/* Game Over Message */}
-      {gameOver && (
-        <div className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-lg border-2 border-red-400/50 rounded-xl p-4 text-center mt-4 shadow-2xl">
-          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">🎯 המשחק הסתיים!</h3>
-          <p className="text-yellow-300 text-lg font-bold drop-shadow-lg">הניקוד שלך: {score.toLocaleString()}</p>
-        </div>
-      )}
 
       {/* Control Instructions */}
       <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-xl p-3 mt-4 text-center border border-white/20">

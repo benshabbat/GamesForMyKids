@@ -10,7 +10,7 @@ export interface Ball {
   y: number;
   vx: number;
   vy: number;
-  value: number; // 1-10
+  value: number; // 1-5 when dropped; merges make the sums 2, 4, 6, 8, 10, 12, 16, 20, …
   radius: number;
   merging: boolean;
   merged: boolean;
@@ -44,7 +44,9 @@ interface NumberMergeActions {
   restart: () => void;
 }
 
-const RADIUS_FOR_VALUE = (v: number) => 12 + v * 4;
+/** Ball radius grows with the value up to 10; bigger sums stay that size so they still fit the board. */
+const MAX_RADIUS_VALUE = 10;
+const RADIUS_FOR_VALUE = (v: number) => 12 + Math.min(v, MAX_RADIUS_VALUE) * 4;
 
 const TARGET_SCORES: Record<Difficulty, number> = {
   easy: 200,

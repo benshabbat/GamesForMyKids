@@ -122,26 +122,27 @@ export default function SudokuClient() {
 
       {(phase === 'playing' || phase === 'won') && (
         <>
-          <div className="flex gap-3 mb-3 items-stretch">
+          {/* Wraps onto two rows on narrow phones instead of running off the screen. */}
+          <div className="flex flex-wrap justify-center gap-2 mb-3 items-stretch">
             <Link
               href="/"
-              className="flex items-center justify-center bg-white/80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-white transition-colors"
+              className="flex items-center justify-center bg-white/80 rounded-2xl px-3 min-h-11 shadow text-sky-700 font-bold hover:bg-white transition-colors"
               dir="rtl"
             >
               🏠 בית
             </Link>
             <button
               onClick={reset}
-              className="flex items-center justify-center bg-white/80 rounded-2xl px-4 shadow text-sky-700 font-bold hover:bg-white transition-colors"
+              className="flex items-center justify-center bg-white/80 rounded-2xl px-3 min-h-11 shadow text-sky-700 font-bold hover:bg-white transition-colors"
               dir="rtl"
             >
               🔁 תפריט
             </button>
-            <div className="bg-white/80 rounded-2xl px-5 py-2 shadow">
+            <div className="bg-white/80 rounded-2xl px-4 py-2 shadow">
               <p className="text-center text-xs text-gray-500 font-medium" dir="rtl">טעויות</p>
               <p className="text-center text-2xl font-bold text-sky-700">{mistakes}</p>
             </div>
-            <div className="bg-white/80 rounded-2xl px-5 py-2 shadow min-w-[88px]">
+            <div className="bg-white/80 rounded-2xl px-4 py-2 shadow min-w-[88px]">
               <p className="text-center text-xs text-gray-500 font-medium" dir="rtl">הושלם</p>
               <p className="text-center text-2xl font-bold text-sky-700">{progressPct}%</p>
             </div>
@@ -174,7 +175,7 @@ export default function SudokuClient() {
           <div className="text-5xl mb-3">🎉</div>
           <p className="text-2xl font-bold text-green-700 mb-1" dir="rtl">כל הכבוד! פתרת את הסודוקו!</p>
           <p className="text-gray-600 text-sm mb-4" dir="rtl">טעויות: {mistakes}</p>
-          <div className="flex gap-2 justify-center">
+          <div className="flex flex-wrap gap-2 justify-center">
             <button
               onClick={() => chooseSetup(size, difficulty)}
               className="bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-2 rounded-xl transition-colors"

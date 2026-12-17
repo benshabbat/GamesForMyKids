@@ -8,7 +8,7 @@ import MarketPlayScreen from './components/MarketPlayScreen';
 export default function MarketClient() {
   const {
     phase, customer, cart, score, customersServed, totalCustomers, feedback, difficulty,
-    startGame, addToCart, removeFromCart, confirmSale, restart,
+    startGame, addToCart, removeFromCart, clearCart, confirmSale, restart, repeatOrder,
   } = useMarketGame();
 
   if (phase === 'menu') {
@@ -38,6 +38,8 @@ export default function MarketClient() {
       feedback={feedback}
       onAddToCart={addToCart}
       onRemoveFromCart={removeFromCart}
+      onClearCart={clearCart}
+      onRepeatOrder={repeatOrder}
       onConfirmSale={confirmSale}
       onRestart={restart}
     />

@@ -20,11 +20,13 @@ const CharityCoinGame = () => {
 
         <div className="flex justify-center">
           <div
-            className="relative bg-gradient-to-b from-sky-200 via-sky-300 to-blue-400 border-8 border-white rounded-3xl overflow-hidden shadow-2xl cursor-none touch-none charity-game-area"
+            // box-content: gameWidth × gameHeight is the area inside the border, the same
+            // coordinates the coins, the basket and the catch check use.
+            className="relative box-content bg-gradient-to-b from-sky-200 via-sky-300 to-blue-400 border-8 border-white rounded-3xl overflow-hidden shadow-2xl cursor-none touch-none charity-game-area"
             style={{ width: gameWidth, height: gameHeight, touchAction: 'none' }}
             onMouseMove={handleMouseMove}
             onTouchMove={handleTouchMove}
-            onTouchStart={(e) => e.preventDefault()}
+            onTouchStart={handleTouchMove}
           >
             <GameAreaBackground />
             {coins.map(coin => <CharityCoin key={coin.id} coin={coin} />)}

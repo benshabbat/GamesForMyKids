@@ -4,12 +4,20 @@ import SearchGrid from './components/SearchGrid';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 import { WORD_SETS, WORD_PRONUNCIATIONS } from './data/wordSets';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+
+const useWordSearchGame = createPhaseGameHook(
+  useWordSearchStore,
+  'word-search',
+  (s) => ({ score: s.score, level: 1 }),
+  ['result'],
+);
 
 export default function WordSearchClient() {
   const {
     phase, theme, grid, placed, found, score,
     startGame, submitSelection, resetGame,
-  } = useWordSearchStore();
+  } = useWordSearchGame();
 
   const handleSelect = (cells: Array<[number, number]>) => {
     const ok = submitSelection(cells);

@@ -10,6 +10,7 @@ export const initialGameStats: GameStats = {
   score: 0,
   perfectMatches: 0,
   streak: 0,
+  bestStreak: 0,
 };
 
 export type { MemoryPhase };

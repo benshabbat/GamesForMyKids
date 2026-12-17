@@ -120,8 +120,8 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
           <div className="h-3 bg-gray-200 rounded-full mb-5 overflow-hidden">
             <div className={`h-full rounded-full transition-[width,background-color] duration-1000 ${timerColor}`} style={{ width: `${timePct}%` }} />
           </div>
-          <div className="bg-white rounded-3xl shadow-xl p-10 mb-6 text-center">
-            <p className={`text-5xl font-black ${config.accentText700}`}>{config.renderEquation(question)}</p>
+          <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 mb-6 text-center">
+            <p className={`text-4xl sm:text-5xl font-black ${config.accentText700}`}>{config.renderEquation(question)}</p>
             <p className="text-gray-400 mt-3">⏱️ {timeLeft} שניות</p>
           </div>
           <div className="grid grid-cols-2 gap-4">

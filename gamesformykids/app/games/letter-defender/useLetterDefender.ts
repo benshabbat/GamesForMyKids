@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { useLetterDefenderStore } from './letterDefenderStore';
+import { WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 const TICK_MS  = 900;   // ms between each enemy step
@@ -18,7 +18,7 @@ export function useLetterDefender() {
   // TTS: announce target word at start of each wave
   useEffect(() => {
     if (phase === 'playing' && targetWord) {
-      speak(`הָגֵן עַל הַמִּלָּה ${targetWord}!`);
+      speak(`הָגֵן עַל הַמִּלָּה ${WAVE_DATA[wave]?.spoken ?? targetWord}!`);
     }
   }, [wave, phase, targetWord]);
 

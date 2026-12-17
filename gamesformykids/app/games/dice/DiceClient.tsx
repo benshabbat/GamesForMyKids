@@ -38,7 +38,7 @@ export default function DiceClient() {
         {rolling ? '🎲 ...' : '🎲 זרוק!'}
       </button>
 
-      <p className="text-white/60 text-xs text-center">לחץ על הכפתור או הקש כדי לזרוק</p>
+      <p className="text-white/60 text-xs text-center">לחץ על הכפתור כדי לזרוק</p>
     </div>
   );
 }

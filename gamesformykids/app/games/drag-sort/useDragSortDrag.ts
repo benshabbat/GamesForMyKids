@@ -4,6 +4,9 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { useDragSortStore } from './dragSortStore';
 import type { DragItem } from './dragSortData';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { useTimeout } from '@/hooks/shared/useTimeout';
+
+const TOAST_MS = 1000;
 
 type DragState = { item: DragItem; x: number; y: number };
 type Toast = { text: string; ok: boolean };
@@ -19,6 +22,9 @@ export function useDragSortDrag() {
   const hoverZoneRef = useRef<string | null>(null);
   const zoneRefs = useRef<Record<string, HTMLElement | null>>({});
   const ghostRef = useRef<HTMLDivElement>(null);
+  // One owned timer: a new toast replaces the old one's timer (instead of the old timer hiding
+  // the new toast early), and nothing fires after the player leaves.
+  const toastTimer = useTimeout();
 
   // Keep refs in sync
   useEffect(() => { dragRef.current = drag; }, [drag]);
@@ -26,8 +32,8 @@ export function useDragSortDrag() {
 
   const showToast = useCallback((text: string, ok: boolean) => {
     setToast({ text, ok });
-    setTimeout(() => setToast(null), 1000);
-  }, []);
+    toastTimer.set(() => setToast(null), TOAST_MS);
+  }, [toastTimer]);
 
   // Document-level pointer listeners while dragging
   useEffect(() => {
@@ -68,11 +74,21 @@ export function useDragSortDrag() {
       setHoverZone(null);
     };
 
+    // The browser can cancel a touch (e.g. a system gesture); drop the item instead of leaving
+    // the ghost stuck to the screen.
+    const onCancel = () => {
+      setDrag(null);
+      hoverZoneRef.current = null;
+      setHoverZone(null);
+    };
+
     document.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
     return () => {
       document.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onCancel);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drag?.item.id]);

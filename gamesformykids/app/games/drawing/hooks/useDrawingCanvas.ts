@@ -159,9 +159,20 @@ export const useDrawingCanvas = () => {
   const saveDrawing = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // The canvas itself is transparent (the white comes from CSS), so a direct export shows a
+    // black drawing on a black background in most phone galleries. Flatten onto white first.
+    const out = document.createElement('canvas');
+    out.width = canvas.width;
+    out.height = canvas.height;
+    const outCtx = out.getContext('2d');
+    if (outCtx) {
+      outCtx.fillStyle = '#ffffff';
+      outCtx.fillRect(0, 0, out.width, out.height);
+      outCtx.drawImage(canvas, 0, 0);
+    }
     const link = document.createElement('a');
     link.download = `ציור-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png');
+    link.href = (outCtx ? out : canvas).toDataURL('image/png');
     link.click();
   }, []);
 

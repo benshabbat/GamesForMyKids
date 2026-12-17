@@ -23,7 +23,7 @@ export default function NumberBubblesResultScreen() {
       <p className="text-gray-500 mb-2">סיימת רמה {level} ב-{elapsed} שניות</p>
       <StatGrid>
         <StatCell label="רמה" value={level} bgClass="bg-sky-50" textClass="text-sky-600" labelClass="text-sky-400" />
-        <StatCell label="זמן" value={`${elapsed}s`} bgClass="bg-green-50" textClass="text-green-600" labelClass="text-green-400" />
+        <StatCell label="זמן" value={`${elapsed} שנ׳`} bgClass="bg-green-50" textClass="text-green-600" labelClass="text-green-400" />
       </StatGrid>
     </GameResultCard>
   );

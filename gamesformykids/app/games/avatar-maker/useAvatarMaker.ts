@@ -11,7 +11,9 @@ export function useAvatarMaker() {
   const handleSelect = useCallback((area: AvatarArea, partId: string) => {
     selectPart(area, partId);
     const part = AVATAR_PARTS[area].find(p => p.id === partId);
-    if (part) speakHebrew(part.label);
+    if (part) {
+      void speakHebrew(part.label, { interrupt: true });
+    }
   }, [selectPart]);
 
   const exportPNG = useCallback(async () => {
@@ -67,6 +69,7 @@ export function useAvatarMaker() {
     // Border
     ctx.strokeStyle = 'rgba(0,0,0,0.08)';
     ctx.lineWidth = 2;
+    ctx.beginPath(); // otherwise the head circle path is stroked too
     ctx.roundRect?.(4, 4, W - 8, H - 8, 16);
     ctx.stroke();
 

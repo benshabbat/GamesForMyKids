@@ -18,11 +18,22 @@ export default function ColoringGame() {
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
 
+  // iPhone Safari has no Fullscreen API for page elements (requestFullscreen is undefined there),
+  // so fall back to the same full-screen layout without the browser API.
   const toggleFullscreen = () => {
     if (document.fullscreenElement) {
-      document.exitFullscreen();
+      document.exitFullscreen().catch(() => setIsFullscreen(false));
+      return;
+    }
+    if (isFullscreen) {
+      setIsFullscreen(false);
+      return;
+    }
+    const el = areaRef.current;
+    if (el && typeof el.requestFullscreen === 'function') {
+      el.requestFullscreen().catch(() => setIsFullscreen(true));
     } else {
-      areaRef.current?.requestFullscreen();
+      setIsFullscreen(true);
     }
   };
 

@@ -9,6 +9,8 @@ import { FISHING_WAVES, type FishingWave } from './wordFishingData';
 import { shuffle } from '@/lib/utils/game/cardUtils';
 
 export const MAX_LIVES = 3;
+/** A round plays a random subset of the waves; all of them was too long for young children. */
+const WAVES_PER_GAME = 10;
 const FISH_RADIUS = 48;
 const MIN_SPEED = 0.045;
 const MAX_SPEED = 0.10;
@@ -89,7 +91,7 @@ export function useWordFishingGame() {
   const canvasSize = useRef({ w: 1, h: 1 });
 
   const startGame = useCallback(() => {
-    const shuffled = shuffle(FISHING_WAVES);
+    const shuffled = shuffle(FISHING_WAVES).slice(0, WAVES_PER_GAME);
     wavesRef.current = shuffled;
     waveIdxRef.current = 0;
     livesRef.current = MAX_LIVES;
@@ -226,7 +228,7 @@ export function useWordFishingGame() {
     return () => ro.disconnect();
   });
 
-  const totalWaves = FISHING_WAVES.length;
+  const totalWaves = Math.min(WAVES_PER_GAME, FISHING_WAVES.length);
 
   const { saveGameResultRef } = useGameCompletion('word-fishing');
   usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));

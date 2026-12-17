@@ -33,7 +33,7 @@ export default function SpinnerClient() {
       </div>
 
       {/* Wheel */}
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-4 w-full">
         <SpinnerWheel segments={segments} rotation={rotation} size={320} />
 
         {/* Spin button */}
@@ -75,14 +75,18 @@ export default function SpinnerClient() {
       </button>
 
       {/* Editor panel */}
+      {/* Locked while the wheel turns: the result is picked from the segments at spin time,
+          so editing mid-spin made the wheel stop on a different label than the one announced. */}
       {isEditing && (
-        <SpinnerEditor
-          segments={segments}
-          onAdd={addSegment}
-          onRemove={removeSegment}
-          onEdit={editSegment}
-          onPreset={(p: SegmentPreset) => applyPreset(p)}
-        />
+        <fieldset disabled={isSpinning} className="w-full max-w-sm min-w-0 disabled:opacity-60">
+          <SpinnerEditor
+            segments={segments}
+            onAdd={addSegment}
+            onRemove={removeSegment}
+            onEdit={editSegment}
+            onPreset={(p: SegmentPreset) => applyPreset(p)}
+          />
+        </fieldset>
       )}
     </div>
   );

@@ -3,9 +3,18 @@ import { useEffect, useRef } from 'react';
 import { useNumberSlideStore } from './numberSlideStore';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
+import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+
+// Saves the score once per game, on playing → won / gameOver.
+const useNumberSlideBase = createPhaseGameHook(
+  useNumberSlideStore,
+  'number-slide',
+  (s) => ({ score: s.score, level: 1 }),
+  ['won', 'gameOver'],
+);
 
 export function useNumberSlide() {
-  const store = useNumberSlideStore();
+  const store = useNumberSlideBase();
   const { slide, lastMerges } = store;
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -13,9 +22,9 @@ export function useNumberSlide() {
   useEffect(() => {
     if (lastMerges.length === 0) return;
     const unique = [...new Set(lastMerges)];
-    unique.forEach((v, i) => {
-      setTimeout(() => speak(String(v)), i * 400);
-    });
+    const ids = unique.map((v, i) => setTimeout(() => speak(String(v)), i * 400));
+    // Next slide (or leaving the page) cancels what is still queued from this one.
+    return () => ids.forEach(clearTimeout);
   }, [lastMerges]);
 
   // Keyboard input

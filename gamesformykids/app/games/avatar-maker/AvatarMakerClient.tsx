@@ -34,7 +34,7 @@ export default function AvatarMakerClient() {
             <button
               key={area}
               onClick={() => setActiveArea(area)}
-              className={`flex-1 py-2 text-xs font-bold transition-colors ${
+              className={`flex-1 min-w-0 py-3 min-h-11 text-xs sm:text-sm font-bold transition-colors ${
                 activeArea === area
                   ? 'bg-amber-400 text-white'
                   : 'text-gray-600 hover:bg-amber-50'

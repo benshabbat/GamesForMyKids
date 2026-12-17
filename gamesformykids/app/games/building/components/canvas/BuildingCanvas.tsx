@@ -3,6 +3,7 @@
 import { useBuildingStore } from '@/app/games/building/store/buildingStore';
 import BlockRenderer from './BlockRenderer';
 import EmptyCanvasWelcome from './EmptyCanvasWelcome';
+import ParticleSystem from '../ui/ParticleSystem';
 
 export default function BuildingCanvas() {
   const blocks = useBuildingStore((s) => s.blocks);
@@ -31,6 +32,9 @@ export default function BuildingCanvas() {
       onClick={deselectBlock}
     >
       {blocks.length === 0 && <EmptyCanvasWelcome />}
+
+      {/* Particle positions are block coordinates, so they live inside the canvas */}
+      <ParticleSystem />
       
       {blocks.map(block => (
         <BlockRenderer 

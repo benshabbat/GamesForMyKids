@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { JOKES, type JokeCategory, type Joke } from '@/lib/constants/jokes';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 type JokesPhase = 'menu' | 'browse';
 
@@ -20,12 +20,12 @@ export function useJokesBrowser() {
     setRevealed(false);
     setPhase('browse');
     const firstJoke = JOKES.find(j => j.category === cat);
-    if (firstJoke) speakHebrew(firstJoke.setup);
+    if (firstJoke) void speakHebrew(firstJoke.setup, { interrupt: true });
   };
 
   const revealPunchline = () => {
     setRevealed(true);
-    if (current) speakHebrew(current.punchline);
+    if (current) void speakHebrew(current.punchline, { interrupt: true });
   };
 
   const nextJoke = () => {
@@ -33,7 +33,7 @@ export function useJokesBrowser() {
     setCurrentIndex(next);
     setRevealed(false);
     const nextJokeItem = categoryJokes[next];
-    if (nextJokeItem) speakHebrew(nextJokeItem.setup);
+    if (nextJokeItem) void speakHebrew(nextJokeItem.setup, { interrupt: true });
   };
 
   const prevJoke = () => {
@@ -41,14 +41,15 @@ export function useJokesBrowser() {
     setCurrentIndex(prev);
     setRevealed(false);
     const prevJokeItem = categoryJokes[prev];
-    if (prevJokeItem) speakHebrew(prevJokeItem.setup);
+    if (prevJokeItem) void speakHebrew(prevJokeItem.setup, { interrupt: true });
   };
 
   const readSetup = () => {
-    if (current) speakHebrew(current.setup);
+    if (current) void speakHebrew(current.setup, { interrupt: true });
   };
 
   const backToMenu = () => {
+    cancelSpeech();
     setPhase('menu');
     setRevealed(false);
   };

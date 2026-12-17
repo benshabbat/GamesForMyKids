@@ -38,7 +38,13 @@ export function FloodFillCanvas({ imageId, meta }: FloodFillCanvasProps) {
 
     const drawSrc = (src: string) => {
       const img = new Image();
-      img.onload = () => ctx.drawImage(img, 0, 0, meta.width, meta.height);
+      img.onload = () => {
+        // Paint white first: drawing over the previous state would leave old colors showing through
+        // any transparent pixels, and transparent pixels read as "outline" to the flood fill.
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, meta.width, meta.height);
+        ctx.drawImage(img, 0, 0, meta.width, meta.height);
+      };
       img.src = src;
     };
 

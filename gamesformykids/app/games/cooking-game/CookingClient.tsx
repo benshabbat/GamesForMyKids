@@ -7,7 +7,7 @@ export default function CookingClient() {
     setRecipeIdx, setStepIdx, setPhase,
     startGame, beginStep, handleIngredientTap,
     recipe, step,
-    RECIPES, INGREDIENTS, ingredientLabel,
+    RECIPES, INGREDIENTS, ingredientLabel, amountPhrase,
   } = useCookingGame();
 
   if (phase === 'menu') {
@@ -15,8 +15,8 @@ export default function CookingClient() {
       <div className="min-h-screen bg-linear-to-br from-orange-50 via-yellow-50 to-red-50 flex flex-col items-center justify-center p-4">
         <div className="text-center mb-8">
           <div className="text-7xl mb-4">👨‍🍳</div>
-          <h1 className="text-4xl font-bold text-orange-800 mb-2">המטבח של ילדים</h1>
-          <p className="text-orange-600 text-lg">בשל מנות עבריות — תקשיב להוראות!</p>
+          <h1 className="text-4xl font-bold text-orange-800 mb-2">המטבח של הילדים</h1>
+          <p className="text-orange-600 text-lg">בשל מנות טעימות — הקשב להוראות!</p>
         </div>
         <div className="grid grid-cols-3 gap-3 mb-8 max-w-xs">
           {RECIPES.map(r => (
@@ -125,7 +125,7 @@ export default function CookingClient() {
         {step && (
           <div className={`bg-white rounded-2xl p-4 text-center shadow-md w-full max-w-xs mb-4 transition-all ${stepDone ? 'border-2 border-green-400' : wrongFlash ? 'border-2 border-red-400' : 'border-2 border-transparent'}`}>
             {stepDone ? (
-              <p className="text-green-600 font-bold text-xl">✅ {ingredientLabel(step.ingredient, step.count)} נוספו!</p>
+              <p className="text-green-600 font-bold text-xl">✅ הוספנו {amountPhrase(step.ingredient, step.count)}!</p>
             ) : (
               <>
                 <p className="text-gray-500 text-sm mb-1">הוסף לסיר:</p>

@@ -12,7 +12,7 @@ export const FACTS = [
   { fact: 'השמש היא כוכב',                 answer: true,  emoji: '☀️' },
   { fact: 'דגים נושמים בעזרת ריאות',       answer: false, emoji: '🐟' },
   { fact: 'לעכביש יש שמונה רגליים',        answer: true,  emoji: '🕷️' },
-  { fact: 'הירח פולט אור עצמי',            answer: false, emoji: '🌙' },
+  { fact: 'לירח יש אור משלו',              answer: false, emoji: '🌙' },
   { fact: 'לדולפין יש ריאות',              answer: true,  emoji: '🐬' },
   { fact: 'לנחש יש רגליים',               answer: false, emoji: '🐍' },
   { fact: 'עכביש הוא חרק',                answer: false, emoji: '🕷️' },
@@ -26,12 +26,12 @@ export const FACTS = [
   { fact: 'בננה היא ירק',                answer: false, emoji: '🍌' },
   { fact: 'ציפורים מטילות ביצים',         answer: true,  emoji: '🐦' },
   { fact: 'לדג יש רגליים',               answer: false, emoji: '🐠' },
-  { fact: 'הלב שואב דם בגוף',            answer: true,  emoji: '❤️' },
+  { fact: 'הלב מזרים דם בגוף',           answer: true,  emoji: '❤️' },
   { fact: 'מי הים מלוחים',              answer: true,  emoji: '🌊' },
   { fact: 'קוף אוהב בננות',             answer: true,  emoji: '🐒' },
-  { fact: 'לפרפר שלוש זוגות כנפיים',    answer: false, emoji: '🦋' },
+  { fact: 'לפרפר יש שלושה זוגות כנפיים', answer: false, emoji: '🦋' },
   { fact: 'אריה הוא חיית בית',           answer: false, emoji: '🦁' },
-  { fact: 'שלג צבעו לבן',              answer: true,  emoji: '❄️' },
+  { fact: 'השלג לבן',                   answer: true,  emoji: '❄️' },
   { fact: 'תות שדה הוא פרי',            answer: true,  emoji: '🍓' },
 ];
 
@@ -41,7 +41,7 @@ type Fact = typeof FACTS[number];
 
 export const TIME_PER_Q = 6;
 
-const DIFFICULTY_TIME_TF = { easy: 10, medium: TIME_PER_Q, hard: 4 } as const;
+export const DIFFICULTY_TIME_TF = { easy: 10, medium: TIME_PER_Q, hard: 4 } as const;
 
 /** Seconds allowed per question at the current difficulty — use as the denominator of the time bar. */
 export const getTimePerQ = () => DIFFICULTY_TIME_TF[useGameDifficulty.getState().difficulty];

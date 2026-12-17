@@ -4,7 +4,7 @@ import styles from '../drawing.module.css';
 import { useDrawingStore } from '../store/drawingStore';
 
 export default function DrawingTools() {
-  const { brushSize, eraserSize, isErasing, setBrushSize, setEraserSize, toggleEraser, selectDrawMode, clearCanvas } = useDrawingStore();
+  const { brushSize, eraserSize, isErasing, setBrushSize, setEraserSize, toggleEraser, selectDrawMode } = useDrawingStore();
   const isMobileDevice = useDrawingStore((s) => s.isMobileDevice);
   return (
     <div className="bg-white rounded-2xl shadow-lg p-6">
@@ -76,13 +76,6 @@ export default function DrawingTools() {
           </div>
         </div>
       )}
-      
-      <button
-        onClick={clearCanvas}
-        className="w-full bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-3 rounded-xl hover:from-red-600 hover:to-red-700 transition duration-200 font-medium shadow-lg shadow-red-200"
-      >
-        🗑️ נקה הכל
-      </button>
     </div>
   );
 }

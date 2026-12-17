@@ -14,7 +14,7 @@ export default function MarketResultScreen({ score, totalCustomers, onPlayAgain,
       <div className="text-center">
         <div className="text-7xl mb-4">{pct >= 80 ? '🏆' : pct >= 50 ? '😊' : '💪'}</div>
         <h1 className="text-4xl font-bold text-green-800 mb-4">סגרנו!</h1>
-        <p className="text-2xl text-green-700 mb-2">שרת {score} לקוחות מתוך {totalCustomers}</p>
+        <p className="text-2xl text-green-700 mb-2">שירתת נכון {score === 1 ? 'לקוח אחד' : `${score} לקוחות`} מתוך {totalCustomers}</p>
         <p className="text-xl text-green-600 mb-8">{pct}% הצלחה</p>
         <div className="flex gap-4 justify-center flex-wrap">
           <button

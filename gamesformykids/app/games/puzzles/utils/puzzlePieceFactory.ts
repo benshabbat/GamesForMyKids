@@ -55,7 +55,8 @@ export const createPuzzlePieces = (
       }
     }
 
-    return type === 'simple' ? shuffle(pieces) : pieces;
+    // Shuffle for both modes — custom pieces used to come out in solved order, row by row.
+    return shuffle(pieces);
   } catch (error) {
     console.error('Error in createPuzzlePieces:', error);
     return [];

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { useGameAudio } from '@/hooks/shared/audio/useGameAudio';
 import { useBubblesStore, type BubbleData } from '../bubblesStore';
 import { getRandomItem } from '@/lib/utils';
+import { playTone } from '@/lib/utils/audio/playTone';
 
 const BUBBLE_TYPES = [
   { color: '#FF6B6B', frequency: 261.63 },
@@ -16,7 +16,6 @@ const BUBBLE_TYPES = [
 ];
 
 export function useBubbleGame() {
-  const { audioContext } = useGameAudio();
   const nextBubbleId = useRef(0);
   const gameContainerRef = useRef<HTMLDivElement>(null);
 
@@ -34,7 +33,7 @@ export function useBubbleGame() {
 
     const newBubble: BubbleData = {
       id: nextBubbleId.current++,
-      x: Math.random() * (containerWidth - size),
+      x: Math.random() * Math.max(0, containerWidth - size),
       y: window.innerHeight + size,
       size,
       color: bubbleType.color,
@@ -45,29 +44,17 @@ export function useBubbleGame() {
     useBubblesStore.getState().addBubble(newBubble);
   }, []);
 
-  const playBubbleSound = (frequency: number) => {
-    if (!audioContext || frequency === 0) return;
-    try {
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
-      oscillator.type = 'sine';
-      gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-      gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.01);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
-      oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + 0.8);
-    } catch (error) {
-      console.error('שגיאה בהשמעת צליל בועה:', error);
-    }
-  };
-
-  const handleBubblePop = (bubbleId: number, frequency: number) => {
+  const handleBubblePop = useCallback((bubbleId: number, frequency: number) => {
     useBubblesStore.getState().popBubble(bubbleId, frequency > 0);
-    if (frequency > 0) playBubbleSound(frequency);
-  };
+    if (frequency > 0) playTone(frequency, 800, 0.3);
+  }, []);
+
+  // First bubble shortly after the round starts (cleared if the round stops first)
+  useEffect(() => {
+    if (!isPlaying) return;
+    const id = setTimeout(createBubble, 200);
+    return () => clearTimeout(id);
+  }, [isPlaying, createBubble]);
 
   // Manage bubble creation interval — recreates only when isPlaying or level changes
   useEffect(() => {
@@ -77,11 +64,10 @@ export function useBubbleGame() {
     return () => clearInterval(id);
   }, [isPlaying, level, createBubble]);
 
-  const startGame = () => {
-    useBubblesStore.getState().startGame();
-    setTimeout(createBubble, 200);
-  };
+  // Leaving the page ends the round, so coming back starts from the start screen
+  useEffect(() => () => useBubblesStore.getState().resetGame(), []);
 
+  const startGame = () => { useBubblesStore.getState().startGame(); };
   const stopGame = () => { useBubblesStore.getState().stopGame(); };
   const resetGame = () => { useBubblesStore.getState().resetGame(); };
 

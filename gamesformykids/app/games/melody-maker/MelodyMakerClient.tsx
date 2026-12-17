@@ -51,7 +51,7 @@ export default function MelodyMakerClient() {
         </button>
       </div>
 
-      <div className="w-full max-w-lg bg-white/70 rounded-2xl p-4 shadow-lg">
+      <div className="w-full max-w-lg bg-white/70 rounded-2xl p-2 sm:p-4 shadow-lg">
         <XylophoneKeys
           onTap={tapKey}
           flashingKey={flashingKey}

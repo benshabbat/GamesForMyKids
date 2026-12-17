@@ -38,6 +38,9 @@ export function useMelodyMaker() {
   useEffect(() => () => {
     clearTimeout(playbackTimerRef.current);
     previewTimersRef.current.forEach(clearTimeout);
+    // Each visit made a new AudioContext and never closed it; browsers cap how many can be open.
+    void audioCtxRef.current?.close().catch(() => {});
+    audioCtxRef.current = null;
   }, []);
 
   const getCtx = (): AudioContext => {

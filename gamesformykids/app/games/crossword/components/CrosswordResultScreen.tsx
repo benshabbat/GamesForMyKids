@@ -14,7 +14,7 @@ export default function CrosswordResultScreen({ score, onNextPuzzle, onRestart }
         <h1 className="text-4xl font-bold text-green-800 mb-4">כל הכבוד!</h1>
         <p className="text-2xl text-green-700 mb-2">פתרת את התשבץ!</p>
         <p className="text-xl text-green-600 mb-8">השלמת {score} מילים</p>
-        <div className="flex gap-4 justify-center">
+        <div className="flex flex-wrap gap-4 justify-center">
           <button
             onClick={onNextPuzzle}
             className="px-8 py-4 bg-green-500 text-white text-xl font-bold rounded-2xl hover:bg-green-600 active:scale-95 transition-all shadow-lg"

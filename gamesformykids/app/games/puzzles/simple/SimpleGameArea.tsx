@@ -7,11 +7,12 @@ import PuzzleStats from '../shared/PuzzleStats';
 export default function SimpleGameArea() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-1">
-        <PuzzleStats className="mb-6" />
+      {/* On phones the board comes first, right above the pieces, so a dragged piece can reach it */}
+      <div className="lg:col-span-1 order-2 lg:order-1">
         <PiecesPool />
+        <PuzzleStats className="mt-6" />
       </div>
-      <div className="lg:col-span-2">
+      <div className="lg:col-span-2 order-1 lg:order-2">
         <PuzzleGrid />
       </div>
     </div>

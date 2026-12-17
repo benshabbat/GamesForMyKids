@@ -47,7 +47,7 @@ export function getWinAchievements(
   if (moves <= totalPairs * 1.5)
     achievements.push({ id: 'efficient', bgColor: 'bg-green-100', textColor: 'text-green-800', label: '⚡ יעילות מקסימלית!' });
   if (timeLeft > 120)
-    achievements.push({ id: 'fast', bgColor: 'bg-blue-100', textColor: 'text-blue-800', label: '⏰ מהיר כאלף!' });
+    achievements.push({ id: 'fast', bgColor: 'bg-blue-100', textColor: 'text-blue-800', label: '⏰ זריז במיוחד!' });
   // suppress unused-var lint
   void score;
   return achievements;

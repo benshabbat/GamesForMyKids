@@ -7,11 +7,10 @@ interface Props {
   onSelect: (story: Story) => void;
 }
 
-const TOTAL_ENDINGS: Record<string, number> = {
-  cat: 4,
-  forest: 4,
-  space: 4,
-};
+/** Number of endings a story has — counted from the data, so it can't drift (each story has 5). */
+export function countEndings(story: Story): number {
+  return story.nodes.filter((n) => n.isEnding).length;
+}
 
 export default function StoryMenu({ stories, getEndingsCount, onSelect }: Props) {
   return (
@@ -25,7 +24,7 @@ export default function StoryMenu({ stories, getEndingsCount, onSelect }: Props)
       <div className="flex flex-col gap-4 w-full">
         {stories.map((story) => {
           const found = getEndingsCount(story.id);
-          const total = TOTAL_ENDINGS[story.id] ?? 3;
+          const total = countEndings(story);
           return (
             <button
               key={story.id}

@@ -87,8 +87,14 @@ export const createBlockDragSlice: StateCreator<BuildingStore, [], [], BlockDrag
 
   handleMouseUp: () => {
     const { dragState, blocks } = get();
-    if (dragState.isDragging && dragState.draggedBlock) {
-      get().addToHistory(blocks);
+    const dragged = dragState.draggedBlock;
+    if (dragState.isDragging && dragged) {
+      // Only a real move is an undo step — a tap (and the mouse events a phone fires after it)
+      // would otherwise fill the history with no-op entries.
+      const current = blocks.find((b) => b.id === dragged.id);
+      if (current && (current.x !== dragged.x || current.y !== dragged.y)) {
+        get().addToHistory(blocks);
+      }
     }
     set({ dragState: { isDragging: false, dragOffset: { x: 0, y: 0 }, draggedBlock: null } });
   },

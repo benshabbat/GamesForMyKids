@@ -12,12 +12,20 @@ export function useLyricsPlayer({ song, onFinish }: Options) {
   const [wordIdx, setWordIdx] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** The line being spoken now. Events from any other (cancelled) utterance are ignored. */
+  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
   const onFinishRef = useRef(onFinish);
   onFinishRef.current = onFinish;
 
   const cancel = useCallback(() => {
-    window.speechSynthesis.cancel();
-    if (timerRef.current) clearTimeout(timerRef.current);
+    // Forget the current line first: Safari fires `end` on a cancelled utterance, which would
+    // otherwise schedule the next line — even after the child has left the song.
+    utterRef.current = null;
+    if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
   }, []);
 
   const advance = useCallback((idx: number) => {
@@ -40,12 +48,19 @@ export function useLyricsPlayer({ song, onFinish }: Options) {
       pos += word.length + 1;
     }
 
+    // No speech engine (some in-app browsers): show the line and let the child tap "next".
+    if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      setPlaying(false);
+      return;
+    }
+
     const utter = new SpeechSynthesisUtterance(line);
     utter.lang = 'he-IL';
     utter.rate = 0.85;
+    utterRef.current = utter;
 
     utter.onboundary = (e: SpeechSynthesisEvent) => {
-      if (e.name !== 'word') return;
+      if (utterRef.current !== utter || e.name !== 'word') return;
       let found = 0;
       for (let i = wordStarts.length - 1; i >= 0; i--) {
         if ((wordStarts[i] ?? 0) <= e.charIndex) { found = i; break; }
@@ -54,12 +69,16 @@ export function useLyricsPlayer({ song, onFinish }: Options) {
     };
 
     utter.onend = () => {
+      if (utterRef.current !== utter) return;
+      utterRef.current = null;
       setWordIdx(-1);
       setPlaying(false);
       timerRef.current = setTimeout(() => advance(idx + 1), 1000);
     };
 
-    utter.onerror = () => setPlaying(false);
+    utter.onerror = () => {
+      if (utterRef.current === utter) setPlaying(false);
+    };
     window.speechSynthesis.speak(utter);
   }, [cancel, song]);
 

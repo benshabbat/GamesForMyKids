@@ -10,9 +10,23 @@ export interface Coin {
   rotation: number;
 }
 
-function getDims(isMobile: boolean) {
+/** Screens up to this width get the small (phone) play field. */
+const MOBILE_MAX_WIDTH = 768;
+/** Page padding (2 × 16px) plus the play field's white border (2 × 8px). */
+const FIELD_CHROME_PX = 48;
+const MOBILE_FIELD_WIDTH = 350;
+const DESKTOP_FIELD_WIDTH = 800;
+
+/**
+ * Play-field size for a viewport `viewportWidth` px wide. gameWidth/gameHeight are the inner size
+ * (inside the border) — the coordinates coins and the basket move in. The field shrinks to fit
+ * the screen: a fixed 350px field ran off a 320–375px phone (and 800px off a small tablet).
+ */
+export function getDims(viewportWidth: number) {
+  const isMobile = viewportWidth <= MOBILE_MAX_WIDTH;
   return {
-    gameWidth:    isMobile ? 350 : 800,
+    isMobile,
+    gameWidth:    Math.min(isMobile ? MOBILE_FIELD_WIDTH : DESKTOP_FIELD_WIDTH, viewportWidth - FIELD_CHROME_PX),
     gameHeight:   isMobile ? 450 : 600,
     basketWidth:  isMobile ? 80  : 120,
     basketHeight: isMobile ? 50  : 70,
@@ -40,15 +54,15 @@ interface TzedakahActions {
   startGame:   () => void;
   moveBasket:  (rawX: number) => void;
   stepBasket:  (dir: -1 | 1) => void;
-  setIsMobile: (v: boolean) => void;
+  setViewportWidth: (width: number) => void;
   tickCoins:   () => void;
   spawnCoin:   () => void;
   timerTick:   () => void;
 }
 
 const INITIAL: TzedakahState = {
-  coins: [], score: 0, gameStarted: false, basketX: 400, gameTime: 60,
-  collectedCoins: 0, isMobile: false, ...getDims(false), nextCoinId: 0,
+  coins: [], score: 0, gameStarted: false, basketX: 340, gameTime: 60,
+  collectedCoins: 0, ...getDims(1024), nextCoinId: 0,
 };
 
 export const useTzedakahStore = makeStore<TzedakahState & TzedakahActions>(
@@ -56,7 +70,11 @@ export const useTzedakahStore = makeStore<TzedakahState & TzedakahActions>(
   (set, get) => ({
     ...INITIAL,
 
-    setIsMobile: (v: boolean) => set({ isMobile: v, ...getDims(v) }, false, 'tzedakah/resize'),
+    setViewportWidth: (width: number) => {
+      const dims = getDims(width);
+      const basketX = Math.max(0, Math.min(dims.gameWidth - dims.basketWidth, get().basketX));
+      set({ ...dims, basketX }, false, 'tzedakah/resize');
+    },
 
     moveBasket: (rawX: number) => {
       const { gameStarted, gameWidth, basketWidth } = get();
@@ -71,10 +89,10 @@ export const useTzedakahStore = makeStore<TzedakahState & TzedakahActions>(
     },
 
     startGame: () => {
-      const { isMobile } = get();
+      const { gameWidth, basketWidth } = get();
       set({
         coins: [], score: 0, gameStarted: true, gameTime: 60, collectedCoins: 0,
-        basketX: isMobile ? 135 : 340, ...getDims(isMobile), nextCoinId: 0,
+        basketX: (gameWidth - basketWidth) / 2, nextCoinId: 0,
       }, false, 'tzedakah/start');
     },
 

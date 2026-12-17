@@ -1,9 +1,13 @@
 'use client';
 import { useEffect } from 'react';
-import { useSudokuStore } from './sudokuStore';
-import { generatePuzzle } from './sudokuLogic';
+import { useSudokuStore, solvedScore } from './sudokuStore';
+import { generatePuzzle, type Difficulty } from './sudokuLogic';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+
+const DIFFICULTY_LEVEL: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 
 export function useSudoku() {
   const store = useSudokuStore();
@@ -38,6 +42,15 @@ export function useSudoku() {
     const timer = setTimeout(clearLocked, 500);
     return () => clearTimeout(timer);
   }, [lockedCell, clearLocked]);
+
+  // Save once per solved puzzle (playing → won).
+  const { saveGameResultRef } = useGameCompletion('sudoku');
+  usePhaseGameCompletion(
+    phase,
+    saveGameResultRef,
+    () => ({ score: solvedScore(store.given, store.hintsLeft), level: DIFFICULTY_LEVEL[difficulty] }),
+    ['won'],
+  );
 
   // Speak a congratulation when the puzzle is solved.
   useEffect(() => {
