@@ -19,9 +19,11 @@ export default function GameHeaderSection() {
 
   return (
     <div className="text-center mb-8">
-      <div className="flex justify-between items-center mb-6">
+      {/* Phones: header on top, toolbar wraps below it. A single non-wrapping row
+          is ~500px wide and makes mobile browsers zoom the whole game out. */}
+      <div className="flex flex-col md:flex-row md:justify-between items-center gap-3 mb-6">
         <GameHeader />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap justify-center items-center gap-2">
           <StreakBadge />
           {hasRealPhotos && <RealPhotoToggleButton />}
           <MusicToggleButton />

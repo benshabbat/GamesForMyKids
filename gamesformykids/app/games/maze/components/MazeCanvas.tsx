@@ -19,8 +19,9 @@ export default function MazeCanvas() {
       const c = ctx.canvas;
       c.width = CANVAS_SIZE * dpr;
       c.height = CANVAS_SIZE * dpr;
-      c.style.width = `${CANVAS_SIZE}px`;
-      c.style.height = `${CANVAS_SIZE}px`;
+      // Shrinks with the screen on phones narrower than the board; drawing stays in CANVAS_SIZE units.
+      c.style.width = `min(${CANVAS_SIZE}px, 100%)`;
+      c.style.height = 'auto';
     }
     ctx.setTransform(dprRef.current!, 0, 0, dprRef.current!, 0, 0);
 
@@ -94,7 +95,7 @@ export default function MazeCanvas() {
       ref={canvasRef}
       width={CANVAS_SIZE}
       height={CANVAS_SIZE}
-      className="block mx-auto rounded-xl border-2 border-slate-700"
+      className="block mx-auto max-w-full h-auto rounded-xl border-2 border-slate-700"
     />
   );
 }

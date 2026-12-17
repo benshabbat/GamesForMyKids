@@ -44,7 +44,7 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
       dir="rtl"
     >
       {pct >= 60 && <GameCompletionCelebration isPerfect={pct === 100} />}
-      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+      <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-w-md w-full text-center">
         {headerContent ?? <div className="text-8xl mb-4">{emoji}</div>}
         <h2 className={`text-2xl font-bold ${t.text} mb-2`}>{title}</h2>
         <p className="text-gray-600 mb-4">

@@ -16,7 +16,7 @@ export default function FroggerGame() {
       canvasRef={canvasRef} width={W} height={H}
       className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-2 select-none"
       canvasClassName="rounded-2xl shadow-2xl border-2 border-gray-700"
-      canvasStyle={{ maxHeight: '70vh', width: 'auto' }}
+      canvasStyle={{ maxHeight: '70vh', maxWidth: '100%', width: 'auto' }}
       canvasProps={{ onTouchStart: handleTouchStart, onTouchEnd: handleTouchEnd }}
       hud={phase === 'playing' && (
         <CanvasScoreBar

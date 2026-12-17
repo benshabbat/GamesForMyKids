@@ -23,11 +23,11 @@ export function AutoGameHeader() {
 
   return (
     <div className="text-center mb-8">
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex flex-col md:flex-row md:justify-between items-center gap-3 mb-4">
         <GameHeader />
 
         {/* כפתורי שליטה */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap justify-center items-center gap-2">
           <SlowSpeechToggle />
           <FullscreenToggle />
           <button

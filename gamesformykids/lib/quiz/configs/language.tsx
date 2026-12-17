@@ -161,7 +161,7 @@ export const finalLettersConfig = defineConfig({
   description: 'למד את חמש האותיות הסופיות בעברית!', theme: 'indigo',
   preview: (
     <div className="grid grid-cols-5 gap-1">
-      {['מ→ם', 'נ→ן', 'פ→ף', 'צ→ץ', 'כ→ך'].map(s => (
+      {['מ←ם', 'נ←ן', 'פ←ף', 'צ←ץ', 'כ←ך'].map(s => (
         <div key={s} className="bg-indigo-50 rounded-xl px-1 py-1.5 text-xs font-bold text-indigo-700 text-center">{s}</div>
       ))}
     </div>

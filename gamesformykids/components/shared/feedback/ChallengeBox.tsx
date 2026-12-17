@@ -46,8 +46,9 @@ export default function ChallengeBox({
       className={className}
     >
       <div
-        className={`font-bold mb-4 cursor-pointer hover:scale-110 transition-transform ${iconColor}`}
-        style={{ fontSize: "4rem" }}
+        className={`font-bold mb-4 cursor-pointer hover:scale-110 transition-transform leading-tight [overflow-wrap:anywhere] ${iconColor}`}
+        // Some games use several emojis here (e.g. 1️⃣2️⃣3️⃣🔢); scale with the screen so they fit a phone.
+        style={{ fontSize: "clamp(2.25rem, 13vw, 4rem)" }}
         onClick={handleSpeak}
         aria-hidden="true"
       >

@@ -35,7 +35,7 @@ export default function CategoryJumpBar() {
                 <div className={`w-8 h-8 rounded-lg bg-linear-to-br ${category.gradient} flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform`}>
                   <Icon className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-xs text-gray-600 dark:text-gray-300 font-medium leading-tight max-w-15 text-center line-clamp-1">
+                <span className="text-xs text-gray-600 dark:text-gray-300 font-medium leading-tight w-16 text-center line-clamp-2 text-balance">
                   {category.title.replace('📚 ', '').replace('🕹️ ', '')}
                 </span>
               </button>

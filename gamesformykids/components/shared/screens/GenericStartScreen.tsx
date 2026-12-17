@@ -9,6 +9,7 @@ import { useUniversalGame } from "@/hooks/shared/game-state/useUniversalGame";
 import { useGameStore } from "@/lib/stores/gameStore";
 import { DifficultyPicker } from "@/components/game/shared/DifficultyPicker";
 import { getStartScreenTone } from "./startScreenTone";
+import { formatGameStep } from "@/lib/utils/game/formatGameStep";
 
 type GenericStartScreenProps<T> = ComponentTypes.GenericStartScreenProps<T>;
 
@@ -75,7 +76,7 @@ export default function GenericStartScreen<T>({
         {/* הסבר המשחק */}
         <SimpleGameInstructions
           title="איך משחקים?"
-          instructions={resolvedSteps.map(step => step.description || step.stepText || "")}
+          instructions={resolvedSteps.map(formatGameStep)}
           showSteps={true}
           variant="detailed"
         />
