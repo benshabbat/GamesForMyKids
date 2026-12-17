@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { requireAdmin } from '@/lib/supabase/requireAdmin';
 import { fetchAllRows } from '@/lib/supabase/fetchAllRows';
 import { GAMES_REGISTRY } from '@/lib/registry/gamesRegistryData';
-import type { GameOverrideStatus } from '@/lib/registry/gameOverrides';
+import { DEFAULT_GAME_OVERRIDES, type GameOverrideStatus } from '@/lib/registry/gameOverrides';
 import { GamesTable, type AdminGameRow } from './GamesTable';
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default async function AdminGamesPage() {
       title: game.title,
       emoji: game.emoji,
       available: game.available,
-      status: overrideMap.get(game.id) ?? 'visible',
+      status: overrideMap.get(game.id) ?? DEFAULT_GAME_OVERRIDES[game.id] ?? 'visible',
       playerCount: playCounts.get(game.id) ?? 0,
     }));
 

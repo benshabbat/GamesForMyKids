@@ -19,7 +19,7 @@ export function useRecentlyPlayed(): RecentItem[] {
     const recent: RecentGameEntry[] = getRecentGames(activeProfileId);
     const resolved = recent
       .map((entry) => {
-        const reg = GamesRegistry.getGameById(entry.gameType);
+        const reg = GamesRegistry.getListedGameById(entry.gameType);
         if (!reg) return null;
         return { gameType: entry.gameType, title: reg.title, emoji: reg.emoji, href: reg.href };
       })

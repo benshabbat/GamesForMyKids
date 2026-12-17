@@ -3,7 +3,7 @@ import { createElement } from "react";
 import type { GameRegistration } from "@/lib/types/games/base";
 export type { GameRegistration };
 import { GAMES_REGISTRY } from "./gamesRegistryData";
-import { applyGameOverrides, getGameOverridesCache, type GameOverridesMap } from "./gameOverrides";
+import { applyGameOverrides, getGameOverridesCache, isGameHidden, type GameOverridesMap } from "./gameOverrides";
 
 // פונקציות עזר לעבודה עם המשחקים
 export class GamesRegistry {
@@ -38,9 +38,9 @@ export class GamesRegistry {
     return this.getAvailableGames().length;
   }
 
-  // קבלת מספר כל המשחקים
+  // קבלת מספר כל המשחקים המוצגים באתר (בלי משחקים מוסתרים)
   static getTotalGamesCount(): number {
-    return GAMES_REGISTRY.length;
+    return this.getAllGameRegistrations().length;
   }
 
   // הוספת משחק חדש
@@ -66,5 +66,13 @@ export class GamesRegistry {
   // קבלת משחק לפי ID
   static getGameById(gameId: string): GameRegistration | undefined {
     return GAMES_REGISTRY.find((g) => g.id === gameId);
+  }
+
+  /**
+   * A game that may be offered to a player (recommendations, lanes, "continue", next game):
+   * like getGameById, but undefined for a hidden game. Game pages keep using getGameById.
+   */
+  static getListedGameById(gameId: string, overrides: GameOverridesMap = getGameOverridesCache()): GameRegistration | undefined {
+    return isGameHidden(gameId, overrides) ? undefined : this.getGameById(gameId);
   }
 }

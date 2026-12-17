@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { SUPPORTED_GAMES } from '@/app/games/[gameType]/gamePageConstants'
 import { hebrewLetters } from '@/app/games/hebrew-letters/constants/hebrewLetters'
+import { isGameHidden } from '@/lib/registry/gameOverrides'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://games-for-my-kids.vercel.app'
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // #709: Use SUPPORTED_GAMES (the authoritative list of all ~127 game routes)
   // instead of Object.keys(GAME_UI_CONFIGS) which only covered ~65 card games.
   // This adds the missing arcade, board, quiz, and custom game URLs to sitemap.xml.
-  SUPPORTED_GAMES.forEach((gameType) => {
+  SUPPORTED_GAMES.filter((gameType) => !isGameHidden(gameType)).forEach((gameType) => {
     routes.push({
       url: `${baseUrl}/games/${gameType}`,
       changeFrequency: 'monthly',
