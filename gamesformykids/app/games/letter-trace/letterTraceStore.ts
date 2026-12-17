@@ -4,7 +4,7 @@ import { HEBREW_LETTER_PATHS, type HebrewLetterPath } from '@/lib/constants/game
 import { shuffle } from '@/lib/utils';
 
 export type TraceDifficulty = 'guided' | 'free';
-export type TracePhase = 'menu' | 'tracing' | 'result';
+type TracePhase = 'menu' | 'tracing' | 'result';
 
 interface LetterTraceState {
   phase: TracePhase;

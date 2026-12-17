@@ -1,37 +1,56 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useBrickBreakerStore } from './brickBreakerStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun, paddleBounceVelocity } from '@/hooks/canvas';
 import { useHeldArrowSteering, useKeyboardControls } from '@/hooks/shared/game-controls';
 import { spawnParticles, updateParticles, getRandomItem } from '@/lib/utils';
 import {
-  W, H, PAD_W, PAD_H, PAD_Y, BALL_R, ROW_COLORS,
+  W, H, PAD_W, PAD_H, PAD_Y, BALL_R, ROW_COLORS, MAX_LEVEL, ballSpeedForLevel,
   type Phase, type BrickParticle,
 } from './brickBreakerConstants';
 import { makeBricks, brickRect, drawBrickBreakerScene } from './brickBreakerDraw';
 
 export { W, H } from './brickBreakerConstants';
 
-/**
- * Bridge ref: populated by useBrickBreakerGame on mount, read by the draw callback.
- * Using a plain object rather than React.useRef because the draw function is defined
- * outside the component render cycle.
- */
-const _nextLevelRef: { current: ((level: number) => void) | null } = { current: null };
+type BrickState = {
+  phase: Phase;
+  padX: number; ballX: number; ballY: number; ballVX: number; ballVY: number; launched: boolean;
+  bricks: ReturnType<typeof makeBricks>; score: number; lives: number; level: number; frame: number;
+  startTime: number; particles: BrickParticle[];
+};
+
+/** Sends the ball up at the level's speed, at a slight random angle. */
+function launchVelocity(s: BrickState) {
+  const spd = ballSpeedForLevel(s.level);
+  s.ballVX = (Math.random() < 0.5 ? -1 : 1) * spd * 0.45;
+  s.ballVY = -Math.sqrt(spd * spd - s.ballVX * s.ballVX);
+}
+
+/** (Re)starts a level; level 1 also resets score, lives and the run timer. */
+function startLevel(s: BrickState, level: number) {
+  s.phase = 'playing';
+  s.padX = W / 2 - PAD_W / 2; s.ballX = W / 2; s.ballY = PAD_Y - BALL_R - 2;
+  s.launched = false;
+  s.bricks = makeBricks();
+  if (level === 1) { s.startTime = Date.now(); s.score = 0; s.lives = 3; }
+  s.level = level; s.particles = [];
+  launchVelocity(s);
+  useBrickBreakerStore.getState().startLevel({ score: s.score, lives: s.lives, level });
+}
 
 const useBrickBreakerBase = createCanvasArcadeHook({
   gameType: 'brick-breaker',
   width: W,
   height: H,
-  initialState: () => ({
-    phase: 'menu' as Phase,
+  initialState: (): BrickState => ({
+    phase: 'menu',
     padX: W / 2 - PAD_W / 2,
     ballX: W / 2, ballY: PAD_Y - BALL_R - 2, ballVX: 3, ballVY: -4, launched: false,
     bricks: makeBricks(), score: 0, lives: 3, level: 1, frame: 0,
     startTime: 0,
-    particles: [] as BrickParticle[],
+    particles: [],
   }),
   onPointerX: (s, x) => { s.padX = Math.max(0, Math.min(W - PAD_W, x - PAD_W / 2)); },
   draw: (ctx, s, _dt, saveRef) => {    s.frame++;
@@ -43,19 +62,16 @@ const useBrickBreakerBase = createCanvasArcadeHook({
         if (s.ballX - BALL_R <= 0) { s.ballX = BALL_R; s.ballVX = Math.abs(s.ballVX); }
         if (s.ballX + BALL_R >= W) { s.ballX = W - BALL_R; s.ballVX = -Math.abs(s.ballVX); }
         if (s.ballY - BALL_R <= 0) { s.ballY = BALL_R; s.ballVY = Math.abs(s.ballVY); }
-        if (s.ballY + BALL_R >= PAD_Y && s.ballY + BALL_R <= PAD_Y + PAD_H && s.ballX >= s.padX && s.ballX <= s.padX + PAD_W) {
-          const rel = (s.ballX - s.padX) / PAD_W - 0.5;
-          const spd = Math.sqrt(s.ballVX ** 2 + s.ballVY ** 2);
-          s.ballVX = rel * spd * 2.2; s.ballVY = -Math.abs(s.ballVY);
+        if (s.ballVY > 0 && s.ballY + BALL_R >= PAD_Y && s.ballY + BALL_R <= PAD_Y + PAD_H && s.ballX >= s.padX && s.ballX <= s.padX + PAD_W) {
+          // Constant speed per level: the angle follows the hit position, the speed never grows.
+          ({ vx: s.ballVX, vy: s.ballVY } = paddleBounceVelocity((s.ballX - s.padX) / PAD_W - 0.5, ballSpeedForLevel(s.level), -1));
         }
         if (s.ballY + BALL_R > H) {
           s.lives--;
           s.launched = false; s.ballX = s.padX + PAD_W / 2; s.ballY = PAD_Y - BALL_R - 2;
           if (s.lives <= 0) {
-            s.lives = 0; s.phase = 'dead';
-            const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-            saveRef.current({ score: s.score, level: s.level, durationSeconds: elapsed });
-            useBrickBreakerStore.getState().setGameOver(s.score, s.level);
+            s.lives = 0;
+            finishRun(s, saveRef, { score: s.score, level: s.level, onEnd: () => useBrickBreakerStore.getState().setGameOver(s.score, s.level) });
           } else { useBrickBreakerStore.getState().setLives(s.lives); }
         }
         for (let i = 0; i < s.bricks.length; i++) {
@@ -72,17 +88,14 @@ const useBrickBreakerBase = createCanvasArcadeHook({
               extra: () => ({ color: getRandomItem(colors) }),
             }));
             useBrickBreakerStore.getState().setScore(s.score);
+            break; // one brick per tick, otherwise two overlapping bricks flip the ball twice
           }
         }
         if (s.bricks.every(b => !b.alive)) {
           const nextLevel = s.level + 1;
-          if (nextLevel > 5) {
-            s.phase = 'won';
-            const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-            saveRef.current({ score: s.score, level: s.level, durationSeconds: elapsed });
-            useBrickBreakerStore.getState().setWon(s.score, s.lives, s.level);
-          }
-          else { _nextLevelRef.current?.(nextLevel); }
+          if (nextLevel > MAX_LEVEL) {
+            finishRun(s, saveRef, { score: s.score, level: s.level, endPhase: 'won', onEnd: () => useBrickBreakerStore.getState().setWon(s.score, s.lives, s.level) });
+          } else { startLevel(s, nextLevel); }
         }
       }
       s.particles = updateParticles(s.particles, { gravity: 0.15, decay: 0.04 });
@@ -104,50 +117,25 @@ export function useBrickBreakerGame() {
   const { st, canvasRef, handlers } = useBrickBreakerBase();
 
 
-  const startGame = useCallback((level = 1) => {
-    const s = st.current;
-    s.phase = 'playing';
-    s.padX = W / 2 - PAD_W / 2; s.ballX = W / 2; s.ballY = PAD_Y - BALL_R - 2;
-    const spd = 3.5 + (level - 1) * 0.5;
-    s.ballVX = spd; s.ballVY = -(spd + 0.5); s.launched = false;
-    s.bricks = makeBricks();
-    if (level === 1) s.startTime = Date.now();
-    s.score = level === 1 ? 0 : s.score;
-    s.lives = level === 1 ? 3 : s.lives;
-    s.level = level; s.particles = [];
-    useBrickBreakerStore.getState().startLevel({ score: s.score, lives: s.lives, level });
-  }, [st]);
-
-  // Wire startGame into the module-level ref so the draw loop can trigger level
-  // progression. Clean up on unmount so a stale callback is never called.
-  useEffect(() => {
-    _nextLevelRef.current = startGame;
-    return () => { if (_nextLevelRef.current === startGame) _nextLevelRef.current = null; };
-  }, [startGame]);
+  const startGame = useCallback((level = 1) => startLevel(st.current, level), [st]);
 
   const handleClick = useCallback(() => {
     const s = st.current;
-    if (s.phase === 'playing' && !s.launched) { s.launched = true; }
+    if (s.phase === 'playing' && !s.launched) { launchVelocity(s); s.launched = true; }
     else if (s.phase === 'menu') { startGame(1); }
   }, [startGame, st]);
 
-  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    handleClick();
-    handlers.onTouchMove(e);
-  };
+  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => handlers.touchStart(e, handleClick);
 
   const movePaddle = (dx: number) => {
     const s = st.current;
     s.padX = Math.max(0, Math.min(W - PAD_W, s.padX + dx));
   };
-  const nudgeLeft = () => movePaddle(-40);
-  const nudgeRight = () => movePaddle(40);
 
-  useHeldArrowSteering({ speed: 8, moveBy: movePaddle, canMove: () => st.current.phase === 'playing' });
+  const steering = useHeldArrowSteering({ speed: 8, moveBy: movePaddle, canMove: () => st.current.phase === 'playing' });
   useKeyboardControls({ ' ': handleClick });
 
   const { phase, score, best, lives, level } = useBrickBreakerStore(useShallow(s => ({ phase: s.phase, score: s.score, best: s.best, lives: s.lives, level: s.level })));
 
-  return { canvasRef, startGame, handleMouseMove: handlers.onMouseMove, handleTouchMove: handlers.onTouchMove, handleTouchStart, handleClick, nudgeLeft, nudgeRight, phase, score, best, lives, level };
+  return { canvasRef, startGame, handleMouseMove: handlers.onMouseMove, handleTouchMove: handlers.onTouchMove, handleTouchStart, handleClick, steering, phase, score, best, lives, level };
 }

@@ -8,9 +8,9 @@ const DIFFICULTY_TIME = { easy: 45, medium: 30, hard: 20 } as const;
 
 // ── Question helpers ────────────────────────────────────────────────────────
 
-export interface Question { text: string; answer: number; choices: number[]; }
+interface Question { text: string; answer: number; choices: number[]; }
 
-export function makeQ(score: number): Question {
+function makeQ(score: number): Question {
   const level = Math.floor(score / 30);
   let a: number, b: number, op: Op, answer: number;
   if (level < 3) {

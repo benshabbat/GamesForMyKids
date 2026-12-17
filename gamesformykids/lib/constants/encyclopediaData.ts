@@ -1,11 +1,11 @@
-export interface EncyclopediaEntry {
+interface EncyclopediaEntry {
   id: string;
   emoji: string;
   name: string;
   facts: [string, string, string];
 }
 
-export interface EncyclopediaCategory {
+interface EncyclopediaCategory {
   id: string;
   emoji: string;
   name: string;

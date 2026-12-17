@@ -95,4 +95,3 @@ export function createPhotoCard(
   return Card;
 }
 
-export default PhotoGameCard;

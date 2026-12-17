@@ -12,14 +12,14 @@ import {
 } from '@/lib/supabase/familyGroup';
 import type { GameProgress } from '@/hooks/shared/progress/useGameProgress';
 
-export interface LeaderboardRow {
+interface LeaderboardRow {
   gameType: string;
   myBest: number;
   siblingBest: number;
   winner: 'me' | 'sibling' | 'tie';
 }
 
-export interface FamilyLeaderboardState {
+interface FamilyLeaderboardState {
   members: FamilyMemberProfile[];
   myProgress: GameProgress[];
   siblingProgress: GameProgress[];

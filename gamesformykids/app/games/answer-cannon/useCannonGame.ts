@@ -1,5 +1,8 @@
 'use client';
 import { useState, useRef, useCallback } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { CANNON_QUESTIONS, type CannonQuestion } from './cannonQuestions';
@@ -12,8 +15,9 @@ import {
 import { drawCannonScene } from './cannonRenderer';
 
 export function useCannonGame() {
-  const [phase, setPhase] = useState<'menu' | 'playing' | 'result'>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<'menu' | 'playing' | 'result'>('menu');
   const [score, setScore] = useState(0);
+  const [shots, setShots] = useState(0);
   const [lives, setLives] = useState(MAX_LIVES);
   const [displayQuestion, setDisplayQuestion] = useState('');
   const [feedback, setFeedback] = useState<{ text: string; ok: boolean } | null>(null);
@@ -28,7 +32,6 @@ export function useCannonGame() {
   const aimingRef = useRef(false);
   const nextBubbleIdRef = useRef(0);
   const spawnTimerRef = useRef(0);
-  const phaseRef = useRef<'menu' | 'playing' | 'result'>('menu');
   const feedbackTimerRef = useRef(0);
   const canvasSize = useRef({ w: 0, h: 0 });
 
@@ -45,9 +48,10 @@ export function useCannonGame() {
     setScore(0);
     setLives(MAX_LIVES);
     setDisplayQuestion(q[0]?.question ?? '');
-    phaseRef.current = 'playing';
+    setShots(0);
+    setFeedback(null);
     setPhase('playing');
-  }, []);
+  }, [setPhase]);
 
   const spawnBubbles = useCallback((q: CannonQuestion, canvasW: number, canvasH: number) => {
     const opts = shuffle([q.correct, ...q.wrong]);
@@ -72,7 +76,6 @@ export function useCannonGame() {
       livesRef.current -= 1;
       setLives(livesRef.current);
       if (livesRef.current <= 0) {
-        phaseRef.current = 'result';
         setPhase('result');
         return;
       }
@@ -83,7 +86,7 @@ export function useCannonGame() {
     if (!q) return;
     setDisplayQuestion(q.question);
     spawnBubbles(q, w, h);
-  }, [spawnBubbles]);
+  }, [spawnBubbles, setPhase]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     if (phaseRef.current !== 'playing') return;
@@ -104,7 +107,10 @@ export function useCannonGame() {
     bubblesRef.current.forEach(b => { b.x -= BUBBLE_SPEED * dt; });
     const wasAny = bubblesRef.current.length > 0;
     bubblesRef.current = bubblesRef.current.filter(b => b.x > -BUBBLE_RADIUS - 20);
-    if (wasAny && bubblesRef.current.length === 0 && bulletRef.current === null) {
+    // All bubbles left the screen unanswered: that is a miss even if a bullet is still in flight
+    // (otherwise the question would simply re-spawn with no life lost — a free retry).
+    if (wasAny && bubblesRef.current.length === 0) {
+      bulletRef.current = null;
       setFeedback({ text: '❌ פספסת!', ok: false });
       feedbackTimerRef.current = 1200;
       advanceQuestion(false);
@@ -144,7 +150,7 @@ export function useCannonGame() {
       bubbles: bubblesRef.current,
       bullet: bulletRef.current,
     });
-  }, [advanceQuestion, spawnBubbles]));
+  }, [advanceQuestion, spawnBubbles, phaseRef]));
 
   const computeAimAngle = (e: React.PointerEvent<HTMLCanvasElement>, rect: DOMRect) => {
     const cannonX = rect.width * CANNON_X_RATIO;
@@ -161,12 +167,12 @@ export function useCannonGame() {
     e.currentTarget.setPointerCapture(e.pointerId);
     aimingRef.current = true;
     cannonAngleRef.current = computeAimAngle(e, e.currentTarget.getBoundingClientRect());
-  }, []);
+  }, [phaseRef]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!aimingRef.current || phaseRef.current !== 'playing') return;
     cannonAngleRef.current = computeAimAngle(e, e.currentTarget.getBoundingClientRect());
-  }, []);
+  }, [phaseRef]);
 
   const handlePointerUp = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!aimingRef.current || phaseRef.current !== 'playing') return;
@@ -176,17 +182,22 @@ export function useCannonGame() {
     const cannonX = rect.width * CANNON_X_RATIO;
     const cannonY = rect.height - CANNON_Y_OFFSET;
     const angle = cannonAngleRef.current;
+    setShots((n) => n + 1);
     bulletRef.current = {
       x: cannonX + Math.cos(angle) * BARREL_LENGTH,
       y: cannonY + Math.sin(angle) * BARREL_LENGTH,
       vx: Math.cos(angle) * BULLET_SPEED,
       vy: Math.sin(angle) * BULLET_SPEED,
     };
-  }, []);
+  }, [phaseRef]);
 
   useCanvasResize(canvasRef);
 
+  const { saveGameResultRef } = useGameCompletion('answer-cannon');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
+
   return {
+    shots,
     phase, score, lives, displayQuestion, feedback,
     canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp,
     MAX_LIVES,

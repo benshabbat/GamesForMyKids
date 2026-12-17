@@ -1,7 +1,7 @@
 import { makeStore } from '@/lib/stores/createStore';
 import type { PhaseResult } from '@/lib/types';
 
-export const WIN_SCORE = 7;
+export const WIN_SCORE = 5;
 
 interface PongState {
   phase: PhaseResult;

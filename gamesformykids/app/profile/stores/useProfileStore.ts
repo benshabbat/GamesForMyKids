@@ -15,13 +15,13 @@ import type { User } from '@supabase/supabase-js';
 
 // ── Interfaces ───────────────────────────────────────────
 
-export interface ProfileState {
+interface ProfileState {
   isEditing: boolean;
   uploadingAvatar: boolean;
   editingName: string;
 }
 
-export interface ProfileActions {
+interface ProfileActions {
   startEdit: () => void;
   cancelEdit: () => void;
   setEditingName: (name: string) => void;

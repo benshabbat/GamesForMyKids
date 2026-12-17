@@ -7,7 +7,7 @@ import { canPlay, resolvePlayCard, resolveComputerTurn, drawCards } from './taki
 import { getColorName, getValueLabel } from './takiDisplay';
 
 // Re-export public API so components can keep their existing imports
-export type { CardColor, CardValue, TakiCard, GamePhase, TakiGameState } from './takiTypes';
+export type { CardColor, TakiCard } from './takiTypes';
 export { canPlay } from './takiLogic';
 export { getColorName, getValueLabel, getValueEmoji, COLOR_BG, COLOR_BORDER, COLOR_TEXT } from './takiDisplay';
 
@@ -40,7 +40,7 @@ export const useTakiStore = makeStore<TakiGameState & TakiGameActions>('TakiStor
     if (prev.phase !== 'playing' || prev.currentTurn !== 'player') return;
     if (prev.needsColorChoice) { set({ message: 'קודם בחר צבע!' }); return; }
     if (!canPlay(card, prev.topCard, prev.effectiveColor, prev.inTakiSequence, prev.takiColor)) {
-      set({ message: 'לא ניתן לשחק קלף זה עכשיו ' }); return;
+      set({ message: 'לא ניתן לשחק קלף זה עכשיו' }); return;
     }
     set(resolvePlayCard(prev, card));
   },
@@ -55,20 +55,20 @@ export const useTakiStore = makeStore<TakiGameState & TakiGameActions>('TakiStor
     const prev = get();
     if (!prev.needsColorChoice || prev.currentTurn !== 'player') return;
     if (prev.topCard.value === 'superTaki') {
-      set({ ...prev, effectiveColor: color, inTakiSequence: true, takiColor: color, needsColorChoice: false, message: ` סופר טאקי ${getColorName(color)}! שחק עוד קלפים ואז לחץ "סגור טאקי"` });
+      set({ ...prev, effectiveColor: color, inTakiSequence: true, takiColor: color, needsColorChoice: false, message: `⭐ סופר טאקי ${getColorName(color)}! שחק עוד קלפים ואז לחץ "סגור טאקי"` });
       return;
     }
     if (prev.topCard.value === 'king') {
-      set({ ...prev, effectiveColor: color, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'player', message: ` מלך! צבע: ${getColorName(color)}. תורך שוב!` });
+      set({ ...prev, effectiveColor: color, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'player', message: `👑 מלך! צבע: ${getColorName(color)}. תורך שוב!` });
       return;
     }
-    set({ ...prev, effectiveColor: color, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'computer', turnId: prev.turnId + 1, message: ` צבע חדש: ${getColorName(color)}. תור המחשב...` });
+    set({ ...prev, effectiveColor: color, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'computer', turnId: prev.turnId + 1, message: `🌈 צבע חדש: ${getColorName(color)}. תור המחשב...` });
   },
 
   drawCard: () => {
     const prev = get();
     if (prev.phase !== 'playing' || prev.currentTurn !== 'player') return;
-    if (prev.inTakiSequence) { set({ message: 'אתה בטאקי  שחק קלף או סגור' }); return; }
+    if (prev.inTakiSequence) { set({ message: 'אתה בטאקי, שחק קלף או סגור' }); return; }
     if (prev.needsColorChoice) { set({ message: 'קודם בחר צבע!' }); return; }
     const { drawn: drawnCards, deck: newDeck } = drawCards(prev.deck, 1, [...prev.playerHand, ...prev.computerHand, prev.topCard]);
     const drawn = drawnCards[0];

@@ -60,10 +60,6 @@ export interface CountingGameState extends Omit<BaseGameState<never>, 'currentCh
 }
 
 // מצב משחק מתמטיקה
-export interface MathGameState extends Omit<BaseGameState<never>, 'currentChallenge' | 'options'> {
-  currentChallenge: MathChallenge | null;
-  options: number[];
-}
 
 /**
  * Type aliases לתאימות לאחור - כולם מצביעים לאותו type

@@ -2,7 +2,9 @@
 
 import { useLetterDefender } from './useLetterDefender';
 import DefenderGrid from './components/DefenderGrid';
-import { WAVE_DATA } from './letterDefenderStore';
+import { WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 
 export default function LetterDefenderClient() {
@@ -12,6 +14,13 @@ export default function LetterDefenderClient() {
   } = useLetterDefender();
 
   const totalWaves = WAVE_DATA.length;
+
+  const { saveGameResultRef } = useGameCompletion('letter-defender');
+  usePhaseGameCompletion(
+    phase, saveGameResultRef,
+    () => ({ score: useLetterDefenderStore.getState().score, level: 1 }),
+    ['gameOver'],
+  );
 
   if (phase === 'idle') {
     return (
@@ -75,7 +84,7 @@ export default function LetterDefenderClient() {
       </div>
 
       {/* Grid */}
-      <div className="overflow-auto max-w-full">
+      <div className="w-full max-w-135 flex justify-center">
         <DefenderGrid
           enemies={enemies}
           towers={towers}

@@ -118,15 +118,6 @@ export async function speakHebrew(text: string): Promise<boolean> {
   });
 }
 
-export async function speakEnglish(text: string): Promise<boolean> {
-  return speak(text, {
-    lang: "en-US",
-    rate: AUDIO_CONSTANTS.SPEECH.ENGLISH_RATE,
-    pitch: AUDIO_CONSTANTS.SPEECH.DEFAULT_PITCH,
-    volume: AUDIO_CONSTANTS.SPEECH.DEFAULT_VOLUME,
-  });
-}
-
 // פונקציה לבדיקת שמע
 export async function testSpeech(): Promise<boolean> {
   return speakHebrew("בדיקה");
@@ -159,9 +150,6 @@ export function isSpeechEnabled(): boolean {
 }
 
 // בדיקה אם כרגע מדבר
-export function isCurrentlySpeaking(): boolean {
-  return isSpeaking;
-}
 
 // אתחול שמע ואודיו (מהקוד הקיים)
 export function initSpeechAndAudio(

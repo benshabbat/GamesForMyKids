@@ -8,7 +8,7 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 
-export interface ChallengeStoreState<T> {
+interface ChallengeStoreState<T> {
   challenge: T | null;
   setChallenge: (challenge: T | null) => void;
 }

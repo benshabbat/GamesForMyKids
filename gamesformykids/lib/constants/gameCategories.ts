@@ -14,7 +14,7 @@
 } from "lucide-react";
 import { ComponentType } from "react";
 
-export interface GameCategory {
+interface GameCategory {
   title: string;
   description: string;
   icon: ComponentType<{ className?: string }>;
@@ -74,11 +74,11 @@ export const GAME_CATEGORIES: Record<string, GameCategory> = {
   },
   games: {
     title: "משחקים מיוחדים",
-    description: "זיכרון, בועות ורגשות",
+    description: "זיכרון, משחקי לוח וקלפים, ספורט ורגשות",
     icon: Gamepad2,
     color: "bg-teal-500",
     gradient: "from-teal-400 to-teal-600",
-    gameIds: ["memory","bubbles","emotions","sports","circus-show","soccer-logos","nba-teams","sports-quiz","soccer"],
+    gameIds: ["memory","bubbles","emotions","sports","circus-show","soccer-logos","nba-teams","sports-quiz","soccer","taki","checkers","chess","shesh-besh","snakes-ladders"],
   },
   health: {
     title: "בריאות ובטיחות",
@@ -110,11 +110,11 @@ export const GAME_CATEGORIES: Record<string, GameCategory> = {
     icon: Sparkles,
     color: "bg-gradient-to-r from-purple-500 to-pink-500",
     gradient: "from-purple-400 to-pink-600",
-    gameIds: ["sound-imitation","emotional-social","advanced-weather","advanced-colors","logic-games","visual-logic","sound-quiz","spinner","team-picker","dice","timer"],
+    gameIds: ["sound-imitation","emotional-social","advanced-weather","advanced-colors","logic-games","visual-logic","sound-quiz","spinner","team-picker","dice","timer","maze","escape-room","find-in-scene","spot-the-difference"],
   },
   arcade: {
     title: "🕹️ ארקייד",
-    description: "משחקי פעולה וארקייד כיפיים",
+    description: "משחקי פעולה, תגובה ודיוק",
     icon: Joystick,
     color: "bg-rose-500",
     gradient: "from-rose-400 to-red-600",
@@ -122,7 +122,7 @@ export const GAME_CATEGORIES: Record<string, GameCategory> = {
       "flappy-bird","snake","dino-runner","catch-fruit","space-defender",
       "whack-a-mole","brick-breaker","balloon-pop","pong","meteor-dodge",
       "frogger","stack","color-tap","jumper","simon",
-      "reflex","taki","checkers","chess","shesh-besh","maze","letter-defender","snakes-ladders","escape-room","find-in-scene","answer-cannon","word-fishing","letter-grow","letter-slingshot","syllable-drums","letter-bubble-shooter","letter-slicer","spot-the-difference","candy-match",
+      "reflex","letter-defender","answer-cannon","word-fishing","letter-grow","letter-slingshot","syllable-drums","letter-bubble-shooter","letter-slicer","candy-match",
     ],
   },
   educational: {

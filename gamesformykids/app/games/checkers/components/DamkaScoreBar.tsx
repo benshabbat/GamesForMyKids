@@ -1,24 +1,26 @@
 'use client';
 
-import { useDamkaGame } from '../useDamkaGame';
+import VsComputerScoreBar from '@/components/game/shared/VsComputerScoreBar';
+import { useDamkaStore } from '../damkaStore';
 
 export default function DamkaScoreBar() {
-  const { board, playerScore, computerScore, currentTurn, message } = useDamkaGame();
+  const board         = useDamkaStore((s) => s.board);
+  const playerScore   = useDamkaStore((s) => s.playerScore);
+  const computerScore = useDamkaStore((s) => s.computerScore);
+  const currentTurn   = useDamkaStore((s) => s.currentTurn);
+  const message       = useDamkaStore((s) => s.message);
 
   const playerPieces = board.flat().filter(c => c.color === 'player').length;
   const compPieces   = board.flat().filter(c => c.color === 'computer').length;
 
   return (
     <>
-      <div className="flex justify-between w-full text-white text-sm font-semibold px-1">
-        <span>🔴 {playerPieces} אסימונים</span>
-        <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-          currentTurn === 'player' ? 'bg-amber-400 text-gray-900' : 'bg-gray-700 text-gray-300'
-        }`}>
-          {currentTurn === 'player' ? '← תורך' : 'תור המחשב...'}
-        </span>
-        <span>⚪ {compPieces} אסימונים</span>
-      </div>
+      <VsComputerScoreBar
+        playerLabel={`🔴 ${playerPieces} אסימונים`}
+        computerLabel={`⚪ ${compPieces} אסימונים`}
+        isPlayerTurn={currentTurn === 'player'}
+        activeClass="bg-amber-400 text-gray-900"
+      />
 
       <p className="text-amber-200 text-sm font-medium bg-black/30 rounded-xl py-2 px-4 text-center max-w-xs">
         {message}

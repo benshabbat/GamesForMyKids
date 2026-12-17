@@ -6,7 +6,7 @@ export type NikudQuestion = {
 };
 
 // Consistent vowel choice labels used across all questions
-export const NIKUD_VOWELS = {
+const NIKUD_VOWELS = {
   a: 'פַּתַח / קָמַץ — a',
   i: 'חִירִיק — i',
   e: 'צֵירֵי / סֶגּוֹל — e',

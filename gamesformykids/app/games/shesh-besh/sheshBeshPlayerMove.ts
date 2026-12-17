@@ -1,4 +1,4 @@
-import type { SheshState, SimpleMove, TurnSnapshot } from './sheshBeshTypes';
+import type { SheshState, SimpleMove, TurnSnapshot } from './types';
 import { clonePoints, applyMove, computeValidMoves } from './gameLogic';
 
 /**
@@ -8,9 +8,9 @@ import { clonePoints, applyMove, computeValidMoves } from './gameLogic';
  * Returns `null` when the move triggers a turn-end so the caller can
  * schedule `runComputerTurn`; the returned state is still valid in that case.
  */
-export type PlayerMoveResult =
+type PlayerMoveResult =
   | { kind: 'won'; next: Partial<SheshState> }
-  | { kind: 'computer-turn'; next: Partial<SheshState> }
+  | { kind: 'computer-turn'; next: Partial<SheshState>; pauseBeforeComputer?: boolean }
   | { kind: 'continue'; next: Partial<SheshState> };
 
 export function executePlayerMove(
@@ -61,6 +61,7 @@ export function executePlayerMove(
   if (nextMoves.length === 0) {
     return {
       kind: 'computer-turn',
+      pauseBeforeComputer: true,
       next: {
         points: np, barPlayer: nbP, barComputer: nbC,
         dice: newDice, selected: null, validMoves: [], turnHistory: [],

@@ -1,4 +1,4 @@
-export type SkipCountingQuestion = {
+type SkipCountingQuestion = {
   id: number;
   question: string;
   answer: string;

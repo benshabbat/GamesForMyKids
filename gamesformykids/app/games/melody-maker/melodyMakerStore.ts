@@ -1,7 +1,7 @@
 'use client';
 import { create } from 'zustand';
 
-export type GameMode = 'free' | 'learning';
+type GameMode = 'free' | 'learning';
 
 interface State {
   mode: GameMode;

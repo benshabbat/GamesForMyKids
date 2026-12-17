@@ -1,15 +1,18 @@
 'use client';
 
-import { useDamkaGame } from '../useDamkaGame';
+import { useDamkaStore } from '../damkaStore';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 
 export default function DamkaResultScreen() {
-  const { phase, playerScore, computerScore, startGame } = useDamkaGame();
+  const phase         = useDamkaStore((s) => s.phase);
+  const playerScore   = useDamkaStore((s) => s.playerScore);
+  const computerScore = useDamkaStore((s) => s.computerScore);
+  const startGame     = useDamkaStore((s) => s.startGame);
 
   return (
     <GameResultCard
-      emoji={phase === 'won' ? '🎉' : '😢'}
-      title={phase === 'won' ? 'ניצחת!' : 'המחשב ניצח!'}
+      emoji={phase === 'won' ? '🎉' : phase === 'draw' ? '🤝' : '😢'}
+      title={phase === 'won' ? 'ניצחת!' : phase === 'draw' ? 'תיקו!' : 'המחשב ניצח!'}
       gradientClass="from-amber-50 to-yellow-100"
       buttonClass="from-amber-400 to-orange-500"
       onRestart={startGame}

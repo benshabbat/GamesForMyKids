@@ -18,7 +18,7 @@ function resolve<T>(value: MaybeLazy<T>): T {
   return typeof value === 'function' ? (value as () => T)() : value;
 }
 
-export interface LivesTimerConfig {
+interface LivesTimerConfig {
   /** DevTools store name prefix used in action labels */
   name:         string;
   /**

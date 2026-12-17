@@ -1,20 +1,28 @@
-export type DrumWord = { word: string; letters: string[] };
+/** One drum word. Each entry of `syllables` is ONE spoken syllable (with nikud) = one drum beat. */
+type DrumWord = { word: string; syllables: string[] };
 
 export const DRUM_WORDS: DrumWord[] = [
-  { word: 'שָׁלוֹם', letters: ['ש', 'ל', 'ו', 'ם'] },
-  { word: 'חָתוּל', letters: ['ח', 'ת', 'ו', 'ל'] },
-  { word: 'כֶּלֶב', letters: ['כ', 'ל', 'ב'] },
-  { word: 'סֵפֶר', letters: ['ס', 'פ', 'ר'] },
-  { word: 'יֶלֶד', letters: ['י', 'ל', 'ד'] },
-  { word: 'שֶׁמֶשׁ', letters: ['ש', 'מ', 'ש'] },
-  { word: 'צִפּוֹר', letters: ['צ', 'י', 'פ', 'ו', 'ר'] },
-  { word: 'אַרְיֵה', letters: ['א', 'ר', 'י', 'ה'] },
-  { word: 'אַרְנָב', letters: ['א', 'ר', 'נ', 'ב'] },
-  { word: 'יָרֵחַ', letters: ['י', 'ר', 'ח'] },
-  { word: 'בַּיִת', letters: ['ב', 'י', 'ת'] },
-  { word: 'כִּסֵּא', letters: ['כ', 'י', 'ס', 'א'] },
-  { word: 'מַיִם', letters: ['מ', 'י', 'מ'] },
-  { word: 'אַהֲבָה', letters: ['א', 'ה', 'ב', 'ה'] },
+  { word: 'שָׁלוֹם', syllables: ['שָׁ', 'לוֹם'] },
+  { word: 'כֶּלֶב', syllables: ['כֶּ', 'לֶב'] },
+  { word: 'צִפּוֹר', syllables: ['צִ', 'פּוֹר'] },
+  { word: 'אַרְיֵה', syllables: ['אַר', 'יֵה'] },
+  { word: 'אַרְנָב', syllables: ['אַר', 'נָב'] },
+  { word: 'חָתוּל', syllables: ['חָ', 'תוּל'] },
+  { word: 'סֵפֶר', syllables: ['סֵ', 'פֶר'] },
+  { word: 'יֶלֶד', syllables: ['יֶ', 'לֶד'] },
+  { word: 'שֶׁמֶשׁ', syllables: ['שֶׁ', 'מֶשׁ'] },
+  { word: 'יָרֵחַ', syllables: ['יָ', 'רֵחַ'] },
+  { word: 'בַּיִת', syllables: ['בַּ', 'יִת'] },
+  { word: 'כִּסֵּא', syllables: ['כִּ', 'סֵּא'] },
+  { word: 'מַיִם', syllables: ['מַ', 'יִם'] },
+  { word: 'פָּרָה', syllables: ['פָּ', 'רָה'] },
+  { word: 'גֶּזֶר', syllables: ['גֶּ', 'זֶר'] },
+  { word: 'אִמָּא', syllables: ['אִ', 'מָּא'] },
+  { word: 'מְכוֹנִית', syllables: ['מְ', 'כוֹ', 'נִית'] },
+  { word: 'בָּנָנָה', syllables: ['בָּ', 'נָ', 'נָה'] },
+  { word: 'תַּפּוּחַ', syllables: ['תַּ', 'פּוּ', 'חַ'] },
+  { word: 'אוֹטוֹבּוּס', syllables: ['אוֹ', 'טוֹ', 'בּוּס'] },
+  { word: 'שׁוֹקוֹלָד', syllables: ['שׁוֹ', 'קוֹ', 'לָד'] },
 ];
 
 export const WORDS_PER_GAME = 8;
@@ -23,10 +31,13 @@ export const FALL_DURATION_MS = 1400;
 export const HIT_FRAC = 0.73;
 export const PERFECT_WINDOW = 160;
 export const GOOD_WINDOW = 340;
-export const CIRCLE_R = 30;
+export const CIRCLE_R = 36;
+/** Points for a perfect beat — the best possible score of a word is syllables x this. */
+export const PERFECT_POINTS = 30;
+export const GOOD_POINTS = 15;
 
 export type BeatCircle = {
-  id: number; letter: string; y: number; vy: number; perfectTimeMs: number;
+  id: number; label: string; y: number; vy: number; perfectTimeMs: number;
   tapped: boolean; missed: boolean; ripple: number; rippleOk: boolean;
 };
 export type BeatScore = 'perfect' | 'good' | 'miss';

@@ -1,4 +1,4 @@
-export type AdjectiveQuestion = {
+type AdjectiveQuestion = {
   id: number;
   question: string;
   answer: string;

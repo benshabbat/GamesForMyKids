@@ -21,8 +21,6 @@ function buildQuestions(): ColorMixQuestion[] {
     .map(buildQuestion);
 }
 
-export type { ColorMixQuestion };
-
 export function useColorMixGame() {
   const { phase, current, begin, answer, reset } = useQuizSession<ColorMixQuestion>('color-mix');
 

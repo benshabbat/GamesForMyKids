@@ -1,7 +1,7 @@
 import { makeStore } from './createStore';
 import { GamesRegistry, GameRegistration } from '@/lib/registry/gamesRegistry';
 
-export interface AgeGroupData {
+interface AgeGroupData {
   title: string;
   icon: string;
   description: string;

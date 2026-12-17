@@ -6,8 +6,7 @@ import { getRandomItem } from '@/lib/utils';
 
 const MAX_WRONG = 6;
 
-
-export type Phase = 'menu' | 'playing' | 'won' | 'lost';
+type Phase = 'menu' | 'playing' | 'won' | 'lost';
 
 interface State {
   phase: Phase;

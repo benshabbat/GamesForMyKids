@@ -1,11 +1,13 @@
 'use client';
 
-import { useDamkaGame } from '../useDamkaGame';
-
-const isDark = (r: number, c: number) => (r + c) % 2 === 1;
+import { useDamkaStore } from '../damkaStore';
+import { isDark } from '../damkaLogic';
 
 export default function DamkaBoard() {
-  const { board, selected, validMoves, selectCell } = useDamkaGame();
+  const board      = useDamkaStore((s) => s.board);
+  const selected   = useDamkaStore((s) => s.selected);
+  const validMoves = useDamkaStore((s) => s.validMoves);
+  const selectCell  = useDamkaStore((s) => s.selectCell);
 
   const validDests   = new Set(validMoves.map(m => `${m.to.row},${m.to.col}`));
   const captureDests = new Set(validMoves.filter(m => m.captures.length > 0).map(m => `${m.to.row},${m.to.col}`));

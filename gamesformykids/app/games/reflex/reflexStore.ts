@@ -3,8 +3,6 @@ import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
 import type { PhaseResult as Phase } from '@/lib/types';
 import { GAME_DURATION, type Target } from './data/targets';
 
-export type { Target } from './data/targets';
-
 // ── Store ──────────────────────────────────────────────────────────────────
 
 interface ReflexState {

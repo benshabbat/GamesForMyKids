@@ -1,9 +1,8 @@
 import { makePersistStore } from '@/lib/stores/createStore';
-import { GRID_SIZE, CANDIES, START_MOVES, type Cell, type CandyMatchState, type CandyMatchActions } from './candyMatchTypes';
+import { GRID_SIZE, CANDIES, CANDY_NAMES, START_MOVES, type CandyMatchState, type CandyMatchActions } from './candyMatchTypes';
 import { isAdjacent, swapCells, findMatches, makeInitialGrid, resolveCascades } from './candyMatchLogic';
 
-export { GRID_SIZE, CANDIES };
-export type { Cell };
+export { GRID_SIZE, CANDIES, CANDY_NAMES };
 
 export const useCandyMatchStore = makePersistStore<CandyMatchState & CandyMatchActions>(
   'CandyMatchStore',

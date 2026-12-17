@@ -6,6 +6,7 @@ import { Home, ArrowLeft, ArrowRight } from "lucide-react";
 import { useUniversalGameNavigation } from "./useUniversalGameNavigation";
 import { ROUTES } from "@/lib/constants/routes";
 import GameIcon from "@/components/game/GameIcon";
+import SoundToggleButton from "@/components/ui/SoundToggleButton";
 
 interface UniversalGameNavigationProps {
   showHomeButton?: boolean;
@@ -25,7 +26,7 @@ export default function UniversalGameNavigation({
   return (
     <nav
       aria-label="ניווט בין משחקים"
-      className="fixed top-4 inset-x-4 z-50 flex justify-between items-center pointer-events-none"
+      className="fixed top-4 inset-x-2 sm:inset-x-4 z-50 flex justify-between items-center gap-1.5 pointer-events-none"
     >
       {/* ימין — קודם (first in DOM = right side in RTL flex) */}
       <div className="flex gap-2 pointer-events-auto">
@@ -37,7 +38,10 @@ export default function UniversalGameNavigation({
             aria-label={`משחק קודם: ${navigation.previous.title}`}
           >
             <ArrowRight className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
-            <GameIcon game={navigation.previous} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
+            {/* Below 360px there is no room for the emoji next to the arrow. */}
+            <span className="flex max-[359px]:hidden">
+              <GameIcon game={navigation.previous} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
+            </span>
             <span className="hidden lg:inline">
               {navigation.previous.title}
             </span>
@@ -46,7 +50,7 @@ export default function UniversalGameNavigation({
       </div>
 
       {/* מרכז — בית + שם משחק נוכחי */}
-      <div className="flex gap-2 pointer-events-auto items-center">
+      <div className="flex min-w-0 gap-1.5 sm:gap-2 pointer-events-auto items-center">
         {showHomeButton && (
           <Link
             href={ROUTES.HOME}
@@ -59,9 +63,11 @@ export default function UniversalGameNavigation({
           </Link>
         )}
 
+        <SoundToggleButton variant="inline" />
+
         {currentGame && (
           <div
-            className="bg-gray-900/90 backdrop-blur-sm text-white px-3 py-1 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-medium"
+            className="min-w-0 line-clamp-2 leading-tight bg-gray-900/90 backdrop-blur-sm text-white px-2 sm:px-3 py-1 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-medium"
             aria-current="page"
           >
             {currentGame.title}
@@ -79,7 +85,9 @@ export default function UniversalGameNavigation({
             aria-label={`משחק הבא: ${navigation.next.title}`}
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
-            <GameIcon game={navigation.next} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
+            <span className="flex max-[359px]:hidden">
+              <GameIcon game={navigation.next} emojiClassName="text-base md:text-lg" iconClassName="w-4 h-4 md:w-5 md:h-5" />
+            </span>
             <span className="hidden lg:inline">{navigation.next.title}</span>
           </Link>
         )}

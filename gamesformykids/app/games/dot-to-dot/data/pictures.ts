@@ -6,7 +6,7 @@ export const DOT_TO_DOT_THEMES: { id: DotToDotTheme; title: string; emoji: strin
   { id: 'vehicles', title: 'כלי רכב', emoji: '🚗' },
 ];
 
-export const DOT_TO_DOT_PICTURES: DotToDotPicture[] = [
+const DOT_TO_DOT_PICTURES: DotToDotPicture[] = [
   {
     id: 'rocket',
     title: 'רקטה',

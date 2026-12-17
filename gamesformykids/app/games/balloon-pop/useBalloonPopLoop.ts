@@ -24,11 +24,17 @@ import {
 } from './balloonPopStore';
 import { getRandomItem } from '@/lib/utils';
 
+/** Movement constants below are "per 60 fps frame"; scaled by the real frame time. */
+const FRAME_MS = 1000 / 60;
+/** After a tab switch / long stall, never jump more than this many frames at once. */
+const MAX_FRAMES_PER_STEP = 3;
+
 export function useBalloonPopLoop() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const spawnRef  = useRef<ReturnType<typeof setTimeout>  | null>(null);
   const animRef   = useRef<number>(0);
-  const frameRef  = useRef<number>(0);
+  const startedAtRef = useRef<number>(0);
+  const lastFrameRef = useRef<number>(0);
   const uidRef    = useRef<number>(0);
 
   // Stale-closure-safe mirror of mutable loop state.
@@ -68,13 +74,17 @@ export function useBalloonPopLoop() {
       const b = makeBalloon();
       st.current.balloons = [...st.current.balloons, b];
       useBalloonPopStore.setState({ balloons: [...st.current.balloons] });
-      const delay = Math.max(500, 1200 - frameRef.current * 2);
+      // Spawns speed up over the first ~6 s of play, based on elapsed time (not frames).
+      const elapsedMs = performance.now() - startedAtRef.current;
+      const delay = Math.max(500, 1200 - elapsedMs * (2 / FRAME_MS));
       spawnRef.current = setTimeout(spawnBalloon, delay);
     }
 
-    function animate() {
+    function animate(now: number) {
       if (st.current.phase !== 'playing') return;
-      frameRef.current++;
+      // Time-based movement: same speed on 60 / 120 / 144 Hz screens.
+      const frames = Math.min(MAX_FRAMES_PER_STEP, Math.max(0, now - lastFrameRef.current) / FRAME_MS);
+      lastFrameRef.current = now;
       let needsUpdate = false;
       const escaped: number[] = [];
       const kept: typeof st.current.balloons = [];
@@ -83,11 +93,11 @@ export function useBalloonPopLoop() {
         const b = st.current.balloons[i]!;
         if (b.popped) {
           if (b.popAnim >= 1) continue;
-          b.popAnim += 0.1;
+          b.popAnim += 0.1 * frames;
           needsUpdate = true;
           kept.push(b);
         } else {
-          const ny = b.y + b.vy;
+          const ny = b.y + b.vy * frames;
           if (ny + b.r < 0 && !b.isBomb) { escaped.push(b.id); needsUpdate = true; continue; }
           b.y = ny;
           needsUpdate = true;
@@ -113,7 +123,8 @@ export function useBalloonPopLoop() {
     function startLoop() {
       clearTimers();
       st.current = { phase: 'playing', score: 0, lives: 5, balloons: [] };
-      frameRef.current = 0;
+      startedAtRef.current = performance.now();
+      lastFrameRef.current = startedAtRef.current;
 
       let t = GAME_DURATION;
       timerRef.current = setInterval(() => {

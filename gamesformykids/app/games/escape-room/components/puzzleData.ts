@@ -105,15 +105,15 @@ export const ROOMS: Room[] = [
       },
       {
         id: 'lamp',
-        emoji: '🪔',
+        emoji: '💡',
         label: 'מנורה',
         x: 10, y: 58,
         puzzle: null,
-        funMessage: 'אוֹי — הַנֵּר דּוֹלֵק! אַל תִּכָּווֶה.',
+        funMessage: 'הַמְּנוֹרָה דּוֹלֶקֶת וּמְאִירָה אֶת הַחֶדֶר!',
       },
       {
         id: 'rug',
-        emoji: '🎽',
+        emoji: '🟫',
         label: 'שטיח',
         x: 50, y: 85,
         puzzle: null,
@@ -218,3 +218,13 @@ export const ROOMS: Room[] = [
     ],
   },
 ];
+
+/**
+ * The door code as it reads on the door: each digit sits in the slot of the hotspot it belongs to
+ * (hotspot order in the room), whatever order the child solved the puzzles in. Unsolved slots are null.
+ */
+export function getCodeSlots(room: Room, solvedIds: Set<string>): (string | null)[] {
+  return room.hotspots
+    .filter(h => h.puzzle !== null)
+    .map(h => (solvedIds.has(h.id) ? h.puzzle!.digit : null));
+}

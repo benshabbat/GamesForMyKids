@@ -16,7 +16,7 @@ import type { BaseGameItem } from '@/lib/types/core/base';
 const NOOP = () => {};
 const ASYNC_NOOP = async (): Promise<void> => {};
 
-export interface GameActionsState {
+interface GameActionsState {
   startGame: () => void | Promise<void>;
   resetGame: () => void;
   handleItemClick: (item: BaseGameItem) => void | Promise<void>;
@@ -29,7 +29,7 @@ export interface GameActionsState {
   startMistakeReview: () => void | Promise<void>;
 }
 
-export interface GameActionsStoreActions {
+interface GameActionsStoreActions {
   setGameActions: (actions: Partial<GameActionsState>) => void;
 }
 

@@ -5,7 +5,7 @@ import { useMemoryStore } from "./stores/useMemoryStore";
 import { MEMORY_GAME_CONSTANTS } from "@/lib/constants";
 import { playMemorySuccessSound } from "@/lib/utils/game/gameUtils";
 
-export interface UseMemoryGameContentReturn {
+interface UseMemoryGameContentReturn {
   phase: import('./stores/memoryStoreTypes').MemoryPhase;
 }
 

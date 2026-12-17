@@ -4,7 +4,7 @@ interface Diff {
   hint: string;
 }
 
-export interface Scene {
+interface Scene {
   name: string;
   emoji: string;
   bg: string;
@@ -24,11 +24,11 @@ export const SCENES: Scene[] = [
       '🐔','🐧','🐦','🐤','🦜',
     ],
     diffs: [
-      { index: 2,  altEmoji: '🐹', hint: 'הכלב שינה' },
-      { index: 7,  altEmoji: '🐨', hint: 'הפנדה שינה' },
-      { index: 11, altEmoji: '🦙', hint: 'הפרה שינתה' },
-      { index: 16, altEmoji: '🦚', hint: 'הפינגווין שינה' },
-      { index: 18, altEmoji: '🐦', hint: 'האפרוח שינה' },
+      { index: 2, altEmoji: '🐘', hint: 'העכבר השתנה' },
+      { index: 7, altEmoji: '🦓', hint: 'הפנדה השתנתה' },
+      { index: 11, altEmoji: '🦙', hint: 'הפרה השתנתה' },
+      { index: 16, altEmoji: '🦚', hint: 'הפינגווין השתנה' },
+      { index: 18, altEmoji: '🦆', hint: 'האפרוח השתנה' },
     ],
   },
   {
@@ -41,11 +41,11 @@ export const SCENES: Scene[] = [
       '🥩','🍗','🍖','🌽','🥦',
     ],
     diffs: [
-      { index: 0,  altEmoji: '🍰', hint: 'הפיצה שינתה' },
-      { index: 5,  altEmoji: '🍣', hint: 'הקופסה שינתה' },
-      { index: 10, altEmoji: '🥐', hint: 'הלביבות שינו' },
-      { index: 15, altEmoji: '🍖', hint: 'הבשר שינה' },
-      { index: 18, altEmoji: '🥒', hint: 'התירס שינה' },
+      { index: 0, altEmoji: '🍰', hint: 'הפיצה השתנתה' },
+      { index: 5, altEmoji: '🍣', hint: 'הקופסה השתנתה' },
+      { index: 10, altEmoji: '🥐', hint: 'הלביבות השתנו' },
+      { index: 15, altEmoji: '🧀', hint: 'הבשר השתנה' },
+      { index: 18, altEmoji: '🥒', hint: 'התירס השתנה' },
     ],
   },
   {
@@ -58,11 +58,11 @@ export const SCENES: Scene[] = [
       '🏡','🚗','🚕','🐕','🐈',
     ],
     diffs: [
-      { index: 1,  altEmoji: '🌺', hint: 'עץ שינה' },
-      { index: 6,  altEmoji: '🌸', hint: 'הצמח שינה' },
-      { index: 12, altEmoji: '🌻', hint: 'הזר שינה' },
-      { index: 17, altEmoji: '🚙', hint: 'המכונית שינתה' },
-      { index: 19, altEmoji: '🐱', hint: 'החתול שינה' },
+      { index: 1, altEmoji: '🍄', hint: 'העץ השתנה' },
+      { index: 6, altEmoji: '🍁', hint: 'הצמח השתנה' },
+      { index: 12, altEmoji: '🧺', hint: 'הזר השתנה' },
+      { index: 17, altEmoji: '🚲', hint: 'המונית השתנתה' },
+      { index: 19, altEmoji: '🐇', hint: 'החתול השתנה' },
     ],
   },
   {
@@ -75,11 +75,11 @@ export const SCENES: Scene[] = [
       '🦭','🐊','🐢','🌊','💧',
     ],
     diffs: [
-      { index: 0,  altEmoji: '🐡', hint: 'הדג שינה' },
-      { index: 4,  altEmoji: '🦑', hint: 'התמנון שינה' },
-      { index: 9,  altEmoji: '⭐', hint: 'הצדפה שינתה' },
-      { index: 13, altEmoji: '🐋', hint: 'הדולפין שינה' },
-      { index: 17, altEmoji: '🐟', hint: 'הצב שינה' },
+      { index: 0, altEmoji: '🐧', hint: 'הדג השתנה' },
+      { index: 4, altEmoji: '🐌', hint: 'התמנון השתנה' },
+      { index: 9, altEmoji: '⭐', hint: 'הצדפה השתנתה' },
+      { index: 13, altEmoji: '🛶', hint: 'הלוויתן השתנה' },
+      { index: 17, altEmoji: '🐸', hint: 'הצב השתנה' },
     ],
   },
   {
@@ -92,11 +92,11 @@ export const SCENES: Scene[] = [
       '✨','💫','🌟','🌠','🌌',
     ],
     diffs: [
-      { index: 0,  altEmoji: '🌝', hint: 'השמש שינתה' },
-      { index: 4,  altEmoji: '🌩️', hint: 'הענן שינה' },
-      { index: 9,  altEmoji: '☃️', hint: 'השלג שינה' },
-      { index: 14, altEmoji: '🌑', hint: 'הכוכב שינה' },
-      { index: 17, altEmoji: '💥', hint: 'הכוכב שינה' },
+      { index: 0, altEmoji: '🌝', hint: 'השמש השתנתה' },
+      { index: 4, altEmoji: '🎈', hint: 'הענן השתנה' },
+      { index: 9, altEmoji: '☃️', hint: 'השלג השתנה' },
+      { index: 14, altEmoji: '🌑', hint: 'הכוכב השתנה' },
+      { index: 17, altEmoji: '💥', hint: 'כוכב זוהר השתנה' },
     ],
   },
 ];

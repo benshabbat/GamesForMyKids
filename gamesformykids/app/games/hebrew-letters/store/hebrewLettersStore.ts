@@ -12,8 +12,6 @@ import { createPracticeSlice } from './slices/practiceSlice';
 import { createStatsSlice } from './slices/statsSlice';
 
 // Re-export interfaces for backward compat
-export type { HebrewLettersState, HebrewLettersStore };
-export type { HebrewLettersStoreActions } from './types';
 
 // ── Store ──────────────────────────────────────────────────
 export const useHebrewLettersStore = makeStore<HebrewLettersStore>(

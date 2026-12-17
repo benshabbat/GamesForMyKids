@@ -1,4 +1,4 @@
-export interface PreviewImage {
+interface PreviewImage {
   src: string;
   name: string;
 }

@@ -82,30 +82,32 @@ export function drawCards(
 export function resolvePlayCard(prev: TakiGameState, card: TakiCard): TakiGameState {
   const newHand = prev.playerHand.filter(c => c.id !== card.id);
   if (newHand.length === 0) {
-    return { ...prev, playerHand: newHand, topCard: card, phase: 'won', playerScore: prev.playerScore + 1, inTakiSequence: false, takiColor: null, effectiveColor: null, message: ' ניצחת! כל הקלפים!' };
+    return { ...prev, playerHand: newHand, topCard: card, phase: 'won', playerScore: prev.playerScore + 1, inTakiSequence: false, takiColor: null, effectiveColor: null, message: '🎉 ניצחת! כל הקלפים!' };
   }
 
-  const takiMsg = newHand.length <= 2 ? '  טאקי! ' : '';
+  const takiMsg = newHand.length <= 2 ? ' 🃏 טאקי!' : '';
+  // A stop/plus played inside an open taki run ends the run — say so instead of closing it silently
+  const endedTaki = prev.inTakiSequence ? 'הטאקי נסגר. ' : '';
 
   if (card.value === 'taki') {
-    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: true, takiColor: card.color, needsColorChoice: false, message: ` טאקי ${getColorName(card.color)}! שחק עוד קלפים באותו צבע ולחץ "סגור טאקי"${takiMsg}` };
+    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: true, takiColor: card.color, needsColorChoice: false, message: `🃏 טאקי ${getColorName(card.color)}! שחק עוד קלפים באותו צבע ולחץ "סגור טאקי"${takiMsg}` };
   }
   if (card.value === 'superTaki') {
-    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: ` סופר טאקי! בחר צבע  ואז שחק קלפים באותו צבע` };
+    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: '⭐ סופר טאקי! בחר צבע, ואז שחק קלפים באותו צבע' };
   }
   if (card.value === 'stop') {
-    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'player', message: ` עצור! המחשב מדלג. תורך שוב!${takiMsg}` };
+    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'player', message: `${endedTaki}✋ עצור! המחשב מדלג. תורך שוב!${takiMsg}` };
   }
   if (card.value === 'king') {
-    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: ` מלך! בחר צבע  המחשב ידולג` };
+    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: '👑 מלך! בחר צבע, והמחשב ידולג' };
   }
   if (card.value === 'colorChange') {
-    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: ' שנה צבע  בחר צבע חדש' };
+    return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: true, message: '🌈 שנה צבע! בחר צבע חדש' };
   }
   if (card.value === 'plus') {
     const { drawn, deck: newDeck } = drawCards(prev.deck, 2, [...newHand, ...prev.computerHand, card]);
     const compHand = [...prev.computerHand, ...drawn];
-    return { ...prev, playerHand: newHand, topCard: card, deck: newDeck, computerHand: compHand, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'computer', turnId: prev.turnId + 1, message: `+2! המחשב מושך 2 קלפים${takiMsg}` };
+    return { ...prev, playerHand: newHand, topCard: card, deck: newDeck, computerHand: compHand, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'computer', turnId: prev.turnId + 1, message: `${endedTaki}➕ +2! המחשב מושך 2 קלפים${takiMsg}` };
   }
   if (prev.inTakiSequence && card.color === prev.takiColor) {
     // Inside a Taki run: the child keeps the turn until pressing "סגור טאקי"
@@ -136,7 +138,7 @@ export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
   topCard = card;
 
   if (hand.length === 0) {
-    return { ...prev, computerHand: hand, topCard, phase: 'lost', computerScore: prev.computerScore + 1, inTakiSequence: false, takiColor: null, effectiveColor: null, message: ' המחשב ניצח! נסה שוב' };
+    return { ...prev, computerHand: hand, topCard, phase: 'lost', computerScore: prev.computerScore + 1, inTakiSequence: false, takiColor: null, effectiveColor: null, message: '😢 המחשב ניצח! נסה שוב' };
   }
 
   if (card.value === 'taki') {
@@ -149,9 +151,9 @@ export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
       if (hand.length === 0) break;
     }
     if (hand.length === 0) {
-      return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: ' המחשב ניצח עם טאקי!' };
+      return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: '😢 המחשב ניצח עם טאקי!' };
     }
-    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `המחשב שיחק טאקי ${getColorName(col)}! תורך!` };
+    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `🃏 המחשב שיחק טאקי ${getColorName(col)}! תורך!` };
   }
 
   if (card.value === 'superTaki') {
@@ -164,29 +166,32 @@ export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
       if (hand.length === 0) break;
     }
     if (hand.length === 0) {
-      return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: ' המחשב ניצח עם סופר טאקי!' };
+      return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: '😢 המחשב ניצח עם סופר טאקי!' };
     }
-    return { ...prev, computerHand: hand, deck, topCard: card, effectiveColor: col, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `המחשב שיחק סופר טאקי ${getColorName(col)}! תורך!` };
+    // Same rule as the taki branch: the last card of the run is the top card. The announced colour only
+    // matters when no card followed the superTaki.
+    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: topCard === card ? col : null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `⭐ המחשב שיחק סופר טאקי ${getColorName(col)}! תורך!` };
   }
 
   if (card.value === 'stop') {
-    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: ' המחשב שיחק עצור. תורך!' };
+    // The player is skipped: the computer keeps the turn (new turnId re-arms its timer)
+    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'computer', turnId: prev.turnId + 1, message: '✋ המחשב שיחק עצור. אתה מדולג, המחשב משחק שוב!' };
   }
 
   if (card.value === 'king') {
     const col = computerBestColor(hand);
-    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: col, inTakiSequence: false, takiColor: null, currentTurn: 'computer', turnId: prev.turnId + 1, message: ` המחשב שיחק מלך! בחר ${getColorName(col)} ואתה מדולג! תור המחשב` };
+    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: col, inTakiSequence: false, takiColor: null, currentTurn: 'computer', turnId: prev.turnId + 1, message: `👑 המחשב שיחק מלך וקבע צבע ${getColorName(col)}. אתה מדולג, המחשב משחק שוב!` };
   }
 
   if (card.value === 'colorChange') {
     const col = computerBestColor(hand);
-    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: col, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: ` המחשב שינה צבע ל${getColorName(col)}! תורך!` };
+    return { ...prev, computerHand: hand, deck, topCard, effectiveColor: col, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `🌈 המחשב שינה צבע ל${getColorName(col)}! תורך!` };
   }
 
   if (card.value === 'plus') {
     const { drawn, deck: newDeck } = drawCards(deck, 2, [...hand, ...playerHand, topCard]);
     playerHand = [...playerHand, ...drawn];
-    return { ...prev, computerHand: hand, playerHand, deck: newDeck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `+2! המחשב שיחק פלוס  אתה מושך 2 קלפים! תורך!` };
+    return { ...prev, computerHand: hand, playerHand, deck: newDeck, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: '➕ +2! המחשב שיחק פלוס, ואתה מושך 2 קלפים! תורך!' };
   }
 
   return { ...prev, computerHand: hand, deck, playerHand, topCard, effectiveColor: null, inTakiSequence: false, takiColor: null, currentTurn: 'player', message: `המחשב שיחק ${getColorName(card.color)} ${getValueLabel(card.value)}. תורך!` };

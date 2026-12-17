@@ -1,7 +1,7 @@
 'use client';
 
 import { makeStore } from '@/lib/stores/createStore';
-import { makeInitialBoard, applyMove, isInCheck, pieceColor, INIT_CASTLING, INIT } from '../logic/chessBoardUtils';
+import { makeInitialBoard, applyMove, isInCheck, isInsufficientMaterial, pieceColor, INIT_CASTLING, INIT } from '../logic/chessBoardUtils';
 import { getAllValidMoves, getValidMoves } from '../logic/chessMoveGen';
 import { buildRecord } from './chessRecordUtils';
 import {
@@ -9,9 +9,11 @@ import {
 } from '../logic/chessTypes';
 
 // ─────────────────────── Store ───────────────────────────────
-export interface ChessStore extends ChessState {
+interface ChessStore extends ChessState {
   startGame: () => void;
   selectSquare: (pos: Pos) => void;
+  /** The child gives up: counts as a loss. */
+  resign: () => void;
 }
 
 export const useChessStore = makeStore<ChessStore>('ChessStore', (set, get) => ({
@@ -27,6 +29,17 @@ export const useChessStore = makeStore<ChessStore>('ChessStore', (set, get) => (
       computerScore,
       castling: INIT_CASTLING,
       message: 'תורך! אתה משחק לבן (♙)',
+    });
+  },
+
+  resign: () => {
+    const prev = get();
+    if (prev.phase !== 'playing' && prev.phase !== 'check') return;
+    // Same shape as a computer checkmate: `turn` marks the winner, here the computer
+    set({
+      phase: 'checkmate', turn: 'b', selected: null, validMoves: [],
+      computerScore: prev.computerScore + 1,
+      message: '🏳️ ויתרת. המחשב ניצח',
     });
   },
 
@@ -52,6 +65,18 @@ export const useChessStore = makeStore<ChessStore>('ChessStore', (set, get) => (
           phase: gaveCheck ? 'checkmate' : 'stalemate',
           playerScore: prev.playerScore + (gaveCheck ? 1 : 0),
           message: gaveCheck ? '🏆 שחמט! ניצחת!' : '🤝 פאט! המשחק נגמר בתיקו',
+          capturedByPlayer: captured ? [...prev.capturedByPlayer, captured] : prev.capturedByPlayer,
+          moveHistory: [...prev.moveHistory, record],
+        });
+        return;
+      }
+
+      if (isInsufficientMaterial(nb)) {
+        const record = buildRecord(move, pieceMoved, 'w', captured, false, Math.floor(prev.moveHistory.length / 2) + 1);
+        set({
+          board: nb, castling: nc, enPassant: nep, lastMove: move,
+          selected: null, validMoves: [], phase: 'stalemate',
+          message: '🤝 תיקו! אין מספיק כלים כדי לתת מט',
           capturedByPlayer: captured ? [...prev.capturedByPlayer, captured] : prev.capturedByPlayer,
           moveHistory: [...prev.moveHistory, record],
         });

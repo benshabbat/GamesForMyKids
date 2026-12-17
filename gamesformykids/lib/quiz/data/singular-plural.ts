@@ -1,4 +1,4 @@
-export type SingularPluralQuestion = {
+type SingularPluralQuestion = {
   id: number;
   singular: string;
   plural: string;

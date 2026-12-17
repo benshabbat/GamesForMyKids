@@ -1,13 +1,14 @@
 'use client';
 
 type Props = {
-  revealedDigits: string[];
-  puzzleCount: number;
+  /** One entry per puzzle, in door order; null while that puzzle is unsolved. */
+  slots: (string | null)[];
 };
 
-export default function DoorCodePanel({ revealedDigits, puzzleCount }: Props) {
-  const slots = Array.from({ length: puzzleCount }, (_, i) => revealedDigits[i] ?? null);
-  const allRevealed = revealedDigits.length >= puzzleCount;
+export default function DoorCodePanel({ slots }: Props) {
+  const puzzleCount = slots.length;
+  const revealedCount = slots.filter(d => d !== null).length;
+  const allRevealed = revealedCount >= puzzleCount;
 
   return (
     <div className="flex flex-col items-center gap-2 bg-white/90 rounded-2xl shadow-lg px-4 py-3 border-2 border-amber-300">
@@ -34,7 +35,7 @@ export default function DoorCodePanel({ revealedDigits, puzzleCount }: Props) {
       )}
       {!allRevealed && (
         <p className="text-xs text-gray-500" dir="rtl">
-          {revealedDigits.length}/{puzzleCount} ספרות
+          {revealedCount}/{puzzleCount} ספרות
         </p>
       )}
     </div>

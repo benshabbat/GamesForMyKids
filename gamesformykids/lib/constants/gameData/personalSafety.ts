@@ -1,7 +1,7 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
-export const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
+const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
   POLICE: {
     name: "police",
     hebrew: "שוטר",
@@ -101,4 +101,4 @@ export const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_PERSONAL_SAFETY = createItemsList(PERSONAL_SAFETY_ITEMS);
-export const PERSONAL_SAFETY_PRONUNCIATIONS = createPronunciationDictionary(PERSONAL_SAFETY_ITEMS);
+

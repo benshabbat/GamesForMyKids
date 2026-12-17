@@ -1,10 +1,12 @@
 'use client';
 
 import GameMenuCard from '@/components/game/shared/GameMenuCard';
-import { useDamkaGame } from '../useDamkaGame';
+import { useDamkaStore } from '../damkaStore';
 
 export default function DamkaMenuScreen() {
-  const { playerScore, computerScore, startGame } = useDamkaGame();
+  const playerScore   = useDamkaStore((s) => s.playerScore);
+  const computerScore = useDamkaStore((s) => s.computerScore);
+  const startGame     = useDamkaStore((s) => s.startGame);
 
   return (
     <GameMenuCard
@@ -29,6 +31,7 @@ export default function DamkaMenuScreen() {
         <p>👑 הגע לצד השני להפוך למלך (זז בכל כיוון)</p>
         <p>⚡ חובה לקפוץ כשיש הזדמנות!</p>
         <p>🏆 נצח כשלמחשב אין אסימונים או מהלכים</p>
+        <p>🤝 תיקו אם 40 מהלכים עוברים בלי לכידה</p>
       </div>
     </GameMenuCard>
   );

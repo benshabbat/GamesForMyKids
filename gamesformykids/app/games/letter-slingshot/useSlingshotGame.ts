@@ -1,26 +1,27 @@
 'use client';
 import { useState, useRef, useCallback } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { shuffle as shuffled } from '@/lib/utils/game/cardUtils';
 import { LEVELS, LEVELS_PER_GAME, type Level } from './slingshotLevels';
 import {
-  GRAVITY, POWER, MAX_DRAG, BOX_W, BOX_H, BALL_R, SLING_X_FRAC, SLING_Y_FRAC,
+  GRAVITY, POWER, MAX_DRAG, BOX_H, BALL_R, SLING_X_FRAC, SLING_Y_FRAC, boxLayout,
 } from './slingshotConstants';
 import type { Phase, Box, Ball, DragState } from './slingshotConstants';
 import { drawSlingshotFrame } from './drawSlingshotFrame';
 
-export type { Phase };
-
 export function useSlingshotGame() {
-  const [phase, setPhase] = useState<Phase>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<Phase>('menu');
+  const { saveGameResultRef } = useGameCompletion('letter-slingshot');
   const [score, setScore] = useState(0);
   const [levelIdx, setLevelIdx] = useState(0);
   const [feedbackText, setFeedbackText] = useState('');
   const [feedbackOk, setFeedbackOk] = useState(false);
 
-  const phaseRef = useRef<Phase>('menu');
+  const startTimeRef = useRef(0);
   const scoreRef = useRef(0);
   const levelIdxRef = useRef(0);
   const gameLevelsRef = useRef<Level[]>([]);
@@ -33,8 +34,9 @@ export function useSlingshotGame() {
   const buildBoxes = useCallback((level: Level, W: number, H: number) => {
     const words = shuffled([level.correct, level.wrong[0], level.wrong[1]]);
     const ys = [H * 0.2, H * 0.5, H * 0.8];
+    const { w, x } = boxLayout(W);
     boxesRef.current = words.map((word, i) => ({
-      x: W * 0.7,
+      x, w,
       y: (ys[i] ?? H * 0.5) - BOX_H / 2,
       word,
       isCorrect: word === level.correct,
@@ -48,12 +50,11 @@ export function useSlingshotGame() {
     buildBoxes(level, W, H);
     ballRef.current = { x: slingPosRef.current.x, y: slingPosRef.current.y, vx: 0, vy: 0 };
     dragRef.current = { active: false, dx: 0, dy: 0 };
-    phaseRef.current = 'aiming';
     setPhase('aiming');
     setLevelIdx(idx);
     levelIdxRef.current = idx;
     speakHebrew(level.letter);
-  }, [buildBoxes]);
+  }, [buildBoxes, setPhase]);
 
   const startGame = useCallback(() => {
     const chosen = shuffled(LEVELS).slice(0, LEVELS_PER_GAME);
@@ -65,9 +66,18 @@ export function useSlingshotGame() {
     dragRef.current = { active: false, dx: 0, dy: 0 };
     setScore(0);
     setLevelIdx(0);
-    phaseRef.current = 'aiming';
+    startTimeRef.current = Date.now();
     setPhase('aiming');
-  }, []);
+  }, [setPhase]);
+
+  const finishGame = useCallback(() => {
+    setPhase('result');
+    saveGameResultRef.current({
+      score: scoreRef.current,
+      level: 1,
+      durationSeconds: Math.round((Date.now() - startTimeRef.current) / 1000),
+    });
+  }, [setPhase, saveGameResultRef]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     const phase = phaseRef.current;
@@ -90,8 +100,7 @@ export function useSlingshotGame() {
       if (feedbackTimerRef.current <= 0 && phase === 'feedback') {
         const next = levelIdxRef.current + 1;
         if (next >= gameLevelsRef.current.length) {
-          phaseRef.current = 'result';
-          setPhase('result');
+          finishGame();
         } else {
           loadLevel(next, W, H);
         }
@@ -106,7 +115,7 @@ export function useSlingshotGame() {
 
       for (const box of boxesRef.current) {
         if (box.popped) continue;
-        if (b.x + BALL_R > box.x && b.x - BALL_R < box.x + BOX_W &&
+        if (b.x + BALL_R > box.x && b.x - BALL_R < box.x + box.w &&
             b.y + BALL_R > box.y && b.y - BALL_R < box.y + BOX_H) {
           box.popped = true;
           const ok = box.isCorrect;
@@ -120,7 +129,6 @@ export function useSlingshotGame() {
           setFeedbackOk(ok);
           speakHebrew(box.word);
           feedbackTimerRef.current = 1800;
-          phaseRef.current = 'feedback';
           setPhase('feedback');
           break;
         }
@@ -130,7 +138,6 @@ export function useSlingshotGame() {
         setFeedbackText('❌ פספסת!');
         setFeedbackOk(false);
         feedbackTimerRef.current = 1200;
-        phaseRef.current = 'feedback';
         setPhase('feedback');
       }
     }
@@ -142,7 +149,7 @@ export function useSlingshotGame() {
       boxes: boxesRef.current,
       currentLetter: gameLevelsRef.current[levelIdxRef.current]?.letter,
     });
-  }, [loadLevel]));
+  }, [loadLevel, finishGame, setPhase, phaseRef]));
 
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (phaseRef.current !== 'aiming') return;
@@ -157,7 +164,7 @@ export function useSlingshotGame() {
     if (dist < 60) {
       dragRef.current = { active: true, dx: px - sx, dy: py - sy };
     }
-  }, []);
+  }, [phaseRef]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dragRef.current.active || phaseRef.current !== 'aiming') return;
@@ -168,7 +175,7 @@ export function useSlingshotGame() {
     const py = (e.clientY - rect.top) * scaleY;
     const { x: sx, y: sy } = slingPosRef.current;
     dragRef.current = { active: true, dx: px - sx, dy: py - sy };
-  }, []);
+  }, [phaseRef]);
 
   const handlePointerUp = useCallback(() => {
     if (!dragRef.current.active || phaseRef.current !== 'aiming') return;
@@ -178,8 +185,11 @@ export function useSlingshotGame() {
     const { x: sx, y: sy } = slingPosRef.current;
     ballRef.current = { x: sx, y: sy, vx: -clampedDx * POWER, vy: -clampedDy * POWER };
     dragRef.current = { active: false, dx: 0, dy: 0 };
-    phaseRef.current = 'flying';
     setPhase('flying');
+  }, [setPhase, phaseRef]);
+
+  const handlePointerCancel = useCallback(() => {
+    dragRef.current = { active: false, dx: 0, dy: 0 };
   }, []);
 
   useCanvasResize(canvasRef);
@@ -188,6 +198,6 @@ export function useSlingshotGame() {
 
   return {
     phase, score, levelIdx, feedbackText, feedbackOk, currentLevel,
-    canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp,
+    canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp, handlePointerCancel,
   };
 }

@@ -117,17 +117,6 @@ export interface GameItemCardProps extends BaseCardProps {
 }
 
 /**
- * כרטיס פריט עם צבע וצורה
- */
-export interface ColoredShapeCardProps extends BaseCardProps {
-  item: ColoredShapeItem;
-  onClick?: () => void;
-  showShape?: boolean;
-  showColor?: boolean;
-  showValue?: boolean;
-}
-
-/**
  * כרטיס מאוחד - יכול להיות הכל
  */
 export interface UnifiedCardProps extends BaseCardProps {

@@ -2,7 +2,7 @@ import type { Board, Cell, DamkaMove, Pos, Side } from './damkaTypes';
 
 // ── Board helpers ──────────────────────────────────────────────────────────
 
-const isDark   = (r: number, c: number) => (r + c) % 2 === 1;
+export const isDark = (r: number, c: number) => (r + c) % 2 === 1;
 const inBounds = (r: number, c: number) => r >= 0 && r < 8 && c >= 0 && c < 8;
 const emptyCell = (): Cell => ({ color: null, isKing: false });
 
@@ -123,13 +123,42 @@ function minimax(b: Board, depth: number, alpha: number, beta: number, isMax: bo
   }
 }
 
-export function bestComputerMove(b: Board): DamkaMove | null {
+// ── AI difficulty ──────────────────────────────────────────────────────────
+
+type AiLevel = 'easy' | 'normal';
+/** Young children play this by default: a shallow search that sometimes picks a near-best move. */
+export const DEFAULT_AI_LEVEL: AiLevel = 'easy';
+
+const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 1, normal: 3 };
+/** Moves scoring within this many men of the best are all "good enough" for the easy level. */
+const EASY_SCORE_TOLERANCE = 1;
+
+export function bestComputerMove(
+  b: Board,
+  level: AiLevel = DEFAULT_AI_LEVEL,
+  rng: () => number = Math.random,
+): DamkaMove | null {
   const moves = getAllMoves(b, 'computer');
   if (!moves.length) return null;
-  let bestScore = -Infinity, best = moves[0]!;
-  for (const m of moves) {
-    const s = minimax(applyMove(b, m), 3, -Infinity, Infinity, false);
-    if (s > bestScore) { bestScore = s; best = m; }
-  }
-  return best;
+  const scored = moves.map(m => ({
+    m,
+    s: minimax(applyMove(b, m), SEARCH_DEPTH[level], -Infinity, Infinity, false),
+  }));
+  const bestScore = Math.max(...scored.map(x => x.s));
+  if (level === 'normal') return scored.find(x => x.s === bestScore)!.m;
+  const nearBest = scored.filter(x => x.s >= bestScore - EASY_SCORE_TOLERANCE);
+  return nearBest[Math.floor(rng() * nearBest.length)]!.m;
+}
+
+// ── Draw rule ──────────────────────────────────────────────────────────────
+
+/** A game with this many consecutive moves (both sides counted) without a capture is a draw. */
+export const DRAW_NO_CAPTURE_LIMIT = 40;
+
+export function nextNoCaptureCount(count: number, move: DamkaMove): number {
+  return move.captures.length > 0 ? 0 : count + 1;
+}
+
+export function isDrawByNoCapture(count: number): boolean {
+  return count >= DRAW_NO_CAPTURE_LIMIT;
 }

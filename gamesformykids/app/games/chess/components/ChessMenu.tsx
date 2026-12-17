@@ -1,12 +1,14 @@
 'use client';
 
-import { useChessGame } from '../useChessGame';
+import { useChessStore } from '../store/useChessStore';
 import ChessTitleCard from './ChessTitleCard';
 import ChessScoreCards from './ChessScoreCards';
 import ChessPieceLegend from './ChessPieceLegend';
 
 export default function ChessMenu() {
-  const { playerScore, computerScore, startGame } = useChessGame();
+  const playerScore = useChessStore((s) => s.playerScore);
+  const computerScore = useChessStore((s) => s.computerScore);
+  const startGame = useChessStore((s) => s.startGame);
   const hasHistory = playerScore > 0 || computerScore > 0;
 
   return (

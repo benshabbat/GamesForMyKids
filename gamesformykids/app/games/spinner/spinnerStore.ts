@@ -4,7 +4,7 @@ import { makePersistStore } from '@/lib/stores/createStore';
 
 export type SegmentPreset = 'letters' | 'numbers' | 'colors' | 'animals';
 
-export const PRESETS: Record<SegmentPreset, string[]> = {
+const PRESETS: Record<SegmentPreset, string[]> = {
   letters: [...HEBREW_ALPHABET],
   numbers: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
   colors: ['אדום', 'כחול', 'ירוק', 'צהוב', 'כתום', 'סגול', 'ורוד', 'שחור', 'לבן', 'חום'],

@@ -1,6 +1,7 @@
-import type { SheshState } from './sheshBeshTypes';
+import type { SheshState } from './types';
+import { rollDie } from '@/lib/utils/game/rollDie';
 import {
-  rollDie, expandDice, clonePoints,
+  expandDice, clonePoints,
   computerBestMove, applyMove,
 } from './gameLogic';
 import { PIECE_MOVE_MS, MOVE_STEP_GAP_MS } from './sheshBeshAnimation';

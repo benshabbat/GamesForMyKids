@@ -55,8 +55,6 @@ export * from './routes';
 export * from './gameData/funGames';
 
 // ממשק משתמש
-export * from './ui';
-export * from './ui/shapes';
 
 // קונפיגורציות UI ועיצוב
 export * from './ui/gameConfigs';

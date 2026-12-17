@@ -70,8 +70,25 @@ export function isInCheck(b: Board, color: Color): boolean {
   return isAttackedBy(b, king, opp);
 }
 
+// ─────────────────────── Insufficient material ───────────────
+/**
+ * True when neither side can possibly deliver checkmate: K v K, K+B v K, K+N v K
+ * (the lone minor piece may belong to either side).
+ */
+export function isInsufficientMaterial(b: Board): boolean {
+  let minors = 0;
+  for (const row of b) for (const p of row) {
+    if (!p) continue;
+    const type = p[1];
+    if (type === 'K') continue;
+    if (type === 'B' || type === 'N') { minors++; continue; }
+    return false;
+  }
+  return minors <= 1;
+}
+
 // ─────────────────────── Apply move ──────────────────────────
-export type MoveResult = { board: Board; castling: CastleRights; enPassant: Pos | null; captured: Piece };
+type MoveResult = { board: Board; castling: CastleRights; enPassant: Pos | null; captured: Piece };
 
 export function applyMove(b: Board, move: ChessMove, castling: CastleRights, _enPassant: Pos | null): MoveResult {
   const nb = cloneBoard(b);

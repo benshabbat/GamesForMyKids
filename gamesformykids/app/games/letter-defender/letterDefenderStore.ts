@@ -4,7 +4,6 @@ import { create } from 'zustand';
 // ─── Grid geometry ────────────────────────────────────────────────────────────
 export const GRID_ROWS = 5;
 export const GRID_COLS = 10;
-export const CELL_PX   = 54; // pixels per cell
 
 // S-curve path through the 10×5 grid (row, col)
 export const PATH: [number, number][] = [
@@ -13,7 +12,7 @@ export const PATH: [number, number][] = [
   [3,3],[3,2],[3,1],[3,0],
   [4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],
 ];
-export const PATH_SET = new Set(PATH.map(([r, c]) => `${r},${c}`));
+const PATH_SET = new Set(PATH.map(([r, c]) => `${r},${c}`));
 export function isOnPath(row: number, col: number) {
   return PATH_SET.has(`${row},${col}`);
 }

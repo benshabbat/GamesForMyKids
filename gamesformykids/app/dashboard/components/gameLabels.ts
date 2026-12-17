@@ -1,4 +1,4 @@
-export const GAME_LABELS: Record<string, { name: string; emoji: string }> = {
+const GAME_LABELS: Record<string, { name: string; emoji: string }> = {
   arithmetic: { name: 'חשבון', emoji: '➕' },
   multiplication: { name: 'כפל', emoji: '✖️' },
   'math-race': { name: 'מרוץ מתמטיקה', emoji: '🏎️' },

@@ -1,27 +1,37 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { create } from 'zustand';
 import { setUserMuted } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { safeGetItem, safeSetItem } from '@/lib/utils/safeStorage';
 
 const STORAGE_KEY = 'sound_muted';
 
+/**
+ * One mute state for every toggle on screen: game pages show the toggle in the
+ * top navigation while other pages show the floating one, and both must agree.
+ * `hydrated` stays false until the saved choice is read on the client, so the
+ * server render and the first client render match (nothing is drawn).
+ */
+const useMuteStore = create<{ muted: boolean; hydrated: boolean }>(() => ({
+  muted: false,
+  hydrated: false,
+}));
+
 export function useSoundToggle() {
-  const [mounted, setMounted] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const muted = useMuteStore((s) => s.muted);
+  const mounted = useMuteStore((s) => s.hydrated);
 
   useEffect(() => {
-    setMounted(true);
+    if (useMuteStore.getState().hydrated) return;
     const saved = safeGetItem(STORAGE_KEY) === 'true';
-    if (saved) {
-      setMuted(true);
-      setUserMuted(true);
-    }
+    if (saved) setUserMuted(true);
+    useMuteStore.setState({ muted: saved, hydrated: true });
   }, []);
 
   const toggle = () => {
-    const newMuted = !muted;
-    setMuted(newMuted);
+    const newMuted = !useMuteStore.getState().muted;
+    useMuteStore.setState({ muted: newMuted });
     setUserMuted(newMuted);
     safeSetItem(STORAGE_KEY, String(newMuted));
     if (newMuted && typeof window !== 'undefined' && 'speechSynthesis' in window) {

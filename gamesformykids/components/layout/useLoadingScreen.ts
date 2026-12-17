@@ -14,7 +14,7 @@ const LOADING_TEXTS = [
 
 export { LOADING_EMOJIS, LOADING_TEXTS };
 
-export interface UseLoadingScreenReturn {
+interface UseLoadingScreenReturn {
   progress: number;
   currentEmoji: number;
   currentTextIndex: number;

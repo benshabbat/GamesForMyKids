@@ -4,13 +4,13 @@ import { shuffle } from '@/lib/utils';
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export interface WordEntry   { word: string; emoji: string; hint: string; }
-export interface LetterSlot  { ch: string; picked: boolean; idx: number; }
-export interface PickedLetter { ch: string; srcIdx: number; }
+interface WordEntry   { word: string; emoji: string; hint: string; }
+interface LetterSlot  { ch: string; picked: boolean; idx: number; }
+interface PickedLetter { ch: string; srcIdx: number; }
 
 // ── Word data ──────────────────────────────────────────────────────────────
 
-export const WORD_LIST: WordEntry[] = [
+const WORD_LIST: WordEntry[] = [
   { word: 'כלב',    emoji: '🐕', hint: 'חיית מחמד נאמנה' },
   { word: 'חתול',  emoji: '🐈', hint: 'מיאו!' },
   { word: 'ארנב',  emoji: '🐇', hint: 'קופץ ואוהב גזר' },

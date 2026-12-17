@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useFroggerStore } from './froggerStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
 
 const CELL = 40;
@@ -12,6 +12,8 @@ const ROWS = 9;
 export const W = COLS * CELL;
 export const H = ROWS * CELL;
 const CAR_W = CELL * 1.7;
+/** Cars never get more than this much faster than on level 1. */
+const MAX_SPEED_MUL = 2;
 
 import type { PhaseDead as Phase } from '@/lib/types';
 
@@ -48,7 +50,7 @@ const useFroggerBase = createCanvasArcadeHook({
   draw: (ctx, s, _dt, saveRef) => {    s.frame++;
 
     if (s.phase === 'playing') {
-      const mul = 1 + (s.level - 1) * 0.18;
+      const mul = Math.min(MAX_SPEED_MUL, 1 + (s.level - 1) * 0.18);
       if (s.dead) {
         s.deadTimer--;
         if (s.deadTimer <= 0) s.dead = false;
@@ -67,8 +69,9 @@ const useFroggerBase = createCanvasArcadeHook({
             const cx = car.x + CAR_W / 2;
             if (Math.abs(fx - cx) < CAR_W / 2 - 4) {
               s.lives--; s.dead = true; s.deadTimer = 55; s.fCol = 4; s.fRow = 8;
-              if (s.lives <= 0) { s.phase = 'dead'; saveRef.current({ score: s.score, level: s.level, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) }); useFroggerStore.getState().endGame(s.score); }
+              if (s.lives <= 0) finishRun(s, saveRef, { score: s.score, level: s.level, onEnd: () => useFroggerStore.getState().endGame(s.score) });
               else { useFroggerStore.getState().setLives(s.lives); }
+              break; // one hit per tick, even when two cars overlap the frog
             }
           }
         }
@@ -129,7 +132,7 @@ export function useFroggerGame() {
     const nr = Math.max(0, Math.min(8, s.fRow + dr));
     if (dr < 0) s.score += 2;
     s.fCol = nc; s.fRow = nr;
-    if (nr === 0) { s.score += 30; s.level++; s.fCol = 4; s.fRow = 8; useFroggerStore.getState().setScore(s.score); }
+    if (nr === 0) { s.score += 30; s.level++; s.fCol = 4; s.fRow = 8; useFroggerStore.getState().setScore(s.score, s.level); }
   }, [st]);
 
   const touchRef = useRef<{ x: number; y: number } | null>(null);
@@ -161,7 +164,7 @@ export function useFroggerGame() {
   // 'menu' on every mount — reset the store when leaving so the two agree.
   useEffect(() => () => { useFroggerStore.getState().resetToMenu(); }, []);
 
-  const { phase, score, lives, best } = useFroggerStore(useShallow(s => ({ phase: s.phase, score: s.score, lives: s.lives, best: s.best })));
+  const { phase, score, lives, level, best } = useFroggerStore(useShallow(s => ({ phase: s.phase, score: s.score, lives: s.lives, level: s.level, best: s.best })));
 
-  return { canvasRef, startGame, moveFrog, handleTouchStart, handleTouchEnd, phase, score, lives, best };
+  return { canvasRef, startGame, moveFrog, handleTouchStart, handleTouchEnd, phase, score, lives, level, best };
 }

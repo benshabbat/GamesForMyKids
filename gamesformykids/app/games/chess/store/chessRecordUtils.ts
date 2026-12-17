@@ -7,7 +7,7 @@ import { type ChessMove, type Piece, type MoveRating, type MoveRecord, PIECE_SYM
 
 function toNotation(move: ChessMove, piece: string): string {
   const sym = PIECE_SYMBOLS[piece] ?? '?';
-  if (move.castle) return move.castle === 'K' ? '🏰 הצלחה קצרה' : '🏰 הצלחה ארוכה';
+  if (move.castle) return move.castle === 'K' ? '🏰 הצרחה קצרה' : '🏰 הצרחה ארוכה';
   const from = `${FILES_HEB[move.from.col]}${8 - move.from.row}`;
   const to = `${FILES_HEB[move.to.col]}${8 - move.to.row}`;
   return `${sym} ${from}→${to}`;

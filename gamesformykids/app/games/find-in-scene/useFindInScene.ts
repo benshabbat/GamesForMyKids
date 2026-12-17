@@ -29,15 +29,17 @@ export function useFindInScene() {
     return () => clearTimeout(timeout);
   }, [wrongId, clearWrong]);
 
-  // Announce prompt when round starts
+  // Speak the prompt only when a round starts (not after every correct tap — that would cut off the object's label)
   useEffect(() => {
-    if (phase === 'playing') {
-      speakHebrew(prompt.text);
-    } else if (phase === 'result') {
-      const won = foundIds.size >= targetIds.size;
-      speakHebrew(won ? 'מְעֻלֶּה! מָצָאתָ אֶת כֻּלָּם!' : 'נִגְמַר הַזְּמַן — בּוֹא נְנַסֶּה שׁוּב!');
-    }
-  }, [phase, prompt.text, foundIds.size, targetIds.size]);
+    if (phase === 'playing') speakHebrew(prompt.text);
+  }, [phase, prompt.text]);
+
+  // Announce the outcome once, when the round ends. No taps happen after that, so the counts are fixed.
+  useEffect(() => {
+    if (phase !== 'result') return;
+    const won = foundIds.size >= targetIds.size;
+    speakHebrew(won ? 'מְעֻלֶּה! מָצָאתָ אֶת כֻּלָּם!' : 'נִגְמַר הַזְּמַן — בּוֹא נְנַסֶּה שׁוּב!');
+  }, [phase, foundIds.size, targetIds.size]);
 
   const handleStart = (sceneId: string) => {
     startRound(sceneId);

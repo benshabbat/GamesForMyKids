@@ -2,6 +2,8 @@ export const COLS = 8;
 export const GRID_ROWS = 7;
 export const R = 26;
 export const DIA = R * 2 + 2;
+/** Width of the board in logic (grid) units. The canvas is scaled so this always fits the screen. */
+export const BOARD_W = COLS * DIA;
 export const SPEED = 0.65;
 export const MIN_MATCH = 3;
 

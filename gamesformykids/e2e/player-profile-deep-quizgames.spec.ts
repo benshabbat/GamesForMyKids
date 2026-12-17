@@ -64,9 +64,10 @@ test.describe('Deep correctness — Style B quiz games', () => {
 
       // QuizMenuScreen renders exactly one button (the start CTA); its label text varies
       // per-game ("בואו נכתוב!", "בואו נלמד!", "משחק ניגודים!"...) so match by excluding the
-      // floating site-wide chrome (QR-share/mute, both styled with a "fixed" position class)
-      // instead of matching on wording.
-      const startBtn = page.locator('button:not([class*="fixed"])').first();
+      // site-wide chrome instead of matching on wording: the floating QR-share/mute buttons
+      // (styled with a "fixed" position class) and the game navigation bar, which holds the
+      // in-game mute toggle.
+      const startBtn = page.locator('button:not([class*="fixed"]):not(nav *)').first();
       await startBtn.waitFor({ state: 'visible', timeout: 20_000 });
       await startBtn.click({ timeout: 20_000 });
 

@@ -1,6 +1,6 @@
 import type { GameRegistration } from "@/lib/types/games/base";
 
-export type GameIconSource = Pick<GameRegistration, "emoji" | "icon">;
+type GameIconSource = Pick<GameRegistration, "emoji" | "icon">;
 
 interface GameIconProps {
   game: GameIconSource;

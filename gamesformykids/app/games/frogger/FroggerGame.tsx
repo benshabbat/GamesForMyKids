@@ -4,12 +4,12 @@ import { useFroggerGame, W, H } from './useFroggerGame';
 import { CanvasScoreBar } from '@/components/game/shared/CanvasScoreBar';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import FroggerGameOverOverlay from './components/FroggerGameOverOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import { CanvasDPadControls } from '@/components/game/shared/CanvasDPadControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function FroggerGame() {
-  const { canvasRef, startGame, moveFrog, handleTouchStart, handleTouchEnd, phase, score, lives } = useFroggerGame();
+  const { canvasRef, startGame, moveFrog, handleTouchStart, handleTouchEnd, phase, score, lives, level, best } = useFroggerGame();
 
   return (
     <CanvasGameShell
@@ -22,6 +22,7 @@ export default function FroggerGame() {
         <CanvasScoreBar
           stats={[
             { value: score, label: "ניקוד", valueClass: "text-xl font-black text-green-300", labelClass: "text-xs text-green-600" },
+            { value: level, label: "שלב", valueClass: "text-xl font-black text-yellow-300", labelClass: "text-xs text-yellow-500" },
             { value: <LivesDisplay lives={lives} size="text-xl" /> },
           ]}
         />
@@ -37,7 +38,20 @@ export default function FroggerGame() {
             buttonClass="bg-green-500 hover:bg-green-600"
           />
         )}
-        {phase === 'dead' && <FroggerGameOverOverlay onRestart={startGame} />}
+        {phase === 'dead' && (
+          <CanvasGameOverOverlay
+            emoji="💀"
+            title="נגמרו החיים!"
+            score={score}
+            scoreBgClass="bg-green-50"
+            scoreTextClass="text-green-600"
+            scoreLabelClass="text-green-400"
+            best={best}
+            buttonClass="bg-green-500"
+            onRestart={startGame}
+            backdropClass="bg-black/75"
+          />
+        )}
       </>}
       controls={phase === 'playing' && (
         <CanvasDPadControls

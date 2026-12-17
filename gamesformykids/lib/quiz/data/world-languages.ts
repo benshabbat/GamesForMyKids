@@ -1,5 +1,5 @@
 // שפות העולם
-export type LanguageQuestion = {
+type LanguageQuestion = {
   id: number;
   country: string;
   flag: string;

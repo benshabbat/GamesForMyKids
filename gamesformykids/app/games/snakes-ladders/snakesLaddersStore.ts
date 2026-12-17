@@ -1,6 +1,7 @@
 'use client';
 import { create } from 'zustand';
 import { getQuestionForSquare, type SNLQuestion } from './data/questions';
+import { rollDie } from '@/lib/utils/game/rollDie';
 
 export const LADDERS: Record<number, number> = {
   4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91,
@@ -34,7 +35,8 @@ interface State {
 
 interface Actions {
   startGame: (mode: 'solo' | 'two-player') => void;
-  rollDice: () => void;
+  /** `by` says who is rolling: the computer's timer passes 'computer', a tap on the button passes nothing. */
+  rollDice: (by?: 'computer') => void;
   answerQuestion: (answer: string) => void;
   resetGame: () => void;
 }
@@ -70,10 +72,13 @@ export const useSnakesLaddersStore = create<State & Actions>((set, get) => ({
     });
   },
 
-  rollDice: () => {
-    const { players, currentPlayer } = get();
-    const dice = Math.floor(Math.random() * 6) + 1;
+  rollDice: (by) => {
+    const { players, currentPlayer, phase } = get();
     const player = players[currentPlayer];
+    // Only the side whose turn it is may roll, and only while waiting for a roll
+    if (phase !== 'rolling' || player.isAI !== (by === 'computer')) return;
+    const dice = rollDie();
+    // Kid-friendly rule: overshooting square 100 still wins (no exact roll needed)
     const newPos = Math.min(player.position + dice, 100);
 
     set({ diceValue: dice });

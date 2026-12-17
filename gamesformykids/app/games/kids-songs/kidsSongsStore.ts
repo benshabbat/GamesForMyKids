@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import type { SongData } from './data/songs';
 
-export type Phase = 'menu' | 'lyrics' | 'quiz' | 'result';
+type Phase = 'menu' | 'lyrics' | 'quiz' | 'result';
 
 interface State {
   phase: Phase;

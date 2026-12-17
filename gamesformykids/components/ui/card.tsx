@@ -42,4 +42,4 @@ function CardFooter({ className = "", ref, ...props }: HTMLAttributes<HTMLDivEle
 }
 CardFooter.displayName = "CardFooter"
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
+export { Card, CardContent }

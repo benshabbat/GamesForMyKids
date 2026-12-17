@@ -1,7 +1,6 @@
 import type { Side, Die, PointState, SimpleMove } from './types';
 
 // ─── Dice ────────────────────────────────────────────────────
-export function rollDie(): Die { return (Math.floor(Math.random() * 6) + 1) as Die; }
 export function expandDice(d1: Die, d2: Die): Die[] {
   return d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
 }
@@ -34,7 +33,8 @@ function allComputerInHome(pts: PointState[], barComputer: number): boolean {
 export function computeValidMoves(
   pts: PointState[], barPlayer: number, barComputer: number, dice: Die[], side: Side,
 ): SimpleMove[] {
-  const uniqueDice = [...new Set(dice)];
+  // Ascending, so when several dice reach the same move (bearing off) the smallest sufficient die comes first
+  const uniqueDice = [...new Set(dice)].sort((a, b) => a - b);
   const results: SimpleMove[] = [];
   const dir = side === 'player' ? -1 : 1;
   const isOnBar = side === 'player' ? barPlayer > 0 : barComputer > 0;

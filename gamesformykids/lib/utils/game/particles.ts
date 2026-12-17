@@ -11,7 +11,7 @@ export interface BaseParticle {
   life: number;
 }
 
-export interface SpawnParticlesOptions<T extends BaseParticle> {
+interface SpawnParticlesOptions<T extends BaseParticle> {
   count: number;
   x: number;
   y: number;
@@ -37,7 +37,7 @@ export function spawnParticles<T extends BaseParticle = BaseParticle>(
   });
 }
 
-export interface UpdateParticlesOptions<T extends BaseParticle> {
+interface UpdateParticlesOptions<T extends BaseParticle> {
   /** Added to vy every tick. Default 0 (no gravity). */
   gravity?: number;
   /** Subtracted from life every tick. Default 0.05. */

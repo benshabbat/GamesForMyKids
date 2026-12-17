@@ -1,7 +1,7 @@
 import { GAME_CATEGORIES } from '@/lib/constants/gameCategories';
 import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 
-export interface NextGameInfo {
+interface NextGameInfo {
   id: string;
   title: string;
   emoji: string;

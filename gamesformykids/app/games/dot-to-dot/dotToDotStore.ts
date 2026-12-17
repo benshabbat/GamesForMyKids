@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import { getPictureById } from './data/pictures';
 
-export type DotToDotPhase = 'menu' | 'playing' | 'complete';
+type DotToDotPhase = 'menu' | 'playing' | 'complete';
 
 interface DotToDotState {
   phase: DotToDotPhase;

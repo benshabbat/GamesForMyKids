@@ -6,9 +6,6 @@ import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { getRandomItem } from '@/lib/utils';
 
-export type { HoleState } from './whackAMoleStore';
-export { GAME_DURATION } from './whackAMoleStore';
-
 const GRID = 9;
 
 const useStoreBase = createShallowHook(useWhackAMoleStore);
@@ -19,6 +16,14 @@ export function useWhackAMoleGame() {
   const { saveGameResultRef } = useGameCompletion('whack-a-mole');
   const spawnRef       = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moleTimersRef  = useRef<(ReturnType<typeof setTimeout> | null)[]>(Array(GRID).fill(null));
+  // Pending "clear the hit/miss animation" timers. They must die with the round, or one fired
+  // after a restart would erase a mole that has just spawned in that hole.
+  const hitTimersRef   = useRef(new Set<ReturnType<typeof setTimeout>>());
+
+  const clearHitTimers = () => {
+    hitTimersRef.current.forEach(clearTimeout);
+    hitTimersRef.current.clear();
+  };
 
   // Save once, on the playing → result transition. Tracking the transition (rather than
   // "phase === 'result'") matters because the result screen also calls this hook: it mounts
@@ -30,6 +35,7 @@ export function useWhackAMoleGame() {
     if (state.phase !== 'playing') {
       if (spawnRef.current) { clearTimeout(spawnRef.current); spawnRef.current = null; }
       moleTimersRef.current.forEach((t, i) => { if (t) { clearTimeout(t); moleTimersRef.current[i] = null; } });
+      clearHitTimers();
       return;
     }
 
@@ -62,6 +68,7 @@ export function useWhackAMoleGame() {
     return () => {
       if (spawnRef.current) { clearTimeout(spawnRef.current); spawnRef.current = null; }
       moleTimers.forEach((t, i) => { if (t) { clearTimeout(t); moleTimers[i] = null; } });
+      clearHitTimers();
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.phase]);
@@ -79,7 +86,9 @@ export function useWhackAMoleGame() {
       moleTimersRef.current[idx] = null;
     }
     store.getState().whack(idx);
-    setTimeout(() => store.getState().clearHole(idx), 300);
+    const hitTimers = hitTimersRef.current;
+    const id = setTimeout(() => { hitTimers.delete(id); store.getState().clearHole(idx); }, 300);
+    hitTimers.add(id);
   };
 
   const pct     = (state.timeLeft / GAME_DURATION) * 100;

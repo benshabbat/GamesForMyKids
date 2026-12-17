@@ -18,7 +18,9 @@ function evaluate(b: Board): number {
     const pColor = p[0] as Color;
     const pType = p[1] as PieceType;
     const val = PIECE_VALUES[pType];
-    const tableRow = pColor === 'b' ? r : 7 - r;
+    // The tables are written from White's side (row 0 = the far rank, where white pawns promote),
+    // so only black's rows are mirrored.
+    const tableRow = pColor === 'w' ? r : 7 - r;
     const posBonus = CENTER_BONUS[pType]?.[tableRow]?.[c] ?? 0;
     score += pColor === 'b' ? (val + posBonus) : -(val + posBonus);
   }
@@ -57,14 +59,32 @@ function minimax(
 }
 
 // ─────────────────────── Public API ──────────────────────────
-export function bestComputerMove(b: Board, castling: CastleRights, enPassant: Pos | null): ChessMove | null {
+type AiLevel = 'easy' | 'normal';
+/** Young children play this by default: shallow search, and often a random good-enough move. */
+export const DEFAULT_AI_LEVEL: AiLevel = 'easy';
+
+const SEARCH_DEPTH: Record<AiLevel, number> = { easy: 0, normal: 2 };
+/** Easy level: chance of choosing randomly among the top few moves instead of the best. */
+const EASY_RANDOM_CHANCE = 0.4;
+const EASY_TOP_MOVES = 3;
+
+export function bestComputerMove(
+  b: Board,
+  castling: CastleRights,
+  enPassant: Pos | null,
+  level: AiLevel = DEFAULT_AI_LEVEL,
+  rng: () => number = Math.random,
+): ChessMove | null {
   const moves = getAllValidMoves(b, 'b', castling, enPassant);
   if (!moves.length) return null;
-  let bestScore = -Infinity, best = moves[0]!;
-  for (const m of moves) {
+  const scored = moves.map(m => {
     const { board: nb, castling: nc, enPassant: nep } = applyMove(b, m, castling, enPassant);
-    const s = minimax(nb, 2, -Infinity, Infinity, false, nc, nep);
-    if (s > bestScore) { bestScore = s; best = m; }
+    return { m, s: minimax(nb, SEARCH_DEPTH[level], -Infinity, Infinity, false, nc, nep) };
+  });
+  scored.sort((x, y) => y.s - x.s);
+  if (level === 'easy' && rng() < EASY_RANDOM_CHANCE) {
+    const top = scored.slice(0, EASY_TOP_MOVES);
+    return top[Math.floor(rng() * top.length)]!.m;
   }
-  return best;
+  return scored[0]!.m;
 }

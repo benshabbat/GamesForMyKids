@@ -12,14 +12,23 @@ const SIMON_TUTORIAL = [
 ];
 
 export default function SimonGame() {
-  const { phase, handleTap, startGame } = useSimonGame();
+  const { phase, activeColor, playerIdx, best, roundScore, sequenceLength, handleTap, startGame } = useSimonGame();
 
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-4 select-none">
       <GameTutorial steps={SIMON_TUTORIAL} storageKey="gfk_tutorial_simon" />
-      {phase === 'menu' && <SimonMenuScreen />}
-      {(phase === 'showing' || phase === 'input') && <SimonBoard onTap={handleTap} />}
-      {phase === 'dead' && <SimonGameOverScreen onRestart={startGame} />}
+      {phase === 'menu' && <SimonMenuScreen best={best} onStart={startGame} />}
+      {(phase === 'showing' || phase === 'input') && (
+        <SimonBoard
+          phase={phase}
+          activeColor={activeColor}
+          playerIdx={playerIdx}
+          best={best}
+          sequenceLength={sequenceLength}
+          onTap={handleTap}
+        />
+      )}
+      {phase === 'dead' && <SimonGameOverScreen score={roundScore} best={best} onRestart={startGame} />}
     </div>
   );
 }

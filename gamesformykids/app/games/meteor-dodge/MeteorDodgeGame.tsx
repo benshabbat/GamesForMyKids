@@ -3,12 +3,12 @@
 import { useMeteorDodgeGame, W, H } from './useMeteorDodgeGame';
 import { CanvasScoreBar } from '@/components/game/shared/CanvasScoreBar';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import MeteorGameOverOverlay from './components/MeteorGameOverOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import { CanvasLRControls } from '@/components/game/shared/CanvasLRControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function MeteorDodgeGame() {
-  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleCanvasClick, handleTouchStart, nudgeLeft, nudgeRight, phase, score, best } = useMeteorDodgeGame();
+  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleCanvasClick, handleTouchStart, steering, phase, score, best } = useMeteorDodgeGame();
 
   return (
     <CanvasGameShell
@@ -37,9 +37,22 @@ export default function MeteorDodgeGame() {
             buttonClass="bg-gradient-to-l from-violet-600 to-purple-700 shadow-lg hover:opacity-90"
           />
         )}
-        {phase === 'dead' && <MeteorGameOverOverlay onRestart={startGame} />}
+        {phase === 'dead' && (
+          <CanvasGameOverOverlay
+            emoji="💥"
+            title="נפגעת!"
+            score={score}
+            scoreBgClass="bg-violet-50"
+            scoreTextClass="text-violet-600"
+            scoreLabelClass="text-violet-400"
+            best={best}
+            buttonClass="bg-gradient-to-l from-violet-600 to-purple-700"
+            onRestart={startGame}
+            backdropClass="bg-black/70"
+          />
+        )}
       </>}
-      controls={phase === 'playing' && <CanvasLRControls onLeft={nudgeLeft} onRight={nudgeRight} buttonClass="bg-violet-700/80 text-white rounded-xl px-8 py-3 text-xl font-bold active:bg-violet-500 touch-none" />}
+      controls={phase === 'playing' && <CanvasLRControls onLeft={steering.pressLeft} onLeftRelease={steering.releaseLeft} onRight={steering.pressRight} onRightRelease={steering.releaseRight} buttonClass="bg-violet-700/80 text-white rounded-xl px-8 py-3 text-xl font-bold active:bg-violet-500 touch-none" />}
     />
   );
 }

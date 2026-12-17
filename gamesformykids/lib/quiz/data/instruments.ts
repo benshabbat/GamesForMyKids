@@ -1,5 +1,5 @@
 // כלי נגינה
-export type InstrumentQuestion = {
+type InstrumentQuestion = {
   id: number;
   instrument: string;
   emoji: string;
@@ -23,7 +23,4 @@ export const INSTRUMENTS: InstrumentQuestion[] = [
   { id: 11, instrument: 'אורגן',     emoji: '🎹', family: 'מקלדת',   description: 'כלי מקלדת שנמצא בכנסיות ובבתי כנסת',     wrongFamilies: ['מיתרים','נשיפה'],    wrongInstruments: ['תוף', 'גיטרה', 'חליל'] },
   { id: 12, instrument: 'כינור בס',  emoji: '🎻', family: 'מיתרים',  description: 'הכלי הגדול ביותר במשפחת הכינורות',        wrongFamilies: ['הקשה','מקלדת'],      wrongInstruments: ['חצוצרה', 'פסנתר', 'תוף'] },
 ];
-
-export type QuizMode = 'family' | 'name';
-export const FAMILIES = ['מיתרים', 'נשיפה', 'הקשה', 'מקלדת'] as const;
 

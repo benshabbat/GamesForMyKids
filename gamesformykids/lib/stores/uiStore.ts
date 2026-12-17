@@ -29,7 +29,7 @@ export interface Notification {
   createdAt: number;
 }
 
-export interface UIState {
+interface UIState {
   notifications: Notification[];
   /** האם מודל ההתקדמות פתוח */
   showProgressModal: boolean;
@@ -37,7 +37,7 @@ export interface UIState {
   isUserMenuOpen: boolean;
 }
 
-export interface UIActions {
+interface UIActions {
   addNotification: (
     message: string,
     type?: NotificationType,

@@ -3,7 +3,7 @@ import type { HebrewLettersStore } from '../types';
 import type { DrawingState } from '../../types/hebrew-letters';
 import { DEFAULT_DRAWING_STATE } from '../../constants/hebrewLettersConstants';
 
-export type DrawingSlice = {
+type DrawingSlice = {
   drawingState: DrawingState;
   updateDrawingState: (updates: Partial<DrawingState>) => void;
   clearCanvas: () => void;

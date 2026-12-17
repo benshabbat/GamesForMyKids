@@ -6,8 +6,6 @@ import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 import { useRouter } from 'next/navigation';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
 
-export type { Coin } from './tzedakahStore';
-
 export function useCharityCoinGame() {
   const { isMobile, gameWidth, gameHeight, basketX, basketWidth, basketHeight,
           gameStarted, score, gameTime, collectedCoins, coins } =

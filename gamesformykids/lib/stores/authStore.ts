@@ -11,14 +11,14 @@ import { makeStore } from './createStore';
 import type { User, Session } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
-export interface AuthState {
+interface AuthState {
   user: User | null;
   session: Session | null;
   loading: boolean;
   isGuest: boolean;
 }
 
-export interface AuthActions {
+interface AuthActions {
   setUser: (user: User | null) => void;
   setSession: (session: Session | null) => void;
   setLoading: (loading: boolean) => void;

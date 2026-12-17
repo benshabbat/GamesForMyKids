@@ -1,34 +1,29 @@
 'use client';
 import { useLetterGrowGame, ROUNDS_PER_GAME, CATCHES_TO_EVOLVE, MAX_LIVES } from './useLetterGrowGame';
+import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
+import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
+
+const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-indigo-950 to-purple-900', mutedClass: 'text-purple-200' };
 
 export default function LetterGrowClient() {
   const {
-    phase, lives, catchCount, score, roundIdx, evolveInfo, hurtFlash,
+    phase, lives, catchCount, score, roundIdx, evolveInfo, hurtFlash, goodCatches, badCatches,
     target, canvasRef, startGame, handlePointerMove,
   } = useLetterGrowGame();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-indigo-950 to-purple-900 p-6 text-white" dir="rtl">
-        <div className="text-7xl mb-4">🌱</div>
-        <h1 className="text-4xl font-bold mb-2">לצמוח למילה</h1>
-        <p className="text-xl mb-2 text-purple-200">תפוס אותיות ותגדל למילה!</p>
-        <p className="text-sm text-purple-300 mb-8">זז עם העכבר / אצבע כדי להזיז את הדלי</p>
-        <div className="bg-white/10 rounded-xl p-4 mb-8 max-w-sm w-full">
-          <div className="flex gap-4 text-sm text-center">
-            <div className="flex-1"><div className="text-2xl mb-1">👁️</div><div>ראה איזו אות מחפשים</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">🪣</div><div>תפוס 5 אותיות</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">🌟</div><div>האות תצמח למילה!</div></div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🚀 בואו נשחק!
-        </button>
-      </div>
+      <ArcadeMenuPanel
+        theme={THEME}
+        emoji="🌱"
+        title="לצמוח למילה"
+        subtitle="תפוס אותיות ותגדל למילה!"
+        hint="זז עם העכבר / אצבע כדי להזיז את הדלי"
+        steps={[{ emoji: '👁️', label: 'ראה איזו אות מחפשים' }, { emoji: '🪣', label: 'תפוס 5 אותיות' }, { emoji: '🌟', label: 'האות תצמח למילה!' }]}
+        startLabel="🚀 בואו נשחק!"
+        onStart={startGame}
+      />
     );
   }
 
@@ -50,36 +45,25 @@ export default function LetterGrowClient() {
   }
 
   if (phase === 'result') {
-    const pct = Math.round((score / ROUNDS_PER_GAME) * 100);
-    const medal = pct >= 80 ? '🥇' : pct >= 60 ? '🥈' : '🥉';
+    const pct = percentOf(goodCatches, goodCatches + badCatches);
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-indigo-950 to-purple-900 p-6 text-white" dir="rtl">
-        <div className="text-6xl mb-4">{medal}</div>
-        <h1 className="text-3xl font-bold mb-2">כל הכבוד!</h1>
-        <p className="text-xl mb-6 text-purple-200">גידלת {score} מתוך {ROUNDS_PER_GAME} מילים!</p>
-        <div className="flex gap-8 mb-8">
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-yellow-400">{score}</div>
-            <div className="text-sm text-purple-200">מילים שגדלו</div>
-          </div>
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-green-400">{pct}%</div>
-            <div className="text-sm text-purple-200">דיוק</div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🔄 שחק שוב
-        </button>
-      </div>
+      <ArcadeResultPanel
+        theme={THEME}
+        medal={medalFor(percentOf(score, ROUNDS_PER_GAME))}
+        title="כל הכבוד!"
+        subtitle={`גידלת ${score} מתוך ${ROUNDS_PER_GAME} מילים!`}
+        stats={[
+          { value: score, label: 'מילים שגדלו' },
+          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-400' },
+        ]}
+        onRestart={startGame}
+      />
     );
   }
 
   // Playing
   return (
-    <div className={`min-h-screen bg-indigo-950 flex flex-col transition-colors ${hurtFlash ? 'bg-red-900' : ''}`} dir="rtl">
+    <div className={`min-h-screen flex flex-col transition-colors ${hurtFlash ? 'bg-red-900' : 'bg-indigo-950'}`} dir="rtl">
       <div className="flex items-center justify-between px-4 py-2 bg-indigo-950/80 text-white z-10">
         <LivesDisplay lives={lives} max={MAX_LIVES} size="text-lg" />
         <div className="flex flex-col items-center">

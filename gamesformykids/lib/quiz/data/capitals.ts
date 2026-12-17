@@ -1,5 +1,5 @@
 // בירות העולם
-export type CapitalQuestion = {
+type CapitalQuestion = {
   id: number;
   country: string;
   flag: string;

@@ -1,4 +1,4 @@
-export type RoutineQuestion = {
+type RoutineQuestion = {
   id: number;
   question: string;
   answer: string;

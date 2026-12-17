@@ -13,4 +13,3 @@ export const supabase: SupabaseClient = isSupabaseConfigured
   ? createBrowserClient(supabaseUrl!, supabaseAnonKey!)
   : createClient('https://placeholder.supabase.co', 'placeholder-key')
 
-export default supabase

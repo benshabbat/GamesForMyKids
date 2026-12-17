@@ -25,7 +25,7 @@ export interface Customer {
   maxTime: number;
 }
 
-export type Phase = 'menu' | 'playing' | 'result';
+type Phase = 'menu' | 'playing' | 'result';
 
 const ITEMS: MarketItem[] = [
   { id: 'apple',  name: 'תפוח',  emoji: '🍎' },

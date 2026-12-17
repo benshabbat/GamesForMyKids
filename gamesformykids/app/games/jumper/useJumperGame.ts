@@ -127,14 +127,23 @@ export function useJumperGame() {
     d: { onDown: pressRight, onUp: releaseRight },
   });
 
-  const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
+  // Steer toward the touched half. Used on touchstart too, so a plain tap (no movement) steers.
+  const steerFromTouch = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const tx = (e.touches[0]!.clientX - rect.left) * (W / rect.width);
+    const tx = (touch.clientX - rect.left) * (W / rect.width);
     const s = st.current;
     if (s.phase !== 'playing') return;
     if (tx < W / 2) { s.leftDown = true; s.rightDown = false; }
     else             { s.rightDown = true; s.leftDown = false; }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => steerFromTouch(e);
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
+    steerFromTouch(e);
   };
 
   const handleTouchEnd = () => {
@@ -144,5 +153,5 @@ export function useJumperGame() {
 
   const { phase, score, best } = useJumperStore(useShallow(s => ({ phase: s.phase, score: s.score, best: s.best })));
 
-  return { canvasRef, startGame, handleTouchMove, handleTouchEnd, handleCanvasClick, pressLeft, releaseLeft, pressRight, releaseRight, phase, score, best };
+  return { canvasRef, startGame, handleTouchStart, handleTouchMove, handleTouchEnd, handleCanvasClick, pressLeft, releaseLeft, pressRight, releaseRight, phase, score, best };
 }

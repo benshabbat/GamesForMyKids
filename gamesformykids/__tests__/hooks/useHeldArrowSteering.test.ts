@@ -49,4 +49,32 @@ describe('useHeldArrowSteering', () => {
     act(() => { vi.advanceTimersByTime(16 * 5); });
     expect(moveBy).not.toHaveBeenCalled();
   });
+
+  it('on-screen arrows step once on press, keep moving while held and stop on release', () => {
+    const moveBy = vi.fn();
+    const { result } = renderHook(() => useHeldArrowSteering({ speed: 8, moveBy, canMove: () => true }));
+
+    act(() => { result.current.pressRight(); });
+    expect(moveBy).toHaveBeenCalledExactlyOnceWith(8);
+
+    moveBy.mockClear();
+    act(() => { vi.advanceTimersByTime(16 * 3); });
+    expect(moveBy).toHaveBeenCalledTimes(3);
+
+    act(() => { result.current.releaseRight(); });
+    moveBy.mockClear();
+    act(() => { vi.advanceTimersByTime(16 * 3); });
+    expect(moveBy).not.toHaveBeenCalled();
+
+    act(() => { result.current.pressLeft(); });
+    expect(moveBy).toHaveBeenLastCalledWith(-8);
+    act(() => { result.current.releaseLeft(); });
+  });
+
+  it('ignores on-screen presses while canMove is false', () => {
+    const moveBy = vi.fn();
+    const { result } = renderHook(() => useHeldArrowSteering({ speed: 8, moveBy, canMove: () => false }));
+    act(() => { result.current.pressLeft(); vi.advanceTimersByTime(16 * 3); });
+    expect(moveBy).not.toHaveBeenCalled();
+  });
 });

@@ -136,4 +136,3 @@ export const REAL_PHOTO_CARD_MAP: Partial<Record<GameType, ComponentType<GameIte
   fruits: createPhotoCard('fruits'),
 };
 
-export default GameCardMap;

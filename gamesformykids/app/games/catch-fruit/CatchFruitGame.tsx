@@ -3,11 +3,11 @@
 import { useCatchFruitGame, W, H } from './useCatchFruitGame';
 import CatchFruitHUD from './components/CatchFruitHUD';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import CatchFruitResultOverlay from './components/CatchFruitResultOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function CatchFruitGame() {
-  const { canvasRef, startGame, handleMouseMove, handleMouseDown, handleMouseUp, handleTouchMove, handleTouchStart, phase, best } = useCatchFruitGame();
+  const { canvasRef, startGame, handleMouseMove, handleMouseDown, handleMouseUp, handleTouchMove, handleTouchStart, phase, best, score, lives } = useCatchFruitGame();
 
   return (
     <CanvasGameShell
@@ -15,7 +15,7 @@ export default function CatchFruitGame() {
       className="min-h-screen bg-gradient-to-br from-indigo-900 to-purple-950 flex flex-col items-center justify-center p-4 select-none"
       canvasClassName="rounded-3xl shadow-2xl cursor-grab active:cursor-grabbing border-4 border-purple-700"
       canvasStyle={{ maxHeight: '80vh', width: 'auto' }}
-      canvasProps={{ onMouseDown: handleMouseDown, onMouseMove: handleMouseMove, onMouseUp: handleMouseUp, onTouchStart: handleTouchStart, onTouchMove: handleTouchMove }}
+      canvasProps={{ onMouseDown: handleMouseDown, onMouseMove: handleMouseMove, onMouseUp: handleMouseUp, onMouseLeave: handleMouseUp, onTouchStart: handleTouchStart, onTouchMove: handleTouchMove }}
       hud={phase === 'playing' && <CatchFruitHUD />}
       overlays={<>
         {phase === 'menu' && (
@@ -28,7 +28,20 @@ export default function CatchFruitGame() {
             buttonClass="bg-gradient-to-l from-purple-500 to-indigo-600 shadow-lg hover:opacity-90"
           />
         )}
-        {phase === 'result' && <CatchFruitResultOverlay onRestart={startGame} />}
+        {phase === 'result' && (
+          <CanvasGameOverOverlay
+            emoji={lives === 0 ? '💔' : '🎉'}
+            title={lives === 0 ? 'נגמרו החיים!' : 'הזמן נגמר!'}
+            score={score}
+            best={best}
+            scoreBgClass="bg-purple-50"
+            scoreTextClass="text-purple-600"
+            scoreLabelClass="text-purple-400"
+            buttonClass="bg-gradient-to-l from-purple-500 to-indigo-600"
+            backdropClass="bg-black/50"
+            onRestart={startGame}
+          />
+        )}
       </>}
     />
   );

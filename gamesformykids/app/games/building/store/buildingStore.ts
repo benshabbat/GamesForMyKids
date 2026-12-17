@@ -12,7 +12,6 @@ import { createSettingsSlice, type SettingsSlice } from './settingsSlice';
 export type BuildingStore = BlockGameSlice & BlockDragSlice & HistorySlice & ParticleSlice & AchievementSlice & SettingsSlice;
 
 // Re-export aliases for backward-compat consumers
-export type { BlockGameSlice as BuildingState, BlockGameSlice as BuildingActions, BlockGameSlice as BlockSlice };
 
 // ─── Store ────────────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
-  shuffleArray,
+  shuffle,
   randInt,
   getRandomItem,
   generateOptions,
@@ -10,12 +10,12 @@ import {
 } from '@/lib/utils/game/gameUtils';
 import { getRandomFeedbackMessage } from '@/lib/utils/game/feedbackUtils';
 
-// ── shuffleArray ──────────────────────────────────────────────────────────────
+// ── shuffle ──────────────────────────────────────────────────────────────
 
-describe('shuffleArray', () => {
+describe('shuffle', () => {
   it('returns a new array with the same elements', () => {
     const input = [1, 2, 3, 4, 5];
-    const result = shuffleArray(input);
+    const result = shuffle(input);
     expect(result).toHaveLength(input.length);
     expect(result).toEqual(expect.arrayContaining(input));
   });
@@ -23,21 +23,21 @@ describe('shuffleArray', () => {
   it('does not mutate the original array', () => {
     const input = [1, 2, 3];
     const copy = [...input];
-    shuffleArray(input);
+    shuffle(input);
     expect(input).toEqual(copy);
   });
 
   it('returns an empty array when given an empty array', () => {
-    expect(shuffleArray([])).toEqual([]);
+    expect(shuffle([])).toEqual([]);
   });
 
   it('returns a single-element array unchanged', () => {
-    expect(shuffleArray([42])).toEqual([42]);
+    expect(shuffle([42])).toEqual([42]);
   });
 
   it('works with strings', () => {
     const input = ['a', 'b', 'c'];
-    const result = shuffleArray(input);
+    const result = shuffle(input);
     expect(result).toHaveLength(3);
     expect(result).toEqual(expect.arrayContaining(['a', 'b', 'c']));
   });

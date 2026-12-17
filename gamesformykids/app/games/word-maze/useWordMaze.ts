@@ -62,7 +62,7 @@ function bfsOrder(grid: Grid): [number, number][] {
   return order;
 }
 
-export type Phase = 'menu' | 'playing' | 'win';
+type Phase = 'menu' | 'playing' | 'win';
 
 export function useWordMaze() {
   const [phase, setPhase] = useState<Phase>('menu');

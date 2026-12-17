@@ -1,6 +1,6 @@
 'use client';
 
-import { useGameStatus } from './hooks';
+import { useGameStatus, useSheshBeshCompletion } from './hooks';
 import { MenuScreen }     from './components/MenuScreen';
 import { GameOverScreen } from './components/GameOverScreen';
 import { Scoreboard }     from './components/Scoreboard';
@@ -9,6 +9,7 @@ import { ActionButtons }  from './components/ActionButtons';
 
 export default function SheshBeshGame() {
   const { phase } = useGameStatus();
+  useSheshBeshCompletion();
 
   if (phase === 'menu') return <MenuScreen />;
   if (phase === 'won' || phase === 'lost') return <GameOverScreen />;

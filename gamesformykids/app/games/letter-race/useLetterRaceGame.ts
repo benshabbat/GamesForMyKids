@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 import { useLetterRaceStore } from './letterRaceStore';
 
-export type { LetterQuestion } from './letterRaceStore';
 export { GAME_TIME } from './letterRaceStore';
 
 const useBase = createPhaseGameHook(

@@ -62,13 +62,6 @@ export const DEFAULT_ENCOURAGEMENT_STATE = {
   isStepCompleted: false,
 };
 
-export const DEFAULT_AUDIO_STATE = {
-  isAudioEnabled: true,
-  volume: 0.7,
-  speechRate: 1.1,
-  speechPitch: 1.2,
-} as const;
-
 export const DEFAULT_LEARNING_STATS: LearningStats = {
   totalPracticeTime: 0,
   lettersStarted: new Set<string>(),

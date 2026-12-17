@@ -158,4 +158,3 @@ export const GAME_HOOKS_MAP: Record<AutoGameType, AnyGameHookFn> = {
   'personal-safety':      g('personal-safety'),
 };
 
-export type GameHookType = AnyGameHookFn;

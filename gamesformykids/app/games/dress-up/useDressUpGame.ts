@@ -17,7 +17,7 @@ export interface ClothingItem {
   category: Category;
 }
 
-export const CLOTHING: ClothingItem[] = [
+const CLOTHING: ClothingItem[] = [
   { name: 'hat',        hebrew: 'כּוֹבַע',          prompt: 'שִׂים כּוֹבַע!',          emoji: '🧢', zone: 'head',   category: 'daily' },
   { name: 'shirt',      hebrew: 'חוּלְצָה',          prompt: 'שִׂים חֻלְצָה!',         emoji: '👕', zone: 'torso',  category: 'daily' },
   { name: 'dress',      hebrew: 'שִׂמְלָה',          prompt: 'שִׂים שִׂמְלָה!',          emoji: '👗', zone: 'torso',  category: 'daily' },
@@ -55,7 +55,7 @@ export const QUESTIONS_PER_GAME = 8;
 const ADVANCE_DELAY_MS = 1300;
 const RETRY_DELAY_MS = 900;
 
-export function buildChoices(correct: ClothingItem, pool: ClothingItem[]): ClothingItem[] {
+function buildChoices(correct: ClothingItem, pool: ClothingItem[]): ClothingItem[] {
   const others = shuffle(pool.filter(c => c.name !== correct.name)).slice(0, 3);
   return shuffle([correct, ...others]);
 }

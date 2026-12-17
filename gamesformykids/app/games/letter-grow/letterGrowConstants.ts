@@ -32,6 +32,10 @@ export const LETTER_RADIUS = 30;
 export const SPAWN_INTERVAL = 1000;
 export const FALL_SPEED_MIN = 0.14;
 export const FALL_SPEED_MAX = 0.22;
+/** Gentle per-round ramp: letters spawn a bit faster and fall a bit quicker each round. */
+export const SPAWN_INTERVAL_STEP = 90;
+export const MIN_SPAWN_INTERVAL = 600;
+export const FALL_SPEED_STEP = 0.08;
 
 export const LETTER_COLORS = [
   '#f43f5e', '#f97316', '#eab308', '#22c55e',

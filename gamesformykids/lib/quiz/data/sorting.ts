@@ -11,13 +11,13 @@ export interface SortingCategory {
   items: SortingItem[];
 }
 
-export interface SortingSet {
+interface SortingSet {
   id: string;
   categoryA: SortingCategory;
   categoryB: SortingCategory;
 }
 
-export const SORTING_SETS: SortingSet[] = [
+const SORTING_SETS: SortingSet[] = [
   {
     id: 'animals-vs-furniture',
     categoryA: {

@@ -1,5 +1,5 @@
 // חידות לילדים
-export type Riddle = {
+type Riddle = {
   id: number;
   riddle: string;
   answer: string;

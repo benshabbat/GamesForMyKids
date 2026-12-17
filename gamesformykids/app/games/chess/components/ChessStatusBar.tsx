@@ -1,10 +1,14 @@
 'use client';
 
-import { useChessGame } from '../useChessGame';
+import { useChessStore } from '../store/useChessStore';
 import ChessPlayerPanel from './ChessPlayerPanel';
 
 export default function ChessStatusBar() {
-  const { turn, startGame, playerScore, computerScore } = useChessGame();
+  const turn = useChessStore((s) => s.turn);
+  const startGame = useChessStore((s) => s.startGame);
+  const resign = useChessStore((s) => s.resign);
+  const playerScore = useChessStore((s) => s.playerScore);
+  const computerScore = useChessStore((s) => s.computerScore);
 
   return (
     <div className="flex items-stretch gap-2 w-full">
@@ -19,12 +23,20 @@ export default function ChessStatusBar() {
         ].join(' ')}>
           {turn === 'w' ? '← תורך' : 'מחשב...'}
         </div>
-        <button
-          onClick={startGame}
-          className="text-xs font-semibold text-slate-600 hover:text-slate-300 transition-colors leading-none"
-        >
-          🔄 חדש
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={startGame}
+            className="text-xs font-semibold text-slate-600 hover:text-slate-300 transition-colors leading-none"
+          >
+            🔄 חדש
+          </button>
+          <button
+            onClick={resign}
+            className="text-xs font-semibold text-slate-600 hover:text-slate-300 transition-colors leading-none"
+          >
+            🏳️ ויתור
+          </button>
+        </div>
       </div>
 
       <ChessPlayerPanel symbol="♟" label="מחשב" score={computerScore} isActive={turn === 'b'} reversed />

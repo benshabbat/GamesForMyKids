@@ -1,7 +1,7 @@
 'use client';
 import { create } from 'zustand';
 
-export type Phase = 'menu' | 'playing' | 'result';
+type Phase = 'menu' | 'playing' | 'result';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export interface Ball {
@@ -18,7 +18,7 @@ export interface Ball {
   age: number;
 }
 
-export interface NumberMergeState {
+interface NumberMergeState {
   phase: Phase;
   difficulty: Difficulty;
   balls: Ball[];
@@ -32,7 +32,7 @@ export interface NumberMergeState {
   mergeFlash: { x: number; y: number; value: number; id: number } | null;
 }
 
-export interface NumberMergeActions {
+interface NumberMergeActions {
   startGame: (difficulty: Difficulty) => void;
   dropBall: () => void;
   setDropX: (x: number) => void;

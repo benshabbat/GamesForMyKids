@@ -14,7 +14,7 @@ import { useEscapeKey } from '@/hooks/shared/useEscapeKey';
 /**
  * 🎯 ContextProgressDisplay עם קונטקסט - ללא props!
  */
-export function ContextProgressDisplay() {
+function ContextProgressDisplay() {
   const {
     currentAccuracy,
     showProgressModal,

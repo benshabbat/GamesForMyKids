@@ -35,7 +35,7 @@ export const FACTS = [
   { fact: 'תות שדה הוא פרי',            answer: true,  emoji: '🍓' },
 ];
 
-export type Fact = typeof FACTS[number];
+type Fact = typeof FACTS[number];
 
 // ── Store ───────────────────────────────────────────────────────────────────
 

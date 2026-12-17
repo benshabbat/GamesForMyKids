@@ -2,8 +2,6 @@
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 import { useWordBuilderStore } from './wordBuilderStore';
 
-export type { WordPuzzle, AvailableLetter } from './wordBuilderStore';
-
 const useBase = createPhaseGameHook(
   useWordBuilderStore,
   'word-builder',

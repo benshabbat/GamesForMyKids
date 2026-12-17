@@ -1,24 +1,20 @@
 'use client';
 
-import { PIECE_SYMBOLS } from '../logic/chessTypes';
-import { useChessGame } from '../useChessGame';
+import { PIECE_SYMBOLS, type Piece, type Pos } from '../logic/chessTypes';
 
 interface Props {
   row: number;
   col: number;
+  piece: Piece;
+  isSelected: boolean;
+  isValidDest: boolean;
+  isLastMove: boolean;
+  isKingInCheck: boolean;
+  onSelect: (pos: Pos) => void;
 }
 
-export default function ChessSquare({ row, col }: Props) {
-  const { board, selected, validMoves, lastMove, phase, turn, selectSquare } = useChessGame();
-
-  const piece = board[row]![col];
-  const isSelected = selected?.row === row && selected?.col === col;
-  const isValidDest = validMoves.some(m => m.to.row === row && m.to.col === col);
-  const isLastMove = !!lastMove && (
-    (lastMove.from.row === row && lastMove.from.col === col) ||
-    (lastMove.to.row === row && lastMove.to.col === col)
-  );
-  const isKingInCheck = phase === 'check' && piece === 'wK' && turn === 'w';
+// Purely presentational: the board computes every highlight once, so a square never subscribes to the store.
+export default function ChessSquare({ row, col, piece, isSelected, isValidDest, isLastMove, isKingInCheck, onSelect }: Props) {
   const isLight = (row + col) % 2 === 0;
   const isWhite = piece ? piece[0] === 'w' : false;
 
@@ -29,7 +25,7 @@ export default function ChessSquare({ row, col }: Props) {
 
   return (
     <div
-      onClick={() => selectSquare({ row, col })}
+      onClick={() => onSelect({ row, col })}
       className={[
         'w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center cursor-pointer relative',
         'transition-colors duration-100',

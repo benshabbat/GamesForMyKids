@@ -1,4 +1,4 @@
-export type ProverbQuestion = {
+type ProverbQuestion = {
   id: number;
   firstHalf: string;
   answer: string; // correct second half

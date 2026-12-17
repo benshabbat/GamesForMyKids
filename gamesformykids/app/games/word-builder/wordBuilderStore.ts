@@ -5,8 +5,7 @@ import { shuffle } from '@/lib/utils';
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export type { WordPuzzle } from './data/words';
-export interface AvailableLetter { letter: string; used: boolean; }
+interface AvailableLetter { letter: string; used: boolean; }
 
 // ── Store ──────────────────────────────────────────────────────────────────
 

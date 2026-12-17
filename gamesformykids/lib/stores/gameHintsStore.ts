@@ -12,13 +12,13 @@ import { makeStore } from './createStore';
 import type { GameHint } from '@/lib/types/hooks/ui';
 
 // ── State ──────────────────────────────────────────────────
-export interface GameHintsState {
+interface GameHintsState {
   hints: GameHint[];
   revealedHintsCount: number;
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface GameHintsActions {
+interface GameHintsActions {
   setHints: (hints: GameHint[]) => void;
   revealNextHint: () => void;
   resetHints: () => void;

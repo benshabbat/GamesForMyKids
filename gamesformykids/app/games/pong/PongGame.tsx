@@ -4,12 +4,12 @@ import { usePongGame, W, H } from './usePongGame';
 import { WIN_SCORE } from './pongStore';
 import { CanvasScoreBar } from '@/components/game/shared/CanvasScoreBar';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
+import { CanvasLRControls } from '@/components/game/shared/CanvasLRControls';
 import PongResultOverlay from './components/PongResultOverlay';
-import PongControls from './components/PongControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function PongGame() {
-  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleTouchStart, handleCanvasClick, nudgeLeft, nudgeRight, phase, playerScore, aiScore } = usePongGame();
+  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleTouchStart, handleCanvasClick, steering, phase, playerScore, aiScore } = usePongGame();
   return (
     <CanvasGameShell
       canvasRef={canvasRef} width={W} height={H}
@@ -42,7 +42,13 @@ export default function PongGame() {
           <PongResultOverlay onRestart={startGame} />
         )}
       </>}
-      controls={phase === 'playing' && <PongControls onNudgeLeft={nudgeLeft} onNudgeRight={nudgeRight} />}
+      controls={phase === 'playing' && (
+        <CanvasLRControls
+          onLeft={steering.pressLeft} onLeftRelease={steering.releaseLeft}
+          onRight={steering.pressRight} onRightRelease={steering.releaseRight}
+          buttonClass="bg-slate-700/80 text-white rounded-xl px-8 py-3 text-xl font-bold active:bg-slate-500 touch-none"
+        />
+      )}
     />
   );
 }

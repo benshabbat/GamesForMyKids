@@ -4,11 +4,11 @@ import { makePersistStore } from './createStore';
 
 export type AgeRange = 'all' | '3-4' | '5-7' | '8-10';
 
-export interface AgeFilterState {
+interface AgeFilterState {
   ageRange: AgeRange;
 }
 
-export interface AgeFilterActions {
+interface AgeFilterActions {
   setAgeRange: (range: AgeRange) => void;
 }
 

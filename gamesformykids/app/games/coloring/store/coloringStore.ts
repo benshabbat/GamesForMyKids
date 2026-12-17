@@ -7,7 +7,6 @@ import { makeStore } from '@/lib/stores/createStore';
 import { PALETTE_COLORS, IMAGES, type ImageId } from '../constants';
 import { IMAGE_COMPONENTS } from '../components/imageComponents';
 
-export type { ImageId };
 export { PALETTE_COLORS, IMAGES };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -26,7 +25,7 @@ const EMPTY_FILLS: AllFills = {
 const MAX_HISTORY = 20;
 
 /** A Gemini-generated (or otherwise custom) flood-fill picture, layered on top of the static IMAGE_COMPONENTS set. */
-export interface CustomImage {
+interface CustomImage {
   id: string;
   src: string;
   width: number;

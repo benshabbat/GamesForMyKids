@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useCatchFruitStore, GAME_DURATION } from './catchFruitStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { getRandomItem } from '@/lib/utils';
 
 export const W = 360;
@@ -30,15 +30,14 @@ const useCatchFruitBase = createCanvasArcadeHook({
     score: 0, lives: 3, timeLeft: GAME_DURATION, frame: 0, nextItem: 40, startTime: 0,
     bgStars: Array.from({ length: 8 }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.7, r: 2 + Math.random() * 3 })),
   }),
+  onPointerX: (s, x) => { s.basketX = Math.max(0, Math.min(W - BASKET_W, x - BASKET_W / 2)); },
   draw: (ctx, s, dt, saveRef) => {
     if (s.phase === 'playing') {
       s.frame++;
       s.timeLeft -= dt / 1000;
       if (s.timeLeft <= 0) {
         s.timeLeft = 0;
-        s.phase = 'result';
-        saveRef.current({ score: s.score, level: 1, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) });
-        useCatchFruitStore.getState().setGameResult(s.score, s.lives, 0);
+        finishRun(s, saveRef, { score: s.score, endPhase: 'result', onEnd: () => useCatchFruitStore.getState().setGameResult(s.score, s.lives, 0) });
       }
       s.nextItem--;
       if (s.nextItem <= 0) {
@@ -53,7 +52,7 @@ const useCatchFruitBase = createCanvasArcadeHook({
         if (item.y + FRUIT_R >= BASKET_Y && item.y - FRUIT_R <= BASKET_Y + BASKET_H && item.x + FRUIT_R > bx && item.x - FRUIT_R < bx + BASKET_W) {
           if (item.isBad) {
             s.lives--;
-            if (s.lives <= 0) { s.lives = 0; s.phase = 'result'; saveRef.current({ score: s.score, level: 1, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) }); useCatchFruitStore.getState().setGameResult(s.score, 0, Math.ceil(s.timeLeft)); }
+            if (s.lives <= 0) { s.lives = 0; finishRun(s, saveRef, { score: s.score, endPhase: 'result', onEnd: () => useCatchFruitStore.getState().setGameResult(s.score, 0, Math.ceil(s.timeLeft)) }); }
             else { useCatchFruitStore.getState().setLives(s.lives); }
           } else { s.score += 10; useCatchFruitStore.getState().setScore(s.score); }
           return false;
@@ -109,10 +108,9 @@ const useCatchFruitBase = createCanvasArcadeHook({
 });
 
 export function useCatchFruitGame() {
-  const { st, canvasRef } = useCatchFruitBase();
+  const { st, canvasRef, handlers } = useCatchFruitBase();
 
 
-  const dragging = useRef(false);
   const pointerDown = useRef(false);
 
   const startGame = () => {
@@ -124,51 +122,17 @@ export function useCatchFruitGame() {
     useCatchFruitStore.getState().startGame();
   };
 
-  const handleMouseUp = () => {
-    pointerDown.current = false;
-    dragging.current = false;
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!pointerDown.current) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    const mx = (e.clientX - rect.left) * scaleX;
-    st.current.basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
-  };
-
+  // Mouse users drag the basket (button held); touch follows the finger.
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     pointerDown.current = true;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    const mx = (e.clientX - rect.left) * scaleX;
-    st.current.basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
+    handlers.onMouseMove(e);
   };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    const mx = (e.touches[0]!.clientX - rect.left) * scaleX;
-    st.current.basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (pointerDown.current) handlers.onMouseMove(e);
   };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    const mx = (e.touches[0]!.clientX - rect.left) * scaleX;
-    st.current.basketX = Math.max(0, Math.min(W - BASKET_W, mx - BASKET_W / 2));
-    if (st.current.phase !== 'playing') startGame();
-  };
+  const handleMouseUp = () => { pointerDown.current = false; };
+  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) =>
+    handlers.touchStart(e, () => { if (st.current.phase !== 'playing') startGame(); });
 
   // The store outlives this component (client-side navigation) but `st` restarts at 'menu'
   // on every mount. Without this a player who left mid-game came back to a 'playing' HUD
@@ -177,5 +141,5 @@ export function useCatchFruitGame() {
 
   const { phase, best, score, lives, timeLeft } = useCatchFruitStore(useShallow(s => ({ phase: s.phase, best: s.best, score: s.score, lives: s.lives, timeLeft: s.timeLeft })));
 
-  return { canvasRef, startGame, handleMouseMove, handleMouseDown, handleMouseUp, handleTouchMove, handleTouchStart, phase, best, score, lives, timeLeft };
+  return { canvasRef, startGame, handleMouseMove, handleMouseDown, handleMouseUp, handleTouchMove: handlers.onTouchMove, handleTouchStart, phase, best, score, lives, timeLeft };
 }

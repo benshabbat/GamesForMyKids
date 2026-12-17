@@ -1,4 +1,4 @@
-export type MathStoryQuestion = {
+type MathStoryQuestion = {
   id: number;
   question: string;
   answer: string;

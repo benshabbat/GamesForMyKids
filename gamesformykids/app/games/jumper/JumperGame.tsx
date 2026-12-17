@@ -8,7 +8,7 @@ import { CanvasLRControls } from '@/components/game/shared/CanvasLRControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function JumperGame() {
-  const { canvasRef, startGame, handleTouchMove, handleTouchEnd, handleCanvasClick, pressLeft, releaseLeft, pressRight, releaseRight, phase, score, best } = useJumperGame();
+  const { canvasRef, startGame, handleTouchStart, handleTouchMove, handleTouchEnd, handleCanvasClick, pressLeft, releaseLeft, pressRight, releaseRight, phase, score, best } = useJumperGame();
 
   return (
     <CanvasGameShell
@@ -16,7 +16,7 @@ export default function JumperGame() {
       className="min-h-screen bg-indigo-950 flex flex-col items-center justify-center p-2 select-none"
       canvasClassName="rounded-3xl shadow-2xl border-2 border-indigo-800"
       canvasStyle={{ maxHeight: '78vh', width: 'auto' }}
-      canvasProps={{ onTouchMove: handleTouchMove, onTouchEnd: handleTouchEnd, onClick: handleCanvasClick }}
+      canvasProps={{ onTouchStart: handleTouchStart, onTouchMove: handleTouchMove, onTouchEnd: handleTouchEnd, onClick: handleCanvasClick }}
       hud={phase === 'playing' && (
         <CanvasScoreBar
           stats={[

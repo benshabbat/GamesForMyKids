@@ -1,66 +1,52 @@
 'use client';
 import { useDrumsGame, WORDS_PER_GAME } from './useDrumsGame';
+import { PERFECT_POINTS, GOOD_POINTS } from './drumsConstants';
+import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
+import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
+
+const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-slate-900 to-indigo-900', mutedClass: 'text-indigo-200' };
 
 export default function DrumsClient() {
   const {
-    phase, currentWord, wordIdx, score, tapFeedback, beatScores, letters,
-    feedbackTimerRef, canvasRef, startGame, handleTap,
+    phase, currentWord, wordIdx, score, tapFeedback, beatScores, syllables, cleanWords, maxScore,
+    canvasRef, startGame, handleTap,
   } = useDrumsGame();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-slate-900 to-indigo-900 p-6 text-white" dir="rtl">
-        <div className="text-7xl mb-4">🥁</div>
-        <h1 className="text-4xl font-bold mb-2">תופים עבריים</h1>
-        <p className="text-xl mb-2 text-indigo-200">הקש בזמן הנכון לכל אות!</p>
-        <p className="text-sm text-indigo-300 mb-8">הקשב למילה ◉ הקש כשהעיגולים מגיעים לקו</p>
-        <div className="bg-white/10 rounded-xl p-4 mb-8 max-w-sm w-full">
-          <div className="flex gap-4 text-sm text-center">
-            <div className="flex-1"><div className="text-2xl mb-1">👂</div><div>שמע את המילה</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">⬇️</div><div>עיגולים יורדים</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">👆</div><div>הקש על הקו!</div></div>
-          </div>
-        </div>
+      <ArcadeMenuPanel
+        theme={THEME}
+        emoji="🥁"
+        title="תופים עבריים"
+        subtitle="הקש בזמן הנכון לכל הברה!"
+        hint="הקשב למילה ◉ הקש כשהעיגולים מגיעים לקו"
+        steps={[{ emoji: '👂', label: 'שמע את המילה' }, { emoji: '⬇️', label: 'עיגולים יורדים' }, { emoji: '👆', label: 'הקש על הקו!' }]}
+        startLabel="🎮 התחל לתפוף!"
+        onStart={startGame}
+      >
         <div className="flex gap-6 mb-6 text-center text-sm">
-          <div><div className="text-green-400 font-bold text-lg">30</div><div className="text-indigo-300">מושלם</div></div>
-          <div><div className="text-yellow-400 font-bold text-lg">15</div><div className="text-indigo-300">טוב</div></div>
+          <div><div className="text-green-400 font-bold text-lg">{PERFECT_POINTS}</div><div className="text-indigo-300">מושלם</div></div>
+          <div><div className="text-yellow-400 font-bold text-lg">{GOOD_POINTS}</div><div className="text-indigo-300">טוב</div></div>
           <div><div className="text-gray-400 font-bold text-lg">0</div><div className="text-indigo-300">פספסת</div></div>
         </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🎮 התחל לתפוף!
-        </button>
-      </div>
+      </ArcadeMenuPanel>
     );
   }
 
   if (phase === 'result') {
-    const pct = Math.round((score / Math.max(1, WORDS_PER_GAME * 3.5 * 30)) * 100);
-    const medal = pct >= 80 ? '🥇' : pct >= 50 ? '🥈' : '🥉';
+    const pct = percentOf(score, maxScore);
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-slate-900 to-indigo-900 p-6 text-white" dir="rtl">
-        <div className="text-6xl mb-4">{medal}</div>
-        <h1 className="text-3xl font-bold mb-2">כל הכבוד, מתופף!</h1>
-        <p className="text-xl mb-6 text-indigo-200">ניקוד סופי: {score} נקודות</p>
-        <div className="flex gap-8 mb-8">
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-yellow-400">{score}</div>
-            <div className="text-sm text-indigo-200">נקודות</div>
-          </div>
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-green-400">{WORDS_PER_GAME}</div>
-            <div className="text-sm text-indigo-200">מילים</div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🔄 שחק שוב
-        </button>
-      </div>
+      <ArcadeResultPanel
+        theme={THEME}
+        medal={medalFor(pct, 50)}
+        title="כל הכבוד, מתופף!"
+        subtitle={`ניקוד סופי: ${score} נקודות`}
+        stats={[
+          { value: score, label: 'נקודות' },
+          { value: `${cleanWords}/${WORDS_PER_GAME}`, label: 'מילים בלי פספוס', valueClass: 'text-green-400' },
+        ]}
+        onRestart={startGame}
+      />
     );
   }
 
@@ -72,23 +58,23 @@ export default function DrumsClient() {
         <div className="text-lg font-bold text-yellow-400">{score}</div>
       </div>
       <div className="flex justify-center gap-2 px-4 py-2 bg-slate-800/50 z-10">
-        {letters.map((l, i) => {
+        {syllables.map((syl, i) => {
           const s = beatScores[i];
           return (
             <div
               key={i}
-              className={`w-9 h-9 flex items-center justify-center rounded-lg font-bold text-lg border-2 transition-all
+              className={`min-w-11 h-10 px-2 flex items-center justify-center rounded-lg font-bold text-lg border-2 transition-all
                 ${s === 'perfect' ? 'bg-green-500 border-green-400 text-white' :
                   s === 'good' ? 'bg-yellow-500 border-yellow-400 text-white' :
                   s === 'miss' ? 'bg-gray-600 border-gray-500 text-gray-300' :
                   'bg-slate-700 border-slate-500 text-slate-300'}`}
             >
-              {l}
+              {syl}
             </div>
           );
         })}
       </div>
-      {tapFeedback && feedbackTimerRef.current > 0 && (
+      {tapFeedback && (
         <div className={`absolute top-32 left-1/2 -translate-x-1/2 z-20 px-5 py-2 rounded-full font-bold text-lg shadow-lg whitespace-nowrap
           ${tapFeedback.ok ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
           {tapFeedback.text}

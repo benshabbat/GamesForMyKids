@@ -17,7 +17,7 @@ export type PlacedWord = {
   cells: Array<[number, number]>;
 };
 
-export type Phase = 'menu' | 'playing' | 'result';
+type Phase = 'menu' | 'playing' | 'result';
 
 interface State {
   phase: Phase;

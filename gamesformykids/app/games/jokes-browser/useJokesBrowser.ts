@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { JOKES, type JokeCategory, type Joke } from '@/lib/constants/jokes';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
-export type JokesPhase = 'menu' | 'browse';
+type JokesPhase = 'menu' | 'browse';
 
 export function useJokesBrowser() {
   const [phase, setPhase] = useState<JokesPhase>('menu');

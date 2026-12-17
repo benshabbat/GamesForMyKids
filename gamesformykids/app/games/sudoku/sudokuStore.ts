@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import { SIZE_CONFIGS, type Size, type Difficulty, type SudokuGrid } from './sudokuLogic';
 
-export type Phase = 'idle' | 'generating' | 'playing' | 'won';
+type Phase = 'idle' | 'generating' | 'playing' | 'won';
 export interface CellPos { row: number; col: number }
 
 const MAX_HINTS = 3;

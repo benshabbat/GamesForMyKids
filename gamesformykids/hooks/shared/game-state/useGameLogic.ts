@@ -26,7 +26,7 @@ interface GameState {
   level: number
 }
 
-export interface GameLogicContextValue {
+interface GameLogicContextValue {
   gameState: GameState | null
   isPlaying: boolean
   showCelebration: boolean

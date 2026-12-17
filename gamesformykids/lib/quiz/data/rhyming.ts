@@ -1,4 +1,4 @@
-export type RhymingQuestion = {
+type RhymingQuestion = {
   id: number;
   word: string;
   answer: string;

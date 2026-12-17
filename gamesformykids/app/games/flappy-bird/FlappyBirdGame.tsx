@@ -2,11 +2,11 @@
 
 import { useFlappyBirdGame, W, H } from './useFlappyBirdGame';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import FlappyGameOverOverlay from './components/FlappyGameOverOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function FlappyBirdGame() {
-  const { canvasRef, handleInput, phase, best } = useFlappyBirdGame();
+  const { canvasRef, handleInput, phase, best, score } = useFlappyBirdGame();
 
   return (
     <CanvasGameShell
@@ -27,7 +27,20 @@ export default function FlappyBirdGame() {
             buttonClass="bg-gradient-to-l from-sky-500 to-blue-600 shadow-lg hover:opacity-90"
           />
         )}
-        {phase === 'dead' && <FlappyGameOverOverlay onRestart={handleInput} />}
+        {phase === 'dead' && (
+          <CanvasGameOverOverlay
+            emoji="💥"
+            title="נפלת!"
+            score={score}
+            scoreBgClass="bg-sky-50"
+            scoreTextClass="text-sky-600"
+            scoreLabelClass="text-sky-400"
+            best={best}
+            buttonClass="bg-gradient-to-l from-sky-500 to-blue-600"
+            onRestart={handleInput}
+            backdropClass="bg-black/40"
+          />
+        )}
       </>}
     />
   );

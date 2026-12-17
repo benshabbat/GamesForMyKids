@@ -2,12 +2,12 @@
 
 import { useStackGame, W, H } from './useStackGame';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import StackGameOverOverlay from './components/StackGameOverOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import StackDropButton from './components/StackDropButton';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function StackGame() {
-  const { canvasRef, startGame, drop, handleCanvasClick, phase, best } = useStackGame();
+  const { canvasRef, startGame, drop, handleCanvasClick, phase, best, score } = useStackGame();
 
   return (
     <CanvasGameShell
@@ -27,7 +27,22 @@ export default function StackGame() {
             buttonClass="bg-blue-600 hover:bg-blue-500"
           />
         )}
-        {phase === 'dead' && <StackGameOverOverlay onRestart={startGame} />}
+        {phase === 'dead' && (
+          <CanvasGameOverOverlay
+            emoji="💔"
+            title="נפל!"
+            score={score}
+            scoreLabel="לבנים"
+            scoreBgClass="bg-blue-50"
+            scoreTextClass="text-blue-600"
+            scoreLabelClass="text-blue-400"
+            best={best}
+            buttonClass="bg-blue-600"
+            onRestart={startGame}
+            backdropClass="bg-black/70"
+            cardClass="p-7 w-60"
+          />
+        )}
       </>}
       controls={phase === 'playing' && <StackDropButton onDrop={drop} />}
     />

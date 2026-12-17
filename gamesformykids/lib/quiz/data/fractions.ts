@@ -1,5 +1,5 @@
 // שברים פשוטים - זיהוי חזותי
-export type FractionQuestion = {
+type FractionQuestion = {
   id: number;
   numerator: number;
   denominator: number;

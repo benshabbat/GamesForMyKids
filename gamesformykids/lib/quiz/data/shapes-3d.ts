@@ -1,5 +1,5 @@
 // גופים גיאומטריים תלת-ממדיים
-export type Shape3DQuestion = {
+type Shape3DQuestion = {
   id: number;
   shape: string;
   emoji: string;
@@ -11,7 +11,7 @@ export type Shape3DQuestion = {
   wrongOptions: [string, string, string];
 };
 
-export type QuestionType = 'name' | 'faces' | 'example';
+type QuestionType = 'name' | 'faces' | 'example';
 
 export const SHAPES_3D: Shape3DQuestion[] = [
   { id: 1,  shape: 'קובייה',          emoji: '🎲', faces: 6,  edges: 12, vertices: 8,  realExample: 'קוביית משחק',  description: '6 פנים ריבועיים שווים',           wrongOptions: ['מנסרה', 'פירמידה', 'כדור'] },
@@ -37,4 +37,3 @@ export const QUIZ_QUESTIONS = [
   { qId: 10, shapeId: 6, type: 'name'    as QuestionType, question: 'גוף עם 2 פנים משולשים ו-3 פנים מלבניים:', answer: 'מנסרה משולשת' },
 ];
 
-export type Shape3DQuizQuestion = typeof QUIZ_QUESTIONS[number];

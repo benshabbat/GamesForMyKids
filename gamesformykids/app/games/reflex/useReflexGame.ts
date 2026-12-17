@@ -5,8 +5,6 @@ import { useReflexStore } from './reflexStore';
 import { TARGET_EMOJIS, getLifetime, getSpawnInterval } from './data/targets';
 import { getRandomItem } from '@/lib/utils';
 
-export type { Target } from './reflexStore';
-
 const useStoreBase = createShallowHook(useReflexStore);
 
 export function useReflexGame() {
