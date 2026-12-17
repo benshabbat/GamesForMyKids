@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   // קולות חיות
@@ -31,26 +31,7 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const SOUND_IMITATION_ITEMS = createItemsList(SOUND_IMITATION_CONSTANTS);
 
-export const SOUND_IMITATION_PRONUNCIATIONS = {
-  'dog_bark': 'נְבִי-חַת כֶּלֶב',
-  'cat_meow': 'מִיַּאו שֶׁל חָתוּל',
-  'cow_moo': 'גְּעִיַּת פָּרָה',
-  'rooster_crow': 'קְרִיאַת תַּרְנְגוֹל',
-  'sheep_baa': 'בְּעִיַּת כַּבְשָׂה',
-  'horse_neigh': 'צַהֲלַת סוּס',
-  'car_engine': 'מָנוֹעַ מְכוֹנִית',
-  'train_whistle': 'שְׁרִיקַת רַכֶּבֶת',
-  'airplane_zoom': 'זַמְזוּם מָטוֹס',
-  'motorcycle_vroom': 'שַׁאֲגַת אוֹפָנוֹעַ',
-  'rain_drops': 'טַפְטוּף גֶּשֶׁם',
-  'thunder_roar': 'רַעַם',
-  'wind_whoosh': 'שַׁאֲגַת רוּחַ',
-  'ocean_waves': 'גַּלֵּי יָם',
-  'door_slam': 'טְרִיקַת דֶּלֶת',
-  'clock_tick': 'תַּקְתּוּק שָׁעוֹן',
-  'phone_ring': 'צִלְצוּל טֶלֶפוֹן',
-  'bell_ring': 'צִלְצוּל פַּעֲמוֹן',
-} as const;
+export const SOUND_IMITATION_PRONUNCIATIONS = createPronunciationDictionary(SOUND_IMITATION_CONSTANTS);
 
 export const SOUND_IMITATION_GAME_CONSTANTS = {
   gameConfig: {

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
   // מרקמים
@@ -23,20 +23,7 @@ export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const TOUCH_SENSES_ITEMS = createItemsList(TOUCH_SENSES_CONSTANTS);
 
-export const TOUCH_SENSES_PRONUNCIATIONS = {
-  'soft_cotton': 'כֻּתְנָה רַכָּה',
-  'rough_sandpaper': 'נְיַר זְכוּכִית מְחֻסְפָּס',
-  'smooth_glass': 'זְכוּכִית חֲלַקָּה',
-  'sponge': 'סְפוֹג',
-  'ice_cold': 'קֶרַח קַר',
-  'warm_sun': 'שֶׁמֶשׁ חַמָּה',
-  'cool_breeze': 'רוּחַ קְרִירָה',
-  'hot_fire': 'אֵשׁ לוֹהֶטֶת',
-  'tickle_feather': 'נוֹצָה מְדַגְדֶּגֶת',
-  'heavy_weight': 'מִשְׁקָל כָּבֵד',
-  'light_balloon': 'בַּלּוֹן קַל',
-  'vibrate_phone': 'רֶטֶט טֶלֶפוֹן',
-} as const;
+export const TOUCH_SENSES_PRONUNCIATIONS = createPronunciationDictionary(TOUCH_SENSES_CONSTANTS);
 
 export const TOUCH_SENSES_GAME_CONSTANTS = {
   gameConfig: {

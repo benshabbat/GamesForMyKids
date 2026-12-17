@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
   // אזורי אקלים
@@ -25,20 +25,7 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const CLIMATE_PLANET_ITEMS = createItemsList(CLIMATE_PLANET_CONSTANTS);
 
-export const CLIMATE_PLANET_PRONUNCIATIONS = {
-  'desert_hot': 'מִדְבָּר חַם',
-  'rainforest_wet': 'יַעַר גֶּשֶׁם רָטֹב',
-  'arctic_cold': 'אַרְקְטִי קַר',
-  'grassland_mild': 'עֲרָבוֹת מְתוּנוֹת',
-  'africa_continent': 'יַבֶּשֶׁת אַפְרִיקָה',
-  'asia_continent': 'יַבֶּשֶׁת אַסְיָה',
-  'europe_continent': 'יַבֶּשֶׁת אֵירוֹפָּה',
-  'america_continent': 'יַבֶּשֶׁת אַמֶרִיקָה',
-  'pacific_ocean': 'הָאוֹקְיָנוֹס הַשָּׁקֵט',
-  'volcano': 'הַר גַּעַשׁ',
-  'clean_air': 'אֲוִיר נָקִי',
-  'recycling_earth': 'מַחְזוֹר לִכְדוּר הָאָרֶץ',
-} as const;
+export const CLIMATE_PLANET_PRONUNCIATIONS = createPronunciationDictionary(CLIMATE_PLANET_CONSTANTS);
 
 export const CLIMATE_PLANET_GAME_CONSTANTS = {
   gameConfig: {

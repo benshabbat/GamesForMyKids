@@ -1,7 +1,7 @@
 'use client';
 
 import { useSoccerQuestion } from '../hooks/useSoccerQuestion';
-import type { SoccerQuestion } from '../data/soccer';
+import type { SoccerQuestion } from '@/lib/quiz/data/soccer';
 
 export default function SoccerQuestionCard({ current }: { current: SoccerQuestion }) {
   const { isAnswered, isCorrect, currentQuestion } = useSoccerQuestion(current);

@@ -1,4 +1,5 @@
 import { shuffle } from '@/lib/utils';
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { SPELLING_WORDS } from '@/lib/quiz/data/spelling';
 import { OPPOSITE_WORDS } from '@/lib/quiz/data/opposites';
@@ -182,7 +183,7 @@ export const alphabetOrderConfig = defineConfig({
   description: 'מה הסדר הנכון של אותיות האלפבית?', theme: 'emerald',
   preview: (
     <div className="grid grid-cols-4 gap-1">
-      {['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'].map(s => (
+      {HEBREW_ALPHABET.slice(0, 8).map(s => (
         <div key={s} className="bg-emerald-50 rounded-xl py-1.5 text-sm font-bold text-emerald-700 text-center">{s}</div>
       ))}
     </div>

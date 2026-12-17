@@ -2,7 +2,7 @@
 
 import { useShallow } from 'zustand/react/shallow';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
-import type { SoccerQuestion } from '../data/soccer';
+import type { SoccerQuestion } from '@/lib/quiz/data/soccer';
 
 /**
  * Store-derived state for the question screen. The current question is passed in by the

@@ -1,28 +1,38 @@
+import { LETTER_PICTURE_WORDS } from '@/lib/constants/hebrewWords';
+
 export type Level = { letter: string; correct: string; wrong: [string, string] };
 
-export const LEVELS: Level[] = [
-  { letter: 'א', correct: 'אַרְיֵה', wrong: ['כֶּלֶב', 'סֵפֶר'] },
-  { letter: 'ב', correct: 'בַּיִת', wrong: ['יֶלֶד', 'מְכוֹנִית'] },
-  { letter: 'ג', correct: 'גָּמָל', wrong: ['פִּיל', 'כֶּלֶב'] },
-  { letter: 'ד', correct: 'דָּג', wrong: ['יָרֵחַ', 'שֶׁמֶשׁ'] },
-  { letter: 'ה', correct: 'הַר', wrong: ['יָם', 'כֶּלֶב'] },
-  { letter: 'ו', correct: 'וֶרֶד', wrong: ['כֶּלֶב', 'סֵפֶר'] },
-  { letter: 'ז', correct: 'זְאֵב', wrong: ['אַרְנָב', 'חָתוּל'] },
-  { letter: 'ח', correct: 'חָתוּל', wrong: ['סֵפֶר', 'פִּיל'] },
-  { letter: 'ט', correct: 'טָלֶה', wrong: ['פָּרָה', 'סֵפֶר'] },
-  { letter: 'י', correct: 'יָרֵחַ', wrong: ['שֶׁמֶשׁ', 'כּוֹכָב'] },
-  { letter: 'כ', correct: 'כֶּלֶב', wrong: ['דָּג', 'אַרְנָב'] },
-  { letter: 'ל', correct: 'לֵב', wrong: ['יָדַיִם', 'כֶּלֶב'] },
-  { letter: 'מ', correct: 'מְכוֹנִית', wrong: ['אוֹטוֹבּוּס', 'רַכֶּבֶת'] },
-  { letter: 'נ', correct: 'נָחָשׁ', wrong: ['חָתוּל', 'כֶּלֶב'] },
-  { letter: 'ס', correct: 'סוּס', wrong: ['חֲמוֹר', 'פָּרָה'] },
-  { letter: 'ע', correct: 'עֵץ', wrong: ['פֶּרַח', 'שֶׁמֶשׁ'] },
-  { letter: 'פ', correct: 'פִּיל', wrong: ['גָּמָל', 'אַרְנָב'] },
-  { letter: 'צ', correct: 'צָב', wrong: ['נָחָשׁ', 'כֶּלֶב'] },
-  { letter: 'ק', correct: 'קוֹף', wrong: ['פִּיל', 'בַּיִת'] },
-  { letter: 'ר', correct: 'רַכֶּבֶת', wrong: ['מְכוֹנִית', 'אוֹטוֹבּוּס'] },
-  { letter: 'ש', correct: 'שֶׁמֶשׁ', wrong: ['יָרֵחַ', 'כּוֹכָב'] },
-  { letter: 'ת', correct: 'תַּפּוּחַ', wrong: ['סֵפֶר', 'כֶּלֶב'] },
-];
+/** The two wrong-answer words shown for each letter. */
+const WRONG_WORDS: Readonly<Record<string, [string, string]>> = {
+  'א': ['כֶּלֶב', 'סֵפֶר'],
+  'ב': ['יֶלֶד', 'מְכוֹנִית'],
+  'ג': ['פִּיל', 'כֶּלֶב'],
+  'ד': ['יָרֵחַ', 'שֶׁמֶשׁ'],
+  'ה': ['יָם', 'כֶּלֶב'],
+  'ו': ['כֶּלֶב', 'סֵפֶר'],
+  'ז': ['אַרְנָב', 'חָתוּל'],
+  'ח': ['סֵפֶר', 'פִּיל'],
+  'ט': ['פָּרָה', 'סֵפֶר'],
+  'י': ['שֶׁמֶשׁ', 'כּוֹכָב'],
+  'כ': ['דָּג', 'אַרְנָב'],
+  'ל': ['יָדַיִם', 'כֶּלֶב'],
+  'מ': ['אוֹטוֹבּוּס', 'רַכֶּבֶת'],
+  'נ': ['חָתוּל', 'כֶּלֶב'],
+  'ס': ['חֲמוֹר', 'פָּרָה'],
+  'ע': ['פֶּרַח', 'שֶׁמֶשׁ'],
+  'פ': ['גָּמָל', 'אַרְנָב'],
+  'צ': ['נָחָשׁ', 'כֶּלֶב'],
+  'ק': ['פִּיל', 'בַּיִת'],
+  'ר': ['מְכוֹנִית', 'אוֹטוֹבּוּס'],
+  'ש': ['יָרֵחַ', 'כּוֹכָב'],
+  'ת': ['סֵפֶר', 'כֶּלֶב'],
+};
+
+/** One level per letter: hit the letter's picture word, not the two wrong ones. */
+export const LEVELS: Level[] = LETTER_PICTURE_WORDS.map(({ letter, word }) => ({
+  letter,
+  correct: word,
+  wrong: WRONG_WORDS[letter]!,
+}));
 
 export const LEVELS_PER_GAME = 8;

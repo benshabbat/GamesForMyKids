@@ -37,20 +37,7 @@ export const ADVANCED_COLORS_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ADVANCED_COLORS_ITEMS = createItemsList(ADVANCED_COLORS_CONSTANTS);
 
-export const ADVANCED_COLORS_PRONUNCIATIONS = {
-  'turquoise': 'טוּר-קִיז',
-  'magenta': 'מַ-גֶ-נְטָה',
-  'coral': 'אַל-מוֹג',
-  'amber': 'עַנְ-בָר',
-  'emerald': 'אַמְ-רַלד',
-  'ruby': 'רוּ-בִי',
-  'sapphire': 'סַ-פִּיר',
-  'lavender': 'לַ-בֶנְ-דֶר',
-  'burgundy': 'בּוּר-גוּן-דִי',
-  'olive': 'זַ-יִת',
-  'ivory': 'שֶׁן-הָב',
-  'platinum': 'פְּלַ-טִי-נוּם'
-} as const;
+export const ADVANCED_COLORS_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_COLORS_CONSTANTS);
 
 export const ADVANCED_COLORS_GAME_CONSTANTS = {
   gameConfig: {

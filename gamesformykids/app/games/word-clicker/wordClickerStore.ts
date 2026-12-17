@@ -1,5 +1,6 @@
 'use client';
 import { HEBREW_ALPHABET, toRegularLetter } from '@/lib/constants/hebrewAlphabet';
+import { wordNikudMap, type HebrewWord } from '@/lib/constants/hebrewWords';
 import { create } from 'zustand';
 import { shuffle } from '@/lib/utils';
 
@@ -36,21 +37,15 @@ interface WordClickerActions {
   reset: () => void;
 }
 
-const WORD_LIST = [
+// Plain words: they drive the letter-by-letter tap gameplay and must stay unpointed.
+const WORD_LIST: HebrewWord[] = [
   'שמש', 'ירח', 'כלב', 'פרח', 'גזר', 'ספר', 'ילד', 'ים',
   'שלום', 'תפוח', 'ילדה', 'ספינה', 'בית', 'ענן', 'עץ',
   'פיל', 'דג', 'סוס', 'דב', 'חתול',
 ];
 
-// Niqqud form of each word above, for correct TTS pronunciation only —
-// the plain WORD_LIST strings drive the letter-by-letter tap gameplay and must stay unpointed.
-export const WORD_PRONUNCIATIONS: Record<string, string> = {
-  'שמש': 'שֶׁמֶשׁ', 'ירח': 'יָרֵחַ', 'כלב': 'כֶּלֶב', 'פרח': 'פֶּרַח',
-  'גזר': 'גֶּזֶר', 'ספר': 'סֵפֶר', 'ילד': 'יֶלֶד', 'ים': 'יָם',
-  'שלום': 'שָׁלוֹם', 'תפוח': 'תַּפּוּחַ', 'ילדה': 'יַלְדָּה', 'ספינה': 'סְפִינָה',
-  'בית': 'בַּיִת', 'ענן': 'עָנָן', 'עץ': 'עֵץ',
-  'פיל': 'פִּיל', 'דג': 'דָּג', 'סוס': 'סוּס', 'דב': 'דֹּב', 'חתול': 'חָתוּל',
-};
+/** Niqqud form of each word above, for TTS only. */
+export const WORD_PRONUNCIATIONS = wordNikudMap(WORD_LIST);
 
 
 function buildFloatingLetters(word: string): FloatingLetter[] {

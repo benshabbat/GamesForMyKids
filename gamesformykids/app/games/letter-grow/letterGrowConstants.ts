@@ -1,27 +1,6 @@
-export const LETTER_WORDS = [
-  { letter: 'א', word: 'אַרְיֵה', emoji: '🦁' },
-  { letter: 'ב', word: 'בַּיִת', emoji: '🏠' },
-  { letter: 'ג', word: 'גָּמָל', emoji: '🐪' },
-  { letter: 'ד', word: 'דָּג', emoji: '🐟' },
-  { letter: 'ה', word: 'הַר', emoji: '⛰️' },
-  { letter: 'ו', word: 'וֶרֶד', emoji: '🌹' },
-  { letter: 'ז', word: 'זְאֵב', emoji: '🐺' },
-  { letter: 'ח', word: 'חָתוּל', emoji: '🐱' },
-  { letter: 'ט', word: 'טָלֶה', emoji: '🐑' },
-  { letter: 'י', word: 'יָרֵחַ', emoji: '🌙' },
-  { letter: 'כ', word: 'כֶּלֶב', emoji: '🐶' },
-  { letter: 'ל', word: 'לֵב', emoji: '❤️' },
-  { letter: 'מ', word: 'מְכוֹנִית', emoji: '🚗' },
-  { letter: 'נ', word: 'נָחָשׁ', emoji: '🐍' },
-  { letter: 'ס', word: 'סוּס', emoji: '🐴' },
-  { letter: 'ע', word: 'עֵץ', emoji: '🌳' },
-  { letter: 'פ', word: 'פִּיל', emoji: '🐘' },
-  { letter: 'צ', word: 'צָב', emoji: '🐢' },
-  { letter: 'ק', word: 'קוֹף', emoji: '🐒' },
-  { letter: 'ר', word: 'רַכֶּבֶת', emoji: '🚂' },
-  { letter: 'ש', word: 'שֶׁמֶשׁ', emoji: '☀️' },
-  { letter: 'ת', word: 'תַּפּוּחַ', emoji: '🍎' },
-];
+import { LETTER_PICTURE_WORDS } from '@/lib/constants/hebrewWords';
+
+export const LETTER_WORDS = LETTER_PICTURE_WORDS;
 
 export const ROUNDS_PER_GAME = 5;
 export const CATCHES_TO_EVOLVE = 5;

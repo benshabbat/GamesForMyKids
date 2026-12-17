@@ -35,20 +35,7 @@ export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ADVANCED_WEATHER_ITEMS = createItemsList(ADVANCED_WEATHER_CONSTANTS);
 
-export const ADVANCED_WEATHER_PRONUNCIATIONS = {
-  'tornado': 'טוֹר-נָ-דוֹ',
-  'aurora': 'אַו-רוֹ-רָה',
-  'typhoon': 'טַיי-פוּן',
-  'hail': 'בָּרָד',
-  'monsoon': 'מוֹן-סוּן',
-  'blizzard': 'בְּלִי-זַרד',
-  'sandstorm': 'סוּ-פַת חוֹל',
-  'cyclone': 'צִי-קְלוֹן',
-  'drought': 'בְּצוֹ-רֶת',
-  'humidity': 'לַח-פַּנִי',
-  'frost': 'כְּפוֹר',
-  'lightning': 'בָּרָק',
-} as const;
+export const ADVANCED_WEATHER_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_WEATHER_CONSTANTS);
 
 export const ADVANCED_WEATHER_GAME_CONSTANTS = {
   gameConfig: {

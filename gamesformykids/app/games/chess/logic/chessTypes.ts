@@ -1,3 +1,5 @@
+import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+
 // ─────────────────────── Types ───────────────────────────────
 export type Color = 'w' | 'b';
 export type PieceType = 'K' | 'Q' | 'R' | 'B' | 'N' | 'P';
@@ -48,7 +50,7 @@ export interface ChessState {
 }
 
 /** Board file (column) labels, a→h written as Hebrew letters. */
-export const FILES_HEB = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח'] as const;
+export const FILES_HEB = HEBREW_ALPHABET.slice(0, 8);
 
 export const PIECE_SYMBOLS: Record<string, string> = {
   wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',

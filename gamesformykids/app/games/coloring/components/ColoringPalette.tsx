@@ -1,6 +1,6 @@
 'use client';
 
-import { PALETTE_COLORS } from '../store/coloringStore';
+import { PALETTE_COLORS } from '../constants';
 import { useColoringPalette } from '../useColoringPalette';
 
 export function ColoringPalette() {

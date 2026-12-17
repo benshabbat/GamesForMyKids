@@ -1,5 +1,8 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { DAYS_OF_WEEK } from "@/lib/constants/gameData/daysMonths";
+
+const weekday = (name: string) => itemByName(DAYS_OF_WEEK, name);
 
 export const TIME_CLOCK_CONSTANTS: Record<string, BaseGameItem> = {
   // שעות היום
@@ -8,12 +11,12 @@ export const TIME_CLOCK_CONSTANTS: Record<string, BaseGameItem> = {
   EVENING_SUNSET: { name: "evening_sunset", hebrew: "ערב - שקיעה", hebrewNikud: "עֶרֶב - שְׁקִיעָה", english: "Evening Sunset", emoji: "🌇", color: "bg-orange-500", sound: [349, 392, 440] },
   NIGHT_STARS: { name: "night_stars", hebrew: "לילה - כוכבים", hebrewNikud: "לַיְלָה - כּוֹכָבִים", english: "Night Stars", emoji: "🌙", color: "bg-purple-800", sound: [262, 311, 370] },
 
-  // ימי השבוע
-  SUNDAY_REST: { name: "sunday_rest", hebrew: "יום ראשון", hebrewNikud: "יוֹם רִאשׁוֹן", english: "Sunday", emoji: "1️⃣", color: "bg-red-400", sound: [440, 440, 440] },
-  MONDAY_START: { name: "monday_start", hebrew: "יום שני", hebrewNikud: "יוֹם שֵׁנִי", english: "Monday", emoji: "2️⃣", color: "bg-blue-400", sound: [494, 494, 494] },
-  TUESDAY: { name: "tuesday", hebrew: "יום שלישי", hebrewNikud: "יוֹם שְׁלִישִׁי", english: "Tuesday", emoji: "3️⃣", color: "bg-green-400", sound: [523, 523, 523] },
-  WEDNESDAY: { name: "wednesday", hebrew: "יום רביעי", hebrewNikud: "יוֹם רְבִיעִי", english: "Wednesday", emoji: "4️⃣", color: "bg-purple-400", sound: [554, 554, 554] },
-  THURSDAY: { name: "thursday", hebrew: "יום חמישי", hebrewNikud: "יוֹם חֲמִישִׁי", english: "Thursday", emoji: "5️⃣", color: "bg-orange-400", sound: [587, 587, 587] },
+  // ימי השבוע — Sunday–Thursday are the days-of-week cards with this game's own colour and tone
+  SUNDAY_REST: { ...weekday("sunday"), name: "sunday_rest", color: "bg-red-400", sound: [440, 440, 440] },
+  MONDAY_START: { ...weekday("monday"), name: "monday_start", color: "bg-blue-400", sound: [494, 494, 494] },
+  TUESDAY: { ...weekday("tuesday"), color: "bg-green-400", sound: [523, 523, 523] },
+  WEDNESDAY: { ...weekday("wednesday"), color: "bg-purple-400", sound: [554, 554, 554] },
+  THURSDAY: { ...weekday("thursday"), color: "bg-orange-400", sound: [587, 587, 587] },
   FRIDAY_SHABBAT: { name: "friday_shabbat", hebrew: "יום שישי - שבת", hebrewNikud: "יוֹם שִׁישִׁי - שַׁבָּת", english: "Friday Shabbat", emoji: "🕯️", color: "bg-yellow-600", sound: [587, 659, 698] },
   SATURDAY_FAMILY: { name: "saturday_family", hebrew: "יום שבת - משפחה", hebrewNikud: "יוֹם שַׁבָּת - מִשְׁפָּחָה", english: "Saturday Family", emoji: "👨‍👩‍👧‍👦", color: "bg-green-400", sound: [523, 587, 622] },
 
@@ -26,23 +29,7 @@ export const TIME_CLOCK_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const TIME_CLOCK_ITEMS = createItemsList(TIME_CLOCK_CONSTANTS);
 
-export const TIME_CLOCK_PRONUNCIATIONS = {
-  'morning_sunrise': 'בֹּקֶר - זְרִיחָה',
-  'noon_midday': 'צָהֳרַיִם - שִׁיא הַיּוֹם',
-  'evening_sunset': 'עֶרֶב - שְׁקִיעָה',
-  'night_stars': 'לַיְלָה - כּוֹכָבִים',
-  'sunday_rest': 'יוֹם רִאשׁוֹן',
-  'monday_start': 'יוֹם שֵׁנִי',
-  'tuesday': 'יוֹם שְׁלִישִׁי',
-  'wednesday': 'יוֹם רְבִיעִי',
-  'thursday': 'יוֹם חֲמִישִׁי',
-  'friday_shabbat': 'יוֹם שִׁישִׁי - שַׁבָּת',
-  'saturday_family': 'יוֹם שַׁבָּת - מִשְׁפָּחָה',
-  'spring_flowers': 'אָבִיב - פְּרָחִים',
-  'summer_beach': 'קַיִץ - חוֹף',
-  'autumn_leaves': 'סְתָיו - עָלִים',
-  'winter_snow': 'חֹרֶף - שֶׁלֶג',
-} as const;
+export const TIME_CLOCK_PRONUNCIATIONS = createPronunciationDictionary(TIME_CLOCK_CONSTANTS);
 
 export const TIME_CLOCK_GAME_CONSTANTS = {
   gameConfig: {
