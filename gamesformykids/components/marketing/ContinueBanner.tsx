@@ -12,7 +12,7 @@ export default function ContinueBanner() {
 
   if (!data || dismissed) return null;
 
-  const reg = GamesRegistry.getGameById(data.gameType);
+  const reg = GamesRegistry.getListedGameById(data.gameType);
   if (!reg) return null;
 
   return (

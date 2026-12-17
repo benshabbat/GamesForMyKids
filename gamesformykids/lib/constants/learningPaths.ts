@@ -34,8 +34,8 @@ export const LEARNING_PATHS: LearningPath[] = [
     id: 'time-week',
     title: 'שבוע הזמן',
     emoji: '🗓️',
-    description: 'שעון, ימות השבוע, חודשי השנה ועונות',
-    gameIds: ['time-clock', 'days-of-week', 'months-of-year', 'seasons-holidays'],
+    description: 'שעון, ימות השבוע וחודשי השנה',
+    gameIds: ['clock', 'days-of-week', 'months-of-year'],
   },
   {
     id: 'colors-shapes-week',

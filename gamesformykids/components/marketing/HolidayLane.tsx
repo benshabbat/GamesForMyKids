@@ -10,7 +10,7 @@ export default function HolidayLane() {
   const games = useMemo(() => {
     if (!holiday) return [];
     return holiday.gameIds.flatMap((id) => {
-      const g = GamesRegistry.getGameById(id);
+      const g = GamesRegistry.getListedGameById(id);
       return g ? [g] : [];
     });
   }, [holiday]);

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { GAME_CATEGORIES } from '@/lib/constants/gameCategories';
-import { GAMES_REGISTRY } from '@/lib/registry/gamesRegistryData';
+import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 
 interface Props {
   gameType: string;
@@ -14,8 +14,8 @@ export default function RelatedGames({ gameType }: Props) {
 
   const related = categoryEntry.gameIds
     .filter((id) => id !== gameType)
-    .map((id) => GAMES_REGISTRY.find((g) => g.id === id && g.available))
-    .filter(Boolean)
+    .map((id) => GamesRegistry.getListedGameById(id))
+    .filter((g) => g?.available)
     .slice(0, 4);
 
   if (related.length === 0) return null;

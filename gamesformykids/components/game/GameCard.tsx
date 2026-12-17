@@ -6,6 +6,7 @@ import { ComponentTypes } from "@/lib/types";
 import { useFavoritesStore } from "@/lib/stores";
 import { useMasteryStars } from "@/hooks/shared/progress/useMasteryStars";
 import ContentTypePill from "@/components/shared/ContentTypePill";
+import GameIcon from "./GameIcon";
 import DifficultyPips from "@/components/shared/DifficultyPips";
 import { getGameDifficulty } from "@/lib/registry/gameDifficulty";
 
@@ -37,11 +38,11 @@ export default function GameCard({ game, animationDelay }: GameCardProps) {
             <div className="relative text-center text-white">
               <div className="mb-2 md:mb-4 flex justify-center">
                 <div className="bg-white/20 p-1.5 md:p-2 rounded-full backdrop-blur-sm">
-                  {game.emoji ? (
-                    <span className="text-2xl md:text-3xl lg:text-4xl leading-none">{game.emoji}</span>
-                  ) : (
-                    <game.icon className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10" />
-                  )}
+                  <GameIcon
+                    game={game}
+                    emojiClassName="text-2xl md:text-3xl lg:text-4xl"
+                    iconClassName="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10"
+                  />
                 </div>
               </div>
               <h3 className="text-base md:text-lg lg:text-xl font-bold mb-1 md:mb-2 drop-shadow-sm leading-tight">
@@ -110,11 +111,11 @@ export default function GameCard({ game, animationDelay }: GameCardProps) {
         </div>
         <div className="text-center text-white">
           <div className="mb-2 md:mb-4 flex justify-center">
-            {game.emoji ? (
-              <span className="text-2xl md:text-3xl lg:text-4xl leading-none opacity-60">{game.emoji}</span>
-            ) : (
-              <game.icon className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10" />
-            )}
+            <GameIcon
+              game={game}
+              emojiClassName="text-2xl md:text-3xl lg:text-4xl opacity-60"
+              iconClassName="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10"
+            />
           </div>
           <h3 className="text-sm md:text-base lg:text-xl font-bold mb-1 md:mb-2">
             {game.title}

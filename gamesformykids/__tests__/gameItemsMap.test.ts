@@ -26,4 +26,19 @@ describe('GAME_ITEMS_MAP — data integrity', () => {
       expect(duplicates, `"${key}" has duplicate item names: ${duplicates}`).toHaveLength(0);
     }
   });
+
+  // In these decks the emoji is the only picture on the card, so two different
+  // answers drawn with the same emoji cannot be told apart by a child who can't read yet.
+  it.each(['advanced-weather', 'advanced-colors', 'medicine', 'weather', 'colors', 'emotions'] as const)(
+    '"%s" never draws two different answers with the same emoji',
+    (key) => {
+      const items = GAME_ITEMS_MAP[key] ?? [];
+      const byEmoji = new Map<string, Set<string>>();
+      for (const { emoji = '', hebrew } of items) {
+        byEmoji.set(emoji, (byEmoji.get(emoji) ?? new Set<string>()).add(hebrew));
+      }
+      const shared = [...byEmoji].filter(([, names]) => names.size > 1).map(([e, names]) => `${e}: ${[...names].join(', ')}`);
+      expect(shared).toEqual([]);
+    },
+  );
 });

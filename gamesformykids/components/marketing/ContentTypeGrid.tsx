@@ -13,7 +13,7 @@ const CONTENT_IDS: Record<Exclude<TabContentType, 'games'>, string[]> = {
   riddles: [
     'riddles', 'riddles-pro', 'trivia', 'trivia-categories', 'true-false',
     'opposites', 'word-scramble', 'jokes-browser', 'rhyming', 'proverbs',
-    'visual-opposites', 'emoji-math',
+    'emoji-math',
   ],
   tools: [
     'spinner', 'age-calculator', 'kids-encyclopedia', 'kids-songs', 'clock',
@@ -38,7 +38,7 @@ export default function TabContentTypeGrid({ contentType }: Props) {
   const games = useMemo(() => {
     const ids = CONTENT_IDS[contentType];
     return ids.flatMap((id) => {
-      const g = GamesRegistry.getGameById(id);
+      const g = GamesRegistry.getListedGameById(id);
       return g ? [g] : [];
     });
   }, [contentType]);

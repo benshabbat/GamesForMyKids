@@ -9,7 +9,7 @@ export default function DailyChallenge() {
 
   if (!gameId) return null;
 
-  const reg = GamesRegistry.getGameById(gameId);
+  const reg = GamesRegistry.getListedGameById(gameId);
   if (!reg) return null;
 
   return (

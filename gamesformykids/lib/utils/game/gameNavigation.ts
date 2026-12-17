@@ -1,10 +1,9 @@
 import { GamesRegistry, GameRegistration } from '@/lib/registry/gamesRegistry';
 
-export interface NavigationGame {
-  href: string;
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
+export type NavigationGame = Pick<GameRegistration, 'href' | 'title' | 'emoji' | 'icon'>;
+
+const toNavigationGame = ({ href, title, emoji, icon }: GameRegistration): NavigationGame =>
+  ({ href, title, emoji, icon });
 
 export function getGameNavigation(currentGameId: string): {
   previous?: NavigationGame;
@@ -21,7 +20,7 @@ export function getGameNavigation(currentGameId: string): {
   const next = currentIndex < allGames.length - 1 ? allGames[currentIndex + 1] : undefined;
 
   return {
-    ...(previous ? { previous: { href: previous.href, title: previous.title, icon: previous.icon } } : {}),
-    ...(next    ? { next:     { href: next.href,     title: next.title,     icon: next.icon     } } : {}),
+    ...(previous ? { previous: toNavigationGame(previous) } : {}),
+    ...(next ? { next: toNavigationGame(next) } : {}),
   };
 }

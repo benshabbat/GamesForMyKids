@@ -7,7 +7,7 @@ export const MEDICINE_CONSTANTS: Record<string, BaseGameItem> = {
   BANDAGE: { name: "bandage", hebrew: "תחבושת", hebrewNikud: "תַּחְבֹּשֶׁת", english: "Bandage", emoji: "🩹", color: "bg-pink-300", sound: [349, 440, 523] },
   SYRINGE: { name: "syringe", hebrew: "מזרק", hebrewNikud: "מַזְרֵק", english: "Syringe", emoji: "💉", color: "bg-gray-500", sound: [294, 370, 440] },
   PILLS: { name: "pills", hebrew: "כדורים", hebrewNikud: "כַּדּוּרִים", english: "Pills", emoji: "💊", color: "bg-purple-500", sound: [330, 415, 494] },
-  FIRST_AID_KIT: { name: "first-aid-kit", hebrew: "ערכת עזרה ראשונה", hebrewNikud: "עֶרְכַּת עֶזְרָה רִאשׁוֹנָה", english: "First Aid Kit", emoji: "🩹", color: "bg-red-600", sound: [262, 330, 392] },
+  FIRST_AID_KIT: { name: "first-aid-kit", hebrew: "ערכת עזרה ראשונה", hebrewNikud: "עֶרְכַּת עֶזְרָה רִאשׁוֹנָה", english: "First Aid Kit", emoji: "⛑️", color: "bg-red-600", sound: [262, 330, 392] },
   MASK: { name: "mask", hebrew: "מסכה", hebrewNikud: "מַסֵּכָה", english: "Mask", emoji: "😷", color: "bg-white", sound: [523, 659, 784] },
   DOCTOR: { name: "doctor", hebrew: "רופא", hebrewNikud: "רוֹפֵא", english: "Doctor", emoji: "👨‍⚕️", color: "bg-blue-600", sound: [587, 698, 831] },
   NURSE: { name: "nurse", hebrew: "אחות", hebrewNikud: "אָחוֹת", english: "Nurse", emoji: "👩‍⚕️", color: "bg-pink-500", sound: [196, 247, 294] },
