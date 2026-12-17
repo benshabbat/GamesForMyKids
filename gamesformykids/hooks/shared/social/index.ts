@@ -1,1 +1,0 @@
-export { useShareScore } from './useShareScore';

@@ -1,4 +1,4 @@
-export interface MelodyMakerSong {
+interface MelodyMakerSong {
   id: string;
   title: string;
   emoji: string;

@@ -14,7 +14,7 @@
 import { makePersistStore } from './createStore';
 
 // ── Types ──────────────────────────────────────────────────
-export interface AudioSettingsState {
+interface AudioSettingsState {
   speechRate: number;
   speechPitch: number;
   volume: number;
@@ -25,7 +25,7 @@ export interface AudioSettingsState {
   holidayThemesEnabled: boolean;
 }
 
-export interface AudioSettingsActions {
+interface AudioSettingsActions {
   updateSpeechRate: (rate: number) => void;
   updateSpeechPitch: (pitch: number) => void;
   updateVolume: (volume: number) => void;

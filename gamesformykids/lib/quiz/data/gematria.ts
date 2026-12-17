@@ -1,5 +1,5 @@
 // גמטריה — ערכי אותיות עברית
-export type GematriaQuestion = {
+type GematriaQuestion = {
   id: number;
   type: 'letter' | 'word' | 'reverse';
   question: string;

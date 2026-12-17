@@ -2,6 +2,8 @@ export type Phase = 'menu' | 'playing' | 'result';
 
 export const GRID_SIZE = 7;
 export const CANDIES = ['🍬', '🍭', '🍫', '🍩', '🍪', '🧁'] as const;
+/** Spoken Hebrew names, same order as CANDIES (used for aria-labels). */
+export const CANDY_NAMES = ['סוכריה', 'סוכריה על מקל', 'שוקולד', 'סופגנייה', 'עוגייה', 'קאפקייק'] as const;
 export const CANDY_COUNT = CANDIES.length;
 export const START_MOVES = 20;
 export const POP_MS = 260;

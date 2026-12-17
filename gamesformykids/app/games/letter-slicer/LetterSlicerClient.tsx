@@ -1,27 +1,36 @@
 'use client';
 import { useLetterSlicerGame, HEARTS_MAX, type Difficulty } from './useLetterSlicerGame';
+import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
+
+const THEME: ArcadeTheme = {
+  bgClass: 'bg-linear-to-br from-slate-900 via-indigo-950 to-slate-900',
+  mutedClass: 'text-indigo-300',
+  buttonClass: 'bg-linear-to-r from-indigo-500 to-purple-500 text-white',
+};
 
 export default function LetterSlicerClient() {
   const {
     phase, score, hearts, target, diff,
-    setDiff, canvasRef, startGame, handlePointer,
+    setDiff, canvasRef, startGame, backToMenu, handlePointer,
   } = useLetterSlicerGame();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
-        <div className="text-center mb-8">
-          <div className="text-7xl mb-4">✂️</div>
-          <h1 className="text-4xl font-bold text-white mb-2">חותך מילים</h1>
-          <p className="text-indigo-300 text-lg">הקשב למילה — חתוך את הבועה הנכונה!</p>
-        </div>
-        <div className="bg-white/10 rounded-2xl p-6 mb-8 text-white text-sm space-y-2 max-w-xs w-full">
-          <p>👂 TTS אומר מילה</p>
-          <p>🎯 לחץ על הבועה הנכונה</p>
-          <p>❌ 3 טעויות = סוף המשחק</p>
-          <p>💫 +10 נקודות לכל פגיעה</p>
-        </div>
+      <ArcadeMenuPanel
+        theme={THEME}
+        emoji="✂️"
+        title="חותך מילים"
+        subtitle="הקשב למילה — חתוך את הבועה הנכונה!"
+        steps={[
+          { emoji: '👂', label: 'הקשיבו למילה' },
+          { emoji: '🎯', label: 'לחץ על הבועה הנכונה' },
+          { emoji: '❌', label: '3 טעויות = סוף המשחק' },
+          { emoji: '💫', label: '+10 נקודות לכל פגיעה' },
+        ]}
+        startLabel="התחל! ✂️"
+        onStart={() => startGame(diff)}
+      >
         <p className="text-indigo-300 mb-3 font-semibold">בחר רמת קושי:</p>
         <div className="flex gap-3 mb-6">
           {(['slow', 'medium', 'fast'] as Difficulty[]).map(d => (
@@ -34,44 +43,23 @@ export default function LetterSlicerClient() {
             </button>
           ))}
         </div>
-        <button
-          onClick={() => startGame(diff)}
-          className="bg-linear-to-r from-indigo-500 to-purple-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
-        >
-          התחל! ✂️
-        </button>
-      </div>
+      </ArcadeMenuPanel>
     );
   }
 
   if (phase === 'result') {
     const stars = score >= 100 ? 3 : score >= 50 ? 2 : 1;
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
-        <div className="bg-white/10 backdrop-blur rounded-3xl p-8 text-center max-w-sm w-full">
-          <div className="text-6xl mb-4">{stars === 3 ? '🏆' : stars === 2 ? '🥈' : '🥉'}</div>
-          <h2 className="text-3xl font-bold text-white mb-2">כל הכבוד!</h2>
-          <div className="text-5xl font-bold text-yellow-400 mb-2">{score}</div>
-          <p className="text-indigo-300 mb-1">נקודות</p>
-          <div className="flex justify-center gap-1 text-3xl mb-6">
-            {Array.from({ length: 3 }, (_, i) => <span key={i}>{i < stars ? '⭐' : '☆'}</span>)}
-          </div>
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={() => startGame(diff)}
-              className="bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl hover:bg-indigo-600 transition"
-            >
-              שחק שוב ✂️
-            </button>
-            <button
-              onClick={() => startGame('medium')}
-              className="bg-white/20 text-white font-bold px-6 py-3 rounded-xl hover:bg-white/30 transition"
-            >
-              תפריט
-            </button>
-          </div>
-        </div>
-      </div>
+      <ArcadeResultPanel
+        theme={THEME}
+        medal={stars === 3 ? '🏆' : stars === 2 ? '🥈' : '🥉'}
+        title="כל הכבוד!"
+        subtitle={Array.from({ length: 3 }, (_, i) => (i < stars ? '⭐' : '☆')).join('')}
+        stats={[{ value: score, label: 'נקודות' }]}
+        restartLabel="שחק שוב ✂️"
+        onRestart={() => startGame(diff)}
+        secondaryAction={{ label: 'תפריט', onClick: backToMenu }}
+      />
     );
   }
 

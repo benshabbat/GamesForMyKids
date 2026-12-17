@@ -9,16 +9,16 @@ import { randInt as rnd, shuffle, getRandomItem } from '@/lib/utils';
 
 const EMOJIS = ['🍎','🍊','🍋','🍇','🍓','🫐','🍒','🍑','🥝','🍉','🍍','🥭'];
 
-export type Op = '+' | '-';
+type Op = '+' | '-';
 
-export interface Question {
+interface Question {
   a: number; b: number; op: Op; answer: number;
   choices: number[]; emojiA: string; emojiB: string;
 }
 
 function pickEmoji() { return getRandomItem(EMOJIS); }
 
-export function makeQuestion(level: number): Question {
+function makeQuestion(level: number): Question {
   const maxNum = Math.min(5 + level * 2, 15);
   const op: Op = level < 3 ? '+' : (Math.random() < 0.6 ? '+' : '-');
   let a: number, b: number;

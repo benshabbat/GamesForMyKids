@@ -1,7 +1,7 @@
 import { makePersistStore } from '@/lib/stores/createStore';
 import type { PhaseResult } from '@/lib/types';
 
-export interface CanvasGameState {
+interface CanvasGameState {
   phase: PhaseResult;
   score: number;
   best: number;
@@ -9,7 +9,7 @@ export interface CanvasGameState {
   timeLeft: number;
 }
 
-export interface CanvasGameActions {
+interface CanvasGameActions {
   startGame: () => void;
   setScore: (score: number) => void;
   setLives: (lives: number) => void;

@@ -4,11 +4,11 @@ import { makePersistStore } from './createStore';
 
 export type SoundTheme = 'default' | 'farm' | 'space' | 'jungle';
 
-export interface SoundThemeState {
+interface SoundThemeState {
   theme: SoundTheme;
 }
 
-export interface SoundThemeActions {
+interface SoundThemeActions {
   setTheme: (theme: SoundTheme) => void;
 }
 

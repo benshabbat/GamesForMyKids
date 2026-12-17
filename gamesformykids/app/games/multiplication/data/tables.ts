@@ -27,7 +27,7 @@ export function generateQuestion(level: number): MultiplicationQuestion {
 }
 
 export const LEVELS = [MIXED_LEVEL, ...Array.from({ length: 10 }, (_, i) => i + 1)];
-export const TIME_PER_QUESTION = 10; // seconds
+const TIME_PER_QUESTION = 10; // seconds
 export const QUESTIONS_PER_LEVEL = 8;
 
 // Harder tables (and the mixed mode, which draws from all of them) get a few extra seconds.

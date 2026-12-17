@@ -10,7 +10,7 @@ import 'server-only';
  * for. Everything here exists to bound that.
  */
 
-export interface StoryHistoryEntry {
+interface StoryHistoryEntry {
   role: 'user' | 'model';
   parts: { text: string }[];
 }

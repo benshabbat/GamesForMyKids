@@ -20,8 +20,6 @@ import type {
   NumericQuizCallbacks,
 } from "./useNumericQuizRuntime.types";
 
-export type { NumericQuizState, NumericQuizCallbacks } from "./useNumericQuizRuntime.types";
-
 // ---------------------------------------------------------------------------
 // Hook
 // ---------------------------------------------------------------------------

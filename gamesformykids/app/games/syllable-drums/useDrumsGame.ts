@@ -1,5 +1,8 @@
 'use client';
 import { useState, useRef, useCallback } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
@@ -14,6 +17,8 @@ import {
   GOOD_WINDOW,
   CIRCLE_R,
   CIRCLE_COLORS,
+  PERFECT_POINTS,
+  GOOD_POINTS,
   type BeatCircle,
   type BeatScore,
   type TapFeedback,
@@ -21,25 +26,25 @@ import {
 import { drawDrumsScene } from './drumsDraw';
 
 export { WORDS_PER_GAME } from './drumsConstants';
-export type { BeatScore, TapFeedback } from './drumsConstants';
 
 let _id = 0;
 
 export function useDrumsGame() {
-  const [phase, setPhase] = useState<'menu' | 'playing' | 'result'>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<'menu' | 'playing' | 'result'>('menu');
   const [currentWord, setCurrentWord] = useState('');
-  const [currentLetters, setCurrentLetters] = useState<string[]>([]);
+  const [currentSyllables, setCurrentSyllables] = useState<string[]>([]);
   const [wordIdx, setWordIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [tapFeedback, setTapFeedback] = useState<TapFeedback | null>(null);
   const [beatScores, setBeatScores] = useState<BeatScore[]>([]);
+  const [cleanWords, setCleanWords] = useState(0);
+  const [maxScore, setMaxScore] = useState(0);
 
-  const phaseRef = useRef<'menu' | 'playing' | 'result'>('menu');
   const gameTimeRef = useRef(0);
   const wordIdxRef = useRef(0);
   const wordListRef = useRef<typeof DRUM_WORDS>([]);
   const circlesRef = useRef<BeatCircle[]>([]);
-  const spawnQueueRef = useRef<Array<{ letter: string; spawnAt: number; colorIdx: number }>>([]);
+  const spawnQueueRef = useRef<Array<{ label: string; spawnAt: number; colorIdx: number }>>([]);
   const spawnedCountRef = useRef(0);
   const resolvedCountRef = useRef(0);
   const scoreRef = useRef(0);
@@ -53,7 +58,7 @@ export function useDrumsGame() {
     const w = wordListRef.current[idx];
     if (!w) return;
     setCurrentWord(w.word);
-    setCurrentLetters(w.letters);
+    setCurrentSyllables(w.syllables);
     setWordIdx(idx);
     wordIdxRef.current = idx;
     circlesRef.current = [];
@@ -63,8 +68,8 @@ export function useDrumsGame() {
     resolvedCountRef.current = 0;
     inTransitionRef.current = false;
     gameTimeRef.current = 0;
-    spawnQueueRef.current = w.letters.map((l, i) => ({
-      letter: l,
+    spawnQueueRef.current = w.syllables.map((syl, i) => ({
+      label: syl,
       spawnAt: 1100 + i * BEAT_INTERVAL_MS,
       colorIdx: i % CIRCLE_COLORS.length,
     }));
@@ -75,9 +80,10 @@ export function useDrumsGame() {
     const bs = beatScoresRef.current;
     const perfects = bs.filter(s => s === 'perfect').length;
     const goods = bs.filter(s => s === 'good').length;
-    const pts = perfects * 30 + goods * 15;
+    const pts = perfects * PERFECT_POINTS + goods * GOOD_POINTS;
     scoreRef.current += pts;
     setScore(scoreRef.current);
+    if (bs.length > 0 && perfects + goods === bs.length) setCleanWords(n => n + 1);
     inTransitionRef.current = true;
     transitionTimerRef.current = 1200;
   }, []);
@@ -85,22 +91,22 @@ export function useDrumsGame() {
   const advanceWord = useCallback(() => {
     const next = wordIdxRef.current + 1;
     if (next >= wordListRef.current.length) {
-      phaseRef.current = 'result';
       setPhase('result');
     } else {
       loadWord(next);
     }
-  }, [loadWord]);
+  }, [loadWord, setPhase]);
 
   const startGame = useCallback(() => {
     const chosen = shuffled(DRUM_WORDS).slice(0, WORDS_PER_GAME);
     wordListRef.current = chosen;
     scoreRef.current = 0;
     setScore(0);
-    phaseRef.current = 'playing';
+    setCleanWords(0);
+    setMaxScore(chosen.reduce((sum, w) => sum + w.syllables.length * PERFECT_POINTS, 0));
     setPhase('playing');
     loadWord(0);
-  }, [loadWord]);
+  }, [loadWord, setPhase]);
 
   const handleTap = useCallback(() => {
     if (phaseRef.current !== 'playing' || inTransitionRef.current) return;
@@ -112,33 +118,24 @@ export function useDrumsGame() {
       const diff = Math.abs(now - c.perfectTimeMs);
       if (diff < bestDiff) { bestDiff = diff; best = c; }
     }
-    let bScore: BeatScore = 'miss';
-    let feedback: TapFeedback;
     if (best && bestDiff <= GOOD_WINDOW) {
       best.tapped = true;
       best.ripple = 400;
       best.rippleOk = true;
-      if (bestDiff <= PERFECT_WINDOW) {
-        bScore = 'perfect';
-        feedback = { text: 'מושלם! 🎯', ok: true };
-      } else {
-        bScore = 'good';
-        feedback = { text: 'טוב! 👍', ok: true };
-      }
+      const perfect = bestDiff <= PERFECT_WINDOW;
+      beatScoresRef.current.push(perfect ? 'perfect' : 'good');
+      setBeatScores([...beatScoresRef.current]);
+      setTapFeedback(perfect ? { text: 'מושלם! 🎯', ok: true } : { text: 'טוב! 👍', ok: true });
       resolvedCountRef.current += 1;
+      const totalBeats = wordListRef.current[wordIdxRef.current]?.syllables.length ?? 0;
+      if (resolvedCountRef.current >= totalBeats && !inTransitionRef.current) finishWord();
     } else {
-      feedback = { text: 'מוקדם מדי ❌', ok: false };
+      // A stray tap only gives feedback — a beat score is recorded when a circle resolves.
+      const text = !best ? 'חכו לעיגול ⏳' : now < best.perfectTimeMs ? 'מוקדם מדי ⏳' : 'מאוחר מדי ⏳';
+      setTapFeedback({ text, ok: false });
     }
-    beatScoresRef.current.push(bScore);
-    setBeatScores([...beatScoresRef.current]);
-    setTapFeedback(feedback);
     feedbackTimerRef.current = 700;
-
-    const totalBeats = wordListRef.current[wordIdxRef.current]?.letters.length ?? 0;
-    if (resolvedCountRef.current >= totalBeats && !inTransitionRef.current) {
-      finishWord();
-    }
-  }, [finishWord]);
+  }, [finishWord, phaseRef]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     if (phaseRef.current !== 'playing') return;
@@ -150,7 +147,10 @@ export function useDrumsGame() {
     const centerX = W / 2;
 
     gameTimeRef.current += dt;
-    if (feedbackTimerRef.current > 0) feedbackTimerRef.current -= dt;
+    if (feedbackTimerRef.current > 0) {
+      feedbackTimerRef.current -= dt;
+      if (feedbackTimerRef.current <= 0) setTapFeedback(null);
+    }
 
     if (inTransitionRef.current) {
       transitionTimerRef.current -= dt;
@@ -161,7 +161,7 @@ export function useDrumsGame() {
       const beat = spawnQueueRef.current.shift()!;
       const vy = (hitY + CIRCLE_R) / FALL_DURATION_MS;
       circlesRef.current.push({
-        id: _id++, letter: beat.letter, y: -CIRCLE_R, vy,
+        id: _id++, label: beat.label, y: -CIRCLE_R, vy,
         perfectTimeMs: beat.spawnAt + FALL_DURATION_MS,
         tapped: false, missed: false, ripple: 0, rippleOk: false,
       });
@@ -178,7 +178,7 @@ export function useDrumsGame() {
         beatScoresRef.current.push('miss');
         setBeatScores([...beatScoresRef.current]);
         resolvedCountRef.current += 1;
-        const totalBeats = wordListRef.current[wordIdxRef.current]?.letters.length ?? 0;
+        const totalBeats = wordListRef.current[wordIdxRef.current]?.syllables.length ?? 0;
         if (resolvedCountRef.current >= totalBeats && !inTransitionRef.current) finishWord();
       }
     }
@@ -186,15 +186,18 @@ export function useDrumsGame() {
     circlesRef.current = circlesRef.current.filter(c => c.y < H + 60 || c.ripple > 0);
 
     drawDrumsScene(ctx, W, H, hitY, centerX, circlesRef.current);
-  }, [advanceWord, finishWord]));
+  }, [advanceWord, finishWord, phaseRef]));
 
   useCanvasResize(canvasRef);
 
   const wordObj = wordListRef.current[wordIdx];
-  const letters = wordObj?.letters ?? currentLetters;
+  const syllables = wordObj?.syllables ?? currentSyllables;
+
+  const { saveGameResultRef } = useGameCompletion('syllable-drums');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
 
   return {
-    phase, currentWord, wordIdx, score, tapFeedback, beatScores, letters,
-    feedbackTimerRef, canvasRef, startGame, handleTap,
+    phase, currentWord, wordIdx, score, tapFeedback, beatScores, syllables, cleanWords, maxScore,
+    canvasRef, startGame, handleTap,
   };
 }

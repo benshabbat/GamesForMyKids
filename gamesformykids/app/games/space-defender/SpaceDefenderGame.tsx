@@ -3,12 +3,12 @@
 import { useSpaceDefenderGame, W, H } from './useSpaceDefenderGame';
 import SpaceDefenderHUD from './components/SpaceDefenderHUD';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import SpaceDefenderResultOverlay from './components/SpaceDefenderResultOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
 import { CanvasLRControls } from '@/components/game/shared/CanvasLRControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function SpaceDefenderGame() {
-  const { canvasRef, shoot, startGame, handleMouseMove, handleCanvasClick, handleTouchMove, handleTouchStart, nudgeLeft, nudgeRight, phase, best } = useSpaceDefenderGame();
+  const { canvasRef, shoot, startGame, handleMouseMove, handleCanvasClick, handleTouchMove, handleTouchStart, steering, phase, best, score, lives } = useSpaceDefenderGame();
 
   return (
     <CanvasGameShell
@@ -30,12 +30,23 @@ export default function SpaceDefenderGame() {
           />
         )}
         {phase === 'result' && (
-          <SpaceDefenderResultOverlay onRestart={startGame} />
+          <CanvasGameOverOverlay
+            emoji={lives === 0 ? '💥' : '🎉'}
+            title={lives === 0 ? 'נגמרו החיים!' : 'הזמן נגמר!'}
+            score={score}
+            best={best}
+            scoreBgClass="bg-indigo-50"
+            scoreTextClass="text-indigo-600"
+            scoreLabelClass="text-indigo-400"
+            buttonClass="bg-gradient-to-l from-indigo-500 to-blue-600"
+            onRestart={startGame}
+          />
         )}
       </>}
       controls={phase === 'playing' && (
         <CanvasLRControls
-          onLeft={nudgeLeft} onRight={nudgeRight}
+          onLeft={steering.pressLeft} onLeftRelease={steering.releaseLeft}
+          onRight={steering.pressRight} onRightRelease={steering.releaseRight}
           center={{ label: "💥 ירה!", onAction: shoot, className: "bg-yellow-500/90 text-white rounded-xl px-8 py-3 text-xl font-bold active:bg-yellow-400 touch-none" }}
           buttonClass="bg-indigo-700/80 text-white rounded-xl px-6 py-3 text-xl font-bold active:bg-indigo-500 touch-none"
           gap="gap-3"

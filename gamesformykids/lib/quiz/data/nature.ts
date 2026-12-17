@@ -1,7 +1,7 @@
 // עולם הטבע - שאלות מדעי הטבע לילדים
 import type { QuizQuestion } from '@/lib/types';
 
-export type NatureQuestion = QuizQuestion & {
+type NatureQuestion = QuizQuestion & {
   id: number;
   answers: [string, string, string, string];
   emoji: string;

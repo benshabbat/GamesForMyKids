@@ -10,7 +10,7 @@
 import { makePersistStore } from './createStore';
 
 // ── State ──────────────────────────────────────────────────
-export interface ActiveGameState {
+interface ActiveGameState {
   /** סוג המשחק הפעיל כרגע (null = לא במשחק) */
   gameType: string | null;
   score: number;
@@ -20,7 +20,7 @@ export interface ActiveGameState {
 }
 
 // ── Stats (persisted between sessions) ─────────────────────
-export interface GameStats {
+interface GameStats {
   totalGamesPlayed: number;
   totalScore: number;
   highScores: Partial<Record<string, number>>;
@@ -28,7 +28,7 @@ export interface GameStats {
   lastPlayedAt: number | null;
 }
 
-export interface GameActions {
+interface GameActions {
   /** קרא לזה כשמשחק מתחיל */
   startGame: (gameType: string) => void;
   /** עדכן ניקוד ורמה תוך כדי משחק */

@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-export interface AgeResult {
+interface AgeResult {
   years: number;
   months: number;
   days: number;

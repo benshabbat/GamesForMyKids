@@ -3,12 +3,12 @@
  */
 import { GAME_CONSTANTS } from "../../constants";
 import { useGameProgressStore } from '@/lib/stores';
-import { shuffleArray } from './cardUtils';
+import { shuffle } from './cardUtils';
 import { speakPositiveFeedback, speakNegativeFeedback } from './feedbackUtils';
 
 // ── Re-exports from domain files (backward compat) ──────────────────────────
 export { playSuccessSound, playMemorySuccessSound } from './audioUtils';
-export { shuffleArray, shuffle, createShuffledMemoryCards } from './cardUtils';
+export { shuffle, createShuffledMemoryCards } from './cardUtils';
 export { speakStartMessage, speakItemName } from './feedbackUtils';
 
 /**
@@ -54,8 +54,8 @@ export function generateOptions<T>(
   idField: keyof T = 'name' as keyof T
 ): T[] {
   const incorrectItems = allItems.filter(item => item[idField] !== correctItem[idField]);
-  const selectedIncorrect = shuffleArray(incorrectItems).slice(0, count - 1);
-  return shuffleArray([correctItem, ...selectedIncorrect]);
+  const selectedIncorrect = shuffle(incorrectItems).slice(0, count - 1);
+  return shuffle([correctItem, ...selectedIncorrect]);
 }
 
 /**
@@ -81,7 +81,7 @@ export function generateVisuallyDistinctOptions<T extends { readonly emoji?: str
   const seen = new Set<string>([cardVisualKey(correctItem)]);
   const distinct: T[] = [];
   const repeats: T[] = [];
-  for (const item of shuffleArray([...allItems])) {
+  for (const item of shuffle([...allItems])) {
     if (item[idField] === correctItem[idField]) continue;
     const key = cardVisualKey(item);
     if (key === cardVisualKey(correctItem)) continue;
@@ -93,7 +93,7 @@ export function generateVisuallyDistinctOptions<T extends { readonly emoji?: str
     }
   }
   const wrong = [...distinct, ...repeats].slice(0, count - 1);
-  return shuffleArray([correctItem, ...wrong]);
+  return shuffle([correctItem, ...wrong]);
 }
 
 /**
@@ -109,7 +109,7 @@ export function generateUniqueGroupOptions<T>(
   const correctGroup = correctItem[groupField];
   const seen = new Set<unknown>([correctGroup]);
   const uniqueWrong: T[] = [];
-  for (const item of shuffleArray([...allItems])) {
+  for (const item of shuffle([...allItems])) {
     const group = item[groupField];
     if (!seen.has(group)) {
       seen.add(group);
@@ -117,7 +117,7 @@ export function generateUniqueGroupOptions<T>(
       if (uniqueWrong.length >= count - 1) break;
     }
   }
-  return shuffleArray([correctItem, ...uniqueWrong]);
+  return shuffle([correctItem, ...uniqueWrong]);
 }
 
 /**

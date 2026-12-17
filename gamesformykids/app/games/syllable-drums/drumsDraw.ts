@@ -41,7 +41,7 @@ export function drawDrumsScene(
   ctx.fillText('🥁', centerX, hitY + 28);
 
   for (const c of circles) {
-    const colorIdx = (c.letter.codePointAt(0) ?? 0) % CIRCLE_COLORS.length;
+    const colorIdx = (c.label.codePointAt(0) ?? 0) % CIRCLE_COLORS.length;
     const color = CIRCLE_COLORS[colorIdx] ?? '#f43f5e';
     const isClose = !c.tapped && !c.missed && Math.abs(c.y - hitY) < 60;
 
@@ -72,10 +72,12 @@ export function drawDrumsScene(
     ctx.stroke();
 
     ctx.fillStyle = '#fff';
-    ctx.font = `bold ${CIRCLE_R}px Arial, sans-serif`;
+    // Syllables are 1-3 letters (plus nikud): shrink the font as they get longer.
+    const plainLength = c.label.replace(/[\u0591-\u05C7]/g, '').length;
+    ctx.font = `bold ${plainLength >= 3 ? 22 : 28}px Arial, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(c.letter, 0, 2);
+    ctx.fillText(c.label, 0, 2);
 
     ctx.restore();
   }

@@ -1,6 +1,6 @@
 'use client';
 
-export function GameCardSkeleton() {
+function GameCardSkeleton() {
   return (
     <div
       aria-hidden="true"

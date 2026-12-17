@@ -56,15 +56,14 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'תרנגול', emoji: '🐓', letter: 'ת' },
 ];
 
-
-export interface LetterQuestion {
+interface LetterQuestion {
   emoji: string;
   word: string;
   answer: string;
   choices: string[];
 }
 
-export function makeLetterQ(): LetterQuestion {
+function makeLetterQ(): LetterQuestion {
   const item = getRandomItem(WORDS)!;
   const wrong = new Set<string>();
   while (wrong.size < 3) {

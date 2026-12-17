@@ -1,5 +1,7 @@
 'use client';
 import { useMazeGame } from './useMazeGame';
+import { useHoldRepeat } from './useHoldRepeat';
+import { useSwipe } from './useSwipe';
 import MazeCanvas from './components/MazeCanvas';
 import { GameCompletionCelebration } from '@/components/game/shared/GameCompletionCelebration';
 
@@ -8,6 +10,7 @@ const TOTAL_LEVELS = 5;
 
 export default function MazeClient() {
   const { phase, level, starsCollectedThisLevel, totalStarsCollected, startGame, move, nextLevel, reset } = useMazeGame();
+  const swipe = useSwipe(move);
 
   if (phase === 'idle') {
     return (
@@ -19,7 +22,7 @@ export default function MazeClient() {
         </p>
         <div className="flex flex-col gap-2 text-sm text-indigo-300 text-center">
           <p>5 רמות — מ-5×5 עד 13×13</p>
-          <p>חצי מקלדת או כפתורי הכיוון 🕹️</p>
+          <p>חיצי מקלדת, החלקה על הלוח או כפתורי הכיוון 🕹️</p>
         </div>
         <button
           onClick={startGame}
@@ -78,7 +81,10 @@ export default function MazeClient() {
         <span className="text-yellow-300 font-bold">⭐ {totalStarsCollected}</span>
       </div>
 
-      <MazeCanvas />
+      {/* touch-none: a swipe on the board moves the character instead of scrolling the page */}
+      <div className="touch-none w-full max-w-sm" {...swipe}>
+        <MazeCanvas />
+      </div>
 
       <p className="text-xs text-indigo-400">הגע ל-🚪 כדי לסיים</p>
 
@@ -99,9 +105,10 @@ export default function MazeClient() {
 }
 
 function DPadBtn({ label, onClick }: { label: string; onClick: () => void }) {
+  const hold = useHoldRepeat(onClick);
   return (
     <button
-      onClick={onClick}
+      {...hold}
       className="w-14 h-14 bg-indigo-700 hover:bg-indigo-600 active:bg-indigo-500 text-white text-2xl font-bold rounded-xl shadow-md transition-transform active:scale-90 select-none"
     >
       {label}

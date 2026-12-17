@@ -2,7 +2,7 @@
 
 import GameMenuCard from './GameMenuCard';
 
-export interface GameMenuScreenConfig {
+interface GameMenuScreenConfig {
   emoji: string;
   title: string;
   description: string;

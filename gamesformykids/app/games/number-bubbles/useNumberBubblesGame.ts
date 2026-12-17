@@ -5,9 +5,6 @@ import { useNumberBubblesStore } from './numberBubblesStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
-export type { Bubble } from './numberBubblesStore';
-export { BUBBLE_COLORS, makeBubbles } from './numberBubblesStore';
-
 const useStoreBase = createShallowHook(useNumberBubblesStore);
 
 // Installs the tick/flash timers and result saving — call from NumberBubblesGame only.

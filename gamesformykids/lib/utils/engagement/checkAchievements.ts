@@ -1,6 +1,6 @@
 import type { GameSession } from '@/lib/types/hooks/progress';
 
-export interface AchievementDef {
+interface AchievementDef {
   type: string;
   name: string;
   icon: string;

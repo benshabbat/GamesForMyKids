@@ -2,7 +2,7 @@
  * Hebrew SEO metadata for games that lack a GAME_UI_CONFIGS entry.
  * Used as fallback in generateGameMetadata instead of the English default.
  */
-export interface FallbackMeta {
+interface FallbackMeta {
   title: string;
   description: string;
   keywords: string;
@@ -468,9 +468,9 @@ export const FALLBACK_METADATA: Record<string, FallbackMeta> = {
     keywords: "שש-בש, משחק לוח, אסטרטגיה, גיל 8-12, הסתברות, לוח",
   },
   simon: {
-    title: "🟢 שיימון אומר",
+    title: "🟢 סיימון אומר",
     description: "זכרו את סדר הצבעים וחזרו עליהם! משחק זיכרון קלאסי לפיתוח ריכוז וזיכרון.",
-    keywords: "שיימון, זיכרון, ריכוז, סדר צבעים, גיל 4-10, זיכרון ויזואלי",
+    keywords: "סיימון, זיכרון, ריכוז, סדר צבעים, גיל 4-10, זיכרון ויזואלי",
   },
   snake: {
     title: "🐍 נחש",

@@ -2,7 +2,21 @@
 
 import { useSoundToggle } from '@/hooks/shared/audio/useSoundToggle';
 
-export default function SoundToggleButton() {
+const VARIANT_CLASSES = {
+  // Hidden while a game's top navigation is on screen (it carries the inline
+  // toggle), so the floating button never covers part of the play area.
+  floating:
+    'fixed bottom-4 inset-s-4 z-50 min-h-11 min-w-11 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 backdrop-blur-sm [body[data-game-nav]_&]:hidden',
+  // Sized like the other buttons in UniversalGameNavigation.
+  inline:
+    'py-2 px-3 md:py-3 md:px-4 rounded-xl bg-white/90 dark:bg-gray-800/90 shadow-lg border-2 border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 backdrop-blur-sm',
+} as const;
+
+interface SoundToggleButtonProps {
+  variant?: keyof typeof VARIANT_CLASSES;
+}
+
+export default function SoundToggleButton({ variant = 'floating' }: SoundToggleButtonProps) {
   const { mounted, muted, toggle } = useSoundToggle();
 
   if (!mounted) return null;
@@ -12,7 +26,7 @@ export default function SoundToggleButton() {
       onClick={toggle}
       aria-label={muted ? 'הפעל קול' : 'השתק'}
       title={muted ? 'הפעל קול' : 'השתק'}
-      className="fixed bottom-4 inset-s-4 z-50 flex items-center justify-center min-h-11 min-w-11 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors backdrop-blur-sm"
+      className={`flex items-center justify-center transition-colors ${VARIANT_CLASSES[variant]}`}
     >
       {muted ? (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-gray-400" aria-hidden>

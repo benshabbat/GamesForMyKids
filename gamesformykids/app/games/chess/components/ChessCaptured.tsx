@@ -1,7 +1,7 @@
 'use client';
 
 import { PIECE_SYMBOLS } from '../logic/chessTypes';
-import { useChessGame } from '../useChessGame';
+import { useChessStore } from '../store/useChessStore';
 
 const ORDER = ['Q', 'R', 'B', 'N', 'P'];
 const PIECE_VALUE: Record<string, number> = { Q: 9, R: 5, B: 3, N: 3, P: 1 };
@@ -17,7 +17,8 @@ function materialSum(pieces: string[]) {
 }
 
 export default function ChessCaptured() {
-  const { capturedByPlayer, capturedByComputer } = useChessGame();
+  const capturedByPlayer = useChessStore((s) => s.capturedByPlayer);
+  const capturedByComputer = useChessStore((s) => s.capturedByComputer);
 
   const byPlayer = sortPieces(capturedByPlayer);
   const byComputer = sortPieces(capturedByComputer);

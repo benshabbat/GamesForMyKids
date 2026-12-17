@@ -1,5 +1,5 @@
 'use client';
-import { useCandyMatch, GRID_SIZE, CANDIES } from '../useCandyMatch';
+import { useCandyMatch, GRID_SIZE, CANDIES, CANDY_NAMES } from '../useCandyMatch';
 
 export default function CandyMatchBoard() {
   const { grid, selected, clearing, invalidSwap, busy, score, best, movesLeft, combo, selectCell } =
@@ -39,7 +39,7 @@ export default function CandyMatchBoard() {
               key={index}
               onClick={() => selectCell(index)}
               disabled={busy}
-              aria-label={`ממתק ${CANDIES[cell.type]}`}
+              aria-label={CANDY_NAMES[cell.type] ?? 'ממתק'}
               className={`
                 aspect-square rounded-xl flex items-center justify-center text-xl sm:text-3xl
                 bg-white shadow-md transition-all duration-200

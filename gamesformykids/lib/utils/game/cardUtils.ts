@@ -5,7 +5,7 @@
 /**
  * מערבב מערך בצורה אקראית (Fisher-Yates)
  */
-export function shuffleArray<T>(array: T[]): T[] {
+export function shuffle<T>(array: T[]): T[] {
   const a = [...array];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -14,16 +14,13 @@ export function shuffleArray<T>(array: T[]): T[] {
   return a;
 }
 
-/** קיצור לייבוא נוח בקבצי משחק */
-export const shuffle: <T>(arr: T[]) => T[] = shuffleArray;
-
 /**
  * פונקציה לערבוב וייצור קלפים למשחק זיכרון
  */
 export function createShuffledMemoryCards<T>(
   items: T[],
 ): { id: number; item: T; isFlipped: boolean; isMatched: boolean }[] {
-  const shuffledCards = shuffleArray(
+  const shuffledCards = shuffle(
     [...items, ...items].map((item) => ({
       id: Math.random(),
       item,

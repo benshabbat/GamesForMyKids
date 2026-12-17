@@ -3,7 +3,7 @@
 import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useSpaceDefenderStore, GAME_DURATION } from './spaceDefenderStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { getRandomItem } from '@/lib/utils';
 import { useHeldArrowSteering, useKeyboardControls } from '@/hooks/shared/game-controls';
 import {
@@ -30,15 +30,14 @@ const useSpaceDefenderBase = createCanvasArcadeHook({
     stars: Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.5 + Math.random() * 2, twinkle: Math.random() * Math.PI * 2 })),
     lastShot: 0,
   }),
+  onPointerX: (s, x) => { s.shipX = Math.max(SHIP_W / 2, Math.min(W - SHIP_W / 2, x)); },
   draw: (ctx, s, dt, saveRef) => {
     if (s.phase === 'playing') {
       s.frame++;
       s.timeLeft -= dt / 1000;
       if (s.timeLeft <= 0) {
         s.timeLeft = 0;
-        s.phase = 'result';
-        saveRef.current({ score: s.score, level: 1, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) });
-        useSpaceDefenderStore.getState().setGameResult(s.score, s.lives, 0);
+        finishRun(s, saveRef, { score: s.score, endPhase: 'result', onEnd: () => useSpaceDefenderStore.getState().setGameResult(s.score, s.lives, 0) });
       }
       s.nextAsteroid--;
       if (s.nextAsteroid <= 0) {
@@ -61,9 +60,17 @@ const useSpaceDefenderBase = createCanvasArcadeHook({
       s.asteroids = s.asteroids.filter(a => !toRemoveAsteroids.has(a.id));
 
       const shipY = H - 80;
+      const loseLife = () => {
+        s.lives--;
+        if (s.lives > 0) { useSpaceDefenderStore.getState().setLives(s.lives); return; }
+        s.lives = 0;
+        finishRun(s, saveRef, { score: s.score, endPhase: 'result', onEnd: () => useSpaceDefenderStore.getState().setGameResult(s.score, 0, Math.ceil(s.timeLeft)) });
+      };
       s.asteroids = s.asteroids.filter(a => {
-        if (a.y + a.r > H) { s.lives--; if (s.lives <= 0) { s.lives = 0; s.phase = 'result'; saveRef.current({ score: s.score, level: 1, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) }); useSpaceDefenderStore.getState().setGameResult(s.score, 0, Math.ceil(s.timeLeft)); } else { useSpaceDefenderStore.getState().setLives(s.lives); } return false; }
-        if (Math.abs(a.x - s.shipX) < SHIP_W / 2 + a.r && Math.abs(a.y - shipY) < SHIP_H / 2 + a.r) { s.lives--; if (s.lives <= 0) { s.lives = 0; s.phase = 'result'; saveRef.current({ score: s.score, level: 1, durationSeconds: Math.round((Date.now() - s.startTime) / 1000) }); useSpaceDefenderStore.getState().setGameResult(s.score, 0, Math.ceil(s.timeLeft)); } else { useSpaceDefenderStore.getState().setLives(s.lives); } return false; }
+        if (s.phase !== 'playing') return true; // run already ended this tick: no more life losses
+        const reachedGround = a.y + a.r > H;
+        const hitShip = Math.abs(a.x - s.shipX) < SHIP_W / 2 + a.r && Math.abs(a.y - shipY) < SHIP_H / 2 + a.r;
+        if (reachedGround || hitShip) { loseLife(); return false; }
         return true;
       });
       if (s.frame % 20 === 0 && s.phase === 'playing') useSpaceDefenderStore.getState().setTimeLeft(Math.ceil(s.timeLeft));
@@ -81,7 +88,7 @@ const useSpaceDefenderBase = createCanvasArcadeHook({
 });
 
 export function useSpaceDefenderGame() {
-  const { st, canvasRef } = useSpaceDefenderBase();
+  const { st, canvasRef, handlers } = useSpaceDefenderBase();
 
 
   const shoot = useCallback(() => {
@@ -102,40 +109,25 @@ export function useSpaceDefenderGame() {
   };
 
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    st.current.shipX = Math.max(SHIP_W / 2, Math.min(W - SHIP_W / 2, (e.clientX - rect.left) * scaleX));
-  };
-
   const handleCanvasClick = () => {
     const s = st.current;
     if (s.phase === 'playing') { shoot(); return; }
     if (s.phase === 'menu') startGame();
   };
 
+  // Dragging a finger moves the ship and fires; a plain tap shoots (like a mouse click does).
   const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = W / rect.width;
-    st.current.shipX = Math.max(SHIP_W / 2, Math.min(W - SHIP_W / 2, (e.touches[0]!.clientX - rect.left) * scaleX));
+    handlers.onTouchMove(e);
     shoot();
   };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    if (st.current.phase !== 'playing') startGame();
-  };
+  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) =>
+    handlers.touchStart(e, () => { if (st.current.phase === 'playing') shoot(); else startGame(); });
 
   const moveShip = (dx: number) => {
     const s = st.current;
     s.shipX = Math.max(SHIP_W / 2, Math.min(W - SHIP_W / 2, s.shipX + dx));
   };
-  useHeldArrowSteering({ speed: 5, moveBy: moveShip, canMove: () => st.current.phase === 'playing' });
+  const steering = useHeldArrowSteering({ speed: 5, moveBy: moveShip, canMove: () => st.current.phase === 'playing' });
   useKeyboardControls({ ' ': shoot });
 
   // The store outlives this component (client-side navigation) but `st` restarts at
@@ -144,9 +136,8 @@ export function useSpaceDefenderGame() {
 
   const { phase, best, score, lives, timeLeft } = useSpaceDefenderStore(useShallow(s => ({ phase: s.phase, best: s.best, score: s.score, lives: s.lives, timeLeft: s.timeLeft })));
 
-  return { canvasRef, shoot, startGame, handleMouseMove, handleCanvasClick, handleTouchMove, handleTouchStart,
-    nudgeLeft: () => moveShip(-40),
-    nudgeRight: () => moveShip(40),
+  return { canvasRef, shoot, startGame, handleMouseMove: handlers.onMouseMove, handleCanvasClick, handleTouchMove, handleTouchStart,
+    steering,
     phase, best, score, lives, timeLeft,
   };
 }

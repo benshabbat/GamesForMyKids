@@ -109,7 +109,7 @@ export default function SnakesLaddersClient() {
           <DiceRoller
             diceValue={diceValue}
             canRoll={phase === 'rolling' && isHumanTurn}
-            onRoll={rollDice}
+            onRoll={() => rollDice()}
             playerName={current.name}
             playerEmoji={current.emoji}
           />

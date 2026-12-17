@@ -1,6 +1,6 @@
-export const AVATAR_BG_COLOR = '8b5cf6';
-export const AVATAR_TEXT_COLOR = 'fff';
-export const AVATAR_API_BASE = 'https://ui-avatars.com/api/';
+const AVATAR_BG_COLOR = '8b5cf6';
+const AVATAR_TEXT_COLOR = 'fff';
+const AVATAR_API_BASE = 'https://ui-avatars.com/api/';
 
 export const USER_PROFILE_LABELS = {
   loading: '',

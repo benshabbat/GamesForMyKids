@@ -2,7 +2,7 @@
 
 import { useShallow } from 'zustand/react/shallow';
 import { useFlappyBirdStore } from './flappyBirdStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import {
   W, H, BIRD_X, BIRD_R, GRAVITY, FLAP_STRENGTH,
   PIPE_W, PIPE_GAP, PIPE_SPEED, PIPE_INTERVAL, GROUND_H,
@@ -48,28 +48,16 @@ const useFlappyBirdBase = createCanvasArcadeHook({
       }
       st.pipes = st.pipes.filter(p => p.x > -PIPE_W - 20);
 
-      if (st.birdY + BIRD_R >= H - GROUND_H || st.birdY - BIRD_R <= 0) {
-        if (st.phase === 'playing') {
-          const elapsed = Math.round((Date.now() - st.startTime) / 1000);
-          saveRef.current({ score: st.score, level: 1, durationSeconds: elapsed });
-          st.phase = 'dead';
-          useFlappyBirdStore.getState().endGame(st.score);
-        }
-      }
+      const die = () => finishRun(st, saveRef, { score: st.score, onEnd: () => useFlappyBirdStore.getState().endGame(st.score) });
+
+      if (st.birdY + BIRD_R >= H - GROUND_H || st.birdY - BIRD_R <= 0) die();
 
       for (const p of st.pipes) {
         const bL = BIRD_X - BIRD_R + 4;
         const bR = BIRD_X + BIRD_R - 4;
         const bT = st.birdY - BIRD_R + 4;
         const bB = st.birdY + BIRD_R - 4;
-        if (bR > p.x && bL < p.x + PIPE_W) {
-          if ((bT < p.gapY || bB > p.gapY + PIPE_GAP) && st.phase === 'playing') {
-            const elapsed = Math.round((Date.now() - st.startTime) / 1000);
-            saveRef.current({ score: st.score, level: 1, durationSeconds: elapsed });
-            st.phase = 'dead';
-            useFlappyBirdStore.getState().endGame(st.score);
-          }
-        }
+        if (bR > p.x && bL < p.x + PIPE_W && (bT < p.gapY || bB > p.gapY + PIPE_GAP)) { die(); break; }
       }
     }
 

@@ -39,7 +39,7 @@ function ensureGradients(ctx: CanvasRenderingContext2D) {
   }
 }
 
-export interface DrawSceneParams {
+interface DrawSceneParams {
   bricks: Brick[];
   particles: BrickParticle[];
   ballX: number;

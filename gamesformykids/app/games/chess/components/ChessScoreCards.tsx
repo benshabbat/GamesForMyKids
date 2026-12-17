@@ -1,9 +1,10 @@
 'use client';
 
-import { useChessGame } from '../useChessGame';
+import { useChessStore } from '../store/useChessStore';
 
 export default function ChessScoreCards() {
-  const { playerScore, computerScore } = useChessGame();
+  const playerScore = useChessStore((s) => s.playerScore);
+  const computerScore = useChessStore((s) => s.computerScore);
 
   return (
     <div className="flex gap-3 w-full">

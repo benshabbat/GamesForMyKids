@@ -1,6 +1,6 @@
 'use client';
 
-import { PATH, GRID_ROWS, GRID_COLS, CELL_PX, isOnPath } from '../letterDefenderStore';
+import { PATH, GRID_ROWS, GRID_COLS, isOnPath } from '../letterDefenderStore';
 import type { Enemy, Tower } from '../letterDefenderStore';
 
 interface Props {
@@ -11,20 +11,27 @@ interface Props {
 
 
 export default function DefenderGrid({ enemies, towers, onCellClick }: Props) {
-  const w = GRID_COLS * CELL_PX;
-  const h = GRID_ROWS * CELL_PX;
+  // Cells are positioned in percent, so the board scales to the container (max 540px, fits phones).
+  const cellW = 100 / GRID_COLS;
+  const cellH = 100 / GRID_ROWS;
+  const cellStyle = (r: number, c: number, inset = 0) => ({
+    top: `${r * cellH + inset * cellH}%`,
+    left: `${c * cellW + inset * cellW}%`,
+    width: `${cellW * (1 - 2 * inset)}%`,
+    height: `${cellH * (1 - 2 * inset)}%`,
+  });
 
   return (
     <div
-      className="relative rounded-2xl overflow-hidden border-2 border-gray-300 shadow-inner"
-      style={{ width: w, height: h, background: '#e8f4e8' }}
+      className="relative w-full max-w-135 rounded-2xl overflow-hidden border-2 border-gray-300 shadow-inner"
+      style={{ aspectRatio: `${GRID_COLS} / ${GRID_ROWS}`, background: '#e8f4e8' }}
     >
       {/* Path cells */}
       {PATH.map(([r, c], i) => (
         <div
           key={`p${r}-${c}`}
           className="absolute bg-amber-100 border border-amber-300 flex items-center justify-center text-xs text-amber-400 select-none"
-          style={{ top: r * CELL_PX, left: c * CELL_PX, width: CELL_PX, height: CELL_PX }}
+          style={cellStyle(r, c)}
         >
           {i === 0 && <span className="text-green-600 font-bold text-sm">▶</span>}
           {i === PATH.length - 1 && <span className="text-red-500 font-bold text-sm">🏁</span>}
@@ -41,7 +48,7 @@ export default function DefenderGrid({ enemies, towers, onCellClick }: Props) {
               key={`c${r}-${c}`}
               onClick={() => onCellClick(r, c)}
               className={`absolute border border-gray-200 flex items-center justify-center cursor-pointer select-none transition-colors duration-150 ${hasTower ? 'bg-blue-100 border-blue-300' : 'bg-green-50 hover:bg-green-100'}`}
-              style={{ top: r * CELL_PX, left: c * CELL_PX, width: CELL_PX, height: CELL_PX }}
+              style={cellStyle(r, c)}
             >
               {hasTower && <span className="text-2xl">🏰</span>}
             </div>
@@ -60,10 +67,7 @@ export default function DefenderGrid({ enemies, towers, onCellClick }: Props) {
             key={enemy.id}
             className="absolute flex items-center justify-center rounded-lg border-2 font-bold text-xs select-none"
             style={{
-              top: r * CELL_PX + 5,
-              left: c * CELL_PX + 5,
-              width: CELL_PX - 10,
-              height: CELL_PX - 10,
+              ...cellStyle(r, c, 0.09),
               transition: 'top 0.8s ease, left 0.8s ease, opacity 0.5s, transform 0.5s',
               opacity: enemy.dying ? 0 : 1,
               transform: enemy.dying ? 'scale(0) rotate(90deg)' : 'scale(1)',

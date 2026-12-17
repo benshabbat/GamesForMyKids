@@ -1,9 +1,4 @@
 // Barrel re-export  split into focused files for maintainability
-export type { PuzzlePiece, SimplePuzzlePiece } from './puzzleTypes';
+export type { PuzzlePiece } from './puzzleTypes';
 export { createPuzzlePieces } from './puzzlePieceFactory';
-export {
-  isPieceInCorrectPosition,
-  calculateCompletionPercentage,
-  formatTime,
-  calculateFinalScore,
-} from './puzzleScoring';
+export { isPieceInCorrectPosition, calculateFinalScore } from './puzzleScoring';

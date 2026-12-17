@@ -1,15 +1,4 @@
-// אוכל בריא ותזונה
-export type FoodQuestion = {
-  id: number;
-  food: string;
-  emoji: string;
-  group: 'פירות' | 'ירקות' | 'חלבונים' | 'פחמימות' | 'מוצרי חלב';
-  isHealthy: boolean;
-  benefit: string;
-  wrongOptions: [string, string, string];
-};
-
-export type NutritionQuestion = {
+type NutritionQuestion = {
   id: number;
   question: string;
   answers: [string, string, string, string];
@@ -17,17 +6,6 @@ export type NutritionQuestion = {
   emoji: string;
   funFact: string;
 };
-
-export const FOOD_ITEMS: FoodQuestion[] = [
-  { id: 1,  food: 'תפוח',      emoji: '🍎', group: 'פירות',        isHealthy: true,  benefit: 'עשיר בסיבים תזונתיים וויטמין C', wrongOptions: ['ירק', 'חלבון', 'שומן'] },
-  { id: 2,  food: 'גזר',       emoji: '🥕', group: 'ירקות',        isHealthy: true,  benefit: 'עשיר בבטא קרוטן לבריאות העיניים', wrongOptions: ['פרי', 'חלב', 'לחם'] },
-  { id: 3,  food: 'ביצה',      emoji: '🥚', group: 'חלבונים',      isHealthy: true,  benefit: 'מכיל חלבון איכותי לבניית שרירים', wrongOptions: ['ירק', 'פרי', 'חלב'] },
-  { id: 4,  food: 'לחם',       emoji: '🍞', group: 'פחמימות',      isHealthy: true,  benefit: 'מספק אנרגיה לפעילות יומיומית', wrongOptions: ['חלבון', 'ויטמין', 'שמן'] },
-  { id: 5,  food: 'חלב',       emoji: '🥛', group: 'מוצרי חלב',    isHealthy: true,  benefit: 'עשיר בסידן לחיזוק עצמות ושיניים', wrongOptions: ['פרי', 'ירק', 'חלבון'] },
-  { id: 6,  food: 'בננה',      emoji: '🍌', group: 'פירות',        isHealthy: true,  benefit: 'עשיר באשלגן ואנרגיה מהירה', wrongOptions: ['ירק', 'חלב', 'שומן'] },
-  { id: 7,  food: 'ברוקולי',   emoji: '🥦', group: 'ירקות',        isHealthy: true,  benefit: 'עשיר בויטמין K ומונע מחלות', wrongOptions: ['פרי', 'חלבון', 'לחם'] },
-  { id: 8,  food: 'בוטנים',    emoji: '🥜', group: 'חלבונים',      isHealthy: true,  benefit: 'עשיר בשומנים בריאים ואנרגיה', wrongOptions: ['פרי', 'ירק', 'קמח'] },
-];
 
 export const NUTRITION_QUESTIONS: NutritionQuestion[] = [
   { id: 1,  emoji: '🥗', question: 'כמה ספלים של ירקות ופירות מומלץ לאכול כל יום?', answers: ['1', '2-3', '5 ומעלה', '10'],     correctIndex: 2, funFact: 'WHO ממליצה על 5 מנות פירות וירקות ביום!' },
@@ -41,5 +19,4 @@ export const NUTRITION_QUESTIONS: NutritionQuestion[] = [
   { id: 9,  emoji: '🥦', question: 'איזה ירק נחשב ל"מלך הירקות" מבחינה תזונתית?',   answers: ['גזר', 'מלפפון', 'ברוקולי', 'פלפל'], correctIndex: 2, funFact: 'ברוקולי מכיל יותר ויטמין C מפרי תפוז!' },
   { id: 10, emoji: '🍫', question: 'אוכל מה נחשב ל"לא בריא" ואסור לאכול הרבה ממנו?', answers: ['גזר', 'תפוח', 'שוקולד לבן', 'בננה'], correctIndex: 2, funFact: 'שוקולד לבן מכיל הרבה סוכר ושומן - עדיף לאכול מעט!' },
 ];
-
 

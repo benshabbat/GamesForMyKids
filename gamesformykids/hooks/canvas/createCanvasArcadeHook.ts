@@ -43,7 +43,7 @@ import { useGameCompletion } from '@/hooks/shared/progress';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface CanvasArcadeConfig<S extends { phase: string }> {
+interface CanvasArcadeConfig<S extends { phase: string }> {
   /** GameType key used for Supabase score persistence (useGameCompletion). */
   gameType: GameType;
   /** Canvas width in game pixels (used for coordinate scaling). */
@@ -73,7 +73,7 @@ export interface CanvasArcadeConfig<S extends { phase: string }> {
   onPointerX?: (state: S, canvasX: number) => void;
 }
 
-export interface CanvasArcadeReturn<S extends { phase: string }> {
+interface CanvasArcadeReturn<S extends { phase: string }> {
   /** Ref to attach to <canvas>. Wired to the rAF loop automatically. */
   canvasRef:        React.RefObject<HTMLCanvasElement | null>;
   /** Mutable game-state ref. Read / write inside startGame / die / draw. */
@@ -84,6 +84,12 @@ export interface CanvasArcadeReturn<S extends { phase: string }> {
   handlers: {
     onMouseMove:  (e: React.MouseEvent<HTMLCanvasElement>)  => void;
     onTouchMove:  (e: React.TouchEvent<HTMLCanvasElement>)  => void;
+    /**
+     * touchstart helper: follows the finger (like onTouchMove), then runs `onTap` (start /
+     * launch / shoot). Call it from a handler: `onTouchStart={(e) => handlers.touchStart(e, tap)}`.
+     * Replaces the per-game `preventDefault + start + onTouchMove` copy.
+     */
+    touchStart:   (e: React.TouchEvent<HTMLCanvasElement>, onTap: () => void) => void;
   };
 }
 
@@ -127,11 +133,19 @@ export function createCanvasArcadeHook<S extends { phase: string }>(
       [],
     );
 
+    const touchStart = useCallback(
+      (e: React.TouchEvent<HTMLCanvasElement>, onTap: () => void) => {
+        handleTouchMove(e);
+        onTap();
+      },
+      [handleTouchMove],
+    );
+
     return {
       canvasRef,
       st,
       saveGameResultRef,
-      handlers: { onMouseMove: handleMouseMove, onTouchMove: handleTouchMove },
+      handlers: { onMouseMove: handleMouseMove, onTouchMove: handleTouchMove, touchStart },
     };
   };
 }

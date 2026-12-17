@@ -17,7 +17,7 @@ import { makeStore } from './createStore';
 import type { BaseGameItem } from '@/lib/types/core/base';
 
 // ── State ──────────────────────────────────────────────────
-export interface GameSessionState {
+interface GameSessionState {
   currentChallenge: BaseGameItem | null;
   options: BaseGameItem[];
   showCelebration: boolean;
@@ -25,7 +25,7 @@ export interface GameSessionState {
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface GameSessionActions {
+interface GameSessionActions {
   setChallenge: (challenge: BaseGameItem | null) => void;
   setOptions: (options: BaseGameItem[]) => void;
   setShowCelebration: (show: boolean) => void;

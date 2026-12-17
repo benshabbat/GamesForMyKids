@@ -1,6 +1,6 @@
 import { shuffle } from '@/lib/utils';
 
-export interface ShuffledOptions<T> {
+interface ShuffledOptions<T> {
   /** The options in display order. */
   options: T[];
   /** Index of the correct option within `options`. */

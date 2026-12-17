@@ -3,6 +3,7 @@ import { useEscapeRoom } from './useEscapeRoom';
 import RoomScene from './components/RoomScene';
 import PuzzleOverlay from './components/PuzzleOverlay';
 import DoorCodePanel from './components/DoorCodePanel';
+import { getCodeSlots } from './components/puzzleData';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 
 export default function EscapeRoomClient() {
@@ -59,7 +60,7 @@ export default function EscapeRoomClient() {
       >
         <div className="flex flex-col items-center gap-2" dir="rtl">
           <p className="text-gray-600 text-center">פתרת {puzzleCount} חידות וגילית את קוד הדלת!</p>
-          <p className="text-2xl font-bold text-purple-700">קוד: {revealedDigits.join('-')}</p>
+          <p className="text-2xl font-bold text-purple-700">קוד: {room ? getCodeSlots(room, solvedIds).join('-') : revealedDigits.join('-')}</p>
           <p className="text-gray-500 text-sm">ניקוד: {score} נקודות</p>
         </div>
       </GameResultCard>
@@ -85,7 +86,7 @@ export default function EscapeRoomClient() {
       </div>
 
       {/* Door code */}
-      <DoorCodePanel revealedDigits={revealedDigits} puzzleCount={puzzleCount} />
+      <DoorCodePanel slots={getCodeSlots(room, solvedIds)} />
 
       {/* Fun message */}
       {funMessage && (

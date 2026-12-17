@@ -11,7 +11,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useDrawingStore } from '../store/drawingStore';
 import { formatGameTime } from '@/lib/utils/game/gameUtils';
 
-export interface GameSettings {
+interface GameSettings {
   difficulty: 'easy' | 'medium' | 'hard';
   timeLimit: number;
   theme: string;
@@ -108,7 +108,6 @@ export const useDrawingGame = () => {
     medium: { timeLimit: 300, name: 'בינוני', color: 'orange' },
     hard: { timeLimit: 180, name: 'קשה', color: 'red' }
   };
-
 
   return {
     // Game state

@@ -13,12 +13,12 @@ import type { GameProgress } from '@/hooks/shared/progress/useGameProgress';
 import { INITIAL_REMOTE_SLICE, type RemoteDataSlice } from './utils/RemoteDataSlice';
 
 // ── State ────────────────────────────────────────────────────────────
-export interface GameProgressDataState extends RemoteDataSlice {
+interface GameProgressDataState extends RemoteDataSlice {
   progress: GameProgress[];
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface GameProgressDataActions {
+interface GameProgressDataActions {
   setProgress: (progress: GameProgress[]) => void;
   upsertProgressItem: (item: GameProgress) => void;
   setLoading: (loading: boolean) => void;

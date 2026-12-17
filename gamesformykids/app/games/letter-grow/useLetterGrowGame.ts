@@ -1,5 +1,8 @@
 'use client';
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
@@ -15,26 +18,29 @@ import {
   SPAWN_INTERVAL,
   FALL_SPEED_MIN,
   FALL_SPEED_MAX,
+  SPAWN_INTERVAL_STEP,
+  MIN_SPAWN_INTERVAL,
+  FALL_SPEED_STEP,
   type FallingLetter,
   type LetterWord,
 } from './letterGrowConstants';
 import { drawLetterGrowScene } from './letterGrowDraw';
 
 export { ROUNDS_PER_GAME, CATCHES_TO_EVOLVE, MAX_LIVES } from './letterGrowConstants';
-export type { LetterWord } from './letterGrowConstants';
 
 let _nextId = 0;
 
 export function useLetterGrowGame() {
-  const [phase, setPhase] = useState<'menu' | 'playing' | 'evolving' | 'result'>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<'menu' | 'playing' | 'evolving' | 'result'>('menu');
   const [lives, setLives] = useState(MAX_LIVES);
   const [catchCount, setCatchCount] = useState(0);
   const [score, setScore] = useState(0);
   const [roundIdx, setRoundIdx] = useState(0);
   const [evolveInfo, setEvolveInfo] = useState<LetterWord | null>(null);
   const [hurtFlash, setHurtFlash] = useState(false);
+  const [goodCatches, setGoodCatches] = useState(0);
+  const [badCatches, setBadCatches] = useState(0);
 
-  const phaseRef = useRef<'menu' | 'playing' | 'evolving' | 'result'>('menu');
   const livesRef = useRef(MAX_LIVES);
   const catchCountRef = useRef(0);
   const scoreRef = useRef(0);
@@ -43,6 +49,14 @@ export function useLetterGrowGame() {
   const fallingRef = useRef<FallingLetter[]>([]);
   const bucketXRef = useRef(0.5);
   const spawnTimerRef = useRef(0);
+  const hurtTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const evolveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Pending timeouts must not outlive the component (they would set state after unmount).
+  useEffect(() => () => {
+    if (hurtTimerRef.current) clearTimeout(hurtTimerRef.current);
+    if (evolveTimerRef.current) clearTimeout(evolveTimerRef.current);
+  }, []);
 
   const currentTarget = () => roundLettersRef.current[roundIdxRef.current];
 
@@ -61,7 +75,7 @@ export function useLetterGrowGame() {
       id: _nextId++,
       x: LETTER_RADIUS + Math.random() * (W - LETTER_RADIUS * 2),
       y: -LETTER_RADIUS,
-      vy: FALL_SPEED_MIN + Math.random() * (FALL_SPEED_MAX - FALL_SPEED_MIN),
+      vy: (FALL_SPEED_MIN + Math.random() * (FALL_SPEED_MAX - FALL_SPEED_MIN)) * (1 + roundIdxRef.current * FALL_SPEED_STEP),
       letter,
       isTarget,
     });
@@ -72,7 +86,6 @@ export function useLetterGrowGame() {
     scoreRef.current = next;
     setScore(next);
     if (next >= ROUNDS_PER_GAME) {
-      phaseRef.current = 'result';
       setPhase('result');
     } else {
       roundIdxRef.current = next;
@@ -81,23 +94,21 @@ export function useLetterGrowGame() {
       setCatchCount(0);
       fallingRef.current = [];
       spawnTimerRef.current = 0;
-      phaseRef.current = 'playing';
       setPhase('playing');
       const nextTarget = roundLettersRef.current[next];
       if (nextTarget) speakHebrew(nextTarget.letter);
     }
-  }, []);
+  }, [setPhase]);
 
   const triggerEvolution = useCallback(() => {
     const target = currentTarget();
     if (!target) return;
-    phaseRef.current = 'evolving';
     setPhase('evolving');
     setEvolveInfo(target);
     fallingRef.current = [];
     speakHebrew(target.word);
-    setTimeout(() => advanceRound(), 2800);
-  }, [advanceRound]);
+    evolveTimerRef.current = setTimeout(() => advanceRound(), 2800);
+  }, [advanceRound, setPhase]);
 
   const startGame = useCallback(() => {
     const chosen = shuffled(LETTER_WORDS).slice(0, ROUNDS_PER_GAME);
@@ -114,10 +125,14 @@ export function useLetterGrowGame() {
     setScore(0);
     setRoundIdx(0);
     setEvolveInfo(null);
-    phaseRef.current = 'playing';
+    setGoodCatches(0);
+    setBadCatches(0);
+    setHurtFlash(false);
+    if (hurtTimerRef.current) clearTimeout(hurtTimerRef.current);
+    if (evolveTimerRef.current) clearTimeout(evolveTimerRef.current);
     setPhase('playing');
     speakHebrew(chosen[0]?.letter ?? '');
-  }, []);
+  }, [setPhase]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     if (phaseRef.current !== 'playing') return;
@@ -128,7 +143,7 @@ export function useLetterGrowGame() {
     spawnTimerRef.current -= dt;
     if (spawnTimerRef.current <= 0) {
       spawnLetter(W);
-      spawnTimerRef.current = SPAWN_INTERVAL;
+      spawnTimerRef.current = Math.max(MIN_SPAWN_INTERVAL, SPAWN_INTERVAL - roundIdxRef.current * SPAWN_INTERVAL_STEP);
     }
 
     const bucketX = bucketXRef.current * W;
@@ -149,21 +164,24 @@ export function useLetterGrowGame() {
 
     if (caught) {
       if (caught.isTarget) {
+        setGoodCatches(n => n + 1);
         catchCountRef.current += 1;
         setCatchCount(catchCountRef.current);
         if (catchCountRef.current >= CATCHES_TO_EVOLVE) { triggerEvolution(); return; }
       } else {
         livesRef.current -= 1;
         setLives(livesRef.current);
+        setBadCatches(n => n + 1);
         setHurtFlash(true);
-        setTimeout(() => setHurtFlash(false), 300);
-        if (livesRef.current <= 0) { phaseRef.current = 'result'; setPhase('result'); return; }
+        if (hurtTimerRef.current) clearTimeout(hurtTimerRef.current);
+        hurtTimerRef.current = setTimeout(() => setHurtFlash(false), 300);
+        if (livesRef.current <= 0) { setPhase('result'); return; }
       }
     }
 
     const target = roundLettersRef.current[roundIdxRef.current];
     drawLetterGrowScene(ctx, W, H, fallingRef.current, bucketX, bucketY, target);
-  }, [spawnLetter, triggerEvolution]));
+  }, [spawnLetter, triggerEvolution, setPhase, phaseRef]));
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -174,7 +192,11 @@ export function useLetterGrowGame() {
 
   const target = roundLettersRef.current[roundIdx];
 
+  const { saveGameResultRef } = useGameCompletion('letter-grow');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
+
   return {
+    goodCatches, badCatches,
     phase, lives, catchCount, score, roundIdx, evolveInfo, hurtFlash,
     target, canvasRef, startGame, handlePointerMove,
   };

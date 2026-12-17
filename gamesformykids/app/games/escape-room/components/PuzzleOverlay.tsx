@@ -3,6 +3,7 @@ import { useState, useMemo } from 'react';
 import { useTimeout } from '@/hooks/shared/useTimeout';
 import type { Hotspot, Puzzle } from './puzzleData';
 import { shuffle } from '@/lib/utils';
+import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 type Props = {
   hotspot: Hotspot;
@@ -35,6 +36,11 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
     }
   };
 
+  // Pre-readers cannot read the options, so let them hear the question and every option
+  const handleReadAloud = () => {
+    speakHebrew(`${puzzle.question} ${choices.join('. ')}`);
+  };
+
   const handleHint = () => {
     const h = onHint();
     if (h) setHint(h);
@@ -53,6 +59,15 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
         </div>
 
         <p className="text-center font-bold text-gray-800 text-lg leading-relaxed">{puzzle.question}</p>
+
+        {!answered && (
+          <button
+            onClick={handleReadAloud}
+            className="self-center text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-full px-4 py-2 min-h-11"
+          >
+            🔊 הקרא לי את האפשרויות
+          </button>
+        )}
 
         {hint && (
           <p className="text-center text-sm text-amber-600 bg-amber-50 rounded-xl p-2">💡 {hint}</p>

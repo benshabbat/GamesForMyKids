@@ -6,7 +6,7 @@ import { getRandomItem } from '@/lib/utils';
 
 interface Ingredient { name: string; emoji: string; label: string; plural: string; }
 
-export const INGREDIENTS: Record<string, Ingredient> = {
+const INGREDIENTS: Record<string, Ingredient> = {
   egg:       { name: 'egg',       emoji: '🥚', label: 'ביצה',          plural: 'ביצים' },
   tomato:    { name: 'tomato',    emoji: '🍅', label: 'עגבנייה',        plural: 'עגבניות' },
   cheese:    { name: 'cheese',    emoji: '🧀', label: 'גבינה',          plural: 'גבינה' },
@@ -27,9 +27,9 @@ export const INGREDIENTS: Record<string, Ingredient> = {
 
 interface RecipeStep { ingredient: string; count: number; }
 
-export interface Recipe { name: string; emoji: string; color: string; steps: RecipeStep[]; }
+interface Recipe { name: string; emoji: string; color: string; steps: RecipeStep[]; }
 
-export const RECIPES: Recipe[] = [
+const RECIPES: Recipe[] = [
   { name: 'פיצה', emoji: '🍕', color: '#ef4444',
     steps: [{ ingredient: 'dough', count: 1 }, { ingredient: 'sauce', count: 2 }, { ingredient: 'cheese', count: 3 }, { ingredient: 'tomato', count: 2 }] },
   { name: 'עוגת שוקולד', emoji: '🎂', color: '#92400e',
@@ -44,19 +44,19 @@ export const RECIPES: Recipe[] = [
     steps: [{ ingredient: 'bread', count: 2 }, { ingredient: 'cheese', count: 1 }, { ingredient: 'tomato', count: 2 }, { ingredient: 'lettuce', count: 1 }] },
 ];
 
-export function ingredientLabel(key: string, count: number): string {
+function ingredientLabel(key: string, count: number): string {
   const ing = INGREDIENTS[key];
   if (!ing) return key;
   return count > 1 ? ing.plural : ing.label;
 }
 
-export function countWord(n: number): string {
+function countWord(n: number): string {
   const words = ['', 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה'];
   return words[n] ?? String(n);
 }
 
 const SHELF_SIZE = 6;
-export type Phase = 'menu' | 'cooking' | 'step-done' | 'recipe-done' | 'game-done';
+type Phase = 'menu' | 'cooking' | 'step-done' | 'recipe-done' | 'game-done';
 
 export function useCookingGame() {
   const [phase, setPhase] = useState<Phase>('menu');

@@ -4,7 +4,7 @@ import { getRecentGames, type RecentGameEntry } from '@/lib/utils/engagement/tra
 import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 import { useChildProfileStore } from '@/lib/stores/childProfileStore';
 
-export interface RecentItem {
+interface RecentItem {
   gameType: string;
   title: string;
   emoji: string;

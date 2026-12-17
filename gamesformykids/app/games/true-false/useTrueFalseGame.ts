@@ -4,8 +4,7 @@ import { useTrueFalseStore } from './trueFalseStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
-export type { Fact } from './trueFalseStore';
-export { FACTS, getTimePerQ } from './trueFalseStore';
+export { getTimePerQ } from './trueFalseStore';
 
 const useStoreBase = createShallowHook(useTrueFalseStore);
 

@@ -1,5 +1,5 @@
 // ניגודים (הפכים) בעברית
-export type OppositeWord = {
+type OppositeWord = {
   id: number;
   word: string;
   opposite: string;
@@ -30,4 +30,3 @@ export const OPPOSITE_WORDS: OppositeWord[] = [
   { id: 20, word: 'נקי',    opposite: 'מלוכלך', emoji: '🧼🗑️', wrongOptions: ['ריחני', 'ישן', 'רטוב'] },
 ];
 
-export const OPPOSITES_CATEGORIES = ['הכל', 'גדלים', 'מצבורג', 'תחושות', 'מיקום'] as const;

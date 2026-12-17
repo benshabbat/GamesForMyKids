@@ -1,7 +1,7 @@
 import { isLightBackground } from '@/lib/utils/backgroundTone';
 
 /** Text/chip classes for content drawn directly on a start screen's background. */
-export interface StartScreenTone {
+interface StartScreenTone {
   header: string;
   subHeader: string;
   heading: string;

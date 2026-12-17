@@ -8,8 +8,17 @@ const GRID = 9;
 export const GAME_DURATION = 30;
 export const MOLES = ['🐹', '🐭', '🦔', '🐿️'];
 export const BAD   = '💣';
+const HIT_POINTS = 10;
+/** Each mole already hit in a row adds this much to the next hit, up to COMBO_BONUS_MAX_STEPS steps. */
+export const COMBO_BONUS = 5;
+export const COMBO_BONUS_MAX_STEPS = 5;
 
-export type HoleState = 'empty' | 'mole' | 'bad' | 'hit' | 'miss';
+/** Points for a mole hit when `combo` moles were already hit in a row. */
+export function hitPoints(combo: number): number {
+  return HIT_POINTS + Math.min(combo, COMBO_BONUS_MAX_STEPS) * COMBO_BONUS;
+}
+
+type HoleState = 'empty' | 'mole' | 'bad' | 'hit' | 'miss';
 
 // ── Store ──────────────────────────────────────────────────────────────────
 
@@ -79,7 +88,7 @@ export const useWhackAMoleStore = makePersistStore<WhackAMoleState & WhackAMoleA
         const newV = [...holeValues];
         if (state === 'mole') {
           newH[idx] = 'hit';
-          set({ holes: newH, score: score + 10, combo: combo + 1 }, false, 'whack/hit');
+          set({ holes: newH, score: score + hitPoints(combo), combo: combo + 1 }, false, 'whack/hit');
         } else {
           newH[idx] = 'miss';
           set({ holes: newH, holeValues: newV, score: Math.max(0, score - 15), combo: 0 }, false, 'whack/bad');

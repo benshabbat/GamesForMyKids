@@ -3,9 +3,6 @@ import { useEffect } from 'react';
 import { useWordScrambleStore } from './wordScrambleStore';
 import { createPhaseGameHook } from '@/hooks/shared/progress';
 
-export type { WordEntry, LetterSlot, PickedLetter } from './wordScrambleStore';
-export { WORD_LIST } from './wordScrambleStore';
-
 const useBase = createPhaseGameHook(
   useWordScrambleStore,
   'word-scramble',

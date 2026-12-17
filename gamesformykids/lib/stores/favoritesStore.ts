@@ -7,11 +7,11 @@
 
 import { makePersistStore } from './createStore';
 
-export interface FavoritesState {
+interface FavoritesState {
   favoriteIds: string[];
 }
 
-export interface FavoritesActions {
+interface FavoritesActions {
   toggleFavorite: (id: string) => void;
   isFavorite: (id: string) => boolean;
 }

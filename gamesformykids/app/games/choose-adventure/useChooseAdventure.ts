@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { STORIES } from '@/lib/constants/stories/stories';
 import type { Story, StoryNode } from '@/lib/constants/stories/stories';
 
-export type AdventurePhase = 'menu' | 'story' | 'ending';
+type AdventurePhase = 'menu' | 'story' | 'ending';
 
 export function useChooseAdventure() {
   const [phase, setPhase] = useState<AdventurePhase>('menu');

@@ -7,7 +7,7 @@ export type SNLQuestion = {
   difficulty: 'easy' | 'medium' | 'hard';
 };
 
-export const SNL_QUESTIONS: SNLQuestion[] = [
+const SNL_QUESTIONS: SNLQuestion[] = [
   // EASY (squares 1–33)
   { id: 1,  emoji: '➕', difficulty: 'easy',   question: 'כמה זה 3 + 4?',          answer: '7',  wrongOptions: ['5', '8', '6'] },
   { id: 2,  emoji: '➖', difficulty: 'easy',   question: 'כמה זה 9 - 3?',          answer: '6',  wrongOptions: ['5', '7', '4'] },

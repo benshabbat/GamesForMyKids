@@ -12,7 +12,7 @@
 
 import { makeStore } from './createStore';
 
-export interface GameProgressState {
+interface GameProgressState {
   score: number;
   level: number;
   attempts: number;
@@ -25,7 +25,7 @@ export interface GameProgressState {
   timerPaused: boolean;
 }
 
-export interface GameProgressActions {
+interface GameProgressActions {
   incrementScore: (points?: number) => void;
   incrementLevel: (maxLevel?: number) => void;
   recordAttempt: (isCorrect: boolean, pointsPerCorrect?: number) => void;

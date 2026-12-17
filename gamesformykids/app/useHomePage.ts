@@ -4,7 +4,7 @@ import { useState, useCallback, useSyncExternalStore, startTransition } from "re
 
 const SPLASH_SEEN_KEY = "hasVisited";
 
-export interface UseHomePageReturn {
+interface UseHomePageReturn {
   showSplash: boolean;
   handleLoadingComplete: () => void;
 }

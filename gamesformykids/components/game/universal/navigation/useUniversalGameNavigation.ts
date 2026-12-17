@@ -10,7 +10,7 @@ interface UseUniversalGameNavigationOptions {
   showHomeButton?: boolean;
 }
 
-export interface UseUniversalGameNavigationReturn {
+interface UseUniversalGameNavigationReturn {
   gameId: string;
   currentGame: ReturnType<typeof GamesRegistry.getGameById>;
   navigation: ReturnType<typeof getGameNavigation>;
@@ -40,6 +40,13 @@ export function useUniversalGameNavigation({
   const navigation = useMemo(() => getGameNavigation(gameId), [gameId]);
 
   const shouldRender = Boolean(gameId && currentGame && gameId !== "games");
+
+  // Tells the floating sound toggle (root layout) to step aside: this bar has its own.
+  useEffect(() => {
+    if (!shouldRender) return;
+    document.body.dataset.gameNav = "";
+    return () => { delete document.body.dataset.gameNav; };
+  }, [shouldRender]);
 
   useEffect(() => {
     if (!currentGame || !showHomeButton) return;

@@ -13,12 +13,12 @@ import type { Achievement } from '@/hooks/shared/progress/useAchievements';
 import { INITIAL_REMOTE_SLICE, type RemoteDataSlice } from './utils/RemoteDataSlice';
 
 // ── State ────────────────────────────────────────────────────────────
-export interface AchievementsState extends RemoteDataSlice {
+interface AchievementsState extends RemoteDataSlice {
   achievements: Achievement[];
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface AchievementsStoreActions {
+interface AchievementsStoreActions {
   setAchievements: (achievements: Achievement[]) => void;
   prependAchievement: (achievement: Achievement) => void;
   setLoading: (loading: boolean) => void;

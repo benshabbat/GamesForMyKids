@@ -10,7 +10,7 @@
 type TimerSet = (partial: Record<string, unknown>, replace?: false, label?: string) => void;
 type TimerGet = () => { timeLeft: number };
 
-export interface GameTimerConfig {
+interface GameTimerConfig {
   name:  string;   // used as devtools action prefix
   set:   TimerSet;
   get:   TimerGet;

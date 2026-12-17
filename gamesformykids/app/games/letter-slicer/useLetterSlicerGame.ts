@@ -1,5 +1,8 @@
 'use client';
 import { useState, useRef, useCallback } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
@@ -30,7 +33,7 @@ type Phase = 'menu' | 'playing' | 'result';
 let _nextId = 0;
 
 export function useLetterSlicerGame() {
-  const [phase, setPhase] = useState<Phase>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<Phase>('menu');
   const [score, setScore] = useState(0);
   const [hearts, setHearts] = useState(HEARTS_MAX);
   const [target, setTarget] = useState('');
@@ -41,7 +44,6 @@ export function useLetterSlicerGame() {
   const targetRef = useRef('');
   const heartsRef = useRef(HEARTS_MAX);
   const scoreRef = useRef(0);
-  const phaseRef = useRef<Phase>('menu');
   const diffRef = useRef<Difficulty>('medium');
   const spawnTimer = useRef(0);
   const targetTimer = useRef(0);
@@ -62,21 +64,28 @@ export function useLetterSlicerGame() {
     heartsRef.current = HEARTS_MAX; scoreRef.current = 0;
     spawnTimer.current = 0; targetTimer.current = 0;
     flashTimer.current = 0; successTimer.current = 0;
-    phaseRef.current = 'playing'; diffRef.current = d;
+    diffRef.current = d;
     setPhase('playing'); setHearts(HEARTS_MAX); setScore(0); setTarget(''); setDiff(d);
-  }, []);
+  }, [setPhase]);
+
+  const backToMenu = useCallback(() => {
+    bubblesRef.current = []; popsRef.current = []; targetRef.current = '';
+    setTarget('');
+    setPhase('menu');
+  }, [setPhase]);
 
   const endGame = useCallback(() => {
-    phaseRef.current = 'result';
     setPhase('result');
     setTimeout(() => speakHebrew(`כָּל הַכָּבוֹד! קִבַּלְתָּ ${scoreRef.current} נְקֻדּוֹת!`), 300);
-  }, []);
+  }, [setPhase]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     if (phaseRef.current !== 'playing') return;
     const W = ctx.canvas.width;
     const H = ctx.canvas.height;
     const spd = SPEED_MAP[diffRef.current];
+    // Velocities scale with `spd`, so gravity must scale with spd² or slow mode would just fly lower, not slower.
+    const gravity = GRAVITY * spd * spd;
 
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e1b4b');
@@ -118,7 +127,7 @@ export function useLetterSlicerGame() {
     }
 
     bubblesRef.current = bubblesRef.current.filter(b => {
-      b.vy += GRAVITY; b.x += b.vx; b.y += b.vy;
+      b.vy += gravity; b.x += b.vx; b.y += b.vy;
       if (b.y > H + R * 2 || b.x < -R * 4 || b.x > W + R * 4) return false;
       const isTarget = b.word === targetRef.current;
       ctx.save();
@@ -154,7 +163,7 @@ export function useLetterSlicerGame() {
       }
       return true;
     });
-  }, [pickTarget]));
+  }, [pickTarget, phaseRef]));
 
   useCanvasResize(canvasRef);
 
@@ -182,10 +191,13 @@ export function useLetterSlicerGame() {
       }
       break;
     }
-  }, [canvasRef, endGame]);
+  }, [canvasRef, endGame, phaseRef]);
+
+  const { saveGameResultRef } = useGameCompletion('letter-slicer');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
 
   return {
     phase, score, hearts, target, diff,
-    setDiff, canvasRef, startGame, handlePointer,
+    setDiff, canvasRef, startGame, backToMenu, handlePointer,
   };
 }

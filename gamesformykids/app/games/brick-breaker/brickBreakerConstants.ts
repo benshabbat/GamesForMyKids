@@ -6,6 +6,11 @@ export const PAD_W = 80;
 export const PAD_H = 12;
 export const PAD_Y = H - 50;
 export const BALL_R = 8;
+/** Ball speed (px per tick) on level 1; every level adds BALL_LEVEL_SPEEDUP. */
+const BALL_BASE_SPEED = 5;
+const BALL_LEVEL_SPEEDUP = 0.5;
+export const MAX_LEVEL = 5;
+export const ballSpeedForLevel = (level: number) => BALL_BASE_SPEED + (level - 1) * BALL_LEVEL_SPEEDUP;
 export const ROWS = 6;
 export const COLS = 8;
 export const BRICK_W = Math.floor((W - 20) / COLS);

@@ -13,7 +13,7 @@ export type QuizTheme =
   | 'emerald'
   | 'cyan';
 
-export interface QuizThemeConfig {
+interface QuizThemeConfig {
   /** outer background gradient, e.g. 'from-green-50 to-emerald-100' */
   gradient: string;
   /** primary text color, e.g. 'text-green-700' */

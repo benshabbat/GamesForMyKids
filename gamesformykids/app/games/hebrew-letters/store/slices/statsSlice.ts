@@ -11,7 +11,7 @@ import { getRandomItem } from '@/lib/utils';
 // Module-level ref lives here since showEncouragement/hideEncouragement manage it
 let encouragementTimerRef: ReturnType<typeof setTimeout> | null = null;
 
-export type StatsSlice = {
+type StatsSlice = {
   encouragementState: EncouragementState;
   learningStats: LearningStats;
   showEncouragement: (message?: string, duration?: number) => void;

@@ -1,65 +1,47 @@
 'use client';
 import { useCannonGame } from './useCannonGame';
-import { CANNON_QUESTIONS } from './cannonQuestions';
+import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
+import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
+
+const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-blue-900 to-blue-700' };
 
 export default function CannonClient() {
   const {
-    phase, score, lives, displayQuestion, feedback,
+    phase, score, shots, lives, displayQuestion, feedback,
     canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp,
     MAX_LIVES,
   } = useCannonGame();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-blue-900 to-blue-700 p-6 text-white">
-        <div className="text-7xl mb-4">🎯</div>
-        <h1 className="text-4xl font-bold mb-2">תותחן תשובות</h1>
-        <p className="text-xl mb-2 text-blue-200">כוון את התותח — ירה על התשובה הנכונה!</p>
-        <p className="text-sm text-blue-300 mb-8">לחץ וגרור לכיוון, שחרר כדי לירות</p>
-        <div className="bg-white/10 rounded-xl p-4 mb-8 max-w-sm w-full">
-          <div className="flex gap-4 text-sm text-center">
-            <div className="flex-1"><div className="text-2xl mb-1">🎯</div><div>כוון</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">💥</div><div>ירה</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">🏆</div><div>נצח</div></div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🎮 בואו נשחק!
-        </button>
-      </div>
+      <ArcadeMenuPanel
+        theme={THEME}
+        emoji="🎯"
+        title="תותחן תשובות"
+        subtitle="כוון את התותח — ירה על התשובה הנכונה!"
+        hint="לחץ וגרור לכיוון, שחרר כדי לירות"
+        steps={[{ emoji: '🎯', label: 'כוון' }, { emoji: '💥', label: 'ירה' }, { emoji: '🏆', label: 'נצח' }]}
+        startLabel="🎮 בואו נשחק!"
+        onStart={startGame}
+      />
     );
   }
 
   if (phase === 'result') {
-    const total = CANNON_QUESTIONS.length;
-    const pct = Math.round((score / Math.min(total, 20)) * 100);
-    const medal = pct >= 80 ? '🥇' : pct >= 60 ? '🥈' : '🥉';
+    const pct = percentOf(score, shots);
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-blue-900 to-blue-700 p-6 text-white">
-        <div className="text-6xl mb-4">{medal}</div>
-        <h1 className="text-3xl font-bold mb-2">כל הכבוד!</h1>
-        <p className="text-xl mb-6 text-blue-200">פגעת ב־{score} מטרות!</p>
-        <div className="flex gap-8 mb-8">
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-yellow-400">{score}</div>
-            <div className="text-sm text-blue-200">פגיעות</div>
-          </div>
-          <div className="text-center bg-white/10 rounded-xl p-4">
-            <div className="text-3xl font-bold text-green-400">{pct}%</div>
-            <div className="text-sm text-blue-200">דיוק</div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🔄 שחק שוב
-        </button>
-      </div>
+      <ArcadeResultPanel
+        theme={THEME}
+        medal={medalFor(pct)}
+        title="כל הכבוד!"
+        subtitle={`פגעת ב־${score} מטרות!`}
+        stats={[
+          { value: score, label: 'פגיעות' },
+          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-400' },
+        ]}
+        onRestart={startGame}
+      />
     );
   }
 

@@ -14,13 +14,13 @@ import type { UserProfile, UserSettings } from '@/hooks/shared/user/useUserProfi
 import { INITIAL_REMOTE_SLICE, type RemoteDataSlice } from './utils/RemoteDataSlice';
 
 // ── State ────────────────────────────────────────────────────────────
-export interface UserProfileState extends RemoteDataSlice {
+interface UserProfileState extends RemoteDataSlice {
   profile: UserProfile | null;
   settings: UserSettings | null;
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface UserProfileStoreActions {
+interface UserProfileStoreActions {
   setProfile: (profile: UserProfile | null) => void;
   setSettings: (settings: UserSettings | null) => void;
   setLoading: (loading: boolean) => void;

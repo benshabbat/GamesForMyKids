@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useDinoRunnerStore } from './dinoRunnerStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
 import { getRandomItem } from '@/lib/utils';
 
@@ -16,6 +16,14 @@ const DINO_H = 50;
 const GRAVITY = 0.7;
 const JUMP_V = -14;
 const BASE_SPEED = 4;
+/** A jump (~40 ticks in the air) clears an obstacle at any speed up to this; faster is unfair. */
+const MAX_SPEED = 8;
+/**
+ * Ticks between obstacles. Counted in ticks (not pixels), so the pixel spacing grows with the
+ * speed and there is always at least a jump's airtime plus a reaction margin between two obstacles.
+ */
+const MIN_OBSTACLE_GAP_TICKS = 60;
+const OBSTACLE_GAP_RANGE_TICKS = 80;
 
 import type { PhaseDead as Phase, Point as Cloud } from '@/lib/types';
 interface Obstacle { x: number; w: number; h: number; emoji: string; }
@@ -43,7 +51,7 @@ const useDinoRunnerBase = createCanvasArcadeHook({
     if (s.phase === 'playing') {
       s.frame++;
       s.score = Math.floor(s.frame / 6);
-      s.speed = BASE_SPEED + Math.floor(s.score / 200) * 0.5;
+      s.speed = Math.min(MAX_SPEED, BASE_SPEED + Math.floor(s.score / 200) * 0.5);
 
       s.dinoVY += GRAVITY;
       s.dinoY += s.dinoVY;
@@ -63,7 +71,7 @@ const useDinoRunnerBase = createCanvasArcadeHook({
           h,
           emoji: getRandomItem(OBSTACLE_EMOJIS)!,
         });
-        s.nextObstacle = 60 + Math.random() * 80;
+        s.nextObstacle = MIN_OBSTACLE_GAP_TICKS + Math.random() * OBSTACLE_GAP_RANGE_TICKS;
       }
       for (const o of s.obstacles) o.x -= s.speed;
       s.obstacles = s.obstacles.filter(o => o.x > -60);
@@ -82,10 +90,8 @@ const useDinoRunnerBase = createCanvasArcadeHook({
           DINO_X + margin < o.x + o.w - margin &&
           s.dinoY + DINO_H - margin > GROUND_Y - o.h + margin
         ) {
-          s.phase = 'dead';
-          const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-          saveRef.current({ score: s.score, level: 1, durationSeconds: elapsed });
-          useDinoRunnerStore.getState().setGameOver(s.score);
+          finishRun(s, saveRef, { score: s.score, onEnd: () => useDinoRunnerStore.getState().setGameOver(s.score) });
+          break;
         }
       }
     }

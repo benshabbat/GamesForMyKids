@@ -1,23 +1,3 @@
-/**
- * ===============================================
- * טיפוסים לקומפוננטות Displays
- * ===============================================
- */
-
-interface GameProgressStats {
-  totalItems: number;
-  completedItems: number;
-  averageTime: number;
-  accuracy: number;
-  streak: number;
-}
-
-export interface ProgressDisplayProps {
-  stats: GameProgressStats;
-  showDetailed?: boolean;
-  variant?: 'compact' | 'detailed';
-}
-
 export interface GenericBoxProps {
   title?: string;
   icon?: string;

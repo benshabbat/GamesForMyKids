@@ -112,7 +112,7 @@ const THEMES: Record<SoundTheme, { success: SoundFn; wrong: SoundFn; levelUp: So
   jungle:  { success: jungleSuccess,  wrong: jungleWrong,  levelUp: jungleLevelUp },
 };
 
-export type SoundType = 'success' | 'wrong' | 'levelUp';
+type SoundType = 'success' | 'wrong' | 'levelUp';
 
 export function playThemedSound(
   ctx: AudioContext | null,

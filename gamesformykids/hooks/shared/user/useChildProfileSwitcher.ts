@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useChildProfileStore } from '@/lib/stores/childProfileStore';
 
-export const MAX_CHILD_PROFILES = 4;
+const MAX_CHILD_PROFILES = 4;
 
 /**
  * State for the "who's playing?" switcher: the child profiles, the edit

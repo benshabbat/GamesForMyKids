@@ -4,7 +4,7 @@
  * drawable area is the border-box rect minus the border, scaled to the logical size
  * (the intrinsic size before DPR scaling — the context is pre-scaled by the DPR).
  */
-export interface CanvasRect {
+interface CanvasRect {
   left: number;
   top: number;
   width: number;

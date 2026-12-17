@@ -1,4 +1,4 @@
-export interface Fact {
+interface Fact {
   emoji: string;
   category: string;
   he: string;

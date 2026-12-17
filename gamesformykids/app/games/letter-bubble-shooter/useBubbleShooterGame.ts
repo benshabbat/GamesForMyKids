@@ -1,16 +1,19 @@
 'use client';
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
+import { useRefState } from '@/hooks/shared/useRefState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasAttach } from '@/hooks/canvas/useCanvasAttach';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
-import { COLS, GRID_ROWS, R, DIA, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
+import { GRID_ROWS, R, DIA, BOARD_W, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
 import type { Phase, FlyBubble, PopAnim } from './bubbleShooterConstants';
-import { bx, by, mkGrid, flood, snapToGrid, isGridClear, gridTooLow } from './bubbleShooterGrid';
+import { bx, by, colsInRow, mkGrid, flood, snapToGrid, isGridClear, gridTooLow } from './bubbleShooterGrid';
 import { drawBubble } from './bubbleShooterRenderer';
 import { getRandomItem } from '@/lib/utils';
 
 export function useBubbleShooterGame() {
-  const [phase, setPhase] = useState<Phase>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<Phase>('menu');
   const [score, setScore] = useState(0);
   const [won, setWon] = useState(false);
 
@@ -21,12 +24,11 @@ export function useBubbleShooterGame() {
   const aimRef = useRef<number>(-Math.PI / 2);
   const popsRef = useRef<PopAnim[]>([]);
   const scoreRef = useRef(0);
-  const phaseRef = useRef<Phase>('menu');
-  const W_ref = useRef(400);
+  // Logic runs in board units (BOARD_W wide); the canvas is scaled by `scaleRef` to fit the screen.
+  const W_ref = useRef(BOARD_W);
   const H_ref = useRef(600);
+  const pressedRef = useRef(false);
   const SHOOTER_Y = useRef(0);
-
-  useEffect(() => { phaseRef.current = phase; }, [phase]);
 
   const startGame = useCallback(() => {
     gridRef.current = mkGrid();
@@ -38,16 +40,16 @@ export function useBubbleShooterGame() {
     scoreRef.current = 0;
     setScore(0);
     setWon(false);
+    pressedRef.current = false;
     setPhase('playing');
-    phaseRef.current = 'playing';
-  }, []);
+  }, [setPhase]);
 
   const placeBubble = useCallback((fly: FlyBubble, W: number) => {
     const grid = gridRef.current;
     const snapped = snapToGrid(fly.x, fly.y, W, grid);
     if (!snapped) return;
     const { row, col } = snapped;
-    if (row >= GRID_ROWS || col >= COLS) return;
+    if (row >= GRID_ROWS || col >= colsInRow(row)) return;
     if (!grid[row]) return;
     grid[row][col] = fly.letter;
     const matched = flood(grid, row, col, fly.letter);
@@ -74,33 +76,53 @@ export function useBubbleShooterGame() {
     };
     currentRef.current = nextRef.current;
     nextRef.current = getRandomItem(LETTERS)!;
-  }, []);
+  }, [phaseRef]);
 
-  const handlePointer = useCallback((e: React.PointerEvent<HTMLElement>) => {
-    if (phaseRef.current !== 'playing') return;
-    const rect = (e.target as HTMLCanvasElement).getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
-    const W = W_ref.current;
+  const aimAt = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    // Screen px -> board units (the canvas is drawn scaled).
+    const px = ((e.clientX - rect.left) / rect.width) * W_ref.current;
+    const py = ((e.clientY - rect.top) / rect.height) * H_ref.current;
     const SY = SHOOTER_Y.current || H_ref.current * 0.85;
-    const dx = px - W / 2;
-    const dy = py - SY;
-    let angle = Math.atan2(dy, dx);
+    let angle = Math.atan2(py - SY, px - W_ref.current / 2);
     if (angle > -0.15) angle = -0.15;
     if (angle < -Math.PI + 0.15) angle = -Math.PI + 0.15;
     aimRef.current = angle;
   }, []);
 
-  const handleTap = useCallback(() => {
+  // Touch: aim where the finger lands (down), follow it (move), shoot on release (up).
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (phaseRef.current !== 'playing') return;
-    if (flyRef.current) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pressedRef.current = true;
+    aimAt(e);
+  }, [aimAt, phaseRef]);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (phaseRef.current !== 'playing') return;
+    // Mouse hovers aim freely; touch/pen only aim while pressed.
+    if (e.pointerType === 'mouse' || pressedRef.current) aimAt(e);
+  }, [aimAt, phaseRef]);
+
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!pressedRef.current) return;
+    pressedRef.current = false;
+    if (phaseRef.current !== 'playing') return;
+    aimAt(e);
     shoot();
-  }, [shoot]);
+  }, [aimAt, shoot, phaseRef]);
+
+  const handlePointerCancel = useCallback(() => { pressedRef.current = false; }, []);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
     const canvas = ctx.canvas;
-    const W = canvas.width;
-    const H = canvas.height;
+    if (canvas.width <= 0 || canvas.height <= 0) return;
+    // Draw in board units: the whole BOARD_W-wide board always fits the canvas width.
+    const scale = canvas.width / BOARD_W;
+    const W = BOARD_W;
+    const H = canvas.height / scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     W_ref.current = W;
     H_ref.current = H;
     SHOOTER_Y.current = H * 0.85;
@@ -116,7 +138,7 @@ export function useBubbleShooterGame() {
 
     const grid = gridRef.current;
     for (let row = 0; row < GRID_ROWS; row++) {
-      for (let col = 0; col < COLS; col++) {
+      for (let col = 0; col < colsInRow(row); col++) {
         const letter = grid[row]?.[col];
         if (!letter) continue;
         drawBubble(ctx, bx(col, row, W), by(row), letter);
@@ -164,7 +186,7 @@ export function useBubbleShooterGame() {
       if (fly.x + R > W) { fly.x = W - R; fly.vx = -Math.abs(fly.vx); }
       if (fly.y - R <= 0) { fly.y = R; placeBubble(fly, W); flyRef.current = null; return; }
       for (let row = 0; row < GRID_ROWS; row++) {
-        for (let col = 0; col < COLS; col++) {
+        for (let col = 0; col < colsInRow(row); col++) {
           if (!grid[row]?.[col]) continue;
           const dx = fly.x - bx(col, row, W);
           const dy = fly.y - by(row);
@@ -176,7 +198,7 @@ export function useBubbleShooterGame() {
 
     if (isGridClear(grid)) { setWon(true); setPhase('result'); }
     else if (gridTooLow(grid, GRID_ROWS - 1)) { setWon(false); setPhase('result'); }
-  }, [placeBubble]));
+  }, [placeBubble, phaseRef, setPhase]));
 
   useCanvasAttach(canvasRef, (canvas) => {
     const ro = new ResizeObserver(() => {
@@ -189,8 +211,12 @@ export function useBubbleShooterGame() {
     return () => ro.disconnect();
   });
 
+  const { saveGameResultRef } = useGameCompletion('letter-bubble-shooter');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
+
   return {
     phase, score, won, LETTERS, COLORS,
-    canvasRef, startGame, handlePointer, handleTap,
+    canvasRef, startGame,
+    handlePointerDown, handlePointerMove, handlePointerUp, handlePointerCancel,
   };
 }

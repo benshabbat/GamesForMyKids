@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useStackStore } from './stackStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
 
 export const W = 300;
@@ -13,6 +13,8 @@ const FLOOR_Y = H - 40;
 const INIT_W = 170;
 const COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
 const TARGET_TOP = 90;
+/** After a drop the next slider restarts off-screen; taps in this window are ignored (a double-tap must not end the run). */
+const DROP_COOLDOWN_MS = 350;
 
 import type { PhaseDead as Phase } from '@/lib/types';
 interface Block { x: number; y: number; w: number; color: string; }
@@ -32,17 +34,16 @@ const useStackBase = createCanvasArcadeHook({
     colorIdx: 0,
     frame: 0,
     startTime: 0,
+    lastDropAt: 0,
   }),
   draw: (ctx, s, _dt, _saveRef) => {    s.frame++;
 
     if (s.phase === 'playing') {
       s.curX += s.curDir * s.curSpeed;
-      const top = s.blocks[s.blocks.length - 1];
       if (s.curDir > 0 && s.curX > W + 20) s.curDir = -1;
       if (s.curDir < 0 && s.curX + s.curW < -20) s.curDir = 1;
       if (s.curX < -W * 0.4) { s.curDir = 1; s.curX = -W * 0.4; }
       if (s.curX + s.curW > W + W * 0.4) { s.curDir = -1; s.curX = W + W * 0.4 - s.curW; }
-      void top;
     }
 
     const grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -80,7 +81,7 @@ const useStackBase = createCanvasArcadeHook({
     ctx.fillText(`${s.score}`, W / 2, 55);
     ctx.font = '13px Arial';
     ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.fillText('TAP to drop!', W / 2, 74);
+    ctx.fillText('הקש כדי להפיל!', W / 2, 74);
   },
 });
 
@@ -95,13 +96,14 @@ export function useStackGame() {
     s.curW = INIT_W; s.curX = (W - INIT_W) / 2;
     s.curDir = 1; s.curSpeed = 2.5; s.colorIdx = 0;
     s.blocks = [{ x: (W - INIT_W) / 2, y: FLOOR_Y, w: INIT_W, color: '#6b7280' }];
-    s.startTime = Date.now();
+    s.startTime = Date.now(); s.lastDropAt = 0;
     useStackStore.getState().startPlaying();
   };
 
   const drop = useCallback(() => {
     const s = st.current;
-    if (s.phase !== 'playing') return;
+    if (s.phase !== 'playing' || Date.now() - s.lastDropAt < DROP_COOLDOWN_MS) return;
+    if (s.curX + s.curW <= 0 || s.curX >= W) return; // slider is still off-screen
 
     const top = s.blocks[s.blocks.length - 1]!;
     const sliderWorldY = top.y - BH;
@@ -110,13 +112,11 @@ export function useStackGame() {
     const overlap = right - left;
 
     if (overlap <= 2) {
-      s.phase = 'dead';
-      const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-      saveGameResultRef.current({ score: s.score, level: 1, durationSeconds: elapsed });
-      useStackStore.getState().endGame(s.score);
+      finishRun(s, saveGameResultRef, { score: s.score, onEnd: () => useStackStore.getState().endGame(s.score) });
       return;
     }
 
+    s.lastDropAt = Date.now();
     s.colorIdx = (s.colorIdx + 1) % COLORS.length;
     s.blocks.push({ x: left, y: sliderWorldY, w: overlap, color: COLORS[s.colorIdx]! });
     s.score++;

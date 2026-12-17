@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { HOLIDAYS, Holiday } from './data/holidays';
 import { useQuizQuestionState } from '@/lib/quiz/useQuizQuestionState';
 
-export type HolidayPhase = 'menu' | 'quiz' | 'result' | 'complete';
+type HolidayPhase = 'menu' | 'quiz' | 'result' | 'complete';
 
 export function useHolidaysGame() {
   const [phase, setPhase] = useState<HolidayPhase>('menu');

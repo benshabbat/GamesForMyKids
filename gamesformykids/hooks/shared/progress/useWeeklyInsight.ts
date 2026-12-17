@@ -6,14 +6,14 @@ import { GAME_CATEGORIES } from '@/lib/constants/gameCategories';
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
-export interface CategoryAccuracy {
+interface CategoryAccuracy {
   categoryKey: string;
   title: string;
   accuracy: number;
   sessionCount: number;
 }
 
-export interface WeeklyInsight {
+interface WeeklyInsight {
   categories: CategoryAccuracy[];
   strongest: CategoryAccuracy;
   weakest: CategoryAccuracy;

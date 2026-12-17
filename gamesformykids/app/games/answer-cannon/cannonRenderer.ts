@@ -1,6 +1,6 @@
 import { BUBBLE_RADIUS, BARREL_LENGTH, BARREL_WIDTH, type Bubble, type Bullet } from './cannonConstants';
 
-export interface DrawSceneParams {
+interface DrawSceneParams {
   W: number;
   H: number;
   cannonX: number;

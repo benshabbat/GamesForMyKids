@@ -1,5 +1,5 @@
 // אנגלית בסיסית לילדים - עברית → אנגלית
-export type EnglishWord = {
+type EnglishWord = {
   id: number;
   hebrew: string;
   english: string;
@@ -31,5 +31,3 @@ export const ENGLISH_WORDS: EnglishWord[] = [
   { id: 20, category: 'מספרים',  emoji: '⭐', hebrew: 'כוכב',     english: 'star',     wrongOptions: ['moon', 'sun', 'sky'] },
 ];
 
-export const ENGLISH_CATEGORIES = ['הכל', 'חיות', 'אוכל', 'גוף', 'בית', 'צבעים', 'מספרים'] as const;
-export type EnglishCategory = typeof ENGLISH_CATEGORIES[number];

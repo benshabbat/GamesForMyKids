@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { TZADIKIM_STORIES, TzaddikStory } from './data/tzadikim';
 import { useQuizQuestionState } from '@/lib/quiz/useQuizQuestionState';
 
-export type GamePhase = 'menu' | 'story' | 'quiz' | 'result' | 'complete';
+type GamePhase = 'menu' | 'story' | 'quiz' | 'result' | 'complete';
 
 export function useTzadikimGame() {
   const [phase, setPhase] = useState<GamePhase>('menu');

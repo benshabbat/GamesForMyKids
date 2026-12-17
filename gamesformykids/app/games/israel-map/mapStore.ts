@@ -1,9 +1,9 @@
 'use client';
 import { create } from 'zustand';
 import { LOCATIONS, type Location } from './data/locations';
-import { shuffleArray } from '@/lib/utils/game/cardUtils';
+import { shuffle } from '@/lib/utils/game/cardUtils';
 
-export type Phase = 'menu' | 'playing' | 'result';
+type Phase = 'menu' | 'playing' | 'result';
 
 const QUESTIONS_PER_GAME = 10;
 
@@ -34,7 +34,7 @@ interface Actions {
 
 function buildQueue(level: 1 | 2): Location[] {
   const pool = LOCATIONS.filter((l) => l.level === level);
-  return shuffleArray(pool).slice(0, QUESTIONS_PER_GAME);
+  return shuffle(pool).slice(0, QUESTIONS_PER_GAME);
 }
 
 export const useMapStore = create<State & Actions>((set, get) => ({

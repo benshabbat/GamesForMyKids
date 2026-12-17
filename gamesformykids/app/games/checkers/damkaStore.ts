@@ -1,8 +1,7 @@
 import { makeStore } from '@/lib/stores/createStore';
 import type { Board, DamkaMove, GamePhase, Pos, Side } from './damkaTypes';
-export type { Side, GamePhase, Cell, Board, Pos, DamkaMove } from './damkaTypes';
-export { makeInitialBoard, getAllMoves, applyMove } from './damkaLogic';
-import { makeInitialBoard, getAllMoves, applyMove, bestComputerMove } from './damkaLogic';
+
+import { makeInitialBoard, getAllMoves, applyMove, bestComputerMove, nextNoCaptureCount, isDrawByNoCapture } from './damkaLogic';
 
 // ── Store ──────────────────────────────────────────────────────────────────
 
@@ -15,6 +14,8 @@ interface DamkaState {
   playerScore:   number;
   computerScore: number;
   message:       string;
+  /** Moves (both sides) since the last capture, for the no-capture draw rule. */
+  noCaptureMoves: number;
 }
 
 interface DamkaActions {
@@ -25,7 +26,7 @@ interface DamkaActions {
 
 const INITIAL: DamkaState = {
   phase: 'menu', board: makeInitialBoard(), selected: null, validMoves: [],
-  currentTurn: 'player', playerScore: 0, computerScore: 0, message: '',
+  currentTurn: 'player', playerScore: 0, computerScore: 0, message: '', noCaptureMoves: 0,
 };
 
 export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
@@ -42,7 +43,7 @@ export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
     },
 
     doComputerMove: () => {
-      const { phase, currentTurn, board, playerScore, computerScore } = get();
+      const { phase, currentTurn, board, playerScore, computerScore, noCaptureMoves } = get();
       if (phase !== 'playing' || currentTurn !== 'computer') return;
 
       const move = bestComputerMove(board);
@@ -54,22 +55,28 @@ export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
         return;
       }
       const nb = applyMove(board, move);
+      const quietMoves = nextNoCaptureCount(noCaptureMoves ?? 0, move);
       const playerMoves = getAllMoves(nb, 'player');
       if (playerMoves.length === 0) {
         set(
           { board: nb, phase: 'lost', computerScore: computerScore + 1, message: '😢 המחשב ניצח!' },
           false, 'damka/computerWon',
         );
+      } else if (isDrawByNoCapture(quietMoves)) {
+        set(
+          { board: nb, phase: 'draw', noCaptureMoves: quietMoves, message: '🤝 תיקו! לא היו לכידות הרבה זמן' },
+          false, 'damka/draw',
+        );
       } else {
         set(
-          { board: nb, currentTurn: 'player', selected: null, validMoves: [], message: 'תורך!' },
+          { board: nb, currentTurn: 'player', selected: null, validMoves: [], noCaptureMoves: quietMoves, message: 'תורך!' },
           false, 'damka/computerMove',
         );
       }
     },
 
     selectCell: (pos: Pos) => {
-      const { phase, currentTurn, board, selected, validMoves, playerScore } = get();
+      const { phase, currentTurn, board, selected, validMoves, playerScore, noCaptureMoves } = get();
       if (phase !== 'playing' || currentTurn !== 'player') return;
 
       const cell = board[pos.row]![pos.col]!;
@@ -77,6 +84,7 @@ export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
       const move = validMoves.find(m => m.to.row === pos.row && m.to.col === pos.col);
       if (move) {
         const nb = applyMove(board, move);
+        const quietMoves = nextNoCaptureCount(noCaptureMoves ?? 0, move);
         const compMoves = getAllMoves(nb, 'computer');
         if (compMoves.length === 0) {
           set(
@@ -85,8 +93,15 @@ export const useDamkaStore = makeStore<DamkaState & DamkaActions>(
           );
           return;
         }
+        if (isDrawByNoCapture(quietMoves)) {
+          set(
+            { board: nb, selected: null, validMoves: [], phase: 'draw', noCaptureMoves: quietMoves, message: '🤝 תיקו! לא היו לכידות הרבה זמן' },
+            false, 'damka/draw',
+          );
+          return;
+        }
         set(
-          { board: nb, selected: null, validMoves: [], currentTurn: 'computer', message: 'תור המחשב...' },
+          { board: nb, selected: null, validMoves: [], currentTurn: 'computer', noCaptureMoves: quietMoves, message: 'תור המחשב...' },
           false, 'damka/playerMove',
         );
         return;

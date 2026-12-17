@@ -1,5 +1,5 @@
 // ידע על ישראל
-export type IsraelQuestion = {
+type IsraelQuestion = {
   id: number;
   question: string;
   answers: [string, string, string, string];

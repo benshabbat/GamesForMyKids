@@ -103,7 +103,7 @@ function countSolutions(
   return count;
 }
 
-export interface GeneratedPuzzle {
+interface GeneratedPuzzle {
   puzzle: SudokuGrid;
   solution: SudokuGrid;
   given: boolean[][];

@@ -5,7 +5,7 @@ import { DifficultyPicker } from './DifficultyPicker';
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import type { DifficultyLevel } from '@/lib/types/games/base';
 
-export interface DifficultyMenuScreenConfig {
+interface DifficultyMenuScreenConfig {
   emoji: string;
   title: string;
   description: string;

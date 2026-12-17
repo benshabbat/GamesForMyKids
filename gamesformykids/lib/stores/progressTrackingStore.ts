@@ -17,12 +17,12 @@ import type { GameSession } from '@/lib/types/hooks/progress';
 const MAX_SESSIONS = 200;
 
 // ── State ──────────────────────────────────────────────────
-export interface ProgressTrackingState {
+interface ProgressTrackingState {
   allSessions: GameSession[];
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface ProgressTrackingActions {
+interface ProgressTrackingActions {
   addSession: (session: GameSession) => void;
 }
 

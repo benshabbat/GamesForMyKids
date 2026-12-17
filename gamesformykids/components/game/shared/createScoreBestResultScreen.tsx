@@ -2,7 +2,7 @@
 
 import ScoreBestResultCard from './ScoreBestResultCard';
 
-export interface ScoreBestResultScreenConfig {
+interface ScoreBestResultScreenConfig {
   emoji: string;
   title: string;
   gradientClass: string;

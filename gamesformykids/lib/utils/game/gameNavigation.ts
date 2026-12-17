@@ -1,6 +1,6 @@
 import { GamesRegistry, GameRegistration } from '@/lib/registry/gamesRegistry';
 
-export type NavigationGame = Pick<GameRegistration, 'href' | 'title' | 'emoji' | 'icon'>;
+type NavigationGame = Pick<GameRegistration, 'href' | 'title' | 'emoji' | 'icon'>;
 
 const toNavigationGame = ({ href, title, emoji, icon }: GameRegistration): NavigationGame =>
   ({ href, title, emoji, icon });

@@ -2,9 +2,11 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { useTimeout } from '@/hooks/shared/useTimeout';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { SCENES, TIMER_START, DIFF_POINTS } from './data';
 
-export type Phase = 'menu' | 'playing' | 'result';
+type Phase = 'menu' | 'playing' | 'result';
 
 export function useSpotGame() {
   const [phase, setPhase]       = useState<Phase>('menu');
@@ -26,6 +28,7 @@ export function useSpotGame() {
   const sceneIdxRef = useRef(0);
   const foundRef    = useRef<Set<number>>(new Set());
   const scoreRef    = useRef(0);
+  const timeLeftRef = useRef(TIMER_START);
 
   phaseRef.current    = phase;
   sceneIdxRef.current = sceneIdx;
@@ -39,13 +42,14 @@ export function useSpotGame() {
   const startScene = useCallback((idx: number, initialScore = 0) => {
     setSceneIdx(idx);
     setFound(new Set());
+    timeLeftRef.current = TIMER_START;
     setTimeLeft(TIMER_START);
     setScore(initialScore);
     setWrongIdx(null);
     setPhase('playing');
     const s = SCENES[idx]!;
     resultTimer.clear();
-    introTimer.set(() => speakHebrew(`מְצָא 5 הֶבְדֵּלִים בְּ${s.name}!`), 300);
+    introTimer.set(() => speakHebrew(`מְצָא ${s.diffs.length} הֶבְדֵּלִים בְּ${s.name}!`), 300);
   }, [introTimer, resultTimer]);
 
   const startGame = useCallback(() => {
@@ -56,14 +60,14 @@ export function useSpotGame() {
   useEffect(() => {
     if (phase !== 'playing') return;
     timerRef.current = setInterval(() => {
-      setTimeLeft(t => {
-        if (t <= 1) {
-          stopTimer();
-          setPhase('result');
-          return 0;
-        }
-        return t - 1;
-      });
+      // Side effects (stopping the timer, ending the round) stay outside the state updater
+      const next = Math.max(0, timeLeftRef.current - 1);
+      timeLeftRef.current = next;
+      setTimeLeft(next);
+      if (next === 0) {
+        stopTimer();
+        setPhase('result');
+      }
     }, 1000);
     return stopTimer;
   }, [phase, stopTimer]);
@@ -86,7 +90,7 @@ export function useSpotGame() {
         stopTimer();
         resultTimer.set(() => {
           setPhase('result');
-          speakHebrew('מַדְהִים! מָצָאתָ אֶת כָּל הַ-5 הֶבְדֵּלִים!');
+          speakHebrew(`מַדְהִים! מָצָאתָ אֶת כָּל ${scene.diffs.length} הַהֶבְדֵּלִים!`);
         }, 600);
       }
     } else {
@@ -103,6 +107,14 @@ export function useSpotGame() {
   useEffect(() => () => {
     stopTimer();
   }, [stopTimer]);
+
+  const { saveGameResultRef } = useGameCompletion('spot-the-difference');
+  usePhaseGameCompletion(
+    phase,
+    saveGameResultRef,
+    () => ({ score: scoreRef.current, level: 1 }),
+    ['result'],
+  );
 
   return {
     phase, sceneIdx, found, timeLeft, score, wrongIdx, shakePanel,

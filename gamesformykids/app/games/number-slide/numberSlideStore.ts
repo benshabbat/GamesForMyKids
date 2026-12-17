@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { getRandomItem } from '@/lib/utils';
 
 export type Grid = number[][];
-export type Direction = 'left' | 'right' | 'up' | 'down';
+type Direction = 'left' | 'right' | 'up' | 'down';
 
 export const TARGET = 64;
 
@@ -57,7 +57,7 @@ function flipRows(g: Grid): Grid {
   return g.map(r => [...r].reverse());
 }
 
-export function applySlide(
+function applySlide(
   grid: Grid,
   direction: Direction,
 ): { grid: Grid; merges: number[]; moved: boolean } {

@@ -90,7 +90,9 @@ export default function MascotCharacter() {
     <>
       <style>{KEYFRAMES}</style>
       <div
-        className="fixed bottom-24 end-3 z-40 flex flex-col items-end gap-1 pointer-events-none"
+        // On phones the idle owl sat on top of the play area; show it there
+        // only while it is reacting to an answer.
+        className={`fixed bottom-24 end-3 z-40 flex flex-col items-end gap-1 pointer-events-none ${mascotState === 'idle' ? 'max-md:hidden' : ''}`}
         dir="rtl"
         aria-hidden
       >

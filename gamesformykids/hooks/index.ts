@@ -11,7 +11,6 @@
 export * from './shared/game-state';
 
 // Shared game logic hooks
-export * from './games';
 
 // Progress & Achievements
 export * from './shared/progress';
@@ -23,13 +22,10 @@ export * from './shared/user';
 export * from './shared/ui';
 
 // Auth
-export * from './shared/auth';
 
 // Search
-export * from './shared/search';
 
 // Social
-export * from './shared/social';
 
 // Game Controls
 export * from './shared/game-controls';

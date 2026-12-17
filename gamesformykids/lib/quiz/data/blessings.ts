@@ -1,4 +1,4 @@
-export type BlessingQuestion = {
+type BlessingQuestion = {
   id: number;
   situation: string;
   answer: string;

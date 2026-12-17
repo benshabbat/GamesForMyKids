@@ -13,14 +13,14 @@
 import { makeStore } from './createStore';
 
 // ── State ──────────────────────────────────────────────────
-export interface HomePageState {
+interface HomePageState {
   selectedCategory: string | null;
   showAllGames: boolean;
   showFavorites: boolean;
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface HomePageActions {
+interface HomePageActions {
   selectCategory: (key: string) => void;
   showAllGamesView: () => void;
   showFavoritesView: () => void;

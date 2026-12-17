@@ -1,4 +1,4 @@
-import { GRAVITY, POWER, MAX_DRAG, BOX_W, BOX_H, BALL_R } from './slingshotConstants';
+import { GRAVITY, POWER, MAX_DRAG, BOX_H, BALL_R } from './slingshotConstants';
 import type { Phase, Box, Ball, DragState } from './slingshotConstants';
 
 type DrawParams = {
@@ -95,20 +95,26 @@ export function drawSlingshotFrame(ctx: CanvasRenderingContext2D, p: DrawParams)
   for (const box of boxes) {
     if (box.popped) {
       ctx.fillStyle = box.isCorrect ? 'rgba(34,197,94,0.4)' : 'rgba(239,68,68,0.4)';
-      ctx.fillRect(box.x, box.y, BOX_W, BOX_H);
+      ctx.fillRect(box.x, box.y, box.w, BOX_H);
     } else {
       ctx.fillStyle = '#fef3c7';
       ctx.strokeStyle = '#d97706';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(box.x, box.y, BOX_W, BOX_H, 8);
+      ctx.roundRect(box.x, box.y, box.w, BOX_H, 8);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#1e1b4b';
-      ctx.font = `bold 18px Arial, sans-serif`;
+      // Shrink long (nikud) words until they fit inside the box.
+      let fontPx = 20;
+      ctx.font = `bold ${fontPx}px Arial, sans-serif`;
+      while (fontPx > 11 && ctx.measureText(box.word).width > box.w - 12) {
+        fontPx -= 1;
+        ctx.font = `bold ${fontPx}px Arial, sans-serif`;
+      }
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(box.word, box.x + BOX_W / 2, box.y + BOX_H / 2);
+      ctx.fillText(box.word, box.x + box.w / 2, box.y + BOX_H / 2);
     }
   }
 

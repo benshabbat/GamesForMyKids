@@ -1,6 +1,6 @@
 import { getLocalDateKey, getYesterdayLocalDateKey } from './localDate';
 
-export interface LoginStreak {
+interface LoginStreak {
   count: number;
   isNew: boolean;
 }

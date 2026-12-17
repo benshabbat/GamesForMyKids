@@ -2,7 +2,7 @@
 
 import { makePersistStore } from './createStore';
 
-export interface ChampionshipState {
+interface ChampionshipState {
   active: boolean;
   categoryId: string | null;
   categoryTitle: string | null;
@@ -14,7 +14,7 @@ export interface ChampionshipState {
   scores: [number | null, number | null, number | null];
 }
 
-export interface ChampionshipActions {
+interface ChampionshipActions {
   startChampionship: (categoryId: string, categoryTitle: string, gameIds: [string, string, string]) => void;
   recordRoundScore: (score: number) => void;
   resetChampionship: () => void;

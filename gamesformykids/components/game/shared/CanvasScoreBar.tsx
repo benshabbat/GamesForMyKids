@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-export interface StatItem {
+interface StatItem {
   value: React.ReactNode;
   label?: string;
   valueClass?: string;
@@ -30,7 +30,7 @@ export function CanvasScoreBar({
         <React.Fragment key={i}>
           {i > 0 && separator}
           <div>
-            <p className={stat.valueClass ?? "text-2xl font-black"}>{stat.value}</p>
+            <div className={stat.valueClass ?? "text-2xl font-black"}>{stat.value}</div>
             {stat.label && <p className={stat.labelClass ?? "text-xs"}>{stat.label}</p>}
           </div>
         </React.Fragment>

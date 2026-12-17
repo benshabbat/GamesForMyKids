@@ -3,8 +3,7 @@ import { useEffect } from 'react';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 import { useMathRaceStore } from './mathRaceStore';
 
-export type { Question } from './mathRaceStore';
-export { makeQ, GAME_TIME } from './mathRaceStore';
+export { GAME_TIME } from './mathRaceStore';
 
 const useBase = createPhaseGameHook(
   useMathRaceStore,

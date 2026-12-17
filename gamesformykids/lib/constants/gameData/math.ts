@@ -1,4 +1,4 @@
-export type MathItem = {
+type MathItem = {
   emoji: string;
   name: string;
   plural: string;

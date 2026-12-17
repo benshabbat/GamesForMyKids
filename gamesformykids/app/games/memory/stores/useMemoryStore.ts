@@ -21,9 +21,6 @@ import {
 import { formatTime, getTimeColor, getGridCols, getAnimationDelay } from './memoryPureHelpers';
 import { resolveCardMatch } from './memoryMatchLogic';
 
-export type { MemoryStoreState, MemoryStoreActions, MemoryMode, DuoPlayer } from './memoryStoreTypes';
-export type { DifficultyOption, PerformanceLevel, WinAchievement } from '../types/memoryDisplay';
-
 // ─── Store ────────────────────────────────────────────────────────────────────
 
 export const useMemoryStore = makeStore<MemoryStoreState & MemoryStoreActions>(

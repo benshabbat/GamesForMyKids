@@ -1,62 +1,53 @@
 'use client';
 import { useSlingshotGame } from './useSlingshotGame';
 import { LEVELS_PER_GAME } from './slingshotLevels';
+import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
+import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
+
+const THEME: ArcadeTheme = {
+  bgClass: 'bg-linear-to-b from-blue-200 to-blue-400',
+  textClass: 'text-blue-900',
+  mutedClass: 'text-blue-800',
+  cardClass: 'bg-white/30',
+  buttonClass: 'bg-purple-600 hover:bg-purple-500 text-white',
+};
 
 export default function SlingshotClient() {
   const {
     phase, score, levelIdx, feedbackText, feedbackOk, currentLevel,
-    canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp,
+    canvasRef, startGame, handlePointerDown, handlePointerMove, handlePointerUp, handlePointerCancel,
   } = useSlingshotGame();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-blue-200 to-blue-400 p-6 text-white" dir="rtl">
-        <div className="text-7xl mb-4">🎯</div>
-        <h1 className="text-4xl font-bold mb-2 text-blue-900">קלע אותיות</h1>
-        <p className="text-xl mb-2 text-blue-800">קלע לקופסה עם המילה הנכונה!</p>
-        <p className="text-sm text-blue-700 mb-8">גרור את הכדור אחורה ושחרר לכיוון המילה שמתחילה באות</p>
-        <div className="bg-white/30 rounded-xl p-4 mb-8 max-w-sm w-full text-blue-900">
-          <div className="flex gap-4 text-sm text-center">
-            <div className="flex-1"><div className="text-2xl mb-1">👀</div><div>ראה את האות על הכדור</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">🎯</div><div>גרור ושחרר</div></div>
-            <div className="flex-1"><div className="text-2xl mb-1">🏆</div><div>פגע במילה הנכונה</div></div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🚀 יאללה, נשגר!
-        </button>
-      </div>
+      <ArcadeMenuPanel
+        theme={THEME}
+        emoji="🎯"
+        title="קלע אותיות"
+        subtitle="קלע לקופסה עם המילה הנכונה!"
+        hint="גרור את הכדור אחורה ושחרר לכיוון המילה שמתחילה באות"
+        steps={[{ emoji: '👀', label: 'ראה את האות על הכדור' }, { emoji: '🎯', label: 'גרור ושחרר' }, { emoji: '🏆', label: 'פגע במילה הנכונה' }]}
+        startLabel="🚀 יאללה, נשגר!"
+        onStart={startGame}
+      />
     );
   }
 
   if (phase === 'result') {
-    const pct = Math.round((score / (LEVELS_PER_GAME * 10)) * 100);
-    const medal = pct >= 80 ? '🥇' : pct >= 50 ? '🥈' : '🥉';
+    const maxScore = LEVELS_PER_GAME * 10;
+    const pct = percentOf(score, maxScore);
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-b from-blue-200 to-blue-400 p-6 text-white" dir="rtl">
-        <div className="text-6xl mb-4">{medal}</div>
-        <h1 className="text-3xl font-bold mb-2 text-blue-900">כל הכבוד, קלעי!</h1>
-        <p className="text-xl mb-6 text-blue-800">ניקוד: {score} מתוך {LEVELS_PER_GAME * 10}</p>
-        <div className="flex gap-8 mb-8">
-          <div className="text-center bg-white/30 rounded-xl p-4 text-blue-900">
-            <div className="text-3xl font-bold">{score}</div>
-            <div className="text-sm">נקודות</div>
-          </div>
-          <div className="text-center bg-white/30 rounded-xl p-4 text-blue-900">
-            <div className="text-3xl font-bold">{pct}%</div>
-            <div className="text-sm">דיוק</div>
-          </div>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition"
-        >
-          🔄 שחק שוב
-        </button>
-      </div>
+      <ArcadeResultPanel
+        theme={THEME}
+        medal={medalFor(pct, 50)}
+        title="כל הכבוד, קלעי!"
+        subtitle={`ניקוד: ${score} מתוך ${maxScore}`}
+        stats={[
+          { value: score, label: 'נקודות', valueClass: 'text-blue-900' },
+          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-blue-900' },
+        ]}
+        onRestart={startGame}
+      />
     );
   }
 
@@ -90,6 +81,7 @@ export default function SlingshotClient() {
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
       />
       {phase === 'aiming' && (
         <div className="text-center py-2 text-sm text-blue-900 bg-blue-200">

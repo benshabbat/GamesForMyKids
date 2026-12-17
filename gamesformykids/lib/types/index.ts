@@ -8,11 +8,7 @@
 export * from './core';
 
 // ===== טיפוסים למשחקים (עם שמות מפורשים למניעת קונפליקטים) =====
-export type {
-  GameRegistration,
-  Category,
-  DifficultyLevel
-} from './games/base';
+export type { DifficultyLevel } from './games/base';
 
 export type { 
   MathChallenge,
@@ -31,10 +27,4 @@ export * from './ui';
 export * as ComponentTypes from './components';
 
 // ===== ייצוא תאימות לאחור =====
-export type { 
-  GameType,
-  BaseGameItem,
-  BaseGameState,
-  Game,
-  Card
-} from './core/base';
+export type { GameType, BaseGameItem, Game } from './core/base';

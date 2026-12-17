@@ -3,12 +3,13 @@
 import { useBrickBreakerGame, W, H } from './useBrickBreakerGame';
 import { CanvasScoreBar } from '@/components/game/shared/CanvasScoreBar';
 import { CanvasMenuOverlay } from '@/components/game/shared/CanvasMenuOverlay';
-import BrickGameOverOverlay from './components/BrickGameOverOverlay';
+import CanvasGameOverOverlay from '@/components/game/shared/CanvasGameOverOverlay';
+import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import { CanvasLRControls } from '@/components/game/shared/CanvasLRControls';
 import CanvasGameShell from '@/components/game/canvas/CanvasGameShell';
 
 export default function BrickBreakerGame() {
-  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleTouchStart, handleClick, nudgeLeft, nudgeRight, phase, score, best, lives, level } = useBrickBreakerGame();
+  const { canvasRef, startGame, handleMouseMove, handleTouchMove, handleTouchStart, handleClick, steering, phase, score, best, lives, level } = useBrickBreakerGame();
 
   return (
     <CanvasGameShell
@@ -21,7 +22,7 @@ export default function BrickBreakerGame() {
         <CanvasScoreBar
           stats={[
             { value: score,                              label: "ניקוד", valueClass: "text-2xl font-black text-yellow-300", labelClass: "text-xs text-yellow-500" },
-            { value: Array(lives).fill('❤️').join(''), label: "חיים",  valueClass: "text-lg",                             labelClass: "text-xs text-red-400" },
+            { value: <LivesDisplay lives={lives} size="text-lg" />, label: "חיים", labelClass: "text-xs text-red-400" },
             { value: `Lv.${level}`,                      label: "רמה",   valueClass: "text-2xl font-black text-blue-300",   labelClass: "text-xs text-blue-500" },
           ]}
           gap="gap-5" className="text-white"
@@ -39,12 +40,23 @@ export default function BrickBreakerGame() {
           />
         )}
         {(phase === 'dead' || phase === 'won') && (
-          <BrickGameOverOverlay onRestart={() => startGame(1)} />
+          <CanvasGameOverOverlay
+            emoji={phase === 'won' ? '🏆' : '💔'}
+            title={phase === 'won' ? 'ניצחת! מדהים!' : 'נגמרו החיים!'}
+            score={score}
+            scoreBgClass="bg-purple-50"
+            scoreTextClass="text-purple-600"
+            scoreLabelClass="text-purple-400"
+            best={best}
+            buttonClass="bg-gradient-to-l from-purple-500 to-indigo-600"
+            onRestart={() => startGame(1)}
+          />
         )}
       </>}
       controls={phase === 'playing' && (
         <CanvasLRControls
-          onLeft={nudgeLeft} onRight={nudgeRight}
+          onLeft={steering.pressLeft} onLeftRelease={steering.releaseLeft}
+          onRight={steering.pressRight} onRightRelease={steering.releaseRight}
           center={{ label: "🏸 השק", onAction: handleClick, className: "bg-white/20 text-white rounded-xl px-6 py-3 text-sm font-bold active:bg-white/40 touch-none" }}
           buttonClass="bg-purple-700/80 text-white rounded-xl px-7 py-3 text-xl font-bold active:bg-purple-500 touch-none"
         />

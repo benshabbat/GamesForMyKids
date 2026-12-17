@@ -6,7 +6,7 @@ import { safeGetItem, safeRemoveItem, safeSetItem } from '@/lib/utils/safeStorag
 
 const LS_KEY = 'gfk_avatar_emoji';
 
-export const AVATAR_OPTIONS = [
+const AVATAR_OPTIONS = [
   '🦁', '🦊', '🐼', '🦋', '🐸', '🦄',
   '🐶', '🐱', '🦖', '🚀', '🐬', '🦅',
   '🐨', '🦞', '🦓', '🌟', '🐯', '🦒',

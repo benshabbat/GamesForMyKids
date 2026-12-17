@@ -1,18 +1,17 @@
 import { makeStore } from '@/lib/stores/createStore';
-import type { SimpleMove } from './types';
-import type { SheshState, SheshActions } from './sheshBeshTypes';
-import { INIT } from './sheshBeshTypes';
+import type { SimpleMove, SheshState, SheshActions } from './types';
+import { INIT } from './types';
+import { rollDie } from '@/lib/utils/game/rollDie';
 import { createTimer } from './sheshBeshTimer';
 import { runComputerTurn } from './sheshBeshAI';
 import { executePlayerMove } from './sheshBeshPlayerMove';
-import { PIECE_MOVE_MS } from './sheshBeshAnimation';
+import { PIECE_MOVE_MS, NO_MOVE_PAUSE_MS } from './sheshBeshAnimation';
 import {
-  rollDie, expandDice, makeInitialPoints,
+  expandDice, makeInitialPoints,
   computeValidMoves,
 } from './gameLogic';
 
 // Re-export types consumed by components
-export type { GamePhase, Die, PointState } from './types';
 
 // ─────────────────────── Store ───────────────────────────────
 export const useSheshBeshStore = makeStore<SheshState & SheshActions>(
@@ -33,7 +32,8 @@ export const useSheshBeshStore = makeStore<SheshState & SheshActions>(
       const result = executePlayerMove(get(), move);
       set({ ...result.next, animatingMove: null } as Partial<SheshState & SheshActions>);
       if (result.kind === 'computer-turn') {
-        scheduleComputerTurn();
+        if (result.pauseBeforeComputer) timer.schedule(scheduleComputerTurn, NO_MOVE_PAUSE_MS);
+        else scheduleComputerTurn();
       }
     }
 
@@ -77,7 +77,8 @@ export const useSheshBeshStore = makeStore<SheshState & SheshActions>(
             message: `הטלת ${d1}-${d2}. אין מהלכים זמינים! תור המחשב...`,
             currentTurn: 'computer', phase: 'rolling',
           } as Partial<SheshState & SheshActions>);
-          scheduleComputerTurn();
+          // Let the child see the dice and the message before the computer takes over
+          timer.schedule(scheduleComputerTurn, NO_MOVE_PAUSE_MS);
           return;
         }
         const uniqueFroms = new Set(moves.map(m => m.from));

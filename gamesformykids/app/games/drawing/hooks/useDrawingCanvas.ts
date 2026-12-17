@@ -11,15 +11,6 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { useDrawingStore } from '../store/drawingStore';
 import { clientToCanvasPoint } from './canvasPoint';
 
-export interface DrawingState {
-  isDrawing: boolean;
-  currentColor: string;
-  brushSize: number;
-  isErasing: boolean;
-  eraserSize: number;
-  isGameStarted: boolean;
-}
-
 export const useDrawingCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctxRef   = useRef<CanvasRenderingContext2D | null>(null);

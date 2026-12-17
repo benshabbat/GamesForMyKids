@@ -42,8 +42,16 @@ export default function GameBoard({ players }: Props) {
                 className={`${bg} relative border border-gray-200 flex flex-col items-center justify-center`}
               >
                 <span className="text-[7px] sm:text-[9px] font-bold text-gray-500 leading-none">{sq}</span>
-                {isLadder && <span className="text-[8px] sm:text-[10px] leading-none">🪜</span>}
-                {isSnake && <span className="text-[8px] sm:text-[10px] leading-none">🐍</span>}
+                {isLadder && (
+                  <span className="text-[8px] sm:text-[10px] leading-none">
+                    🪜<span className="text-green-800 font-bold">→{LADDERS[sq]}</span>
+                  </span>
+                )}
+                {isSnake && (
+                  <span className="text-[8px] sm:text-[10px] leading-none">
+                    🐍<span className="text-red-800 font-bold">→{SNAKES[sq]}</span>
+                  </span>
+                )}
                 {isWin && <span className="text-[8px] sm:text-[10px] leading-none">⭐</span>}
                 {tokensHere.length > 0 && (
                   <div className="absolute bottom-0.5 flex gap-0.5">

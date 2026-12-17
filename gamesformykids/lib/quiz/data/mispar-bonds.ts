@@ -1,16 +1,10 @@
-export type MisparBondsQuestion = {
+type MisparBondsQuestion = {
   id: number;
   question: string;
   sum: number;
   answer: string;
   emoji: string;
   wrongOptions: [string, string, string];
-};
-
-export const HEBREW_NUMBER_NAMES: Record<number, string> = {
-  1: 'אֶחָד', 2: 'שְׁתַּיִם', 3: 'שָׁלוֹשׁ', 4: 'אַרְבַּע',
-  5: 'חָמֵשׁ', 6: 'שֵׁשׁ', 7: 'שֶׁבַע', 8: 'שְׁמוֹנֶה',
-  9: 'תֵּשַׁע', 10: 'עֶשֶׂר',
 };
 
 export const MISPAR_BONDS_QUESTIONS: MisparBondsQuestion[] = [

@@ -36,11 +36,6 @@ export const CANVAS_CONFIG = {
   BLOCK_SIZE: 60
 } as const;
 
-export const SIZE_LIMITS = {
-  NEW_BLOCKS: { MIN: 0.5, MAX: 2, STEP: 0.1 },
-  SELECTED_BLOCKS: { MIN: 0.5, MAX: 3, STEP: 0.1 }
-} as const;
-
 export const ACHIEVEMENTS = {
   BUILDER: { threshold: 10, id: 'builder' },
   STAR_COLLECTOR: { threshold: 5, id: 'star-collector', shape: 'star' }

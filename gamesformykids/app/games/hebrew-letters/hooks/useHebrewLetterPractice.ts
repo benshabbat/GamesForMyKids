@@ -74,5 +74,4 @@ export const useHebrewLetterPractice = (letterData: HebrewLetter) => {
   };
 };
 
-export default useHebrewLetterPractice;
 

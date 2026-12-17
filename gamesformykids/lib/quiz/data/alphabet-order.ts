@@ -1,13 +1,10 @@
-import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
-
-export type AlphabetOrderQuestion = {
+type AlphabetOrderQuestion = {
   id: number;
   question: string;
   answer: string;
   emoji: string;
   wrongOptions: [string, string, string];
 };
-
 
 export const ALPHABET_ORDER_QUESTIONS: AlphabetOrderQuestion[] = [
   { id: 1,  question: "מה האות הראשונה באלפבית?",       answer: "א",  emoji: "🔠", wrongOptions: ["ב", "ג", "ד"] },
@@ -32,4 +29,3 @@ export const ALPHABET_ORDER_QUESTIONS: AlphabetOrderQuestion[] = [
   { id: 20, question: "מה האות בסדר ה-18 באלפבית?",     answer: "צ",  emoji: "🔢", wrongOptions: ["פ", "ק", "ס"] },
 ];
 
-export { HEBREW_ALPHABET as ALEF_BET };

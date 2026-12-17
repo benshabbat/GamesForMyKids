@@ -5,7 +5,7 @@ import { QuizProgress } from './QuizProgress';
 import { QuizAnswerGrid } from './QuizAnswerGrid';
 import { QuizFeedback } from './QuizFeedback';
 
-export interface IndexedQuestion {
+interface IndexedQuestion {
   emoji: string;
   category: string;
   question: string;

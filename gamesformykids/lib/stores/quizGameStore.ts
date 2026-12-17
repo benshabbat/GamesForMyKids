@@ -1,9 +1,9 @@
 import { makeStore } from './createStore';
 import { trackEvent } from '@/lib/analytics/trackEvent';
 
-export type QuizPhase = 'menu' | 'playing' | 'result';
+type QuizPhase = 'menu' | 'playing' | 'result';
 
-export interface QuizGameState {
+interface QuizGameState {
   phase: QuizPhase;
   gameType: string | null;
   index: number;
@@ -15,7 +15,7 @@ export interface QuizGameState {
   isCorrect: boolean | null;
 }
 
-export interface QuizGameActions {
+interface QuizGameActions {
   startQuiz: (gameType: string, total: number) => void;
   selectAnswer: (id: string, isCorrect: boolean) => void;
   nextQuestion: () => void;

@@ -5,7 +5,7 @@ import type { LearningPath } from '@/lib/constants/learningPaths';
 
 const MASTERY_THRESHOLD = 0.7;
 
-export interface LearningPathProgress {
+interface LearningPathProgress {
   completedGameIds: Set<string>;
   completedCount: number;
   totalCount: number;

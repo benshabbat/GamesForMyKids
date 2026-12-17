@@ -1,4 +1,4 @@
-export type VisualLogicQuestion = {
+type VisualLogicQuestion = {
   id: number;
   grid: [string, string, string, string, string, string, string, string];
   answer: string;

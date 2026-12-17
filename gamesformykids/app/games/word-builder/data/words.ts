@@ -1,4 +1,4 @@
-import { shuffleArray } from '@/lib/utils';
+import { shuffle } from '@/lib/utils';
 
 export interface WordPuzzle {
   id: string;
@@ -43,7 +43,7 @@ export function shuffleLetters(word: string): string[] {
   // ensure shuffled order differs from original
   let shuffled = letters;
   do {
-    shuffled = shuffleArray(letters);
+    shuffled = shuffle(letters);
   } while (shuffled.join('') === word && word.length > 1);
   return shuffled;
 }

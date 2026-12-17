@@ -10,7 +10,7 @@ const LEVELS = [
   { rows: 13, cols: 13, stars: 5 },
 ];
 
-export type MazePhase = 'idle' | 'playing' | 'levelComplete' | 'gameComplete';
+type MazePhase = 'idle' | 'playing' | 'levelComplete' | 'gameComplete';
 
 interface MazeState {
   phase: MazePhase;

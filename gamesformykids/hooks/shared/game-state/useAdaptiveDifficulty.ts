@@ -8,7 +8,7 @@ const HIGH_ACCURACY = 0.85;  // bump up when accuracy > 85%
 const LOW_ACCURACY  = 0.40;  // bump down when accuracy < 40%
 const LEVEL_JUMP    = 3;     // steps to skip when adjusting
 
-export interface AdaptiveBanner {
+interface AdaptiveBanner {
   text: string;
   positive: boolean;
 }

@@ -3,14 +3,14 @@
  */
 
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 /**
  * ===============================================
  * נתוני חלקי הגוף הבסיסיים
  * ===============================================
  */
-export const BODY_PARTS_CONSTANTS: Record<string, BaseGameItem> = {
+const BODY_PARTS_CONSTANTS: Record<string, BaseGameItem> = {
   HEAD: { name: "head", hebrew: "ראש", hebrewNikud: "רֹאשׁ", english: "Head", emoji: "🗣️", color: "bg-pink-400", sound: [440, 550, 660] },
   FACE: { name: "face", hebrew: "פנים", hebrewNikud: "פָּנִים", english: "Face", emoji: "😊", color: "bg-yellow-400", sound: [392, 494, 587] },
   EYE: { name: "eye", hebrew: "עין", hebrewNikud: "עַיִן", english: "Eye", emoji: "👁️", color: "bg-blue-500", sound: [349, 440, 523] },
@@ -32,58 +32,6 @@ export const BODY_PARTS_CONSTANTS: Record<string, BaseGameItem> = {
   BRAIN: { name: "brain", hebrew: "מוח", hebrewNikud: "מוֹחַ", english: "Brain", emoji: "🧠", color: "bg-pink-600", sound: [831, 988, 1175] },
 };
 
-/**
- * ===============================================
- * נתוני חושים
- * ===============================================
- */
-export const SENSES_CONSTANTS: Record<string, BaseGameItem> = {
-  SIGHT: { name: "sight", hebrew: "ראייה", hebrewNikud: "רְאִיָּה", english: "Sight", emoji: "👀", color: "bg-blue-500", sound: [440, 550, 660] },
-  HEARING: { name: "hearing", hebrew: "שמיעה", hebrewNikud: "שְׁמִיעָה", english: "Hearing", emoji: "👂", color: "bg-orange-400", sound: [392, 494, 587] },
-  SMELL: { name: "smell", hebrew: "ריח", hebrewNikud: "רֵיחַ", english: "Smell", emoji: "👃", color: "bg-pink-300", sound: [349, 440, 523] },
-  TASTE: { name: "taste", hebrew: "טעם", hebrewNikud: "טַעַם", english: "Taste", emoji: "👅", color: "bg-red-400", sound: [523, 659, 784] },
-  TOUCH: { name: "touch", hebrew: "מגע", hebrewNikud: "מַגָּע", english: "Touch", emoji: "✋", color: "bg-yellow-500", sound: [294, 370, 440] },
-};
-
-/**
- * ===============================================
- * נתוני פעולות גוף
- * ===============================================
- */
-export const BODY_ACTIONS_CONSTANTS: Record<string, BaseGameItem> = {
-  WALK: { name: "walk", hebrew: "ללכת", hebrewNikud: "לָלֶכֶת", english: "Walk", emoji: "🚶", color: "bg-green-500", sound: [440, 550, 660] },
-  RUN: { name: "run", hebrew: "לרוץ", hebrewNikud: "לָרוּץ", english: "Run", emoji: "🏃", color: "bg-red-500", sound: [392, 494, 587] },
-  JUMP: { name: "jump", hebrew: "לקפץ", hebrewNikud: "לִקְפֹּץ", english: "Jump", emoji: "🤸", color: "bg-purple-500", sound: [349, 440, 523] },
-  SIT: { name: "sit", hebrew: "לשבת", hebrewNikud: "לָשֶׁבֶת", english: "Sit", emoji: "🪑", color: "bg-brown-500", sound: [523, 659, 784] },
-  STAND: { name: "stand", hebrew: "לעמוד", hebrewNikud: "לַעֲמֹד", english: "Stand", emoji: "🧍", color: "bg-blue-400", sound: [294, 370, 440] },
-  SLEEP: { name: "sleep", hebrew: "לישון", hebrewNikud: "לִישֹׁן", english: "Sleep", emoji: "😴", color: "bg-purple-300", sound: [330, 415, 494] },
-  EAT: { name: "eat", hebrew: "לאכול", hebrewNikud: "לֶאֱכֹל", english: "Eat", emoji: "🍽️", color: "bg-orange-400", sound: [587, 698, 784] },
-  DRINK: { name: "drink", hebrew: "לשתות", hebrewNikud: "לִשְׁתּוֹת", english: "Drink", emoji: "🥤", color: "bg-blue-300", sound: [196, 247, 294] },
-  SMILE: { name: "smile", hebrew: "לחייך", hebrewNikud: "לְחַיֵּךְ", english: "Smile", emoji: "😊", color: "bg-yellow-400", sound: [659, 831, 988] },
-  CRY: { name: "cry", hebrew: "לבכות", hebrewNikud: "לִבְכּוֹת", english: "Cry", emoji: "😢", color: "bg-blue-600", sound: [277, 349, 415] },
-};
-
 // ייצוא רשימות והגדרות
 export const BODY_PARTS_ITEMS = createItemsList(BODY_PARTS_CONSTANTS);
-export const BODY_PARTS_PRONUNCIATIONS = createPronunciationDictionary(BODY_PARTS_CONSTANTS);
-export const BODY_PARTS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "חלקי הגוף",
-  description: "למד על חלקי הגוף השונים!"
-};
 
-export const SENSES_ITEMS = createItemsList(SENSES_CONSTANTS);
-export const SENSES_PRONUNCIATIONS = createPronunciationDictionary(SENSES_CONSTANTS);
-export const SENSES_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "החושים",
-  description: "למד על חמשת החושים!"
-};
-
-export const BODY_ACTIONS_ITEMS = createItemsList(BODY_ACTIONS_CONSTANTS);
-export const BODY_ACTIONS_PRONUNCIATIONS = createPronunciationDictionary(BODY_ACTIONS_CONSTANTS);
-export const BODY_ACTIONS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "פעולות גוף",
-  description: "למד על פעולות שאנחנו עושים עם הגוף!"
-};

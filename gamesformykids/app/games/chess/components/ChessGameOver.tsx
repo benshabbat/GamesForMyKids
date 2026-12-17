@@ -1,10 +1,13 @@
 'use client';
 
-import { useChessGame } from '../useChessGame';
+import { useChessStore } from '../store/useChessStore';
 import ChessScoreCards from './ChessScoreCards';
 
 export default function ChessGameOver() {
-  const { phase, turn, message, startGame } = useChessGame();
+  const phase = useChessStore((s) => s.phase);
+  const turn = useChessStore((s) => s.turn);
+  const message = useChessStore((s) => s.message);
+  const startGame = useChessStore((s) => s.startGame);
   // Stalemate is a draw for both sides. On checkmate `turn` is never passed on,
   // so it is still the side that delivered mate: white is the child.
   const isDraw = phase === 'stalemate';

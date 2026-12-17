@@ -14,7 +14,7 @@ function ensureBulletGrad(ctx: CanvasRenderingContext2D) {
   _bulletGrad = g;
 }
 
-export interface DrawSceneParams {
+interface DrawSceneParams {
   phase: Phase;
   frame: number;
   stars: { x: number; y: number; r: number; twinkle: number }[];

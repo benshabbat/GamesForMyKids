@@ -1,5 +1,5 @@
 // מילים קשות לכתיב לילדים
-export type SpellingWord = {
+type SpellingWord = {
   id: number;
   word: string;      // התשובה הנכונה
   emoji: string;

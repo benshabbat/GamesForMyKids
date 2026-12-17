@@ -12,7 +12,7 @@ export interface RecentGameEntry {
   timestamp: number;
 }
 
-export interface TodayCountData {
+interface TodayCountData {
   date: string;
   count: number;
 }

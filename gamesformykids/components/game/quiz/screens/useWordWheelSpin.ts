@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export type SpinPhase = 'ready' | 'spinning' | 'answering';
+type SpinPhase = 'ready' | 'spinning' | 'answering';
 
 const SPIN_DURATION_MS = 2500;
 

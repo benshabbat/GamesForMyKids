@@ -2,8 +2,7 @@
 import { useCandyMatchStore } from './candyMatchStore';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 
-export { GRID_SIZE, CANDIES } from './candyMatchStore';
-export type { Cell } from './candyMatchStore';
+export { GRID_SIZE, CANDIES, CANDY_NAMES } from './candyMatchStore';
 
 export const useCandyMatch = createPhaseGameHook(
   useCandyMatchStore,

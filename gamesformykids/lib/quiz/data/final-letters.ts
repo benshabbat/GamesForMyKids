@@ -1,4 +1,4 @@
-export type FinalLetterQuestion = {
+type FinalLetterQuestion = {
   id: number;
   question: string;
   answer: string;

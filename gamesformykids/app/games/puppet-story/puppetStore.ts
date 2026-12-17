@@ -1,9 +1,6 @@
 'use client';
 import { create } from 'zustand';
-import {
-  CHARACTERS, SETTINGS, STORY_TEMPLATES,
-  type Character, type Setting, type StoryTemplate,
-} from './data/storyTemplates';
+import { STORY_TEMPLATES, type Character, type Setting, type StoryTemplate } from './data/storyTemplates';
 
 type Phase = 'picking' | 'story' | 'quiz' | 'result';
 
@@ -71,4 +68,3 @@ export const usePuppetStore = create<State & Actions>((set) => ({
   restart: () => set(INITIAL),
 }));
 
-export { CHARACTERS, SETTINGS };

@@ -5,7 +5,7 @@ import { DamkaMenuScreen, DamkaResultScreen, DamkaBoard, DamkaScoreBar } from '.
 
 export default function DamkaGame() {
   // Always-mounted parent: the completion hook inside useDamkaGame must live here to observe
-  // the playing -> won/lost transition (the phase-scoped children unmount in that same render).
+  // the playing -> won/lost/draw transition (the phase-scoped children unmount in that same render).
   const { phase } = useDamkaGame();
 
   return (
@@ -13,7 +13,7 @@ export default function DamkaGame() {
 
       {phase === 'menu' && <DamkaMenuScreen />}
 
-      {(phase === 'won' || phase === 'lost') && <DamkaResultScreen />}
+      {(phase === 'won' || phase === 'lost' || phase === 'draw') && <DamkaResultScreen />}
 
       {phase === 'playing' && (
         <div className="flex flex-col items-center gap-3 w-full max-w-sm">

@@ -1,6 +1,6 @@
 export type AvatarArea = 'face' | 'hair' | 'clothing' | 'accessories';
 
-export interface AvatarPart {
+interface AvatarPart {
   id: string;
   emoji: string;
   label: string;

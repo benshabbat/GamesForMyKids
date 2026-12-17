@@ -1,6 +1,6 @@
 export type DiceType = 'numbers' | 'letters' | 'colors' | 'animals';
 
-export interface DiceDefinition {
+interface DiceDefinition {
   faces: string[];
   label: string;
   emoji: string;

@@ -1,4 +1,4 @@
-export interface VerbQuestion {
+interface VerbQuestion {
   id: number;
   question: string;
   answer: string;

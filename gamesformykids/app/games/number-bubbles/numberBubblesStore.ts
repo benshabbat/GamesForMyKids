@@ -3,16 +3,16 @@ import type { PhaseResults as Phase } from '@/lib/types';
 
 // ── Data helpers ───────────────────────────────────────────────────────────
 
-export const BUBBLE_COLORS = [
+const BUBBLE_COLORS = [
   'bg-red-400','bg-blue-400','bg-green-400','bg-yellow-400',
   'bg-purple-400','bg-pink-400','bg-orange-400','bg-teal-400',
   'bg-indigo-400','bg-rose-400','bg-lime-400','bg-cyan-400',
   'bg-fuchsia-400','bg-amber-400','bg-emerald-400',
 ];
 
-export interface Bubble { id: number; num: number; x: number; y: number; color: string; popped: boolean; }
+interface Bubble { id: number; num: number; x: number; y: number; color: string; popped: boolean; }
 
-export function makeBubbles(count: number, startId: number): Bubble[] {
+function makeBubbles(count: number, startId: number): Bubble[] {
   return Array.from({ length: count }, (_, i) => i + 1).map((n, i) => ({
     id:     startId + i,
     num:    n,

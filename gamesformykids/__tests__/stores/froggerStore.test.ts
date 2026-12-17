@@ -88,3 +88,16 @@ describe('froggerStore', () => {
     });
   });
 });
+
+describe('froggerStore level', () => {
+  it('starts at level 1 and tracks the level passed with the score', () => {
+    store.getState().startPlaying();
+    expect(store.getState().level).toBe(1);
+    store.getState().setScore(32, 2);
+    expect(store.getState().level).toBe(2);
+    store.getState().setScore(34);
+    expect(store.getState().level).toBe(2);
+    store.getState().startPlaying();
+    expect(store.getState().level).toBe(1);
+  });
+});

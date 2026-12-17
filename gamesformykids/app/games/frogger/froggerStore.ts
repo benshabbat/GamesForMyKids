@@ -6,11 +6,12 @@ interface FroggerState {
   score: number;
   best: number;
   lives: number;
+  level: number;
 }
 
 interface FroggerActions {
   startPlaying: () => void;
-  setScore: (score: number) => void;
+  setScore: (score: number, level?: number) => void;
   setLives: (lives: number) => void;
   resetToMenu: () => void;
   endGame: (score: number) => void;
@@ -24,8 +25,9 @@ export const useFroggerStore = makePersistStore<FroggerState & FroggerActions>(
     score: 0,
     best: 0,
     lives: 3,
-    startPlaying: () => set({ phase: 'playing', score: 0, lives: 3 }, false, 'frogger/startPlaying'),
-    setScore: (score) => set({ score }, false, 'frogger/setScore'),
+    level: 1,
+    startPlaying: () => set({ phase: 'playing', score: 0, lives: 3, level: 1 }, false, 'frogger/startPlaying'),
+    setScore: (score, level) => set(level === undefined ? { score } : { score, level }, false, 'frogger/setScore'),
     setLives: (lives) => set({ lives }, false, 'frogger/setLives'),
     resetToMenu: () => set({ phase: 'menu' }, false, 'frogger/resetToMenu'),
     endGame: (score) => {

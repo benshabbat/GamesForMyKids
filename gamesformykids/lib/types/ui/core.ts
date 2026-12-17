@@ -4,30 +4,6 @@
  * ===============================================
  */
 
-import { ReactNode } from 'react';
-
-/**
- * מאפיינים בסיסיים לכל רכיב - עקרון Single Responsibility
- */
-interface BaseComponentProps {
-  readonly children?: ReactNode;
-  readonly className?: string;
-}
-
-/**
- * Props בסיסיים לכפתור - עקרון Interface Segregation
- */
-interface BaseButtonProps extends BaseComponentProps {
-  readonly onClick?: () => void;
-  readonly disabled?: boolean;
-  readonly loading?: boolean;
-}
-
-/**
- * Type alias לתאימות לאחור - ButtonProps
- */
-export type ButtonProps = BaseButtonProps;
-
 /**
  * Props ל-Google Analytics - עקרון Single Responsibility
  */

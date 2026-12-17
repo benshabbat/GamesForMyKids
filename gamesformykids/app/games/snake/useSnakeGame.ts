@@ -5,8 +5,9 @@ import { useShallow } from 'zustand/react/shallow';
 import { useGameProgressStore, useGameStore } from '@/lib/stores';
 import { useSnakeStore } from './stores/useSnakeStore';
 import { useGameCompletion } from '@/hooks/shared/progress';
+import { finishRun } from '@/hooks/canvas';
 import {
-  EMOJIS, SPEEDS,
+  EMOJIS, SPEEDS, COLS, ROWS,
   rnd, ptEq, placeFood,
   type SnakeRefs,
 } from './snakeConstants';
@@ -43,12 +44,15 @@ export function useSnakeGame() {
 
   function die() {
     const s = st.current;
-    s.phase = 'dead';
-    const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-    saveGameResultRef.current({ score: s.score, level: s.level, durationSeconds: elapsed });
-    useGameStore.getState().endGame();
-    useGameProgressStore.getState().setGameActive(false);
-    useSnakeStore.getState().setPhase('dead');
+    finishRun(s, saveGameResultRef, {
+      score: s.score,
+      level: s.level,
+      onEnd: () => {
+        useGameStore.getState().endGame();
+        useGameProgressStore.getState().setGameActive(false);
+        useSnakeStore.getState().setPhase('dead');
+      },
+    });
   }
 
   function step() {
@@ -63,7 +67,7 @@ export function useSnakeGame() {
     else if (s.dir === 'U') ny--;
     else ny++;
 
-    if (nx < 0 || nx >= 20 || ny < 0 || ny >= 20) { die(); return; }
+    if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) { die(); return; }
     if (s.snake.some(p => ptEq(p, { x: nx, y: ny }))) { die(); return; }
 
     const newHead = { x: nx, y: ny };
@@ -117,6 +121,10 @@ export function useSnakeGame() {
   // returning player gets the menu instead of a 'playing' HUD with dead controls, and
   // so the abandoned run isn't left flagged as an active game for the next one.
   useEffect(() => () => {
+    // Stop the step chain too, otherwise it keeps running and later calls die() (saving a result).
+    const s = st.current;
+    clearTimeout(s.timer as ReturnType<typeof setTimeout>);
+    s.phase = 'menu';
     useSnakeStore.getState().setPhase('menu');
     useGameProgressStore.getState().setGameActive(false);
   }, []);

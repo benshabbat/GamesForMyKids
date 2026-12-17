@@ -2,7 +2,7 @@
 
 import { useShallow } from 'zustand/react/shallow';
 import { useMeteorDodgeStore } from './meteorDodgeStore';
-import { createCanvasArcadeHook } from '@/hooks/canvas';
+import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
 import { useHeldArrowSteering } from '@/hooks/shared/game-controls';
 import { getRandomItem } from '@/lib/utils';
 import { STAR_BONUS, distanceScore, totalScore } from './meteorDodgeScoring';
@@ -13,6 +13,10 @@ const PLAYER_R = 18;
 const PLAYER_Y = H - 70;
 const METEOR_EMOJIS = ['☄️', '🪨', '💫', '⚡'];
 const STAR_EMOJIS = ['⭐', '🌟', '💎'];
+/** Meteor speed multiplier never goes above this, however long the run lasts. */
+const MAX_DIFFICULTY = 2.2;
+/** Fewest ticks between two meteors — at max difficulty the player can still slip through. */
+const MIN_METEOR_GAP = 22;
 
 import type { PhaseDead as Phase } from '@/lib/types';
 interface Meteor { id: number; x: number; y: number; r: number; speed: number; emoji: string; spin: number; angle: number; }
@@ -30,7 +34,7 @@ const useMeteorDodgeBase = createCanvasArcadeHook({
     meteors: [] as Meteor[], stars: [] as StarPick[],
     score: 0, bonus: 0, best: 0, frame: 0, nextMeteor: 50, nextStar: 120,
     bgStars: Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.5 + Math.random() * 1.5, twinkle: Math.random() * Math.PI * 2 })),
-    invincible: 0, startTime: 0,
+    startTime: 0,
   }),
   onPointerX: (s, x) => { s.playerX = Math.max(PLAYER_R, Math.min(W - PLAYER_R, x)); },
   draw: (ctx, s, _dt, saveRef) => {
@@ -38,15 +42,14 @@ const useMeteorDodgeBase = createCanvasArcadeHook({
       s.frame++;
       const distance = distanceScore(s.frame);
       s.score = totalScore(s.frame, s.bonus);
-      if (s.invincible > 0) s.invincible--;
 
       // Difficulty follows survival time only — collecting stars must not make the game harder.
-      const difficulty = 1 + Math.floor(distance / 100) * 0.3;
+      const difficulty = Math.min(MAX_DIFFICULTY, 1 + Math.floor(distance / 100) * 0.3);
       s.nextMeteor--;
       if (s.nextMeteor <= 0) {
         const r = 14 + Math.random() * 20;
         s.meteors.push({ id: uid++, x: r + Math.random() * (W - r * 2), y: -r, r, speed: (1.8 + Math.random() * 2) * difficulty, emoji: getRandomItem(METEOR_EMOJIS)!, spin: (Math.random() - 0.5) * 0.1, angle: 0 });
-        s.nextMeteor = Math.max(15, Math.floor((50 - distance / 20)));
+        s.nextMeteor = Math.max(MIN_METEOR_GAP, Math.floor((50 - distance / 20)));
       }
       s.nextStar--;
       if (s.nextStar <= 0) {
@@ -65,14 +68,11 @@ const useMeteorDodgeBase = createCanvasArcadeHook({
         return true;
       });
 
-      if (s.invincible === 0) {
-        for (const m of s.meteors) {
-          const dx = m.x - s.playerX, dy = m.y - PLAYER_Y;
-          if (Math.sqrt(dx * dx + dy * dy) < PLAYER_R + m.r - 8) {
-            const elapsed = Math.round((Date.now() - s.startTime) / 1000);
-            saveRef.current({ score: s.score, level: 1, durationSeconds: elapsed });
-            s.phase = 'dead'; useMeteorDodgeStore.getState().endGame(s.score); break;
-          }
+      for (const m of s.meteors) {
+        const dx = m.x - s.playerX, dy = m.y - PLAYER_Y;
+        if (Math.sqrt(dx * dx + dy * dy) < PLAYER_R + m.r - 8) {
+          finishRun(s, saveRef, { score: s.score, onEnd: () => useMeteorDodgeStore.getState().endGame(s.score) });
+          break;
         }
       }
 
@@ -105,14 +105,11 @@ const useMeteorDodgeBase = createCanvasArcadeHook({
       ctx.fillText(m.emoji, 0, 0); ctx.restore();
     }
 
-    const blink = curr.invincible > 0 && curr.frame % 6 < 3;
-    if (!blink) {
-      const glow = ctx.createRadialGradient(curr.playerX, PLAYER_Y, 0, curr.playerX, PLAYER_Y, PLAYER_R * 2);
-      glow.addColorStop(0, 'rgba(200,150,255,0.5)'); glow.addColorStop(1, 'rgba(150,50,255,0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(curr.playerX, PLAYER_Y, PLAYER_R * 2, 0, Math.PI * 2); ctx.fill();
-      ctx.font = `${PLAYER_R * 2}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🚀', curr.playerX, PLAYER_Y);
-    }
+    const glow = ctx.createRadialGradient(curr.playerX, PLAYER_Y, 0, curr.playerX, PLAYER_Y, PLAYER_R * 2);
+    glow.addColorStop(0, 'rgba(200,150,255,0.5)'); glow.addColorStop(1, 'rgba(150,50,255,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(curr.playerX, PLAYER_Y, PLAYER_R * 2, 0, Math.PI * 2); ctx.fill();
+    ctx.font = `${PLAYER_R * 2}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🚀', curr.playerX, PLAYER_Y);
 
     ctx.font = 'bold 20px Arial'; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.textAlign = 'right';
     ctx.fillText(`${curr.score}`, W - 12, 28);
@@ -127,7 +124,7 @@ export function useMeteorDodgeGame() {
   const startGame = () => {
     const s = st.current;
     s.phase = 'playing'; s.playerX = W / 2; s.meteors = []; s.stars = [];
-    s.score = 0; s.bonus = 0; s.frame = 0; s.nextMeteor = 50; s.nextStar = 120; s.invincible = 0;
+    s.score = 0; s.bonus = 0; s.frame = 0; s.nextMeteor = 50; s.nextStar = 120;
     s.startTime = Date.now();
     useMeteorDodgeStore.getState().startPlaying();
   };
@@ -136,23 +133,16 @@ export function useMeteorDodgeGame() {
     if (st.current.phase === 'menu') startGame();
   };
 
-  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    if (st.current.phase === 'menu') startGame();
-    handlers.onTouchMove(e);
-  };
+  const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => handlers.touchStart(e, handleCanvasClick);
 
 
   const movePlayer = (dx: number) => {
     const s = st.current;
     s.playerX = Math.max(PLAYER_R, Math.min(W - PLAYER_R, s.playerX + dx));
   };
-  useHeldArrowSteering({ speed: 7, moveBy: movePlayer, canMove: () => st.current.phase === 'playing' });
-
-  const nudgeLeft = () => movePlayer(-45);
-  const nudgeRight = () => movePlayer(45);
+  const steering = useHeldArrowSteering({ speed: 7, moveBy: movePlayer, canMove: () => st.current.phase === 'playing' });
 
   const { phase, score, best } = useMeteorDodgeStore(useShallow(s => ({ phase: s.phase, score: s.score, best: s.best })));
 
-  return { canvasRef, startGame, handleMouseMove: handlers.onMouseMove, handleTouchMove: handlers.onTouchMove, handleCanvasClick, handleTouchStart, nudgeLeft, nudgeRight, phase, score, best };
+  return { canvasRef, startGame, handleMouseMove: handlers.onMouseMove, handleTouchMove: handlers.onTouchMove, handleCanvasClick, handleTouchStart, steering, phase, score, best };
 }

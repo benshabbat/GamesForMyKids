@@ -4,7 +4,7 @@ import { useMelodyMakerStore } from './melodyMakerStore';
 import { MELODY_MAKER_SONGS } from '@/lib/constants/melodyMakerSongs';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
-export const NOTE_FREQUENCIES: number[] = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+const NOTE_FREQUENCIES: number[] = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
 export const NOTE_NAMES_HE: string[] = ['דּוֹ', 'רֵה', 'מִי', 'פָּה', 'סוֹל', 'לָה', 'סִי', 'דּוֹ'];
 export const NOTE_COLORS: string[] = [
   'bg-red-500 hover:bg-red-400 active:bg-red-600',

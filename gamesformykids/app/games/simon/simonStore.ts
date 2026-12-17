@@ -3,10 +3,10 @@ import type { PhaseSimon as Phase } from '@/lib/types';
 import { getRandomItem } from '@/lib/utils';
 
 export const BUTTONS = [
-  { id: 'red',    bg: 'bg-red-500',    active: 'bg-red-200',    label: '▲' },
-  { id: 'blue',   bg: 'bg-blue-500',   active: 'bg-blue-200',   label: '●' },
-  { id: 'green',  bg: 'bg-green-500',  active: 'bg-green-200',  label: '■' },
-  { id: 'yellow', bg: 'bg-yellow-400', active: 'bg-yellow-100', label: '◆' },
+  { id: 'red',    bg: 'bg-red-500',    active: 'bg-red-200',    label: '▲', name: 'אדום', tone: 330 },
+  { id: 'blue',   bg: 'bg-blue-500',   active: 'bg-blue-200',   label: '●', name: 'כחול', tone: 262 },
+  { id: 'green',  bg: 'bg-green-500',  active: 'bg-green-200',  label: '■', name: 'ירוק', tone: 392 },
+  { id: 'yellow', bg: 'bg-yellow-400', active: 'bg-yellow-100', label: '◆', name: 'צהוב', tone: 523 },
 ] as const;
 
 export type ButtonId = typeof BUTTONS[number]['id'];
@@ -21,7 +21,7 @@ interface SimonState {
 }
 
 /** Outcome of judging one tap — see `registerTap`. */
-export type TapResult = 'ignored' | 'wrong' | 'correct' | 'round-complete';
+type TapResult = 'ignored' | 'wrong' | 'correct' | 'round-complete';
 
 interface SimonActions {
   setPhase:      (phase: Phase) => void;
@@ -31,6 +31,8 @@ interface SimonActions {
   setRoundScore: (score: number) => void;
   setSequence:   (seq: ButtonId[]) => void;
   initGame:      () => void;
+  /** Player left the page: drop any in-flight run (keeps `best`) so the next visit opens on the menu. */
+  abandonGame:   () => void;
   /**
    * Judge one player tap against the sequence. Taps outside the 'input' phase are ignored.
    * - wrong: phase -> 'dead', best/roundScore updated.
@@ -65,6 +67,11 @@ export const useSimonStore = makePersistStore<SimonState & SimonActions>('SimonS
     // Reset the run but keep `best` — it's the persisted high score, not per-game state.
     const { best: _best, ...freshRun } = INITIAL;
     set({ ...freshRun, sequence: seq, roundScore: 0 }, false, 'simon/initGame');
+  },
+
+  abandonGame: () => {
+    const { best: _best, ...freshRun } = INITIAL;
+    set(freshRun, false, 'simon/abandonGame');
   },
 
   registerTap: (id) => {

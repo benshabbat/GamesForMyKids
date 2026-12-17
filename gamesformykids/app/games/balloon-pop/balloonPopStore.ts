@@ -37,7 +37,7 @@ export interface Balloon {
 }
 
 // ── State ──────────────────────────────────────────────────
-export interface BalloonPopState {
+interface BalloonPopState {
   phase: Phase;
   score: number;
   best: number;
@@ -51,7 +51,7 @@ export interface BalloonPopState {
 }
 
 // ── Actions ────────────────────────────────────────────────
-export interface BalloonPopActions {
+interface BalloonPopActions {
   /** Sets initial playing state. Loop lifecycle is handled by useBalloonPopLoop. */
   startGame: () => void;
   /** Called by the loop hook when time runs out or lives hit 0. */

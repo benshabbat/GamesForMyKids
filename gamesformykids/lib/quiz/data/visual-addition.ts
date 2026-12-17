@@ -1,4 +1,4 @@
-export type VisualAdditionQuestion = {
+type VisualAdditionQuestion = {
   id: number;
   question: string;
   answer: string;

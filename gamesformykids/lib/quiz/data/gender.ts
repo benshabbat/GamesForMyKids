@@ -1,4 +1,4 @@
-export type GenderQuestion = {
+type GenderQuestion = {
   id: number;
   question: string;
   answer: string;

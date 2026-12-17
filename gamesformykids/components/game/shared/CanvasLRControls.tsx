@@ -35,6 +35,7 @@ export function CanvasLRControls({
         onPointerDown={onRight}
         onPointerUp={onRightRelease}
         onPointerLeave={onRightRelease}
+        onPointerCancel={onRightRelease}
         className={buttonClass}
       >
         ▶
@@ -54,6 +55,7 @@ export function CanvasLRControls({
         onPointerDown={onLeft}
         onPointerUp={onLeftRelease}
         onPointerLeave={onLeftRelease}
+        onPointerCancel={onLeftRelease}
         className={buttonClass}
       >
         ◄

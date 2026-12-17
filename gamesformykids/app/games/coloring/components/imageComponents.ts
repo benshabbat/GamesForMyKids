@@ -1,5 +1,5 @@
 import type { ImageId } from '../constants';
-import type { ImageComponentType, ImageMeta } from '../types';
+import type { ImageMeta } from '../types';
 
 import { CatImage, catRegions, catRegionNames } from './images/cat';
 import { HouseImage, houseRegions, houseRegionNames } from './images/house';
@@ -14,8 +14,6 @@ import { BalloonImage, balloonRegions, balloonRegionNames } from './images/ballo
 import { RobotImage, robotRegions, robotRegionNames } from './images/robot';
 import { DogImage, dogRegions, dogRegionNames } from './images/dog';
 import { BoatImage, boatRegions, boatRegionNames } from './images/boat';
-
-export type { ImageComponentType, ImageMeta };
 
 export const IMAGE_COMPONENTS: Record<ImageId, ImageMeta> = {
   cat: { kind: 'regions', Component: CatImage, regions: catRegions, names: catRegionNames },

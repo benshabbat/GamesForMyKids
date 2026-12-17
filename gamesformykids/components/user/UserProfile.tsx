@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useUserMenu } from './useUserMenu'
 import { buildAvatarUrl, USER_PROFILE_LABELS as L, USER_PROFILE_ROUTES as R } from './userProfileConstants'
 
-export function UserProfile() {
+function UserProfile() {
   const { user, loading, isGuest, isMenuOpen, toggleMenu, closeMenu, handleSignOut } = useUserMenu()
 
   if (loading) {

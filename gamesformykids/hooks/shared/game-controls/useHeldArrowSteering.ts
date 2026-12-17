@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useHeldKeyControls } from './useHeldKeyControls';
 
 const FRAME_MS = 16;
@@ -18,6 +18,9 @@ interface HeldArrowSteeringOptions {
  * while an arrow key is held, `moveBy(∓speed)` runs every frame.
  * Both callbacks are read fresh on each frame, so they may close over
  * per-render values.
+ *
+ * Returns press/release handlers for on-screen arrow buttons (`onPointerDown` /
+ * `onPointerUp`): pressing steps once straight away, then keeps moving while held.
  */
 export function useHeldArrowSteering({ speed, moveBy, canMove }: HeldArrowSteeringOptions) {
   const heldRef = useRef({ left: false, right: false });
@@ -31,6 +34,19 @@ export function useHeldArrowSteering({ speed, moveBy, canMove }: HeldArrowSteeri
     ArrowRight: { onDown: () => { heldRef.current.right = true; }, onUp: () => { heldRef.current.right = false; } },
   });
 
+  const [controls] = useState(() => {
+    const stepOnce = (sign: 1 | -1) => {
+      const { speed: step, moveBy: move, canMove: active } = optionsRef.current;
+      if (active()) move(sign * step);
+    };
+    return {
+      pressLeft: () => { stepOnce(-1); heldRef.current.left = true; },
+      releaseLeft: () => { heldRef.current.left = false; },
+      pressRight: () => { stepOnce(1); heldRef.current.right = true; },
+      releaseRight: () => { heldRef.current.right = false; },
+    };
+  });
+
   useEffect(() => {
     const id = setInterval(() => {
       const { speed: step, moveBy: move, canMove: active } = optionsRef.current;
@@ -40,4 +56,6 @@ export function useHeldArrowSteering({ speed, moveBy, canMove }: HeldArrowSteeri
     }, FRAME_MS);
     return () => clearInterval(id);
   }, []);
+
+  return controls;
 }

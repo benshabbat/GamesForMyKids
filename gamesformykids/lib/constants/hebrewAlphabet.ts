@@ -5,7 +5,7 @@ export const HEBREW_ALPHABET: readonly string[] = [
 ];
 
 /** Final (sofit) letter → its regular form; e.g. for "words starting/ending with". */
-export const SOFIT_TO_REGULAR: Readonly<Record<string, string>> = {
+const SOFIT_TO_REGULAR: Readonly<Record<string, string>> = {
   'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ',
 };
 

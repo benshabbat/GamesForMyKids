@@ -1,7 +1,7 @@
 import type { ImageProps } from '../../types';
 import { REGION_CLASS } from '../../constants';
 
-export const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
+const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
 export const SUN_RAY_IDS = SUN_RAY_ANGLES.map((a) => `sun-ray-${a}`);
 
 export function SunImage({ fills, onFill }: ImageProps) {

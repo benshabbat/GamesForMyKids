@@ -7,7 +7,7 @@ import { shuffle } from '@/lib/utils';
 
 // ── Color data ──────────────────────────────────────────────────────────────
 
-export const COLORS = [
+const COLORS = [
   { name: 'אדום',  bg: 'bg-red-500',    hex: '#ef4444', emoji: '🔴' },
   { name: 'כחול',  bg: 'bg-blue-500',   hex: '#3b82f6', emoji: '🔵' },
   { name: 'ירוק',  bg: 'bg-green-500',  hex: '#22c55e', emoji: '🟢' },
@@ -18,9 +18,9 @@ export const COLORS = [
   { name: 'תכלת',  bg: 'bg-cyan-400',   hex: '#22d3ee', emoji: '💠' },
 ];
 
-export type ColorItem = typeof COLORS[number];
+type ColorItem = typeof COLORS[number];
 
-export interface Question {
+interface Question {
   target:  ColorItem;
   options: ColorItem[];
 }

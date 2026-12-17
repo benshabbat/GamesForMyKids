@@ -1,4 +1,4 @@
-export interface HolidayConfig {
+interface HolidayConfig {
   id: string;
   name: string;
   emoji: string;

@@ -2,8 +2,6 @@
 import { useStepTutorial } from '@/hooks/shared/ui/useStepTutorial';
 import StepDialog, { type TutorialStep } from '@/components/shared/overlays/StepDialog';
 
-export type { TutorialStep };
-
 interface Props {
   steps: TutorialStep[];
   storageKey: string;

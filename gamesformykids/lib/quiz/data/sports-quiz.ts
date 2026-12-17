@@ -1,5 +1,5 @@
 // ספורט לילדים
-export type SportsQuestion = {
+type SportsQuestion = {
   id: number;
   question: string;
   answers: [string, string, string, string];
@@ -29,4 +29,3 @@ export const SPORTS_QUESTIONS: SportsQuestion[] = [
   { id: 18, sport: 'שחייה',    emoji: '🏊', question: 'כמה מטר בריכה סטנדרטית בתחרות?',            answers: ['25', '50', '100', '75'],          correctIndex: 1 },
 ];
 
-export const SPORTS_TOPICS = ['הכל', 'כדורגל', 'כדורסל', 'שחייה'] as const;
