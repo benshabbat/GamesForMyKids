@@ -1,17 +1,18 @@
 'use client';
 import { useEffect } from 'react';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
-import type { PhonicsQuestion } from '@/lib/quiz/data/phonics';
+import { phonicsSpeech, type PhonicsQuestion } from '@/lib/quiz/data/phonics';
 
 export function usePhonicsInteraction(current: PhonicsQuestion) {
+  const text = phonicsSpeech(current);
   const speak = () => {
-    speakHebrew(current.sound).catch(() => {});
+    speakHebrew(text).catch(() => {});
   };
 
   // Auto-play on each new question so pre-readers don't need to tap first
   useEffect(() => {
-    speakHebrew(current.sound).catch(() => {});
-  }, [current.sound]);
+    speakHebrew(text).catch(() => {});
+  }, [text]);
 
   return { speak };
 }

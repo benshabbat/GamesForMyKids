@@ -9,9 +9,8 @@ import { useGameTypeStore } from "@/lib/stores/gameTypeStore";
 import { useMathGame } from "@/app/games/math/hooks/useMathGame";
 import { useCountingGame } from "@/app/games/counting/useCountingGame";
 import { useNatureSoundsGame } from "@/app/games/nature-sounds/useNatureSoundsGame";
-import { useGeographyCapitalsGame } from "@/hooks/games/useGeographyCapitalsGame";
-import { useGeographyContinentsGame } from "@/hooks/games/useGeographyContinentsGame";
-import type { BaseGameItem } from "@/lib/types/core/base";
+import { useGeographyCapitalsGame, useGeographyContinentsGame } from "@/hooks/games/useGeographyGames";
+import type { BaseGameItem, GameType } from "@/lib/types/core/base";
 
 type AnyGameHookFn = () => {
   startGame?: () => void | Promise<void>;
@@ -26,57 +25,15 @@ type AnyGameHookFn = () => {
   startMistakeReview?: () => void | Promise<void>;
 };
 
-// טיפוס עבור משחקים שתומכים ב-AutoGamePage בלבד
-export type AutoGameType =
-  | 'animals' | 'colors' | 'fruits' | 'vegetables' | 'clothing'
-  | 'letters' | 'shapes' | 'colored-shapes' | 'numbers' | 'smells-tastes' | 'weather'
-  | 'transport' | 'vehicles' | 'tools' | 'space' | 'house'
-  | 'instruments' | 'professions' | 'emotions' | 'math'
-  | 'sports' | 'kitchen' | 'body-parts' | 'family' | 'dinosaurs'
-  | 'world-food' | 'recycling' | 'medicine' | 'nature-sounds'
-  | 'seasons-holidays' | 'shopping-money' | 'road-safety'
-  | 'ocean-life' | 'garden-plants' | 'magic-fairy-tales'
-  | 'circus-show'
-  | 'virtual-reality' | 'new-professions' | 'advanced-weather'
-  | 'advanced-colors' | 'jewish-holidays' | 'logic-games'
-  | 'sound-imitation' | 'body-movements' | 'touch-senses'
-  | 'emotional-social' | 'time-clock' | 'climate-planet'
-  | 'birds' | 'bugs-insects' | 'superheroes'
-  | 'art-craft' | 'camping' | 'fairy-tale-chars'
-  | 'flags'
-  | 'soccer-logos'
-  | 'car-brands'
-  | 'world-landmarks'
-  | 'solar-system'
-  | 'famous-paintings'
-  | 'tech-logos'
-  | 'dog-breeds'
-  | 'cat-breeds'
-  | 'nba-teams'
-  | 'exotic-birds'
-  | 'butterflies'
-  | 'counting'
-  | 'days-of-week'
-  | 'months-of-year'
-  | 'ordinals'
-  | 'spatial-concepts'
-  | 'number-words'
-  | 'geography-flags'
-  | 'geography-capitals'
-  | 'geography-continents'
-  | 'visual-opposites'
-  | 'english-cards'
-  | 'coins-match'
-  | 'personal-safety';
-
 // Reads items from the store at hook-call time — no static game data imported here.
-const g = (type: AutoGameType): AnyGameHookFn =>
+const g = (type: GameType): AnyGameHookFn =>
   () => {
     const items = useGameTypeStore((s) => s.gameItems) as BaseGameItem[];
     return useGenericGame(items ?? [], type);
   };
 
-export const GAME_HOOKS_MAP: Record<AutoGameType, AnyGameHookFn> = {
+// Card games driven by AutoGamePage. AutoGameType below is derived from these keys.
+const HOOKS = {
   animals:            g('animals'),
   colors:             g('colors'),
   fruits:             g('fruits'),
@@ -156,5 +113,10 @@ export const GAME_HOOKS_MAP: Record<AutoGameType, AnyGameHookFn> = {
   'english-cards':        g('english-cards'),
   'coins-match':          g('coins-match'),
   'personal-safety':      g('personal-safety'),
-};
+} satisfies Partial<Record<GameType, AnyGameHookFn>>;
+
+/** Game types that run on AutoGamePage (card games with a hook) — the keys of GAME_HOOKS_MAP. */
+export type AutoGameType = keyof typeof HOOKS;
+
+export const GAME_HOOKS_MAP: Record<AutoGameType, AnyGameHookFn> = HOOKS;
 

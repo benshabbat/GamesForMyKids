@@ -49,10 +49,10 @@ export const SOUND_CLIPS: SoundClip[] = [
   // ── בית ────────────────────────────────────────────────────────────────────
   { id: 'h1',  name: 'שעון',    emoji: '⏰', soundText: 'טִיק טָק טִיק טָק',  category: 'household' },
   { id: 'h2',  name: 'טלפון',   emoji: '📱', soundText: 'טְרִינג טְרִינג',     category: 'household' },
-  { id: 'h3',  name: 'דלת',     emoji: '🚪', soundText: 'דַּנג קּלִיק',          category: 'household' },
+  { id: 'h3',  name: 'דלת',     emoji: '🚪', soundText: 'דַּנְג קְלִיק',          category: 'household' },
   { id: 'h4',  name: 'מטאטא',   emoji: '🧹', soundText: 'שְׁשְׁ שְׁשְׁ',          category: 'household' },
   { id: 'h5',  name: 'מקלדת',   emoji: '⌨️', soundText: 'טַק טַק טַק',         category: 'household' },
-  { id: 'h6',  name: 'כיריים',  emoji: '🍳', soundText: 'שִׁיש שִׁיש שִׁיש',    category: 'household' },
+  { id: 'h6',  name: 'כיריים',  emoji: '🍳', soundText: 'שִׁישׁ שִׁישׁ שִׁישׁ',    category: 'household' },
   { id: 'h7',  name: 'חשמלית',  emoji: '🚋', soundText: 'דִינג דוֹנג',           category: 'household' },
   { id: 'h8',  name: 'מצלמה',   emoji: '📷', soundText: 'קְלִיק קְלִיק',          category: 'household' },
   { id: 'h9',  name: 'מקלחת',   emoji: '🚿', soundText: 'שׁ שׁ שׁ שׁ',           category: 'household' },

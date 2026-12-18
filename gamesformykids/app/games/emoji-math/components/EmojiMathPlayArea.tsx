@@ -2,7 +2,7 @@
 import { useEmojiMathGame, getTimePerQ } from '../useEmojiMathGame';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import TimerProgressBar from '@/components/game/shared/TimerProgressBar';
-import { useKeyboardControls } from '@/hooks/shared/game-controls/useKeyboardControls';
+import { useChoiceKeys } from '@/hooks/shared/game-controls/useChoiceKeys';
 import { KeyboardHint } from '@/components/game/shared/KeyboardHint';
 
 function renderEmojis(count: number, emoji: string) {
@@ -15,15 +15,7 @@ export default function EmojiMathPlayArea() {
   const { q, feedback, level, timeLeft, score, lives, streak, tap } =
     useEmojiMathGame();
 
-  useKeyboardControls(
-    {
-      '1': () => tap(q.choices[0]!),
-      '2': () => tap(q.choices[1]!),
-      '3': () => tap(q.choices[2]!),
-      '4': () => tap(q.choices[3]!),
-    },
-    !feedback,
-  );
+  useChoiceKeys(q.choices, tap, !feedback);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-orange-200 flex flex-col items-center justify-center p-4 select-none">

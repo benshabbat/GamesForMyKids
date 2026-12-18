@@ -2,7 +2,7 @@ import type { StateCreator } from 'zustand';
 import type { HebrewLettersStore } from '../types';
 import type { HebrewLetter } from '../../constants/hebrewLetters';
 
-type LetterSlice = {
+export type LetterSlice = {
   currentLetter: HebrewLetter | null;
   completedLetters: Set<string>;
   setCurrentLetter: (letter: HebrewLetter | null) => void;

@@ -143,7 +143,7 @@ gamesformykids/
 ├─ app/
 │  ├─ games/[gameType]/     # Universal game route (all 214 games route here)
 │  │  ├─ page.tsx
-│  │  ├─ gamePageConstants.ts   # SUPPORTED_GAMES / CUSTOM_GAME_TYPES lists
+│  │  ├─ gamePageConstants.ts   # SUPPORTED_GAMES / CUSTOM_GAME_IDS lists
 │  │  └─ CustomGameRenderer.tsx # dispatches fully-custom games (arcade, board, canvas)
 │  ├─ games/<game-name>/    # Per-game folders for custom games (store, hook, components)
 │  ├─ layout.tsx
@@ -179,7 +179,7 @@ At a high level, adding a game touches:
 
 1. **Game/quiz data** — `lib/constants/gameData/*.ts` or `lib/quiz/data/*.ts`
 2. **Register the type** — add to the `GameType` union in `lib/types/core/base.ts`
-3. **Enable routing** — add to `SUPPORTED_GAMES` (and `CUSTOM_GAME_TYPES` if custom) in `app/games/[gameType]/gamePageConstants.ts`
+3. **Enable routing** — add to `SUPPORTED_GAMES`, or for a custom game to `CUSTOM_GAME_IDS` (which feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`), in `app/games/[gameType]/gamePageConstants.ts`
 4. **Register metadata** — add an entry to `lib/registry/registryData/batch<N>.ts`
 5. **Add to the home page** — add the game id to a category's `gameIds` in `lib/constants/gameCategories.ts`
 6. **UI config** (card games) — add to the relevant `lib/constants/ui/gameConfigs.<group>.ts`

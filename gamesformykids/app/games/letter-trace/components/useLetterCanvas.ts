@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import type { HebrewLetterPath } from '@/lib/constants/gameData/hebrewLetterPaths';
 import { advanceWaypoints, isAttemptComplete, toCanvasPx } from './letterTraceLogic';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 
 interface UseLetterCanvasParams {
   letter: HebrewLetterPath;
@@ -137,11 +138,8 @@ export function useLetterCanvas({ letter, difficulty, onComplete }: UseLetterCan
   }
 
   function getCanvasPos(e: React.PointerEvent<HTMLCanvasElement>): [number, number] {
-    const canvas = canvasRef.current!;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    return [(e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY];
+    const { x, y } = pointerToCanvas(canvasRef.current!, e.clientX, e.clientY);
+    return [x, y];
   }
 
   function checkWaypointCapture(pos: [number, number]) {

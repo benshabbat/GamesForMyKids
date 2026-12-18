@@ -116,6 +116,23 @@ export function resolvePlayCard(prev: TakiGameState, card: TakiCard): TakiGameSt
   return { ...prev, playerHand: newHand, topCard: card, effectiveColor: null, inTakiSequence: false, takiColor: null, needsColorChoice: false, currentTurn: 'computer', turnId: prev.turnId + 1, message: `שיחקת ${getColorName(card.color)} ${card.value}. תור המחשב...${takiMsg}` };
 }
 
+/**
+ * The computer's (super) taki run: it plays every card of `color` it holds, in hand order.
+ * Returns the hand that is left and the new top card (the last card played, or `topCard` if none).
+ */
+function playColorRun(hand: TakiCard[], topCard: TakiCard, color: CardColor) {
+  let rest = hand;
+  let top = topCard;
+  while (true) {
+    const next = rest.find(c => c.color === color);
+    if (!next) break;
+    rest = rest.filter(c => c.id !== next.id);
+    top = next;
+    if (rest.length === 0) break;
+  }
+  return { hand: rest, topCard: top };
+}
+
 export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
   let hand = [...prev.computerHand];
   const deck = [...prev.deck];
@@ -143,13 +160,7 @@ export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
 
   if (card.value === 'taki') {
     const col = card.color;
-    while (true) {
-      const next = hand.find(c => c.color === col);
-      if (!next) break;
-      hand = hand.filter(c => c.id !== next.id);
-      topCard = next;
-      if (hand.length === 0) break;
-    }
+    ({ hand, topCard } = playColorRun(hand, topCard, col));
     if (hand.length === 0) {
       return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: '😢 המחשב ניצח עם טאקי!' };
     }
@@ -158,13 +169,7 @@ export function resolveComputerTurn(prev: TakiGameState): TakiGameState {
 
   if (card.value === 'superTaki') {
     const col = computerBestColor(hand);
-    while (true) {
-      const next = hand.find(c => c.color === col);
-      if (!next) break;
-      hand = hand.filter(c => c.id !== next.id);
-      topCard = next;
-      if (hand.length === 0) break;
-    }
+    ({ hand, topCard } = playColorRun(hand, topCard, col));
     if (hand.length === 0) {
       return { ...prev, computerHand: hand, deck, topCard, phase: 'lost', computerScore: prev.computerScore + 1, message: '😢 המחשב ניצח עם סופר טאקי!' };
     }

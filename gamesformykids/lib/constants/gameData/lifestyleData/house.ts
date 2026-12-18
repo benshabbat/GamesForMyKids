@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const HOUSE_CONSTANTS: Record<string, BaseGameItem> = {
   CHAIR: { name: "chair", hebrew: "כיסא", hebrewNikud: "כִּיסֵּא", english: "Chair", emoji: "🪑", color: "bg-brown-500", sound: [440, 550, 660] },
@@ -11,4 +11,3 @@ export const HOUSE_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_HOUSE_ITEMS = createItemsList(HOUSE_CONSTANTS);
 export const HOUSE_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(HOUSE_CONSTANTS);
-export const HOUSE_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

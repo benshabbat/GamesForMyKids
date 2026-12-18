@@ -6,7 +6,7 @@ import { useGameProgress } from '@/hooks/shared/progress/useGameProgress';
 import { useAchievements } from '@/hooks/shared/progress/useAchievements';
 import { useAuth } from '@/hooks/shared/auth/useAuth';
 import { ProfileLoadingScreen } from './components/ProfileLoadingScreen';
-import { ProfileUnauthenticated } from './components/ProfileUnauthenticated';
+import LoginRequiredScreen from '@/components/ui/LoginRequiredScreen';
 import { ProfilePageHeader } from './components/ProfilePageHeader';
 import { ProfileCard } from './components/ProfileCard';
 import { ProfileStatCards } from './components/ProfileStatCards';
@@ -43,7 +43,7 @@ export default function ProfileClient() {
   }, [user]);
 
   if (authLoading || profileLoading) return <ProfileLoadingScreen />;
-  if (!user) return <ProfileUnauthenticated />;
+  if (!user) return <LoginRequiredScreen />;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 p-4">

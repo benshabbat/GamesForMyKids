@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
   "seasons-holidays": {
@@ -20,7 +21,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-orange-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזו עונה או חג שמעת?",
     challengeIcon: "🍂❄️🌸☀️",
@@ -53,7 +54,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-yellow-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה מטבע שמעת?",
     challengeIcon: "🪙💰💎",
@@ -86,7 +87,7 @@ export const timeLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה פריט לקניה שמעת?",
     challengeIcon: "🛒💰🛍️💳",

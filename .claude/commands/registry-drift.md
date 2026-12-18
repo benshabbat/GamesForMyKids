@@ -26,8 +26,8 @@ grep -E "^\s*\| '" gamesformykids/lib/types/core/base.ts | grep -o "'[^']*'" | t
 grep -A 200 "SUPPORTED_GAMES" gamesformykids/app/games/\[gameType\]/gamePageConstants.ts | \
   grep -o "'[^']*'" | tr -d "'" | head -100
 
-# 3. CUSTOM_GAME_TYPES
-grep -A 50 "CUSTOM_GAME_TYPES" gamesformykids/app/games/\[gameType\]/gamePageConstants.ts | \
+# 3. CUSTOM_GAME_IDS (feeds SUPPORTED_GAMES and CUSTOM_GAME_TYPES)
+sed -n '/CUSTOM_GAME_IDS = \[/,/\] as const/p' gamesformykids/app/games/\[gameType\]/gamePageConstants.ts | \
   grep -o "'[^']*'" | tr -d "'"
 
 # 4. GAME_ITEMS_MAP (Style A)
@@ -84,8 +84,8 @@ Mark `-` for locations that are not required for that game's style. Mark `❌` f
 To know which columns are required vs optional, determine each game's style:
 
 ```bash
-# Style D: in CUSTOM_GAME_TYPES?
-grep "'<id>'" gamesformykids/app/games/\[gameType\]/gamePageConstants.ts | grep CUSTOM
+# Style D: in CUSTOM_GAME_IDS?
+sed -n '/CUSTOM_GAME_IDS = \[/,/\] as const/p' gamesformykids/app/games/\[gameType\]/gamePageConstants.ts | grep "'<id>'"
 
 # Style A: in GAME_ITEMS_MAP?
 grep "'<id>'" gamesformykids/lib/constants/gameItemsMap.ts

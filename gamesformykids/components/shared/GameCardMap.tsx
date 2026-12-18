@@ -16,6 +16,10 @@ import GeographyGameCard from './cards/GeographyGameCard';
 import GeographyTextCard from './cards/GeographyTextCard';
 import { createPhotoCard } from './cards/PhotoGameCard';
 
+// Counting options are bare numbers (no emoji), so the default picture-only
+// card would be blank: show the numeral instead.
+const CountingGameCard = (props: GameItemCardProps) => <MathGameCard {...props} showEmojis={false} />;
+
 // Generic card component that works for all game types.
 // showHebrew is false so the answer label is NOT shown on the card —
 // the child must recognise the visual, not read the text.
@@ -51,7 +55,7 @@ export const GameCardMap: Partial<Record<GameType, ComponentType<GameItemCardPro
   weather: DefaultGameCard,
   transport: DefaultGameCard,
   'smells-tastes': DefaultGameCard,
-  counting: DefaultGameCard,
+  counting: CountingGameCard,
   math: MathGameCard,
   memory: DefaultGameCard,
   emotions: DefaultGameCard,

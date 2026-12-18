@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createGameConfig, createPronunciationDictionary } from "@/lib/constants/core";
+import { createPronunciationDictionary } from "@/lib/constants/core";
 
 export const NUMBER_CONSTANTS: Record<string, BaseGameItem> = {
   ZERO: { name: "zero", hebrew: "אפס", hebrewNikud: "אֶפֶס", english: "Zero", emoji: "0️⃣", digit: "0", color: "bg-gradient-to-br from-slate-400 to-slate-600", sound: [261, 329, 392] },
@@ -17,4 +17,3 @@ export const NUMBER_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_NUMBERS = Object.values(NUMBER_CONSTANTS);
 export const NUMBER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(NUMBER_CONSTANTS);
-export const NUMBER_GAME_CONSTANTS = createGameConfig(5, 1, 3);

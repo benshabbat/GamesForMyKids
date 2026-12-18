@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const ANIMALS: Record<string, BaseGameItem> = {
   DOG: { name: "dog", hebrew: "כלב", hebrewNikud: "כֶּלֶב", english: "Dog", emoji: "🐶", color: "bg-brown-500", sound: [200, 300, 150], funFact: "לכלבים יש חוש ריח חזק פי 100,000 מהאדם!" },
@@ -16,7 +16,6 @@ export const ANIMALS: Record<string, BaseGameItem> = {
 
 export const ALL_ANIMALS = createItemsList(ANIMALS);
 export const ANIMAL_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(ANIMALS);
-export const ANIMAL_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;
 
 export const MEMORY_GAME_ANIMALS = [
   { emoji: "🐱", sound: "meow", name: "חתול" },

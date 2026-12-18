@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
   "magic-fairy-tales": {
@@ -20,7 +21,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזו דמות אגדה שמעת?",
     challengeIcon: "🧚👸🤴🏰",
@@ -53,7 +54,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-yellow-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "איזה כוח סופר זה?",
     challengeIcon: "🦸⚡🛡️🔥",
@@ -86,7 +87,7 @@ export const fantasyConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-violet-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "מי הדמות הקסומה הזו?",
     challengeIcon: "🧚👸🐉🦄",

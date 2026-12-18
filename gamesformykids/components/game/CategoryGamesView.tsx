@@ -2,7 +2,7 @@
 
 import { useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import GameCard from "./GameCard";
+import GameCardsWithFillers from "./GameCardsWithFillers";
 import { useHomePageStore } from "@/lib/stores";
 import { GAME_CATEGORIES } from "@/lib/constants/gameCategories";
 import { GamesRegistry } from "@/lib/registry/gamesRegistry";
@@ -94,14 +94,7 @@ export default function CategoryGamesView() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
         {categoryGames.length > 0 ? (
-          <>
-            {categoryGames.map((game, index) => (
-              <GameCard key={game.id} game={game} animationDelay={Math.min(index * 50, 600)} />
-            ))}
-            {Array.from({ length: fillerCount }).map((_, i) => (
-              <div key={`filler-${i}`} aria-hidden="true" className="invisible" />
-            ))}
-          </>
+          <GameCardsWithFillers games={categoryGames} fillerCount={fillerCount} />
         ) : (
           <div className="col-span-full text-center py-8 md:py-12">
             <div className="text-5xl md:text-6xl mb-3 md:mb-4">🎮</div>

@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
   weather: {
@@ -20,7 +21,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-sky-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     // ✨ הוספות עבור AutoGamePage
@@ -55,7 +56,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     metadata: {
@@ -83,7 +84,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה דינוזאור שמעת?",
     challengeIcon: "🦕🦖🦴🌋",
@@ -116,7 +117,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה חומר למיחזור שמעת?",
     challengeIcon: "♻️🗂️📦🍃",
@@ -149,7 +150,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-emerald-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "איזה מקום בעולם זה?",
     challengeIcon: "🌍🌿🏔️🏖️",
@@ -182,7 +183,7 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-emerald-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "איזה ציוד טיול זה?",
     challengeIcon: "⛺🎒🔦🗺️",

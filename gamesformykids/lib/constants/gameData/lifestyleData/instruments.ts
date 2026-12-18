@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const INSTRUMENT_CONSTANTS: Record<string, BaseGameItem> = {
   PIANO: { name: "piano", hebrew: "פסנתר", hebrewNikud: "פְּסַנְתֵּר", english: "Piano", emoji: "🎹", color: "bg-black", sound: [523, 659, 784] },
@@ -12,4 +12,3 @@ export const INSTRUMENT_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_INSTRUMENTS = createItemsList(INSTRUMENT_CONSTANTS);
 export const INSTRUMENT_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(INSTRUMENT_CONSTANTS);
-export const INSTRUMENT_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
   sports: {
@@ -20,7 +21,7 @@ export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה ספורט שמעת?",
     challengeIcon: "⚽🏀🎾🏊",
@@ -53,7 +54,7 @@ export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-red-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה אומן קרקס שמעת?",
     challengeIcon: "🎪🤡🐘🦁",

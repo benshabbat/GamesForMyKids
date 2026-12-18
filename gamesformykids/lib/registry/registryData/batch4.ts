@@ -426,7 +426,7 @@ export const gamesRegistryBatch4: GameRegistration[] = [
   {
     id: "nikud",
     title: "ניקוד עברי",
-    description: "זהה את הניקוד — פַּתַח, חִירִיק, חוֹלֵם ועוד!",
+    description: "זהה את הניקוד — פַּתַח, חִירִיק, חוֹלָם ועוד!",
     icon: BookOpen,
     emoji: "🔤",
     color: "bg-violet-500 hover:bg-violet-600",

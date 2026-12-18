@@ -8,7 +8,7 @@ import {
 } from '../../constants/hebrewLettersConstants';
 import { getRandomItem } from '@/lib/utils';
 
-type AudioSlice = {
+export type AudioSlice = {
   isAudioEnabled: boolean;
   setIsAudioEnabled: (enabled: boolean) => void;
   toggleAudio: () => void;

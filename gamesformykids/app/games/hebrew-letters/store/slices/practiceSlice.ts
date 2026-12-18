@@ -8,7 +8,7 @@ import {
   DEFAULT_ENCOURAGEMENT_STATE,
 } from '../../constants/hebrewLettersConstants';
 
-type PracticeSlice = {
+export type PracticeSlice = {
   practiceState: PracticeState;
   selectLetter: (letter: HebrewLetter) => void;
   nextStep: () => void;

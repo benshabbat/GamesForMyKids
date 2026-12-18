@@ -262,7 +262,7 @@ export const use<GameId>Store = create<State & Actions>((set) => ({
 
 **Additions:**
 - `app/games/[gameType]/CustomGameRenderer.tsx`: add dynamic import
-- `app/games/[gameType]/gamePageConstants.ts`: add to SUPPORTED_GAMES **and** CUSTOM_GAME_TYPES
+- `app/games/[gameType]/gamePageConstants.ts`: add to CUSTOM_GAME_IDS (it feeds SUPPORTED_GAMES and CUSTOM_GAME_TYPES)
 - `lib/types/core/base.ts`: add to GameType
 - `lib/registry/registryData/batch<N>.ts`: add registry entry
 - `lib/constants/gameCategories.ts`: add `'<game-id>'` to `gameIds` of the correct category object

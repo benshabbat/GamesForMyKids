@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const SMELL_TASTE_CONSTANTS: Record<string, BaseGameItem> = {
   SWEET: { name: "sweet", hebrew: "מתוק", hebrewNikud: "מָתוֹק", english: "Sweet", emoji: "🍯", color: "bg-yellow-400", sound: [523, 659, 784] },
@@ -12,4 +12,3 @@ export const SMELL_TASTE_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_SMELLS_TASTES = createItemsList(SMELL_TASTE_CONSTANTS);
 export const SMELL_TASTE_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(SMELL_TASTE_CONSTANTS);
-export const SMELL_TASTE_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

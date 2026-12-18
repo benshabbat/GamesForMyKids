@@ -289,9 +289,9 @@ const GAME_CLIENTS: Partial<Record<SupportedGameType, ComponentType>> = {
 };
 ```
 
-### שלב 5: הוספה ל-CUSTOM_GAME_TYPES
+### שלב 5: הוספה ל-CUSTOM_GAME_IDS
 
-ב-`app/games/[gameType]/gamePageConstants.ts`, הוסף את `'my-game'` גם ל-`SUPPORTED_GAMES` וגם ל-`CUSTOM_GAME_TYPES`.
+ב-`app/games/[gameType]/gamePageConstants.ts`, הוסף את `'my-game'` ל-`CUSTOM_GAME_IDS` בלבד — ממנו נבנים גם `SUPPORTED_GAMES` וגם `CUSTOM_GAME_TYPES`. אל תוסיף אותו שוב ל-`SUPPORTED_GAMES` (בדיקה תיכשל על כפילות).
 
 ## 🧩 רכיבים נפוצים
 
@@ -451,7 +451,7 @@ app/games/my-game/
 
 # עדכן גם:
 app/games/[gameType]/CustomGameRenderer.tsx   # הוסף dynamic import
-app/games/[gameType]/gamePageConstants.ts     # הוסף ל-SUPPORTED_GAMES + CUSTOM_GAME_TYPES
+app/games/[gameType]/gamePageConstants.ts     # הוסף ל-CUSTOM_GAME_IDS
 lib/registry/registryData/batch<N>.ts        # הוסף רשומה
 lib/types/core/base.ts                       # הוסף ל-GameType
 ```

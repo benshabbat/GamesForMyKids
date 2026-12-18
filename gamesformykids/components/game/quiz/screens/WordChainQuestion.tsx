@@ -3,6 +3,17 @@
 import { useEffect, useRef } from 'react';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 
+// A letter together with its nikud marks: highlighting must not split a dot or
+// vowel from its letter (שֶׁמֶשׁ ends in the letter ש plus a shin dot).
+const FIRST_LETTER = /^[\u05D0-\u05EA][\u0591-\u05C7]*/;
+const LAST_LETTER = /[\u05D0-\u05EA][\u0591-\u05C7]*\s*$/;
+
+/** [first letter with its nikud, the rest of the word] */
+function splitFirstLetter(word: string): [string, string] {
+  const first = FIRST_LETTER.exec(word)?.[0] ?? word.slice(0, 1);
+  return [first, word.slice(first.length)];
+}
+
 interface Props {
   chain: string[];
   currentWord: string;
@@ -22,8 +33,9 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
 
   const wordWithHighlight = (word: string) => {
     if (word !== currentWord) return <span>{word}</span>;
-    const body = word.slice(0, -1);
-    const last = word.slice(-1);
+    const cut = LAST_LETTER.exec(word)?.index ?? word.length;
+    const body = word.slice(0, cut);
+    const last = word.slice(cut);
     return (
       <span>
         {body}
@@ -80,17 +92,20 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
 
         {/* Choices */}
         <div className="grid grid-cols-2 gap-3">
-          {choices.map((word) => (
+          {choices.map((word) => {
+            const [first, rest] = splitFirstLetter(word);
+            return (
             <button
               key={word}
               onClick={() => onSelect(word)}
               className="py-4 px-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-bold text-lg hover:bg-indigo-100 hover:border-indigo-400 active:scale-95 transition-[transform,background-color,border-color] text-center"
               aria-label={word}
             >
-              <span className="text-amber-500 font-black">{word[0]}</span>
-              {word.slice(1)}
+              <span className="text-amber-500 font-black">{first}</span>
+              {rest}
             </button>
-          ))}
+            );
+          })}
         </div>
 
       </div>

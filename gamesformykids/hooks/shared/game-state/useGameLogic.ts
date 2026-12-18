@@ -53,50 +53,25 @@ interface GameLogicContextValue {
 }
 
 export function useGameLogic(): GameLogicContextValue {
-  const currentChallenge = useGameSessionStore((s) => s.currentChallenge)
-  const options          = useGameSessionStore((s) => s.options)
-  const showCelebration  = useGameSessionStore((s) => s.showCelebration)
-
-  const score        = useGameProgressStore((s) => s.score)
-  const level        = useGameProgressStore((s) => s.level)
-  const isGameActive = useGameProgressStore((s) => s.isGameActive)
+  const stateFields = useGameState()
 
   const startGame       = useGameActionsStore((s) => s.startGame)
   const resetGame       = useGameActionsStore((s) => s.resetGame)
   const handleItemClick = useGameActionsStore((s) => s.handleItemClick)
   const speakItemName   = useGameActionsStore((s) => s.speakItemName)
-  const hints           = useGameActionsStore((s) => s.hints)
-  const hasMoreHints    = useGameActionsStore((s) => s.hasMoreHints)
-  const showNextHint    = useGameActionsStore((s) => s.showNextHint)
-  const currentAccuracy = useGameActionsStore((s) => s.currentAccuracy)
-
-  const showProgressModal    = useUIStore((s) => s.showProgressModal)
-  const setShowProgressModal = useUIStore((s) => s.setShowProgressModal)
+  const hintActions     = useHintActions()
+  const ui              = useGameUI()
 
   const { config, items, CardComponent, gameType, isReady, error } = useGameConfig()
 
-  const gameState: GameState | null = isGameActive
-    ? { isPlaying: isGameActive, showCelebration, currentChallenge, options, score, level }
-    : null
-
   return {
-    gameState,
-    isPlaying: isGameActive,
-    showCelebration,
-    currentChallenge,
-    options,
-    score,
-    level,
+    ...stateFields,
     startGame,
     resetGame,
     handleItemClick,
     speakItemName,
-    hints,
-    hasMoreHints,
-    showNextHint,
-    currentAccuracy,
-    showProgressModal,
-    setShowProgressModal,
+    ...hintActions,
+    ...ui,
     config: config!,
     items: items ?? [],
     CardComponent: CardComponent!,

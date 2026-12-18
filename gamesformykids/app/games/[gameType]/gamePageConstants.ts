@@ -1,7 +1,32 @@
 import type { GameType } from '@/lib/types/core/base';
-import type { CustomGameId } from './CustomGameRenderer';
 
 // ─── רשימת משחקים תומכים ─────────────────────────────────────────────────────
+
+/**
+ * Fully custom games (Style D) — each has a client entry in CustomGameRenderer's GAME_CLIENTS
+ * (typed against this list, so the two can't drift). Listed here once: SUPPORTED_GAMES and
+ * CUSTOM_GAME_TYPES are both built from it.
+ */
+export const CUSTOM_GAME_IDS = [
+  'arithmetic', 'balloon-pop', 'brick-breaker', 'bubbles', 'building',
+  'catch-fruit', 'checkers', 'chess', 'color-tap', 'coloring', 'dino-runner', 'dot-to-dot',
+  'drawing', 'emoji-math', 'flappy-bird', 'frogger', 'hebrew-letters', 'jumper',
+  'math-race', 'memory', 'meteor-dodge', 'multiplication', 'number-bubbles', 'pong',
+  'puzzles', 'reflex', 'shesh-besh', 'simon', 'snake', 'space-defender',
+  'stack', 'taki', 'tetris', 'true-false', 'tzedakah', 'whack-a-mole',
+  'word-builder', 'word-scramble', 'snakes-ladders', 'letter-trace',
+  'maze', 'letter-defender', 'puppet-story', 'number-slide', 'escape-room',
+  'robot-coder', 'find-in-scene', 'hangman', 'choose-adventure', 'picture-dictionary',
+  'word-search', 'israel-map', 'kids-songs', 'melody-maker', 'kids-encyclopedia',
+  'age-calculator', 'craft-guide', 'jokes-browser', 'word-maze', 'avatar-maker',
+  'spinner', 'team-picker', 'dice', 'timer', 'letter-race', 'drag-sort', 'answer-cannon',
+  'typing-race', 'word-fishing', 'letter-grow', 'letter-slingshot', 'syllable-drums',
+  'letter-bubble-shooter', 'letter-slicer', 'cooking-game', 'spot-the-difference',
+  'market-game', 'crossword', 'number-merge', 'letter-merge', 'word-clicker',
+  'hebrew-racer', 'story-agent', 'candy-match', 'sudoku',
+] as const;
+
+export type CustomGameId = typeof CUSTOM_GAME_IDS[number];
 
 export const SUPPORTED_GAMES = [
   // ── משחקי כרטיסים (UltimateGamePage) ──────────────────────────────────────
@@ -26,14 +51,8 @@ export const SUPPORTED_GAMES = [
   'visual-opposites', 'english-cards',
   'coins-match',
 
-  // ── משחקים מותאמים (CustomGameRenderer) ──────────────────────────────────
-  'arithmetic', 'balloon-pop', 'brick-breaker', 'bubbles', 'building',
-  'catch-fruit', 'checkers', 'chess', 'color-tap', 'coloring', 'dino-runner', 'dot-to-dot',
-  'drawing', 'emoji-math', 'flappy-bird', 'frogger', 'hebrew-letters', 'jumper',
-  'math-race', 'memory', 'meteor-dodge', 'multiplication', 'number-bubbles', 'pong',
-  'puzzles', 'reflex', 'shesh-besh', 'simon', 'snake', 'space-defender',
-  'stack', 'taki', 'tetris', 'true-false', 'tzedakah', 'whack-a-mole',
-  'word-builder', 'word-scramble', 'snakes-ladders', 'letter-trace',
+  // ── משחקים מותאמים (CustomGameRenderer) — CUSTOM_GAME_IDS above ──────────
+  ...CUSTOM_GAME_IDS,
 
   // ── משחקי חידון (QuizGameRouter) ──────────────────────────────────────────
   'riddles', 'capitals', 'fractions', 'spelling',
@@ -50,7 +69,6 @@ export const SUPPORTED_GAMES = [
   'sorting', 'patterns',
   'skip-counting',
   'life-cycles',
-  'maze',
   'nikud',
   'division',
   // New language & safety games
@@ -59,86 +77,24 @@ export const SUPPORTED_GAMES = [
   'visual-addition',
   'gematria',
   'word-chain',
-  'letter-defender',
   'visual-logic',
-  'puppet-story',
   'proverbs',
   'blessings',
-  'number-slide',
   'math-stories',
   'story-builder',
-  'escape-room',
-  'robot-coder',
-  'find-in-scene',
-  'hangman',
-  'choose-adventure',
-  'picture-dictionary',
-
-  'word-search',
-
-  'israel-map',
-
-  'kids-songs',
-  'melody-maker',
-  'kids-encyclopedia',
-  'age-calculator',
-  'craft-guide',
-  'jokes-browser',
-  'word-maze',
   'riddles-pro',
   'trivia-categories',
-  'avatar-maker',
   'sound-quiz',
-  'spinner',
-  'team-picker',
-  'dice',
-  'timer',
-  'letter-race',
   'city-builder',
-  'drag-sort',
   'word-wheel',
-  'answer-cannon',
-  'typing-race',
-  'word-fishing',
-  'letter-grow',
-  'letter-slingshot',
-  'syllable-drums',
   'dress-up',
-  'letter-bubble-shooter',
-  'letter-slicer',
-  'cooking-game',
-  'spot-the-difference',
-  'market-game',
-  'crossword',
-  'number-merge',
   'mispar-bonds',
   'nikud-drag',
-  'letter-merge',
-  'word-clicker',
-  'hebrew-racer',
-  'story-agent',
-  'candy-match',
-  'sudoku',
 ] as const;
 
 export type SupportedGameType = typeof SUPPORTED_GAMES[number];
 
-export const CUSTOM_GAME_TYPES = new Set<CustomGameId>([
-  'arithmetic', 'balloon-pop', 'brick-breaker', 'bubbles', 'building',
-  'catch-fruit', 'checkers', 'chess', 'color-tap', 'coloring', 'dino-runner', 'dot-to-dot',
-  'drawing', 'emoji-math', 'flappy-bird', 'frogger', 'hebrew-letters', 'jumper',
-  'math-race', 'memory', 'meteor-dodge', 'multiplication', 'number-bubbles', 'pong',
-  'puzzles', 'reflex', 'shesh-besh', 'simon', 'snake', 'space-defender',
-  'stack', 'taki', 'tetris', 'true-false', 'tzedakah', 'whack-a-mole',
-  'word-builder', 'word-scramble', 'maze', 'letter-defender', 'puppet-story', 'number-slide', 'snakes-ladders',
-  'escape-room', 'robot-coder', 'find-in-scene', 'hangman', 'choose-adventure', 'picture-dictionary', 'word-search', 'israel-map', 'kids-songs', 'melody-maker', 'kids-encyclopedia', 'age-calculator', 'craft-guide', 'jokes-browser', 'word-maze', 'avatar-maker', 'spinner', 'team-picker', 'dice', 'timer', 'letter-race', 'drag-sort', 'answer-cannon', 'typing-race', 'word-fishing', 'letter-grow', 'letter-slingshot', 'syllable-drums', 'letter-bubble-shooter', 'letter-slicer', 'cooking-game', 'spot-the-difference', 'letter-trace', 'market-game', 'crossword', 'number-merge',
-  'word-clicker',
-  'letter-merge',
-  'hebrew-racer',
-  'story-agent',
-  'candy-match',
-  'sudoku',
-]);
+export const CUSTOM_GAME_TYPES = new Set<CustomGameId>(CUSTOM_GAME_IDS);
 
 // ─── מיפוי URL → GameType ──────────────────────────────────────────────────────
 

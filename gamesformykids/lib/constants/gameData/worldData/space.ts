@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const SPACE_CONSTANTS: Record<string, BaseGameItem> = {
   SUN: { name: "sun", hebrew: "שמש", hebrewNikud: "שֶׁמֶשׁ", english: "Sun", emoji: "☀️", color: "bg-yellow-500", sound: [523, 659, 784], funFact: "השמש כה גדולה שיכולות להיכנס בה מיליון כדורי ארץ!" },
@@ -12,4 +12,3 @@ export const SPACE_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_SPACE_OBJECTS = createItemsList(SPACE_CONSTANTS);
 export const SPACE_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(SPACE_CONSTANTS);
-export const SPACE_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

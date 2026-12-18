@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useColoringStore } from '../store/coloringStore';
 import { floodFill, hexToRgba } from '../lib/floodFill';
 import type { FloodFillImageMeta } from '../types';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 
 /** Max undo steps kept in memory per mounted scene (dataURL snapshots). */
 const MAX_HISTORY = 15;
@@ -79,11 +80,9 @@ export function FloodFillCanvas({ imageId, meta }: FloodFillCanvasProps) {
     const ctx = canvas?.getContext('2d', { willReadFrequently: true });
     if (!canvas || !ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const x = Math.floor((e.clientX - rect.left) * scaleX);
-    const y = Math.floor((e.clientY - rect.top) * scaleY);
+    const point = pointerToCanvas(canvas, e.clientX, e.clientY);
+    const x = Math.floor(point.x);
+    const y = Math.floor(point.y);
 
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const changed = floodFill(imageData, x, y, hexToRgba(selectedColor));

@@ -1,6 +1,7 @@
 import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { makePersistStore } from '@/lib/stores/createStore';
 import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
+import { scoreRaceAnswer } from '@/lib/stores/raceScoring';
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import type { PhaseDead as Phase } from '@/lib/types';
 import { shuffle, getRandomItem } from '@/lib/utils';
@@ -138,16 +139,10 @@ export const useLetterRaceStore = makePersistStore<State & Actions>(
       },
 
       tap: (choice: string) => {
-        const { phase, feedback, q, score, streak, total, correct } = get();
-        if (phase !== 'playing' || feedback !== null) return;
-        const newTotal = total + 1;
-        if (choice === q.answer) {
-          const newStreak = streak + 1;
-          const pts = newStreak >= 3 ? 20 : 10;
-          set({ score: score + pts, streak: newStreak, total: newTotal, correct: correct + 1, feedback: 'correct' }, false, 'letterRace/correct');
-        } else {
-          set({ streak: 0, total: newTotal, feedback: 'wrong' }, false, 'letterRace/wrong');
-        }
+        const s = get();
+        if (s.phase !== 'playing' || s.feedback !== null) return;
+        const ok = choice === s.q.answer;
+        set(scoreRaceAnswer(s, ok), false, ok ? 'letterRace/correct' : 'letterRace/wrong');
       },
 
       nextQuestion: () => {

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
   // תנועות בסיסיות
@@ -24,18 +24,3 @@ export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
 export const BODY_MOVEMENTS_ITEMS = createItemsList(BODY_MOVEMENTS_CONSTANTS);
 
 export const BODY_MOVEMENTS_PRONUNCIATIONS = createPronunciationDictionary(BODY_MOVEMENTS_CONSTANTS);
-
-export const BODY_MOVEMENTS_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 15000,
-    pointsPerCorrect: 25,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 2,
-    specialMechanic: 'body-movement',
-  },
-  items: BODY_MOVEMENTS_ITEMS,
-  pronunciations: BODY_MOVEMENTS_PRONUNCIATIONS,
-} as const;

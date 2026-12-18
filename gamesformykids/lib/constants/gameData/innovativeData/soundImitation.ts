@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   // קולות חיות
@@ -14,7 +14,7 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   CAR_ENGINE: { name: "car_engine", hebrew: "מנוע מכונית", hebrewNikud: "מָנוֹעַ מְכוֹנִית", english: "Car Engine", emoji: "🚗", color: "bg-blue-600", sound: [110, 147, 196] },
   TRAIN_WHISTLE: { name: "train_whistle", hebrew: "שריקת רכבת", hebrewNikud: "שְׁרִיקַת רַכֶּבֶת", english: "Train Whistle", emoji: "🚂", color: "bg-gray-700", sound: [659, 784, 880] },
   AIRPLANE_ZOOM: { name: "airplane_zoom", hebrew: "זמזום מטוס", hebrewNikud: "זַמְזוּם מָטוֹס", english: "Airplane Zoom", emoji: "✈️", color: "bg-sky-500", sound: [185, 247, 311] },
-  MOTORCYCLE_VROOM: { name: "motorcycle_vroom", hebrew: "שאגת אופנוע", hebrewNikud: "שַׁאֲגַת אוֹפָנוֹעַ", english: "Motorcycle Vroom", emoji: "🏍️", color: "bg-black", sound: [147, 196, 262] },
+  MOTORCYCLE_VROOM: { name: "motorcycle_vroom", hebrew: "שאגת אופנוע", hebrewNikud: "שַׁאֲגַת אוֹפַנּוֹעַ", english: "Motorcycle Vroom", emoji: "🏍️", color: "bg-black", sound: [147, 196, 262] },
 
   // צלילי טבע
   RAIN_DROPS: { name: "rain_drops", hebrew: "טפטוף גשם", hebrewNikud: "טַפְטוּף גֶּשֶׁם", english: "Rain Drops", emoji: "🌧️", color: "bg-blue-400", sound: [1046, 1245, 1397] },
@@ -32,18 +32,3 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
 export const SOUND_IMITATION_ITEMS = createItemsList(SOUND_IMITATION_CONSTANTS);
 
 export const SOUND_IMITATION_PRONUNCIATIONS = createPronunciationDictionary(SOUND_IMITATION_CONSTANTS);
-
-export const SOUND_IMITATION_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 15,
-    timePerRound: 10000,
-    pointsPerCorrect: 20,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 3,
-    specialMechanic: 'sound-imitation',
-  },
-  items: SOUND_IMITATION_ITEMS,
-  pronunciations: SOUND_IMITATION_PRONUNCIATIONS,
-} as const;

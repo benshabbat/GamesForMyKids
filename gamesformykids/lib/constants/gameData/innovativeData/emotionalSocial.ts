@@ -1,10 +1,10 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
   // רגשות מורכבים
   EXCITEMENT_JOY: { name: "excitement_joy", hebrew: "התרגשות ושמחה", hebrewNikud: "הִתְרַגְּשׁוּת וְשִׂמְחָה", english: "Excitement Joy", emoji: "🤩", color: "bg-yellow-400", sound: [523, 659, 784] },
-  NERVOUS_BUTTERFLY: { name: "nervous_butterfly", hebrew: "פרפרים בבטן", hebrewNikud: "פַּרְפַּרִים בַּבֶּטֶן", english: "Nervous Butterflies", emoji: "🦋", color: "bg-purple-300", sound: [415, 494, 587] },
+  NERVOUS_BUTTERFLY: { name: "nervous_butterfly", hebrew: "פרפרים בבטן", hebrewNikud: "פַּרְפָּרִים בַּבֶּטֶן", english: "Nervous Butterflies", emoji: "🦋", color: "bg-purple-300", sound: [415, 494, 587] },
   PROUD_ACHIEVEMENT: { name: "proud_achievement", hebrew: "גאווה בהישג", hebrewNikud: "גַּאֲוָה בְּהִישַׁג", english: "Proud Achievement", emoji: "🏆", color: "bg-gold", sound: [440, 554, 659] },
   DISAPPOINTED_SAD: { name: "disappointed_sad", hebrew: "אכזבה ועצב", hebrewNikud: "אַכְזָבָה וְעֶצֶב", english: "Disappointed Sad", emoji: "😔", color: "bg-blue-400", sound: [247, 294, 349] },
 
@@ -24,18 +24,3 @@ export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
 export const EMOTIONAL_SOCIAL_ITEMS = createItemsList(EMOTIONAL_SOCIAL_CONSTANTS);
 
 export const EMOTIONAL_SOCIAL_PRONUNCIATIONS = createPronunciationDictionary(EMOTIONAL_SOCIAL_CONSTANTS);
-
-export const EMOTIONAL_SOCIAL_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 10,
-    timePerRound: 12000,
-    pointsPerCorrect: 30,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 4,
-    specialMechanic: 'emotional-learning',
-  },
-  items: EMOTIONAL_SOCIAL_ITEMS,
-  pronunciations: EMOTIONAL_SOCIAL_PRONUNCIATIONS,
-} as const;

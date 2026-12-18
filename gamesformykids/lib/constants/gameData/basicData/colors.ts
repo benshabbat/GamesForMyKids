@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
   RED: { name: "red", hebrew: "אדום", hebrewNikud: "אָדֹם", english: "Red", emoji: "🔴", color: "bg-gradient-to-br from-red-400 to-red-600", sound: [440, 550, 660] },
@@ -16,7 +16,6 @@ export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_COLORS = createItemsList(COLOR_CONSTANTS);
 export const COLOR_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(COLOR_CONSTANTS);
-export const COLOR_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;
 
 // Advanced colors — gוunים and special colors
 
@@ -29,26 +28,12 @@ export const ADVANCED_COLORS_CONSTANTS: Record<string, BaseGameItem> = {
   RUBY: { name: "ruby", hebrew: "רובי", hebrewNikud: "רוּ-בִי", english: "Ruby", emoji: "🔴", color: "bg-red-600", sound: [740, 831, 880] },
   SAPPHIRE: { name: "sapphire", hebrew: "ספיר", hebrewNikud: "סַ-פִּיר", english: "Sapphire", emoji: "🔵", color: "bg-blue-600", sound: [349, 392, 440] },
   LAVENDER: { name: "lavender", hebrew: "לבנדר", hebrewNikud: "לַ-בֶנְ-דֶר", english: "Lavender", emoji: "💜", color: "bg-purple-300", sound: [622, 698, 784] },
-  BURGUNDY: { name: "burgundy", hebrew: "בורגונדי", hebrewNikud: "בּוּר-גוּן-דִי", english: "Burgundy", emoji: "🍷", color: "bg-red-800", sound: [311, 349, 392] },
+  BURGUNDY: { name: "burgundy", hebrew: "בורגונדי", hebrewNikud: "בּוּרְגוּנְדִּי", english: "Burgundy", emoji: "🍷", color: "bg-red-800", sound: [311, 349, 392] },
   OLIVE: { name: "olive", hebrew: "זית", hebrewNikud: "זַ-יִת", english: "Olive", emoji: "🫒", color: "bg-green-600", sound: [277, 311, 349] },
-  IVORY: { name: "ivory", hebrew: "שנהב", hebrewNikud: "שֶׁן-הָב", english: "Ivory", emoji: "🤍", color: "bg-yellow-50", sound: [831, 880, 988] },
+  IVORY: { name: "ivory", hebrew: "שנהב", hebrewNikud: "שֶׁנְהָב", english: "Ivory", emoji: "🤍", color: "bg-yellow-50", sound: [831, 880, 988] },
   PLATINUM: { name: "platinum", hebrew: "פלטינום", hebrewNikud: "פְּלַ-טִי-נוּם", english: "Platinum", emoji: "⚪", color: "bg-gray-300", sound: [247, 277, 311] }
 };
 
 export const ADVANCED_COLORS_ITEMS = createItemsList(ADVANCED_COLORS_CONSTANTS);
 
 export const ADVANCED_COLORS_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_COLORS_CONSTANTS);
-
-export const ADVANCED_COLORS_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 7000,
-    pointsPerCorrect: 12,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 2
-  },
-  items: ADVANCED_COLORS_ITEMS,
-  pronunciations: ADVANCED_COLORS_PRONUNCIATIONS
-} as const;

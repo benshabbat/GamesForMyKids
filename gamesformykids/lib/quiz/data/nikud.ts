@@ -10,7 +10,7 @@ const NIKUD_VOWELS = {
   a: 'פַּתַח / קָמַץ — a',
   i: 'חִירִיק — i',
   e: 'צֵירֵי / סֶגּוֹל — e',
-  o: 'חוֹלֵם — o',
+  o: 'חוֹלָם — o',
   u: 'שׁוּרוּק / קֻבּוּץ — u',
 } as const;
 
@@ -44,7 +44,7 @@ export const NIKUD_QUESTIONS: NikudQuestion[] = [
   { id: 16, syllable: 'שֶׁ',  answer: e, wrongOptions: [a, i, o] },
   { id: 17, syllable: 'מֶ',   answer: e, wrongOptions: [a, u, o] },
 
-  // ── חוֹלֵם (o) ─────────────────────────────────────────────────────────────
+  // ── חוֹלָם (o) ─────────────────────────────────────────────────────────────
   { id: 18, syllable: 'בוֹ',  answer: o, wrongOptions: [a, i, u] },
   { id: 19, syllable: 'מוֹ',  answer: o, wrongOptions: [a, e, i] },
   { id: 20, syllable: 'כּוֹ', answer: o, wrongOptions: [u, a, e] },

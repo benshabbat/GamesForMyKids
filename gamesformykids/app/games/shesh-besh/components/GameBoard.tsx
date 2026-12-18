@@ -75,6 +75,27 @@ export function GameBoard() {
     if (el) pointRefs.current.set(i, el); else pointRefs.current.delete(i);
   };
 
+  const renderPointRow = (ids: number[], isTop: boolean) => (
+    <div className="flex" style={{ flex: '120 120 0%' }}>
+      {ids.map(i => (
+        <BoardPoint key={i} idx={i} pt={displayPoints[i]!} isTop={isTop}
+          isSelected={selected === i} isTarget={validTargets.has(i)}
+          onClick={() => selectPoint(i)} registerRef={registerPointRef(i)} />
+      ))}
+    </div>
+  );
+
+  // One half of the board: 6 top points, the side label, 6 bottom points.
+  const renderQuad = (top: number[], bottom: number[], label: string) => (
+    <div className="flex flex-col h-full" style={{ flex: '480 480 0%' }}>
+      {renderPointRow(top, true)}
+      <div className="flex items-center justify-center" style={{ flex: '32 32 0%' }}>
+        <span className="text-[clamp(6px,1.4vw,10px)] text-amber-700/40 font-bold select-none">{label}</span>
+      </div>
+      {renderPointRow(bottom, false)}
+    </div>
+  );
+
   return (
     /* Walnut outer frame */
     <div
@@ -89,25 +110,7 @@ export function GameBoard() {
       >
 
         {/* Left quad: 13–18 top / 12–7 bottom */}
-        <div className="flex flex-col h-full" style={{ flex: '480 480 0%' }}>
-          <div className="flex" style={{ flex: '120 120 0%' }}>
-            {TOP_POINTS.slice(0, 6).map(i => (
-              <BoardPoint key={i} idx={i} pt={displayPoints[i]!} isTop
-                isSelected={selected === i} isTarget={validTargets.has(i)}
-                onClick={() => selectPoint(i)} registerRef={registerPointRef(i)} />
-            ))}
-          </div>
-          <div className="flex items-center justify-center" style={{ flex: '32 32 0%' }}>
-            <span className="text-[clamp(6px,1.4vw,10px)] text-amber-700/40 font-bold select-none">← מחשב</span>
-          </div>
-          <div className="flex" style={{ flex: '120 120 0%' }}>
-            {BOT_POINTS.slice(0, 6).map(i => (
-              <BoardPoint key={i} idx={i} pt={displayPoints[i]!} isTop={false}
-                isSelected={selected === i} isTarget={validTargets.has(i)}
-                onClick={() => selectPoint(i)} registerRef={registerPointRef(i)} />
-            ))}
-          </div>
-        </div>
+        {renderQuad(TOP_POINTS.slice(0, 6), BOT_POINTS.slice(0, 6), '← מחשב')}
 
         {/* Bar */}
         <Bar
@@ -119,25 +122,7 @@ export function GameBoard() {
         />
 
         {/* Right quad: 19–24 top / 6–1 bottom */}
-        <div className="flex flex-col h-full" style={{ flex: '480 480 0%' }}>
-          <div className="flex" style={{ flex: '120 120 0%' }}>
-            {TOP_POINTS.slice(6).map(i => (
-              <BoardPoint key={i} idx={i} pt={displayPoints[i]!} isTop
-                isSelected={selected === i} isTarget={validTargets.has(i)}
-                onClick={() => selectPoint(i)} registerRef={registerPointRef(i)} />
-            ))}
-          </div>
-          <div className="flex items-center justify-center" style={{ flex: '32 32 0%' }}>
-            <span className="text-[clamp(6px,1.4vw,10px)] text-amber-700/40 font-bold select-none">אתה →</span>
-          </div>
-          <div className="flex" style={{ flex: '120 120 0%' }}>
-            {BOT_POINTS.slice(6).map(i => (
-              <BoardPoint key={i} idx={i} pt={displayPoints[i]!} isTop={false}
-                isSelected={selected === i} isTarget={validTargets.has(i)}
-                onClick={() => selectPoint(i)} registerRef={registerPointRef(i)} />
-            ))}
-          </div>
-        </div>
+        {renderQuad(TOP_POINTS.slice(6), BOT_POINTS.slice(6), 'אתה →')}
 
         {/* Borne-off tray */}
         <BorneOff

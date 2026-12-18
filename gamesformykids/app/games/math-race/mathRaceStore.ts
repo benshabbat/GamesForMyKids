@@ -1,5 +1,6 @@
 import { makePersistStore } from '@/lib/stores/createStore';
 import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
+import { scoreRaceAnswer } from '@/lib/stores/raceScoring';
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import type { ArithOp as Op, PhaseDead as Phase } from '@/lib/types';
 import { randInt as rnd, shuffle } from '@/lib/utils';
@@ -120,19 +121,12 @@ export const useMathRaceStore = makePersistStore<MathRaceState & MathRaceActions
       },
 
       tap: (choice: number) => {
-        const { phase, feedback, q, score, streak, total, correct } = get();
-        if (phase !== 'playing' || feedback !== null) return;
+        const s = get();
+        if (s.phase !== 'playing' || s.feedback !== null) return;
 
-        const newTotal = total + 1;
-        if (choice === q.answer) {
-          const newStreak  = streak + 1;
-          const pts        = newStreak >= 3 ? 20 : 10;
-          set({ score: score + pts, streak: newStreak, total: newTotal, correct: correct + 1, feedback: 'correct' }, false, 'mathRace/correct');
-          scheduleNextQuestion(FEEDBACK_MS.correct);
-        } else {
-          set({ streak: 0, total: newTotal, feedback: 'wrong' }, false, 'mathRace/wrong');
-          scheduleNextQuestion(FEEDBACK_MS.wrong);
-        }
+        const ok = choice === s.q.answer;
+        set(scoreRaceAnswer(s, ok), false, ok ? 'mathRace/correct' : 'mathRace/wrong');
+        scheduleNextQuestion(ok ? FEEDBACK_MS.correct : FEEDBACK_MS.wrong);
       },
 
       nextQuestion: () => {

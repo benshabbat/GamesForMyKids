@@ -4,6 +4,7 @@ import { useRefState } from '@/hooks/shared/useRefState';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { shuffle as shuffled } from '@/lib/utils/game/cardUtils';
 import { LEVELS, LEVELS_PER_GAME, type Level } from './slingshotLevels';
@@ -154,11 +155,7 @@ export function useSlingshotGame() {
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (phaseRef.current !== 'aiming') return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    const rect = e.currentTarget.getBoundingClientRect();
-    const scaleX = e.currentTarget.width / rect.width;
-    const scaleY = e.currentTarget.height / rect.height;
-    const px = (e.clientX - rect.left) * scaleX;
-    const py = (e.clientY - rect.top) * scaleY;
+    const { x: px, y: py } = pointerToCanvas(e.currentTarget, e.clientX, e.clientY);
     const { x: sx, y: sy } = slingPosRef.current;
     const dist = Math.sqrt((px - sx) ** 2 + (py - sy) ** 2);
     if (dist < 60) {
@@ -168,11 +165,7 @@ export function useSlingshotGame() {
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dragRef.current.active || phaseRef.current !== 'aiming') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const scaleX = e.currentTarget.width / rect.width;
-    const scaleY = e.currentTarget.height / rect.height;
-    const px = (e.clientX - rect.left) * scaleX;
-    const py = (e.clientY - rect.top) * scaleY;
+    const { x: px, y: py } = pointerToCanvas(e.currentTarget, e.clientX, e.clientY);
     const { x: sx, y: sy } = slingPosRef.current;
     dragRef.current = { active: true, dx: px - sx, dy: py - sy };
   }, [phaseRef]);

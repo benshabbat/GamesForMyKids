@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const natureAnimalsConfigs: Partial<Record<string, GameUIConfig>> = {
   "dog-breeds": {
@@ -19,7 +20,7 @@ export const natureAnimalsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "amber", to: "yellow" },
       stepsBg: "bg-amber-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה גזע כלב זה?",
     challengeIcon: "🐕🦴🐾",
     challengeDescription: "זהה את גזע הכלב ובחר את התשובה הנכונה!",
@@ -50,7 +51,7 @@ export const natureAnimalsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "purple", to: "violet" },
       stepsBg: "bg-purple-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה גזע חתול זה?",
     challengeIcon: "🐱😺🐾",
     challengeDescription: "זהה את גזע החתול ובחר את התשובה הנכונה!",
@@ -81,7 +82,7 @@ export const natureAnimalsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "sky", to: "cyan" },
       stepsBg: "bg-sky-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזו ציפור זה?",
     challengeIcon: "🦩🦥🦜",
     challengeDescription: "זהה את הציפור ובחר את התשובה הנכונה!",
@@ -112,7 +113,7 @@ export const natureAnimalsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "pink", to: "rose" },
       stepsBg: "bg-pink-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה פרפר זה?",
     challengeIcon: "🦋🌸🌿",
     challengeDescription: "זהה את הפרפר ובחר את התשובה הנכונה!",

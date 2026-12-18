@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
   fruits: {
@@ -54,7 +55,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     // ✨ הוספות עבור AutoGamePage
@@ -89,7 +90,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה צמח או פרח שמעת?",
     challengeIcon: "🌺🌻🌹🌷",
@@ -122,7 +123,7 @@ export const foodPlantsConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-red-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה מאכל עולמי שמעת?",
     challengeIcon: "🍕🍜🌮🍱",

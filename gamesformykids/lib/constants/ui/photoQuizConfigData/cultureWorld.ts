@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const cultureWorldConfigs: Partial<Record<string, GameUIConfig>> = {
   "world-landmarks": {
@@ -19,7 +20,7 @@ export const cultureWorldConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "teal", to: "cyan" },
       stepsBg: "bg-teal-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה אתר מפורסם זה?",
     challengeIcon: "🏙️🗺️✈️",
     challengeDescription: "זהה את האתר המפורסם ובחר את התשובה הנכונה!",
@@ -50,7 +51,7 @@ export const cultureWorldConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "indigo", to: "purple" },
       stepsBg: "bg-indigo-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה גרם שמיים זה?",
     challengeIcon: "🪐⭐🌌",
     challengeDescription: "זהה את גרם השמיים ובחר את התשובה הנכונה!",
@@ -81,7 +82,7 @@ export const cultureWorldConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "amber", to: "orange" },
       stepsBg: "bg-amber-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "איזה ציור מפורסם זה?",
     challengeIcon: "🖼️🎨🖌️",
     challengeDescription: "זהה את הציור המפורסם ובחר את התשובה הנכונה!",
