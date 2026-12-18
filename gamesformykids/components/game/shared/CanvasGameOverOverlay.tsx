@@ -1,16 +1,17 @@
 'use client';
+import GameResultCard, { scoreBestStats } from './GameResultCard';
 
 interface Props {
   emoji: string;
   title: string;
   score: number | string;
   scoreLabel?: string;
-  scoreSuffix?: string;
+  /** Unit after both numbers, e.g. "m". */
+  suffix?: string;
   scoreBgClass: string;
   scoreTextClass: string;
   scoreLabelClass: string;
   best: number | string;
-  bestSuffix?: string;
   buttonClass: string;
   onRestart: () => void;
   backdropClass?: string;
@@ -20,17 +21,17 @@ interface Props {
   buttonSizeClass?: string;
 }
 
+/** Score / best game-over card of the canvas arcade games: GameResultCard's overlay variant. */
 export default function CanvasGameOverOverlay({
   emoji,
   title,
   score,
   scoreLabel = 'ניקוד',
-  scoreSuffix = '',
+  suffix = '',
   scoreBgClass,
   scoreTextClass,
   scoreLabelClass,
   best,
-  bestSuffix = '',
   buttonClass,
   onRestart,
   backdropClass = 'bg-black/60',
@@ -39,36 +40,25 @@ export default function CanvasGameOverOverlay({
   gridMb = 'mb-5',
   buttonSizeClass = 'py-4 text-xl',
 }: Props) {
-  const isNewRecord =
-    typeof score === 'number' && typeof best === 'number' && score > 0 && score === best;
-
   return (
-    <div className={`absolute inset-0 flex items-center justify-center rounded-3xl ${backdropClass}`}>
-      <div className={`bg-white rounded-3xl text-center shadow-2xl ${cardClass}`}>
-        <div className="text-5xl mb-2">{emoji}</div>
-        <h2 className="text-2xl font-black text-gray-800 mb-3">{title}</h2>
-        {isNewRecord && (
-          <div className="mb-3 px-3 py-1.5 rounded-2xl bg-linear-to-l from-yellow-400 to-amber-500 text-white font-black text-base motion-safe:animate-bounce shadow-md">
-            🏆 שיא חדש!
-          </div>
-        )}
-        <div className={`grid grid-cols-2 gap-3 ${gridMb}`}>
-          <div className={`${scoreBgClass} rounded-2xl p-3`}>
-            <p className={`${scoreSize} font-black ${scoreTextClass}`}>{score}{scoreSuffix}</p>
-            <p className={`text-sm ${scoreLabelClass}`}>{scoreLabel}</p>
-          </div>
-          <div className="bg-yellow-50 rounded-2xl p-3">
-            <p className={`${scoreSize} font-black text-yellow-500`}>{best}{bestSuffix}</p>
-            <p className="text-sm text-yellow-400">שיא</p>
-          </div>
-        </div>
-        <button
-          onClick={onRestart}
-          className={`w-full ${buttonSizeClass} rounded-2xl ${buttonClass} text-white font-black shadow-lg hover:opacity-90 active:scale-95 transition-[transform,opacity]`}
-        >
-          🔄 שוב!
-        </button>
-      </div>
-    </div>
+    <GameResultCard
+      variant="overlay"
+      emoji={emoji}
+      title={title}
+      bgClass={backdropClass}
+      stats={scoreBestStats(score, best, {
+        label: scoreLabel, bgClass: scoreBgClass, textClass: scoreTextClass, labelClass: scoreLabelClass, suffix,
+      })}
+      {...(typeof score === 'number' && typeof best === 'number' ? { score, best } : {})}
+      buttonClass={buttonClass}
+      onRestart={onRestart}
+      restartLabel="🔄 שוב!"
+      classes={{
+        card: `bg-white rounded-3xl text-center shadow-2xl ${cardClass}`,
+        stats: `grid grid-cols-2 gap-3 ${gridMb}`,
+        statValue: `${scoreSize} font-black`,
+        button: `w-full ${buttonSizeClass} rounded-2xl text-white font-black shadow-lg hover:opacity-90 active:scale-95 transition-[transform,opacity]`,
+      }}
+    />
   );
 }

@@ -1,11 +1,11 @@
 'use client';
-import ScoreBestResultCard from '@/components/game/shared/ScoreBestResultCard';
+import { ScoreBestResult } from '@/components/game/shared/createScoreBestResultScreen';
 
 interface Props { score: number; best: number; onRestart: () => void; }
 
 export default function SimonGameOverScreen({ score, best, onRestart }: Props) {
   return (
-    <ScoreBestResultCard
+    <ScoreBestResult
       emoji="😵"
       title="טעית!"
       gradientClass="from-gray-800 to-gray-900"

@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import GameResultCard from './GameResultCard';
 
 /** Colour theme shared by the arcade menu and result screens. All values are full Tailwind classes. */
 export interface ArcadeTheme {
@@ -77,35 +78,28 @@ interface ResultProps {
   secondaryAction?: { label: string; onClick: () => void };
 }
 
-/** Shared result screen of the full-page arcade games: medal, title, stat cards and a restart button. */
+/** Result screen of the full-page arcade games: GameResultCard's plain variant in the arcade theme. */
 export function ArcadeResultPanel({
   theme, medal, title, subtitle, stats, restartLabel = '🔄 שחק שוב', onRestart, secondaryAction,
 }: ResultProps) {
   const t = resolve(theme);
   return (
-    <div className={`min-h-screen flex flex-col items-center justify-center ${theme.bgClass} p-6 text-center ${t.textClass}`} dir="rtl">
-      <div className="text-6xl mb-4">{medal}</div>
-      <h1 className="text-3xl font-bold mb-2">{title}</h1>
-      {subtitle && <p className={`text-xl mb-6 ${t.mutedClass}`}>{subtitle}</p>}
-      <div className="flex gap-4 mb-8">
-        {stats.map((s) => (
-          <div key={s.label} className={`text-center ${t.cardClass} rounded-xl p-4 min-w-24`}>
-            <div className={`text-3xl font-bold ${s.valueClass ?? 'text-yellow-400'}`}>{s.value}</div>
-            <div className={`text-sm ${t.mutedClass}`}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-      <div className="flex gap-3 flex-wrap justify-center">
-        <button onClick={onRestart} className={`${BUTTON_BASE} ${t.buttonClass}`}>{restartLabel}</button>
-        {secondaryAction && (
-          <button
-            onClick={secondaryAction.onClick}
-            className={`${BUTTON_BASE} ${t.cardClass} hover:opacity-80`}
-          >
-            {secondaryAction.label}
-          </button>
-        )}
-      </div>
-    </div>
+    <GameResultCard
+      variant="plain"
+      emoji={medal}
+      title={title}
+      subtitle={subtitle}
+      bgClass={`${theme.bgClass} text-center ${t.textClass}`}
+      classes={{ subtitle: `text-xl mb-6 ${t.mutedClass}` }}
+      stats={stats.map((s) => ({
+        value: s.value, label: s.label, bgClass: t.cardClass, textClass: s.valueClass ?? 'text-yellow-400', labelClass: t.mutedClass,
+      }))}
+      buttonClass={t.buttonClass}
+      onRestart={onRestart}
+      restartLabel={restartLabel}
+      {...(secondaryAction && {
+        secondaryAction: { ...secondaryAction, className: `${BUTTON_BASE} ${t.cardClass} hover:opacity-80` },
+      })}
+    />
   );
 }
