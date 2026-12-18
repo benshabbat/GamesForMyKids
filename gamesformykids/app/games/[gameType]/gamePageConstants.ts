@@ -50,6 +50,7 @@ export const SUPPORTED_GAMES = [
   'spatial-concepts', 'number-words',
   'visual-opposites', 'english-cards',
   'coins-match',
+  'phonics',
 
   // ── משחקים מותאמים (CustomGameRenderer) — CUSTOM_GAME_IDS above ──────────
   ...CUSTOM_GAME_IDS,
@@ -62,7 +63,6 @@ export const SUPPORTED_GAMES = [
   'sequences', 'color-mix', 'clock', 'english-words', 'shapes-3d',
   'transport', 'holidays', 'tzadikim',
   'singular-plural', 'morning-routine',
-  'phonics',
   'rhyming', 'adjectives',
   'verbs',
   'soccer',

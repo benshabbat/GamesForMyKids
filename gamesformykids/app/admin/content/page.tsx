@@ -12,7 +12,7 @@ const QUIZ_DATA_FILES = [
   'color-mix', 'continents', 'division', 'emotions', 'english-words', 'family', 'final-letters',
   'fractions', 'gematria', 'gender', 'healthy-food', 'instruments', 'israel', 'life-cycles',
   'math-stories', 'mispar-bonds', 'morning-routine', 'nature', 'nikud', 'opposites', 'patterns',
-  'phonics', 'proverbs', 'rhyming', 'riddles-pro', 'riddles', 'science', 'sequences',
+  'proverbs', 'rhyming', 'riddles-pro', 'riddles', 'science', 'sequences',
   'shapes-3d', 'singular-plural', 'skip-counting', 'soccer', 'sorting', 'spelling', 'sports-quiz',
   'storyBuilderData', 'trivia-categories', 'trivia', 'verbs', 'visual-addition', 'visual-logic',
   'word-chain', 'word-wheel', 'world-languages',

@@ -13,6 +13,7 @@ import EmojiGameCard from './cards/EmojiGameCard';
 import MathGameCard, { CountingGameCard } from './cards/MathGameCard';
 import { FlagsGameCard, GeographyGameCard, GeographyTextCard } from './cards/GeographyCards';
 import { createPhotoCard } from './cards/PhotoGameCard';
+import LetterGameCard from './cards/LetterGameCard';
 
 /**
  * מיפוי של כל סוגי המשחקים לקומפוננט Card המתאים
@@ -26,6 +27,7 @@ export const GameCardMap: Partial<Record<GameType, ComponentType<GameItemCardPro
   shapes: EmojiGameCard,
   numbers: EmojiGameCard,
   letters: EmojiGameCard,
+  phonics: LetterGameCard,
   'colored-shapes': EmojiGameCard,
   professions: EmojiGameCard,
   vehicles: EmojiGameCard,

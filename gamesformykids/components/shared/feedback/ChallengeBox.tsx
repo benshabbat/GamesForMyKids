@@ -11,7 +11,7 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
   const [speaking, setSpeaking] = useState(false);
 
   const title = config.challengeTitle || "איזה פריט שמעת?";
-  const icon = config.challengeIcon || "🎯";
+  const icon = (config.challengePicture && challenge.emoji) || config.challengeIcon || "🎯";
   const iconColor = config.colors?.header || "text-purple-600";
   const description = config.challengeDescription || "בחר את הפריט הנכון!";
 
@@ -37,9 +37,11 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
       >
         {icon}
       </div>
-      <p className="text-3xl font-bold text-blue-800 mb-6">
-        &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
-      </p>
+      {!config.challengePicture && (
+        <p className="text-3xl font-bold text-blue-800 mb-6">
+          &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
+        </p>
+      )}
       <p className="text-xl text-gray-600 mb-4">{description}</p>
       <button
         onClick={handleSpeak}

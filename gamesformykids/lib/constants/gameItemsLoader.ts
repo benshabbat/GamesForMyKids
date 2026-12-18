@@ -99,6 +99,7 @@ export async function loadGameItems(gameType: GameType): Promise<BaseGameItem[]>
     // single-export files (each module exports exactly one BaseGameItem[] constant)
     case 'sports':     return (await import('./gameData/sports')).SPORTS_ITEMS;
     case 'kitchen':    return (await import('./gameData/cooking')).KITCHEN_ITEMS;
+    case 'phonics':    return (await import('./gameData/phonics')).PHONICS_ITEMS;
     case 'body-parts': return (await import('./gameData/body')).BODY_PARTS_ITEMS;
     case 'family':     return (await import('./gameData/family')).FAMILY_ITEMS;
     case 'dinosaurs':  return (await import('./gameData/dinosaurs')).DINOSAURS_ITEMS;

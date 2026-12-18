@@ -31,7 +31,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const SKIP_TYPES = new Set([
-  'letters', 'numbers', 'shapes', 'colored-shapes', 'math', 'counting',
+  'letters', 'phonics', 'numbers', 'shapes', 'colored-shapes', 'math', 'counting',
   'flags', 'car-brands', 'world-landmarks', 'famous-paintings', 'tech-logos',
   'dog-breeds', 'cat-breeds', 'nba-teams', 'exotic-birds', 'butterflies',
   'soccer-logos', 'geography-flags', 'geography-capitals', 'geography-continents',

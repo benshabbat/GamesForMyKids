@@ -43,6 +43,7 @@ export type BaseGameItem = GameDataItem & {
   plural?: string; // לרבים
   funFact?: string; // עובדה מעניינת להצגה אחרי תשובה נכונה
   hebrewNikud?: string; // טקסט עברי עם ניקוד (לילדים בגיל K-2)
+  group?: string; // פריטים שאי אפשר להבחין ביניהם (למשל אותיות שנשמעות אותו דבר) לא יופיעו באותו סיבוב
 };
 
 /**

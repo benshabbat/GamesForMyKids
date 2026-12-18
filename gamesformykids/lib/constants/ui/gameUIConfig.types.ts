@@ -26,6 +26,8 @@ export interface GameUIConfig {
   // הוספות עבור AutoGamePage (אופציונליים עם ברירות מחדל)
   challengeTitle?: string;
   challengeIcon?: string;
+  /** The challenge shows the item's own emoji in place of challengeIcon and hides its name, which would be the answer. */
+  challengePicture?: boolean;
   challengeDescription?: string;
   itemLabel?: string;
   tip?: string;

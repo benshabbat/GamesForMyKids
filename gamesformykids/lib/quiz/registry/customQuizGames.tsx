@@ -19,7 +19,6 @@ import { useDressUpGame, type ClothingItem, type Zone } from '@/app/games/dress-
 
 // Hooks — small, kept static so tree-shaking inlines only what's used
 import { useClockGame } from '@/lib/quiz/useClockGame';
-import { usePhonicsGame } from '@/lib/quiz/usePhonicsGame';
 import { useColorMixGame } from '@/lib/quiz/useColorMixGame';
 import { useSequencesGame } from '@/lib/quiz/useSequencesGame';
 import { useHumanBodyGame } from '@/lib/quiz/useHumanBodyGame';
@@ -59,7 +58,6 @@ const ScienceQuestion    = dynamic(() => import('@/components/game/quiz/screens/
 const SoccerMenuScreen   = dynamic(() => import('@/app/games/soccer/components/SoccerMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const SoccerQuestion     = dynamic(() => import('@/app/games/soccer/components/SoccerQuestion'), { loading: () => <QuizGameSkeleton /> });
 const SoccerResultScreen = dynamic(() => import('@/app/games/soccer/components/SoccerResultScreen'), { loading: () => <QuizGameSkeleton /> });
-const PhonicsQuestion    = dynamic(() => import('@/components/game/quiz/screens/PhonicsQuestion'), { loading: () => <QuizGameSkeleton /> });
 const SortingQuestion    = dynamic(() => import('@/components/game/quiz/screens/SortingQuestion'), { loading: () => <QuizGameSkeleton /> });
 const PatternQuestion    = dynamic(() => import('@/components/game/quiz/screens/PatternQuestion'), { loading: () => <QuizGameSkeleton /> });
 const LifeCyclesQuestion = dynamic(() => import('@/components/game/quiz/screens/LifeCyclesQuestion'), { loading: () => <QuizGameSkeleton /> });
@@ -259,15 +257,6 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
       menu:     <SoccerMenuScreen onStart={startGame as (cat: SoccerCategory) => void} />,
       question: current ? <SoccerQuestion current={current} showGoal={showGoal} onSelect={selectAnswer} /> : null,
       result:   <SoccerResultScreen onRestart={restart} />,
-    }),
-  ),
-
-  'phonics': makeQuizGame(
-    usePhonicsGame,
-    ({ current, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <QuizMenuScreen emoji="🔊" title="פוניקה עברית" description="שמע צליל ובחר את האות הנכונה!" theme="violet" buttonLabel="🔊 בואו נתחיל!" onStart={startGame} />,
-      question: current ? <PhonicsQuestion current={current} choices={choices as string[]} onSelect={selectAnswer} /> : null,
-      result:   <QuizResultScreen onRestart={restart} theme="violet" />,
     }),
   ),
 
