@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
   "virtual-reality": {
@@ -20,7 +21,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזו טכנולוגיה שמעת?",
     challengeIcon: "🥽🌐💻🎮",
@@ -53,7 +54,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-cyan-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה מקצוע שמעת?",
     challengeIcon: "👨‍💻👩‍🚀🤖🎯",
@@ -86,7 +87,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזו תופעת מזג אוויר שמעת?",
     challengeIcon: "🌪️⚡🌀❄️",
@@ -119,7 +120,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-pink-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה צבע שמעת?",
     challengeIcon: "🎨💎🐚🟣",
@@ -152,7 +153,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה חג יהודי שמעת?",
     challengeIcon: "🕯️📜✡️🍯",
@@ -185,7 +186,7 @@ export const cognitiveLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-indigo-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה משחק לוגיקה שמעת?",
     challengeIcon: "🧩🎯♟️🎲",

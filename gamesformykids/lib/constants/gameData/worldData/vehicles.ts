@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, itemByName } from "@/lib/constants/core";
 import { TRANSPORT_CONSTANTS } from "./transport";
 
 // Vehicles (retired as a duplicate of transport) shows six of the transport cards;
@@ -17,4 +17,3 @@ export const VEHICLE_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_VEHICLES = createItemsList(VEHICLE_CONSTANTS);
 export const VEHICLE_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(VEHICLE_CONSTANTS);
-export const VEHICLE_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createGameConfig, createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 import { hebrewLetterName } from "@/lib/constants/hebrewAlphabet";
 
 // Each card shows the glyph; its spoken name comes from the shared alphabet, so every
@@ -45,5 +45,3 @@ export const ALL_LETTERS = createItemsList(LETTER_CONSTANTS);
 // since several letters are also one-letter words/prefixes. Speak the full letter name
 // (each letter's hebrewNikud) instead.
 export const LETTER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(LETTER_CONSTANTS);
-
-export const LETTER_GAME_CONSTANTS = createGameConfig(6, 2, 3);

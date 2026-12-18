@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const TOOL_CONSTANTS: Record<string, BaseGameItem> = {
   HAMMER: { name: "hammer", hebrew: "פטיש", hebrewNikud: "פַּטִּישׁ", english: "Hammer", emoji: "🔨", color: "bg-gray-600", sound: [440, 550, 660] },
@@ -10,4 +10,3 @@ export const TOOL_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_TOOLS = createItemsList(TOOL_CONSTANTS);
 export const TOOL_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(TOOL_CONSTANTS);
-export const TOOL_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

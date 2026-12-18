@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
   RED: { name: "red", hebrew: "אדום", hebrewNikud: "אָדֹם", english: "Red", emoji: "🔴", color: "bg-gradient-to-br from-red-400 to-red-600", sound: [440, 550, 660] },
@@ -16,7 +16,6 @@ export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_COLORS = createItemsList(COLOR_CONSTANTS);
 export const COLOR_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(COLOR_CONSTANTS);
-export const COLOR_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;
 
 // Advanced colors — gוunים and special colors
 
@@ -38,17 +37,3 @@ export const ADVANCED_COLORS_CONSTANTS: Record<string, BaseGameItem> = {
 export const ADVANCED_COLORS_ITEMS = createItemsList(ADVANCED_COLORS_CONSTANTS);
 
 export const ADVANCED_COLORS_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_COLORS_CONSTANTS);
-
-export const ADVANCED_COLORS_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 7000,
-    pointsPerCorrect: 12,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 2
-  },
-  items: ADVANCED_COLORS_ITEMS,
-  pronunciations: ADVANCED_COLORS_PRONUNCIATIONS
-} as const;

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
   // אזורי אקלים
@@ -26,18 +26,3 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
 export const CLIMATE_PLANET_ITEMS = createItemsList(CLIMATE_PLANET_CONSTANTS);
 
 export const CLIMATE_PLANET_PRONUNCIATIONS = createPronunciationDictionary(CLIMATE_PLANET_CONSTANTS);
-
-export const CLIMATE_PLANET_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 9000,
-    pointsPerCorrect: 18,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 3,
-    specialMechanic: 'geography-learning',
-  },
-  items: CLIMATE_PLANET_ITEMS,
-  pronunciations: CLIMATE_PLANET_PRONUNCIATIONS,
-} as const;

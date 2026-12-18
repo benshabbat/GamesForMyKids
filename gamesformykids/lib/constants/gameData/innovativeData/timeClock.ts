@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary, itemByName } from "@/lib/constants/core";
 import { DAYS_OF_WEEK } from "@/lib/constants/gameData/daysMonths";
 
 const weekday = (name: string) => itemByName(DAYS_OF_WEEK, name);
@@ -30,18 +30,3 @@ export const TIME_CLOCK_CONSTANTS: Record<string, BaseGameItem> = {
 export const TIME_CLOCK_ITEMS = createItemsList(TIME_CLOCK_CONSTANTS);
 
 export const TIME_CLOCK_PRONUNCIATIONS = createPronunciationDictionary(TIME_CLOCK_CONSTANTS);
-
-export const TIME_CLOCK_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 8000,
-    pointsPerCorrect: 15,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 2,
-    specialMechanic: 'time-learning',
-  },
-  items: TIME_CLOCK_ITEMS,
-  pronunciations: TIME_CLOCK_PRONUNCIATIONS,
-} as const;

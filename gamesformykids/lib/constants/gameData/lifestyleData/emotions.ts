@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const EMOTION_CONSTANTS: Record<string, BaseGameItem> = {
   HAPPY: { name: "happy", hebrew: "שמח", hebrewNikud: "שָׂמֵחַ", english: "Happy", emoji: "😊", color: "bg-gradient-to-br from-yellow-400 to-yellow-600", sound: [523, 659, 784], plural: "שמחים" },
@@ -17,4 +17,3 @@ export const EMOTION_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_EMOTIONS = createItemsList(EMOTION_CONSTANTS);
 export const EMOTION_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(EMOTION_CONSTANTS);
-export const EMOTION_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

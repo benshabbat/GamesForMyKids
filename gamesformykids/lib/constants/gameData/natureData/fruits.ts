@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const FRUITS: Record<string, BaseGameItem> = {
   APPLE: { name: "apple", hebrew: "תפוח", hebrewNikud: "תַּפּוּחַ", english: "Apple", emoji: "🍎", color: "bg-red-500", sound: [440, 550, 660], funFact: "יש יותר מ-7,500 זנים של תפוחים בעולם!" },
@@ -16,4 +16,3 @@ export const FRUITS: Record<string, BaseGameItem> = {
 
 export const ALL_FRUITS = createItemsList(FRUITS);
 export const FRUIT_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(FRUITS);
-export const FRUIT_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;

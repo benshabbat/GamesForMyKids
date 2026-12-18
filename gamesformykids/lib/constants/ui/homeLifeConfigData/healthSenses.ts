@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
   'smells-tastes': {
@@ -20,7 +21,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-amber-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     metadata: {
@@ -48,7 +49,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה כלי רפואי שמעת?",
     challengeIcon: "💊🩺🏥⚕️",
@@ -81,7 +82,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה קול טבע שמעת?",
     challengeIcon: "🌿🦜🌊🌬️",
@@ -114,7 +115,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-red-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה כלל בטיחות שמעת?",
     challengeIcon: "🚦🚗👮‍♂️⚠️",
@@ -147,7 +148,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "מה שמעת?",
     challengeIcon: "🛡️",

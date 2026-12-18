@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const socialEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
   emotions: {
@@ -20,7 +21,7 @@ export const socialEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-yellow-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     metadata: {

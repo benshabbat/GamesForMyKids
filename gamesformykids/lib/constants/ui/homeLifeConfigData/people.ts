@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
   professions: {
@@ -20,7 +21,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     metadata: {
@@ -48,7 +49,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה חלק גוף שמעת?",
     challengeIcon: "👁️👂👃✋",
@@ -81,7 +82,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה בן משפחה שמעת?",
     challengeIcon: "👨👩👧👦",

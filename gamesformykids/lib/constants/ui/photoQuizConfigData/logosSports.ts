@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
   "flags": {
@@ -20,7 +21,7 @@ export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "של איזו מדינה הדגל הזה?",
     challengeIcon: "🌍🗺️🌐",
@@ -53,7 +54,7 @@ export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "של איזו קבוצה הסמל הזה?",
     challengeIcon: "⚽🏆🥅",
@@ -85,7 +86,7 @@ export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "blue", to: "indigo" },
       stepsBg: "bg-blue-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "של איזה מותג הלוגו הזה?",
     challengeIcon: "🚗🏎️🚙",
     challengeDescription: "זהה את לוגו המכונית ובחר את התשובה הנכונה!",
@@ -116,7 +117,7 @@ export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "sky", to: "blue" },
       stepsBg: "bg-sky-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "של איזו חברה זה הלוגו?",
     challengeIcon: "📱💻🌐",
     challengeDescription: "זהה את הלוגו של חברת הטכנולוגיה ובחר את התשובה הנכונה!",
@@ -147,7 +148,7 @@ export const logosSportsConfigs: Partial<Record<string, GameUIConfig>> = {
       button: { from: "orange", to: "red" },
       stepsBg: "bg-orange-100/90",
     },
-    grid: { className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto" },
+    grid: { className: GRID_CLASS.wide },
     challengeTitle: "של איזו קבוצת NBA זה הלוגו?",
     challengeIcon: "🏀🏆🌟",
     challengeDescription: "זהה את לוגו קבוצת ה-NBA ובחר את התשובה הנכונה!",

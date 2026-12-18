@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   SUNNY: { name: "sunny", hebrew: "שמש", hebrewNikud: "שֶׁמֶשׁ", english: "Sunny", emoji: "☀️", color: "bg-yellow-500", sound: [392, 494, 587] },
@@ -16,7 +16,6 @@ export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
 
 export const ALL_WEATHERS = createItemsList(WEATHER_CONSTANTS);
 export const WEATHER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(WEATHER_CONSTANTS);
-export const WEATHER_GAME_CONSTANTS = DEFAULT_GAME_CONFIG;
 
 export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   TORNADO: { name: "tornado", hebrew: "סופת טורנדו", hebrewNikud: "סוּפַת טוֹרְנָדוֹ", english: "Tornado", emoji: "🌪️", color: "bg-gray-600", sound: [220, 330, 440] },
@@ -36,17 +35,3 @@ export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
 export const ADVANCED_WEATHER_ITEMS = createItemsList(ADVANCED_WEATHER_CONSTANTS);
 
 export const ADVANCED_WEATHER_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_WEATHER_CONSTANTS);
-
-export const ADVANCED_WEATHER_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 8000,
-    pointsPerCorrect: 15,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 2,
-  },
-  items: ADVANCED_WEATHER_ITEMS,
-  pronunciations: ADVANCED_WEATHER_PRONUNCIATIONS,
-} as const;

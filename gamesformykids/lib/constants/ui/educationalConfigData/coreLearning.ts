@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
   colors: {
@@ -20,7 +21,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-white/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     // ✨ הוספות עבור AutoGamePage
     challengeTitle: "איזה צבע שמעת?",

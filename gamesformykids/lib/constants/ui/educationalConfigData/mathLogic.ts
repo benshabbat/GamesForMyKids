@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
   counting: {
@@ -48,7 +49,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-yellow-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     metadata: {
@@ -76,7 +77,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-purple-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
     },
     metadata: {
       keywords: "משחק זיכרון, זוגות, כרטיסי זיכרון, גיל 4-9, ריכוז, זיכרון חזותי",
@@ -103,7 +104,7 @@ export const mathLogicConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-sky-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     metadata: {
       keywords: "בועות, פיצוץ בועות, ריכוז, גיל 3-8, תגובה מהירה, כיפי, בועות מוזיקליות",

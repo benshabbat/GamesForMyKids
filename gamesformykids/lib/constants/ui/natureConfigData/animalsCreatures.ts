@@ -1,4 +1,5 @@
 import type { GameUIConfig } from '../gameUIConfig.types';
+import { GRID_CLASS } from '../gridLayouts';
 
 export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
   animals: {
@@ -20,7 +21,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-green-100/90",
     },
     grid: {
-      className: "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto",
+      className: GRID_CLASS.default,
       showSpeaker: false,
     },
     // ✨ הוספות עבור AutoGamePage
@@ -56,7 +57,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-blue-100/90",
     },
     grid: {
-      className: "flex flex-wrap justify-center gap-4",
+      className: GRID_CLASS.wrap,
     },
     challengeTitle: "איזה בעל חיים ימי שמעת?",
     challengeIcon: "🌊🐟🐬🦈",
@@ -89,7 +90,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-sky-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "איזו ציפור זו?",
     challengeIcon: "🦅🐦🦜🦩",
@@ -122,7 +123,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
       stepsBg: "bg-lime-100/90",
     },
     grid: {
-      className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto",
+      className: GRID_CLASS.wide,
     },
     challengeTitle: "איזה חרק זה?",
     challengeIcon: "🦋🐝🐛🐞",

@@ -10,6 +10,7 @@ import { useGameStore } from "@/lib/stores/gameStore";
 import { DifficultyPicker } from "@/components/game/shared/DifficultyPicker";
 import { getStartScreenTone } from "./startScreenTone";
 import { formatGameStep } from "@/lib/utils/game/formatGameStep";
+import { GRID_CLASS } from "@/lib/constants/ui/gridLayouts";
 
 type GenericStartScreenProps<T> = ComponentTypes.GenericStartScreenProps<T>;
 
@@ -56,7 +57,7 @@ export default function GenericStartScreen<T>({
   const resolvedItemsTitle     = itemsTitle           ?? config?.itemsTitle;
   const resolvedItemsDesc      = itemsDescription     ?? config?.itemsDescription;
   const resolvedItemsDescColor = itemsDescriptionColor ?? tone.body;
-  const resolvedItemsGridClass = itemsGridClass       ?? config?.grid?.className ?? "grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto";
+  const resolvedItemsGridClass = itemsGridClass       ?? config?.grid?.className ?? GRID_CLASS.default;
   const resolvedItems          = (items               ?? hookItems) as T[];
 
   return (

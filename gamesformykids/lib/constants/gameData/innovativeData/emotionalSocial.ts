@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
   // רגשות מורכבים
@@ -24,18 +24,3 @@ export const EMOTIONAL_SOCIAL_CONSTANTS: Record<string, BaseGameItem> = {
 export const EMOTIONAL_SOCIAL_ITEMS = createItemsList(EMOTIONAL_SOCIAL_CONSTANTS);
 
 export const EMOTIONAL_SOCIAL_PRONUNCIATIONS = createPronunciationDictionary(EMOTIONAL_SOCIAL_CONSTANTS);
-
-export const EMOTIONAL_SOCIAL_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 10,
-    timePerRound: 12000,
-    pointsPerCorrect: 30,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 4,
-    specialMechanic: 'emotional-learning',
-  },
-  items: EMOTIONAL_SOCIAL_ITEMS,
-  pronunciations: EMOTIONAL_SOCIAL_PRONUNCIATIONS,
-} as const;

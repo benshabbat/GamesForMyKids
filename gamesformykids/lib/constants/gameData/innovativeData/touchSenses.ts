@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
   // מרקמים
@@ -24,18 +24,3 @@ export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
 export const TOUCH_SENSES_ITEMS = createItemsList(TOUCH_SENSES_CONSTANTS);
 
 export const TOUCH_SENSES_PRONUNCIATIONS = createPronunciationDictionary(TOUCH_SENSES_CONSTANTS);
-
-export const TOUCH_SENSES_GAME_CONSTANTS = {
-  gameConfig: {
-    ...DEFAULT_GAME_CONFIG,
-    rounds: 12,
-    timePerRound: 8000,
-    pointsPerCorrect: 15,
-    hintsEnabled: true,
-    pronunciationEnabled: true,
-    maxHints: 3,
-    specialMechanic: 'touch-interaction',
-  },
-  items: TOUCH_SENSES_ITEMS,
-  pronunciations: TOUCH_SENSES_PRONUNCIATIONS,
-} as const;
