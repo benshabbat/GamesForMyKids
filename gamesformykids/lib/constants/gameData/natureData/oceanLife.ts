@@ -9,7 +9,7 @@ export const OCEAN_LIFE_CONSTANTS: Record<string, BaseGameItem> = {
   OCTOPUS: { name: "octopus", hebrew: "תמנון", hebrewNikud: "תַּמְנוּן", english: "Octopus", emoji: "🐙", color: "bg-purple-500", sound: [330, 415, 494] },
   SHELL: { name: "shell", hebrew: "צדף", hebrewNikud: "צֶדֶף", english: "Seashell", emoji: "🐚", color: "bg-pink-400", sound: [587, 740, 880] },
   LOBSTER: { name: "lobster", hebrew: "לובסטר", hebrewNikud: "לוֹבְּסְטֶר", english: "Lobster", emoji: "🦞", color: "bg-yellow-500", sound: [392, 494, 587] },
-  STARFISH: { name: "starfish", hebrew: "כוכב ים", hebrewNikud: "כּוֹכַב יָם", english: "Starfish", emoji: "⭐", color: "bg-orange-400", sound: [294, 370, 440] },
+  SEAL: { name: "seal", hebrew: "כלב ים", hebrewNikud: "כֶּלֶב יָם", english: "Seal", emoji: "🦭", color: "bg-orange-400", sound: [294, 370, 440] },
   CRAB: { name: "crab", hebrew: "סרטן", hebrewNikud: "סַרְטָן", english: "Crab", emoji: "🦀", color: "bg-red-500", sound: [262, 330, 392] },
   TURTLE: { name: "turtle", hebrew: "צב", hebrewNikud: "צָב", english: "Turtle", emoji: "🐢", color: "bg-green-600", sound: [220, 277, 330] },
 };

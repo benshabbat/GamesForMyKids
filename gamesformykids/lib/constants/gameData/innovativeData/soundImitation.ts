@@ -3,7 +3,7 @@ import { createItemsList, createPronunciationDictionary } from "@/lib/constants/
 
 export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   // קולות חיות
-  DOG_BARK: { name: "dog_bark", hebrew: "נביחת כלב", hebrewNikud: "נְבִי-חַת כֶּלֶב", english: "Dog Bark", emoji: "🐕", color: "bg-brown-500", sound: [196, 261, 330] },
+  DOG_BARK: { name: "dog_bark", hebrew: "נביחת כלב", hebrewNikud: "נְבִי-חַת כֶּלֶב", english: "Dog Bark", emoji: "🐕", color: "bg-amber-700", sound: [196, 261, 330] },
   CAT_MEOW: { name: "cat_meow", hebrew: "מיאו של חתול", hebrewNikud: "מִיַּאו שֶׁל חָתוּל", english: "Cat Meow", emoji: "🐱", color: "bg-orange-400", sound: [523, 622, 740] },
   COW_MOO: { name: "cow_moo", hebrew: "געיית פרה", hebrewNikud: "גְּעִיַּת פָּרָה", english: "Cow Moo", emoji: "🐄", color: "bg-white", sound: [131, 165, 196] },
   ROOSTER_CROW: { name: "rooster_crow", hebrew: "קריאת תרנגול", hebrewNikud: "קְרִיאַת תַּרְנְגוֹל", english: "Rooster Crow", emoji: "🐓", color: "bg-red-500", sound: [440, 554, 659] },
@@ -23,7 +23,7 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   OCEAN_WAVES: { name: "ocean_waves", hebrew: "גלי ים", hebrewNikud: "גַּלֵּי יָם", english: "Ocean Waves", emoji: "🌊", color: "bg-blue-500", sound: [131, 175, 233] },
 
   // רעשי בית
-  DOOR_SLAM: { name: "door_slam", hebrew: "טריקת דלת", hebrewNikud: "טְרִיקַת דֶּלֶת", english: "Door Slam", emoji: "🚪", color: "bg-brown-600", sound: [196, 196, 196] },
+  DOOR_SLAM: { name: "door_slam", hebrew: "טריקת דלת", hebrewNikud: "טְרִיקַת דֶּלֶת", english: "Door Slam", emoji: "🚪", color: "bg-amber-800", sound: [196, 196, 196] },
   CLOCK_TICK: { name: "clock_tick", hebrew: "תקתוק שעון", hebrewNikud: "תַּקְתּוּק שָׁעוֹן", english: "Clock Tick", emoji: "🕐", color: "bg-yellow-500", sound: [698, 698, 698] },
   PHONE_RING: { name: "phone_ring", hebrew: "צלצול טלפון", hebrewNikud: "צִלְצוּל טֶלֶפוֹן", english: "Phone Ring", emoji: "📞", color: "bg-green-500", sound: [440, 554, 440] },
   BELL_RING: { name: "bell_ring", hebrew: "צלצול פעמון", hebrewNikud: "צִלְצוּל פַּעֲמוֹן", english: "Bell Ring", emoji: "🔔", color: "bg-gray-500", sound: [880, 880, 880] },

@@ -49,7 +49,7 @@ export const NEW_PROFESSIONS_CONSTANTS: Record<string, BaseGameItem> = {
 export const JEWISH_HOLIDAYS_CONSTANTS: Record<string, BaseGameItem> = {
   ROSH_HASHANA: { name: "rosh_hashana", hebrew: "ראש השנה", hebrewNikud: "רֹאשׁ הַשָּׁנָה", english: "Rosh Hashanah", emoji: "🍎", color: "bg-red-500", sound: [440, 554, 659] },
   YOM_KIPPUR: { name: "yom_kippur", hebrew: "יום כיפור", hebrewNikud: "יוֹם כִּפּוּר", english: "Yom Kippur", emoji: "🕊️", color: "bg-white", sound: [392, 494, 587] },
-  SUKKOT: { name: "sukkot", hebrew: "סוכות", hebrewNikud: "סֻכּוֹת", english: "Sukkot", emoji: "🏠", color: "bg-green-500", sound: [523, 659, 784] },
+  SUKKOT: { name: "sukkot", hebrew: "סוכות", hebrewNikud: "סֻכּוֹת", english: "Sukkot", emoji: "🛖", color: "bg-green-500", sound: [523, 659, 784] },
   HANUKKAH: { name: "hanukkah", hebrew: "חנוכה", hebrewNikud: "חֲנֻכָּה", english: "Hanukkah", emoji: "🕎", color: "bg-blue-500", sound: [330, 415, 494] },
   PURIM: { name: "purim", hebrew: "פורים", hebrewNikud: "פּוּרִים", english: "Purim", emoji: "🎭", color: "bg-purple-500", sound: [294, 370, 440] },
   PASSOVER: { name: "passover", hebrew: "פסח", hebrewNikud: "פֶּסַח", english: "Passover", emoji: "🍷", color: "bg-red-600", sound: [587, 740, 880] },

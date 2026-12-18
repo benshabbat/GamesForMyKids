@@ -18,7 +18,7 @@ export const FAMOUS_PAINTINGS_ITEMS: BaseGameItem[] = [
   { name: "american-gothic",   hebrew: "הגותי האמריקאי", hebrewNikud: "הַגּוֹתִי הָאֲמֶרִיקָאִי",          english: "American Gothic",          emoji: "🏚️", color: "bg-stone-600" },
   { name: "night-watch",       hebrew: "שמירת הלילה", hebrewNikud: "שְׁמִירַת הַלַּיְלָה",             english: "The Night Watch",          emoji: "🌙", color: "bg-yellow-800" },
   { name: "the-kiss",          hebrew: "הנשיקה", hebrewNikud: "הַנְּשִׁיקָה",                 english: "The Kiss",                 emoji: "💋", color: "bg-amber-500" },
-  { name: "las-meninas",       hebrew: "לאס מניינס", hebrewNikud: "לַאס מֶנִינַס",             english: "Las Meninas",              emoji: "👑", color: "bg-brown-700" },
+  { name: "las-meninas",       hebrew: "לאס מניינס", hebrewNikud: "לַאס מֶנִינַס",             english: "Las Meninas",              emoji: "👑", color: "bg-amber-900" },
   { name: "hay-wain",          hebrew: "עגלת השחת", hebrewNikud: "עֶגְלַת הַשַּׁחַת",              english: "The Hay Wain",             emoji: "🌾", color: "bg-green-700" },
   { name: "whistlers-mother",  hebrew: "אמא של וויסטלר", hebrewNikud: "אִמָּא שֶׁל וִויסְטְלֶר",          english: "Whistler's Mother",        emoji: "👩", color: "bg-gray-600" },
 ];

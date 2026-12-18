@@ -15,7 +15,7 @@ export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
   FROG_SQUAT: { name: "frog_squat", hebrew: "כריעת צפרדע", hebrewNikud: "כְּרִי-עַת צְפַרְדֵעַ", english: "Frog Squat", emoji: "🐸", color: "bg-green-400", sound: [247, 294, 349] },
 
   // תנועות משחק
-  MONKEY_SWING: { name: "monkey_swing", hebrew: "נדנוד קוף", hebrewNikud: "נִדְנוּד קוֹף", english: "Monkey Swing", emoji: "🐵", color: "bg-brown-400", sound: [392, 494, 587] },
+  MONKEY_SWING: { name: "monkey_swing", hebrew: "נדנוד קוף", hebrewNikud: "נִדְנוּד קוֹף", english: "Monkey Swing", emoji: "🐵", color: "bg-amber-600", sound: [392, 494, 587] },
   ELEPHANT_WALK: { name: "elephant_walk", hebrew: "הליכת פיל", hebrewNikud: "הֲלִי-כַת פִּיל", english: "Elephant Walk", emoji: "🐘", color: "bg-gray-500", sound: [131, 165, 196] },
   BIRD_FLY: { name: "bird_fly", hebrew: "טיסת ציפור", hebrewNikud: "טִי-סַת צִי-פּוֹר", english: "Bird Fly", emoji: "🐦", color: "bg-sky-400", sound: [554, 659, 784] },
   ROBOT_MOVE: { name: "robot_move", hebrew: "תנועת רובוט", hebrewNikud: "תְּנוּ-עַת רוֹ-בּוֹט", english: "Robot Move", emoji: "🤖", color: "bg-gray-600", sound: [196, 247, 294] },
