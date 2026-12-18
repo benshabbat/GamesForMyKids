@@ -37,7 +37,7 @@ Not every game has every file — e.g. some skip a separate `*Draw.ts` and inlin
 
 1. `GameType` union in `lib/types/core/base.ts` — correct thematic group (arcade games live under the "Arcade & action games" comment block).
 2. `app/games/[gameType]/CustomGameRenderer.tsx` — `'<game-id>': dynamic(() => import('../<game-id>/<Game>Client'))`.
-3. `app/games/[gameType]/gamePageConstants.ts` — add to **both** `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`.
+3. `app/games/[gameType]/gamePageConstants.ts` — add to `CUSTOM_GAME_IDS` (it feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`).
 4. Registry entry in the right `lib/registry/registryData/batch<N>.ts`.
 5. `gameIds` in `lib/constants/gameCategories.ts` (usually the arcade category) so it appears on the home page.
 

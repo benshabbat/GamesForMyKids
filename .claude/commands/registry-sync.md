@@ -69,7 +69,7 @@ Before checking registration, determine the game's style so you know which locat
 | A (Card game) | GameType + SUPPORTED_GAMES + GAME_ITEMS_MAP + UI config + registry batch + gameCategories |
 | B (Generic Quiz) | GameType + SUPPORTED_GAMES + genericQuizGames + registry batch + gameCategories |
 | C (Custom Quiz) | GameType + SUPPORTED_GAMES + customQuizGames + registry batch + gameCategories |
-| D (Custom) | GameType + SUPPORTED_GAMES + CUSTOM_GAME_TYPES + CustomGameRenderer + registry batch + gameCategories |
+| D (Custom) | GameType + CUSTOM_GAME_IDS (feeds SUPPORTED_GAMES + CUSTOM_GAME_TYPES) + CustomGameRenderer GAME_CLIENTS + registry batch + gameCategories |
 | E (Complex Quiz) | GameType + SUPPORTED_GAMES + complexQuizGames + registry batch + gameCategories |
 
 Determine style by checking:
@@ -107,7 +107,7 @@ Style: <A / B / C / D>
 |----------|------|--------|-----|
 | GameType union | lib/types/core/base.ts | ✅ / ❌ | Add `| '<id>'` to GameType |
 | SUPPORTED_GAMES | app/games/[gameType]/gamePageConstants.ts | ✅ / ❌ | Add '<id>' to array |
-| CUSTOM_GAME_TYPES | app/games/[gameType]/gamePageConstants.ts | ✅ / ❌ (Style D only) | Add '<id>' to array |
+| CUSTOM_GAME_IDS | app/games/[gameType]/gamePageConstants.ts | ✅ / ❌ (Style D only) | Add '<id>' to array |
 | GAME_ITEMS_MAP | lib/constants/gameItemsMap.ts | ✅ / ❌ (Style A only) | Add entry |
 | UI config | lib/constants/ui/gameConfigs.<group>.ts | ✅ / ❌ (Style A only) | Add config object |
 | CustomGameRenderer | app/games/[gameType]/CustomGameRenderer.tsx | ✅ / ❌ (Style D only) | Add dynamic import |
@@ -137,7 +137,7 @@ For each ❌ location, output the exact code snippet to add. Do NOT modify files
 '<id>',
 ```
 
-**CUSTOM_GAME_TYPES** (`gamePageConstants.ts`):
+**CUSTOM_GAME_IDS** (`gamePageConstants.ts`, Style D only — not also in SUPPORTED_GAMES):
 ```typescript
 '<id>',
 ```

@@ -73,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000)
 gamesformykids/
  app/
     games/[gameType]/         # Universal route — handles all game types
-      gamePageConstants.ts    # SUPPORTED_GAMES + CUSTOM_GAME_TYPES
+      gamePageConstants.ts    # SUPPORTED_GAMES + CUSTOM_GAME_IDS
       CustomGameRenderer.tsx  # Dispatches to per-game client components
     games/educational/        # Category hub page
     page.tsx                  # Home page
@@ -124,7 +124,7 @@ All games are served from a single route: `app/games/[gameType]/page.tsx`
 2. Export from `lib/constants/gameItemsMap.ts`
 3. Add to `GameType` union in `lib/types/core/base.ts`
 4. Add entry in `lib/registry/registryData/batch<N>.ts`
-5. Add to `SUPPORTED_GAMES` (and `CUSTOM_GAME_TYPES` if custom) in `app/games/[gameType]/gamePageConstants.ts`
+5. Add to `SUPPORTED_GAMES`, or for a custom game to `CUSTOM_GAME_IDS` (which feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`), in `app/games/[gameType]/gamePageConstants.ts`
 6. Add UI config in the relevant `lib/constants/ui/gameConfigs.<group>.ts`
 7. Add the game id to a category's `gameIds` in `lib/constants/gameCategories.ts`
 

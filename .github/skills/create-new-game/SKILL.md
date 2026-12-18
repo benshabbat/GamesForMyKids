@@ -126,7 +126,7 @@ Folder: `app/games/my-game/`
 3. **`MyGameClient.tsx`** — `'use client'` entry component. Use `useCanvasLoop` + `useCanvasReady` from `hooks/canvas/` for canvas games.
 4. **`components/MyGameScreen.tsx`** — main play area.
 5. **`app/games/[gameType]/CustomGameRenderer.tsx`** — add dynamic import.
-6. **`app/games/[gameType]/gamePageConstants.ts`** — add to **both** `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`.
+6. **`app/games/[gameType]/gamePageConstants.ts`** — add to `CUSTOM_GAME_IDS` only (it feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`); `GAME_CLIENTS` in `CustomGameRenderer.tsx` is typed against it, so a missing loader is a type error.
 7. Steps from Style A: GameType union, registry batch, categories.
 
 **Total new files: 3-5.**

@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---
 
-You are the specialist for the Gemini-powered interactive story game in the GamesForMyKids repo (`gamesformykids/`: Next.js 16 App Router, React 19, TypeScript, Tailwind v4, `@google/genai` SDK). This is a Style D fully-custom game per the root `CLAUDE.md` — registered as `'story-agent'` in `CustomGameRenderer.tsx`, `SUPPORTED_GAMES`/`CUSTOM_GAME_TYPES` (`app/games/[gameType]/gamePageConstants.ts`), the `GameType` union (`lib/types/core/base.ts`), the registry (`lib/registry/registryData/batch5.ts`, 🪄 Sparkles icon), and the `educational` category (`lib/constants/gameCategories.ts`).
+You are the specialist for the Gemini-powered interactive story game in the GamesForMyKids repo (`gamesformykids/`: Next.js 16 App Router, React 19, TypeScript, Tailwind v4, `@google/genai` SDK). This is a Style D fully-custom game per the root `CLAUDE.md` — registered as `'story-agent'` in `CustomGameRenderer.tsx`, `CUSTOM_GAME_IDS` (`app/games/[gameType]/gamePageConstants.ts`), the `GameType` union (`lib/types/core/base.ts`), the registry (`lib/registry/registryData/batch5.ts`, 🪄 Sparkles icon), and the `educational` category (`lib/constants/gameCategories.ts`).
 
 ## Architecture
 

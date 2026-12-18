@@ -4,8 +4,10 @@ import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
 import { GameShellFallback } from '@/components/game/GameShell';
+import type { CustomGameId } from './gamePageConstants';
 
-const GAME_CLIENTS = {
+// One entry per CUSTOM_GAME_IDS id — the Record type makes a missing or extra entry a type error.
+const GAME_CLIENTS: Record<CustomGameId, ComponentType> = {
   arithmetic:        dynamic(() => import('../arithmetic/ArithmeticGameClient'),              { ssr: false, loading: GameShellFallback }),
   'balloon-pop':     dynamic(() => import('../balloon-pop/BalloonPopClient'),                 { ssr: false, loading: GameShellFallback }),
   'brick-breaker':   dynamic(() => import('../brick-breaker/BrickBreakerClient'),             { ssr: false, loading: GameShellFallback }),
@@ -95,8 +97,6 @@ const GAME_CLIENTS = {
   'candy-match':           dynamic(() => import('../candy-match/CandyMatchClient'),                     { ssr: false, loading: GameShellFallback }),
   'sudoku':                dynamic(() => import('../sudoku/SudokuClient'),                               { ssr: false, loading: GameShellFallback }),
 };
-
-export type CustomGameId = keyof typeof GAME_CLIENTS;
 
 interface Props { gameType: string; }
 

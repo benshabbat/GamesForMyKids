@@ -94,7 +94,7 @@ Folder `app/games/<game-id>/`:
 | `use<Game>.ts` | Game logic hook |
 | `components/<Game>Screen.tsx` | Main play area |
 | `app/games/[gameType]/CustomGameRenderer.tsx` | Add `'<game-id>': dynamic(() => import('../<game-id>/<Game>Client'))` |
-| `app/games/[gameType]/gamePageConstants.ts` | Add to **both** `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES` |
+| `app/games/[gameType]/gamePageConstants.ts` | Add to `CUSTOM_GAME_IDS` only — it feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES` (listing it in `SUPPORTED_GAMES` too fails a test) |
 
 Canvas games: use `useCanvasLoop` + `useCanvasReady` from `hooks/canvas/`.
 

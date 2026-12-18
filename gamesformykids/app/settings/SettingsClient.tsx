@@ -15,6 +15,7 @@ import { AgeFilterSection } from '@/components/settings/AgeFilterSection';
 import { HolidaySection } from '@/components/settings/HolidaySection';
 import { SoundThemeSection } from '@/components/settings/SoundThemeSection';
 import GameSpinnerScreen from '@/components/ui/GameSpinnerScreen';
+import LoginRequiredScreen from '@/components/ui/LoginRequiredScreen';
 
 export default function SettingsClient() {
   const { user, loading: authLoading, signOut } = useAuth();
@@ -25,18 +26,7 @@ export default function SettingsClient() {
     return <GameSpinnerScreen />;
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">נדרשת התחברות</h1>
-          <Link href="/login" className="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600">
-            התחבר כעת
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!user) return <LoginRequiredScreen />;
 
   const handleSettingChange = async (key: string, value: boolean | string) => {
     setSaving(true);

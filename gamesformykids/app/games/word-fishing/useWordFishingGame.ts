@@ -5,6 +5,7 @@ import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasAttach } from '@/hooks/canvas/useCanvasAttach';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { FISHING_WAVES, type FishingWave } from './wordFishingData';
 import { shuffle } from '@/lib/utils/game/cardUtils';
 
@@ -194,11 +195,7 @@ export function useWordFishingGame() {
 
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     if (phaseRef.current !== 'playing') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const scaleX = e.currentTarget.width / rect.width;
-    const scaleY = e.currentTarget.height / rect.height;
-    const px = (e.clientX - rect.left) * scaleX;
-    const py = (e.clientY - rect.top) * scaleY;
+    const { x: px, y: py } = pointerToCanvas(e.currentTarget, e.clientX, e.clientY);
     // Topmost fish (drawn last) wins, and fish already tapped wrong can't be tapped again.
     for (let i = fishRef.current.length - 1; i >= 0; i--) {
       const fish = fishRef.current[i]!;

@@ -13,7 +13,7 @@ This codebase has a shared canvas-game engine under `hooks/canvas/`. Before writ
 |---|---|
 | A `requestAnimationFrame` loop with manual cleanup | `useCanvasLoop(tick)` in `hooks/canvas/useCanvasLoop.ts` — handles `cancelAnimationFrame` cleanup and a dev-only perf HUD for you |
 | A full game hook (state + loop + pointer input + score save) for a single-pointer-axis game (paddle/player-X control) | `createCanvasArcadeHook(config)` in `hooks/canvas/createCanvasArcadeHook.ts` — see the file's own header comment for a usage example |
-| Mouse/touch → canvas-coordinate conversion | Don't use raw `e.clientX`. Scale by `canvasWidth / boundingClientRect.width` — see `createCanvasArcadeHook`'s `handleMouseMove`/`handleTouchMove`, or grep an existing game's input handler |
+| Mouse/touch → canvas-coordinate conversion | Don't use raw `e.clientX`: `pointerToCanvas(canvas, clientX, clientY)` in `hooks/canvas/pointerToCanvas.ts` scales by `canvas.width / boundingClientRect.width` |
 | Score persistence on game-over | `useGameCompletion(gameType)` → `saveGameResultRef.current({score, level, durationSeconds})` — don't write a raw Supabase call |
 | Canvas responsive resize | `useCanvasResize.ts` |
 | Canvas-ready gating (avoid drawing before mount) | `useCanvasReady.ts` |
@@ -42,6 +42,6 @@ Tune difficulty/speed via the `*Constants.ts` file, not inline magic numbers.
 
 ## Step 5 — Registration (new game only)
 
-Same as any Style D game: `GameType` union in `lib/types/core/base.ts` (arcade games group), `CustomGameRenderer.tsx` dynamic import, both `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES` in `gamePageConstants.ts`, registry entry in `lib/registry/registryData/batch<N>.ts`, `gameIds` in `lib/constants/gameCategories.ts`.
+Same as any Style D game: `GameType` union in `lib/types/core/base.ts` (arcade games group), `CustomGameRenderer.tsx` dynamic import (in `GAME_CLIENTS`), `CUSTOM_GAME_IDS` in `gamePageConstants.ts` (it feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`), registry entry in `lib/registry/registryData/batch<N>.ts`, `gameIds` in `lib/constants/gameCategories.ts`.
 
 For deeper guidance and bug-class patterns (rAF cleanup leaks, coordinate-scaling bugs), delegate to the `arcade-canvas-builder` agent rather than working through this alone on a non-trivial task.

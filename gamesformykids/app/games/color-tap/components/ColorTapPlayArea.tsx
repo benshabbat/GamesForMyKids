@@ -2,22 +2,14 @@
 import { useColorTapGame, getTimePerQ } from '../useColorTapGame';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import TimerProgressBar from '@/components/game/shared/TimerProgressBar';
-import { useKeyboardControls } from '@/hooks/shared/game-controls/useKeyboardControls';
+import { useChoiceKeys } from '@/hooks/shared/game-controls/useChoiceKeys';
 import { KeyboardHint } from '@/components/game/shared/KeyboardHint';
 
 export default function ColorTapPlayArea() {
   const { question, feedback, timeLeft, score, lives, handleTap } =
     useColorTapGame();
 
-  useKeyboardControls(
-    {
-      '1': () => handleTap(question.options[0]!),
-      '2': () => handleTap(question.options[1]!),
-      '3': () => handleTap(question.options[2]!),
-      '4': () => handleTap(question.options[3]!),
-    },
-    !feedback,
-  );
+  useChoiceKeys(question.options, handleTap, !feedback);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-100 to-purple-200 flex flex-col items-center justify-center p-4 select-none">

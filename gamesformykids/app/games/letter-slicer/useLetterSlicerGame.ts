@@ -5,6 +5,7 @@ import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { getRandomItem } from '@/lib/utils';
 
@@ -170,9 +171,7 @@ export function useLetterSlicerGame() {
   const handlePointer = useCallback((e: React.PointerEvent<HTMLElement>) => {
     if (phaseRef.current !== 'playing') return;
     const canvas = canvasRef.current; if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const sx = canvas.width / rect.width; const sy = canvas.height / rect.height;
-    const tx = (e.clientX - rect.left) * sx; const ty = (e.clientY - rect.top) * sy;
+    const { x: tx, y: ty } = pointerToCanvas(canvas, e.clientX, e.clientY);
     for (let i = bubblesRef.current.length - 1; i >= 0; i--) {
       const b = bubblesRef.current[i]!;
       if (Math.hypot(b.x - tx, b.y - ty) > R + 10) continue;

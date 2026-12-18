@@ -186,7 +186,7 @@ Game type ID: `<kebab-case-id>`
 - [ ] `gamesformykids/app/games/[gameType]/CustomGameRenderer.tsx`
   - Add `'<id>': dynamic(() => import('../<id>/<Game>Client'))`
 - [ ] `gamesformykids/app/games/[gameType]/gamePageConstants.ts`
-  - Add `'<id>'` to BOTH `SUPPORTED_GAMES` AND `CUSTOM_GAME_TYPES`
+  - Add `'<id>'` to `CUSTOM_GAME_IDS` (it feeds both `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`)
 - [ ] `gamesformykids/lib/types/core/base.ts`
   - Add `| '<id>'` to `GameType` union
 - [ ] `gamesformykids/lib/registry/registryData/batch<N>.ts`

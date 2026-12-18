@@ -35,7 +35,7 @@ Decide file depth based on rules complexity — snakes-ladders-level simplicity 
 Then the standard registration steps (same as any Style D game, see root `CLAUDE.md` / `game-creation` skill):
 1. `GameType` union in `lib/types/core/base.ts` (board/strategy games are grouped under "Board & strategy games").
 2. `CustomGameRenderer.tsx` dynamic import registration.
-3. `SUPPORTED_GAMES` + `CUSTOM_GAME_TYPES` in `gamePageConstants.ts`.
+3. `CUSTOM_GAME_IDS` in `gamePageConstants.ts` (it feeds `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`).
 4. Registry entry in `lib/registry/registryData/batch<N>.ts`.
 5. `gameIds` in `lib/constants/gameCategories.ts`.
 

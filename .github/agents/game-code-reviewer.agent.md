@@ -89,7 +89,7 @@ grep_search: CUSTOM_GAME_TYPES  in app/games/[gameType]/gamePageConstants.ts
 ```
 
 **Rule**:
-- Style D games → must be in **both** `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`
+- Style D games → must be in `CUSTOM_GAME_IDS` (which feeds both `SUPPORTED_GAMES` and `CUSTOM_GAME_TYPES`), not listed in `SUPPORTED_GAMES` a second time
 - Style A/B/C/E games → must be in `SUPPORTED_GAMES` only, **never** in `CUSTOM_GAME_TYPES`
 
 ---

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-export function ProfileUnauthenticated() {
+/** Full-page prompt for pages that need a signed-in user (profile, settings). */
+export default function LoginRequiredScreen() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 flex items-center justify-center">
       <div className="text-center">
