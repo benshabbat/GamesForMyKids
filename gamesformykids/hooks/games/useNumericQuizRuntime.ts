@@ -55,6 +55,10 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
     options: [],
   });
 
+  // Answers this game, for the accuracy badge (UltimateGamePage shows currentAccuracy).
+  const [answers, setAnswers] = useState({ correct: 0, total: 0 });
+  const currentAccuracy = answers.total > 0 ? Math.round((answers.correct / answers.total) * 100) : 0;
+
   const { audioContext, speechEnabled } = useGameAudio();
   const { saveGameResultRef } = useGameCompletion(gameType);
   const startTimeRef = useRef(0);
@@ -99,6 +103,7 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const startGame = useCallback(async () => {
     try {
       startTimeRef.current = Date.now();
+      setAnswers({ correct: 0, total: 0 });
       setGameState({
         currentChallenge: null,
         score: 0,
@@ -129,7 +134,10 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const handleNumberClick = useCallback(async (selectedNumber: number) => {
     if (!gameState.currentChallenge) return;
 
-    if (selectedNumber === gameState.currentChallenge.answer) {
+    const isCorrect = selectedNumber === gameState.currentChallenge.answer;
+    setAnswers(prev => ({ correct: prev.correct + (isCorrect ? 1 : 0), total: prev.total + 1 }));
+
+    if (isCorrect) {
       playSound(audioContext);
 
       const onComplete = async () => {
@@ -199,5 +207,6 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
     handleItemClick,
     speakItemName,
     resetGame,
+    currentAccuracy,
   };
 }

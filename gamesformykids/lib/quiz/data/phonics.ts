@@ -1,32 +1,63 @@
+import { LETTER_PICTURE_WORDS } from '@/lib/constants/hebrewWords';
+
 export type PhonicsQuestion = {
   id: number;
   letter: string;
-  sound: string;
+  /** The letter's sound as taught in kindergarten: the letter with kamatz ("בָּ"). */
+  syllable: string;
+  /** A picture word that starts with the letter; `emoji` shows it. */
+  word: string;
   wrongOptions: [string, string, string];
   emoji: string;
 };
 
-export const PHONICS_QUESTIONS: PhonicsQuestion[] = [
-  { id: 1,  letter: "א", sound: "אאאא",  wrongOptions: ["ע", "ה", "ח"], emoji: "🦁" },
-  { id: 2,  letter: "ב", sound: "בבבב",  wrongOptions: ["פ", "כ", "מ"], emoji: "🏠" },
-  { id: 3,  letter: "ג", sound: "גגגג",  wrongOptions: ["ד", "ז", "צ"], emoji: "🐪" },
-  { id: 4,  letter: "ד", sound: "דדדד",  wrongOptions: ["ר", "ג", "ט"], emoji: "🐟" },
-  { id: 5,  letter: "ה", sound: "ההההה", wrongOptions: ["א", "ע", "ח"], emoji: "🦛" },
-  { id: 6,  letter: "ו", sound: "וווווו", wrongOptions: ["ב", "נ", "י"], emoji: "🪝" },
-  { id: 7,  letter: "ז", sound: "זזזזזז", wrongOptions: ["ג", "ד", "ס"], emoji: "🦓" },
-  { id: 8,  letter: "ח", sound: "חחחח",  wrongOptions: ["כ", "ה", "א"], emoji: "🐱" },
-  { id: 9,  letter: "ט", sound: "טטטט",  wrongOptions: ["ת", "ד", "פ"], emoji: "🦚" },
-  { id: 10, letter: "י", sound: "ייייי",  wrongOptions: ["ו", "נ", "ל"], emoji: "🤚" },
-  { id: 11, letter: "כ", sound: "כככככ",  wrongOptions: ["ח", "ק", "ג"], emoji: "🐶" },
-  { id: 12, letter: "ל", sound: "ללללל",  wrongOptions: ["נ", "י", "ו"], emoji: "🍋" },
-  { id: 13, letter: "מ", sound: "מממממ",  wrongOptions: ["ב", "נ", "ו"], emoji: "☂️" },
-  { id: 14, letter: "נ", sound: "נננננ",  wrongOptions: ["מ", "ל", "ו"], emoji: "🕯️" },
-  { id: 15, letter: "ס", sound: "סססססס", wrongOptions: ["ז", "ש", "צ"], emoji: "🐎" },
-  { id: 16, letter: "ע", sound: "עעעע",  wrongOptions: ["א", "ה", "ח"], emoji: "🌿" },
-  { id: 17, letter: "פ", sound: "פפפפפ",  wrongOptions: ["ב", "כ", "מ"], emoji: "🦋" },
-  { id: 18, letter: "צ", sound: "צצצצצ",  wrongOptions: ["ס", "ז", "ש"], emoji: "🌵" },
-  { id: 19, letter: "ק", sound: "קקקקקק", wrongOptions: ["כ", "ג", "ח"], emoji: "🐒" },
-  { id: 20, letter: "ר", sound: "ררררר",  wrongOptions: ["ד", "ל", "נ"], emoji: "🚂" },
-  { id: 21, letter: "ש", sound: "שששששש", wrongOptions: ["ס", "ז", "צ"], emoji: "🦷" },
-  { id: 22, letter: "ת", sound: "תתתתת",  wrongOptions: ["ט", "ד", "פ"], emoji: "🐊" },
+/**
+ * Letters a child cannot tell apart by ear in modern Hebrew. A question never
+ * offers one of these as a wrong option for the other, since both would be
+ * right answers to "which letter makes this sound?".
+ */
+export const SAME_SOUND_LETTERS: readonly (readonly [string, string])[] = [
+  ['א', 'ע'],
+  ['ט', 'ת'],
+  ['כ', 'ק'],
+  ['כ', 'ח'],
+  ['ב', 'ו'],
+  ['ס', 'ש'],
 ];
+
+/** Per letter: its kamatz syllable and three distractors that look or sound close but not the same. */
+const PHONICS: Record<string, { syllable: string; wrongOptions: [string, string, string] }> = {
+  א: { syllable: 'אָ', wrongOptions: ['ה', 'ח', 'ת'] },
+  ב: { syllable: 'בָּ', wrongOptions: ['פ', 'כ', 'מ'] },
+  ג: { syllable: 'גָּ', wrongOptions: ['ד', 'ז', 'צ'] },
+  ד: { syllable: 'דָּ', wrongOptions: ['ר', 'ג', 'ט'] },
+  ה: { syllable: 'הָ', wrongOptions: ['א', 'ע', 'ח'] },
+  ו: { syllable: 'וָ', wrongOptions: ['ז', 'נ', 'י'] },
+  ז: { syllable: 'זָ', wrongOptions: ['ג', 'ד', 'ס'] },
+  ח: { syllable: 'חָ', wrongOptions: ['ת', 'ה', 'א'] },
+  ט: { syllable: 'טָ', wrongOptions: ['מ', 'ד', 'פ'] },
+  י: { syllable: 'יָ', wrongOptions: ['ו', 'נ', 'ל'] },
+  כ: { syllable: 'כָּ', wrongOptions: ['ב', 'ג', 'נ'] },
+  ל: { syllable: 'לָ', wrongOptions: ['נ', 'י', 'ו'] },
+  מ: { syllable: 'מָ', wrongOptions: ['ב', 'נ', 'ו'] },
+  נ: { syllable: 'נָ', wrongOptions: ['מ', 'ל', 'ו'] },
+  ס: { syllable: 'סָ', wrongOptions: ['ז', 'צ', 'ט'] },
+  ע: { syllable: 'עָ', wrongOptions: ['צ', 'ה', 'ח'] },
+  פ: { syllable: 'פָּ', wrongOptions: ['ב', 'כ', 'מ'] },
+  צ: { syllable: 'צָ', wrongOptions: ['ס', 'ז', 'ש'] },
+  ק: { syllable: 'קָ', wrongOptions: ['ה', 'ג', 'ח'] },
+  ר: { syllable: 'רָ', wrongOptions: ['ד', 'ל', 'נ'] },
+  ש: { syllable: 'שָׁ', wrongOptions: ['צ', 'ז', 'ע'] },
+  ת: { syllable: 'תָּ', wrongOptions: ['ח', 'ד', 'פ'] },
+};
+
+// Picture and word come from the shared letter-picture list, so the emoji on
+// screen is always the word that is read aloud.
+export const PHONICS_QUESTIONS: PhonicsQuestion[] = LETTER_PICTURE_WORDS.map(({ letter, word, emoji }, i) => {
+  const phonics = PHONICS[letter];
+  if (!phonics) throw new Error(`phonics: no syllable for letter ${letter}`);
+  return { id: i + 1, letter, word, emoji, ...phonics };
+});
+
+/** What the game reads aloud: the sound, then the picture word ("בָּ, בַּיִת"). */
+export const phonicsSpeech = (q: PhonicsQuestion) => `${q.syllable}, ${q.word}`;

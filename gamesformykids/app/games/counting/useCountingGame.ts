@@ -78,7 +78,7 @@ export function useCountingGame() {
     }
   };
 
-  const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame } =
+  const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame, currentAccuracy } =
     useNumericQuizRuntime<CountingChallenge>({
       gameType: 'counting',
       generateChallenge: (level) => generateCountingChallenge(level, items),
@@ -103,6 +103,6 @@ export function useCountingGame() {
     hints: [] as string[],
     hasMoreHints: false,
     showNextHint: () => {},
-    currentAccuracy: 0,
+    currentAccuracy,
   };
 }

@@ -92,7 +92,7 @@ export function useMathGame() {
     }
   };
 
-  const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame } =
+  const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame, currentAccuracy } =
     useNumericQuizRuntime<MathChallenge>({
       gameType: 'math',
       generateChallenge: generateMathChallenge,
@@ -117,6 +117,6 @@ export function useMathGame() {
     hints: [] as string[],
     hasMoreHints: false,
     showNextHint: () => {},
-    currentAccuracy: 0,
+    currentAccuracy,
   };
 }

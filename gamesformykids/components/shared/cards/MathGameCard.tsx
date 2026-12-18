@@ -12,10 +12,12 @@ const COLORS = [
 ];
 
 /**
- * MathGameCard — shows the option number as repeated emojis.
+ * MathGameCard — shows the option number, and under it the number as repeated emojis.
  * The emoji is taken from the current challenge stored in gameSessionStore.
+ * `showEmojis={false}` (counting) shows the number alone: the child counts the
+ * challenge's emojis and must find the matching numeral, not a matching picture.
  */
-export default function MathGameCard({ item, onClick }: GameItemCardProps) {
+export default function MathGameCard({ item, onClick, showEmojis = true }: GameItemCardProps & { showEmojis?: boolean }) {
   const currentChallenge = useGameSessionStore((s) => s.currentChallenge);
   const emoji = currentChallenge?.emoji || "⭐";
   const count = Number(item.digit ?? item.name);
@@ -38,18 +40,20 @@ export default function MathGameCard({ item, onClick }: GameItemCardProps) {
       `}
     >
       {/* Number */}
-      <span className="text-white font-black text-3xl leading-none drop-shadow">
+      <span className={`text-white font-black leading-none drop-shadow ${showEmojis ? 'text-3xl' : 'text-6xl'}`}>
         {count}
       </span>
 
       {/* Emoji grid */}
-      <div className="flex flex-wrap justify-center gap-1 max-w-full">
-        {Array.from({ length: clampedCount }).map((_, i) => (
-          <span key={i} className="text-2xl leading-none">
-            {emoji}
-          </span>
-        ))}
-      </div>
+      {showEmojis && (
+        <div className="flex flex-wrap justify-center gap-1 max-w-full">
+          {Array.from({ length: clampedCount }).map((_, i) => (
+            <span key={i} className="text-2xl leading-none">
+              {emoji}
+            </span>
+          ))}
+        </div>
+      )}
     </button>
   );
 }
