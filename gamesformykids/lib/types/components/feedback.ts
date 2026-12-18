@@ -4,6 +4,9 @@
  * ===============================================
  */
 
+import type { BaseGameItem } from '../core/base';
+import type { UniversalGameContextValue } from '../contexts/universal-game';
+
 interface Hint {
   id: string;
   text: string;
@@ -35,10 +38,10 @@ export interface SimpleGameInstructionsProps {
 }
 
 /**
- * Base props for context-based components - עקרון DRY
- * Used by: GameInstructions, CelebrationBox, ChallengeBox
+ * Props GameChallengeSection hands every challenge box: the round's item and
+ * what the box needs from the game reader.
  */
-export interface ContextBasedComponentProps {
-  // Context-based component - no props needed
-  className?: string;
+export interface ChallengeBoxProps
+  extends Pick<UniversalGameContextValue, 'config' | 'gameType' | 'speakItemName'> {
+  readonly challenge: BaseGameItem;
 }

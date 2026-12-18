@@ -9,100 +9,82 @@
 import { ComponentType } from 'react';
 import { GameType } from '@/lib/types/core/base';
 import { GameItemCardProps } from '@/lib/types/components/cards';
-import UnifiedCard from './cards/UnifiedCard';
-import MathGameCard from './cards/MathGameCard';
-import FlagsGameCard from './cards/FlagsGameCard';
-import GeographyGameCard from './cards/GeographyGameCard';
-import GeographyTextCard from './cards/GeographyTextCard';
+import EmojiGameCard from './cards/EmojiGameCard';
+import MathGameCard, { CountingGameCard } from './cards/MathGameCard';
+import { FlagsGameCard, GeographyGameCard, GeographyTextCard } from './cards/GeographyCards';
 import { createPhotoCard } from './cards/PhotoGameCard';
-
-// Counting options are bare numbers (no emoji), so the default picture-only
-// card would be blank: show the numeral instead.
-const CountingGameCard = (props: GameItemCardProps) => <MathGameCard {...props} showEmojis={false} />;
-
-// Generic card component that works for all game types.
-// showHebrew is false so the answer label is NOT shown on the card —
-// the child must recognise the visual, not read the text.
-const DefaultGameCard = ({ item, onClick }: GameItemCardProps) => (
-  <UnifiedCard
-    item={item}
-    onClick={() => onClick(item)}
-    variant="advanced"
-    showHebrew={false}
-  />
-);
 
 /**
  * מיפוי של כל סוגי המשחקים לקומפוננט Card המתאים
  * DRY Principle: כל המשחקים משתמשים באותו קומפוננט בסיס
  */
 export const GameCardMap: Partial<Record<GameType, ComponentType<GameItemCardProps>>> = {
-  animals: DefaultGameCard,
-  fruits: DefaultGameCard,
-  vegetables: DefaultGameCard,
-  colors: DefaultGameCard,
-  shapes: DefaultGameCard,
-  numbers: DefaultGameCard,
-  letters: DefaultGameCard,
-  'colored-shapes': DefaultGameCard,
-  professions: DefaultGameCard,
-  vehicles: DefaultGameCard,
-  house: DefaultGameCard,
-  tools: DefaultGameCard,
-  instruments: DefaultGameCard,
-  clothing: DefaultGameCard,
-  space: DefaultGameCard,
-  weather: DefaultGameCard,
-  transport: DefaultGameCard,
-  'smells-tastes': DefaultGameCard,
+  animals: EmojiGameCard,
+  fruits: EmojiGameCard,
+  vegetables: EmojiGameCard,
+  colors: EmojiGameCard,
+  shapes: EmojiGameCard,
+  numbers: EmojiGameCard,
+  letters: EmojiGameCard,
+  'colored-shapes': EmojiGameCard,
+  professions: EmojiGameCard,
+  vehicles: EmojiGameCard,
+  house: EmojiGameCard,
+  tools: EmojiGameCard,
+  instruments: EmojiGameCard,
+  clothing: EmojiGameCard,
+  space: EmojiGameCard,
+  weather: EmojiGameCard,
+  transport: EmojiGameCard,
+  'smells-tastes': EmojiGameCard,
   counting: CountingGameCard,
   math: MathGameCard,
-  memory: DefaultGameCard,
-  emotions: DefaultGameCard,
-  bubbles: DefaultGameCard,
-  puzzles: DefaultGameCard,
-  building: DefaultGameCard,
-  tetris: DefaultGameCard,
+  memory: EmojiGameCard,
+  emotions: EmojiGameCard,
+  bubbles: EmojiGameCard,
+  puzzles: EmojiGameCard,
+  building: EmojiGameCard,
+  tetris: EmojiGameCard,
   // משחקים חדשים
-  sports: DefaultGameCard,
-  kitchen: DefaultGameCard,
-  'body-parts': DefaultGameCard,
-  family: DefaultGameCard,
+  sports: EmojiGameCard,
+  kitchen: EmojiGameCard,
+  'body-parts': EmojiGameCard,
+  family: EmojiGameCard,
   dinosaurs: createPhotoCard('dinosaurs'),
   // משחקים נוספים חדשים
-  'world-food': DefaultGameCard,
-  recycling: DefaultGameCard,
-  medicine: DefaultGameCard,
-  'nature-sounds': DefaultGameCard,
-  'seasons-holidays': DefaultGameCard,
-  'shopping-money': DefaultGameCard,
-  'road-safety': DefaultGameCard,
+  'world-food': EmojiGameCard,
+  recycling: EmojiGameCard,
+  medicine: EmojiGameCard,
+  'nature-sounds': EmojiGameCard,
+  'seasons-holidays': EmojiGameCard,
+  'shopping-money': EmojiGameCard,
+  'road-safety': EmojiGameCard,
   // 6 משחקים חדשים נוספים
-  'ocean-life': DefaultGameCard,
-  'garden-plants': DefaultGameCard,
-  'magic-fairy-tales': DefaultGameCard,
-  'circus-show': DefaultGameCard,
+  'ocean-life': EmojiGameCard,
+  'garden-plants': EmojiGameCard,
+  'magic-fairy-tales': EmojiGameCard,
+  'circus-show': EmojiGameCard,
   // 6 משחקים טכנולוגיים חדשים
-  'virtual-reality': DefaultGameCard,
-  'new-professions': DefaultGameCard,
-  'advanced-weather': DefaultGameCard,
-  'advanced-colors': DefaultGameCard,
-  'jewish-holidays': DefaultGameCard,
-  'logic-games': DefaultGameCard,
+  'virtual-reality': EmojiGameCard,
+  'new-professions': EmojiGameCard,
+  'advanced-weather': EmojiGameCard,
+  'advanced-colors': EmojiGameCard,
+  'jewish-holidays': EmojiGameCard,
+  'logic-games': EmojiGameCard,
   // 6 משחקים חדשניים יוצאי דופן
-  'sound-imitation': DefaultGameCard,
-  'body-movements': DefaultGameCard,
-  'touch-senses': DefaultGameCard,
-  'emotional-social': DefaultGameCard,
-  'time-clock': DefaultGameCard,
-  'climate-planet': DefaultGameCard,
+  'sound-imitation': EmojiGameCard,
+  'body-movements': EmojiGameCard,
+  'touch-senses': EmojiGameCard,
+  'emotional-social': EmojiGameCard,
+  'time-clock': EmojiGameCard,
+  'climate-planet': EmojiGameCard,
   // 6 משחקים כיפיים חדשים
-  'birds': DefaultGameCard,
-  'bugs-insects': DefaultGameCard,
-  'superheroes': DefaultGameCard,
-  'art-craft': DefaultGameCard,
-  'camping': DefaultGameCard,
-  'fairy-tale-chars': DefaultGameCard,
+  'birds': EmojiGameCard,
+  'bugs-insects': EmojiGameCard,
+  'superheroes': EmojiGameCard,
+  'art-craft': EmojiGameCard,
+  'camping': EmojiGameCard,
+  'fairy-tale-chars': EmojiGameCard,
   // משחקי גיאוגרפיה
   'flags': FlagsGameCard,
   'geography-flags':      GeographyGameCard,
@@ -120,15 +102,15 @@ export const GameCardMap: Partial<Record<GameType, ComponentType<GameItemCardPro
   'nba-teams': createPhotoCard('nba-teams'),
   'exotic-birds': createPhotoCard('exotic-birds'),
   'butterflies': createPhotoCard('butterflies'),
-  'days-of-week': DefaultGameCard,
-  'months-of-year': DefaultGameCard,
-  'ordinals': DefaultGameCard,
-  'spatial-concepts': DefaultGameCard,
-  'number-words': DefaultGameCard,
-  'visual-opposites': DefaultGameCard,
-  'english-cards': DefaultGameCard,
-  'coins-match': DefaultGameCard,
-  'personal-safety': DefaultGameCard,
+  'days-of-week': EmojiGameCard,
+  'months-of-year': EmojiGameCard,
+  'ordinals': EmojiGameCard,
+  'spatial-concepts': EmojiGameCard,
+  'number-words': EmojiGameCard,
+  'visual-opposites': EmojiGameCard,
+  'english-cards': EmojiGameCard,
+  'coins-match': EmojiGameCard,
+  'personal-safety': EmojiGameCard,
 };
 
 /**

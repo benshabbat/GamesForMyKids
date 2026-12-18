@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
  * Unlike the smoke spec, this actually determines the RIGHT answer per round by
  * reading the visible challenge text in ChallengeBox (components/shared/feedback/ChallengeBox.tsx,
  * the quoted Hebrew word) and matching it against a card's accessible name (aria-label,
- * set from item.hebrew in AdvancedCard/SimpleCard/PhotoGameCard regardless of whether the
+ * set from item.hebrew in EmojiGameCard/PhotoGameCard regardless of whether the
  * card also displays that text visually — see components/shared/GameCardMap.tsx).
  *
  * For each game: click a wrong card and assert the challenge does NOT advance and shows

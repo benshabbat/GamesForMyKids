@@ -50,7 +50,7 @@ grep -c "available: true" gamesformykids/lib/registry/registryData/batch*.ts 2>/
 
 # 1d. Game card component(s)
 find gamesformykids/components -name "*Card*" -o -name "*card*" | grep -v node_modules | head -20
-cat gamesformykids/components/shared/cards/SimpleCard.tsx 2>/dev/null | head -60
+cat gamesformykids/components/shared/cards/EmojiGameCard.tsx 2>/dev/null | head -60
 
 # 1e. Open issues (avoid duplicates)
 gh issue list --repo benshabbat/GamesForMyKids --state open --limit 100 \

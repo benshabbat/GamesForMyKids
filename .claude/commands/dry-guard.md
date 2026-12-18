@@ -174,7 +174,7 @@ Should use: <specific component name> from components/game/shared/
 
 **Trigger:** A new component renders a grid of clickable item cards.
 
-**Check:** Are `SimpleCard`, `AdvancedCard`, `GameCardGrid`, `PhotoGameCard` applicable?
+**Check:** Are `EmojiGameCard`, `StartScreenItemCard`, `AnswerCardFrame`, `GameCardGrid`, `PhotoGameCard` applicable?
 
 ```bash
 grep -r "export" gamesformykids/components/shared/cards/ --include="*.tsx" -l

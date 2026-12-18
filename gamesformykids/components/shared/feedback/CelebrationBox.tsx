@@ -1,29 +1,12 @@
 import GenericBox from "../displays/GenericBox";
-import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
 import type { ComponentTypes } from "@/lib/types";
 
-/**
- * 🎯 CelebrationBox עם קונטקסט - ללא props!
- */
-export default function CelebrationBox({ 
-  className = "" 
-}: ComponentTypes.ContextBasedComponentProps) {
-  const { 
-    config, 
-    currentChallenge, 
-    showCelebration 
-  } = useUniversalGame();
-  
-  // אם אין חגיגה או אין אתגר נוכחי, לא להציג
-  if (!showCelebration || !currentChallenge) {
-    return null;
-  }
-  
+/** Shown in place of the challenge after a correct answer. */
+export default function CelebrationBox({ challenge, config }: ComponentTypes.ChallengeBoxProps) {
   const label = config.itemLabel || "פריט";
-  const value = currentChallenge.hebrew;
+  const value = challenge.hebrew;
   const points = 10; // יכול להיות דינמי מהקונטקסט בעתיד
-
-  const funFact = (currentChallenge as { funFact?: string }).funFact;
+  const funFact = challenge.funFact;
 
   return (
     <GenericBox
@@ -32,7 +15,6 @@ export default function CelebrationBox({
       variant="celebration"
       animation="bounce"
       size="large"
-      className={className}
     >
       <p className="text-2xl text-orange-700">
         מצאת את ה{label} {value}!

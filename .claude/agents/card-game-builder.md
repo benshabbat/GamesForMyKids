@@ -1,6 +1,6 @@
 ---
 name: card-game-builder
-description: Builds and extends card-based games for this Next.js/React/TypeScript/Zustand kids' game site — both vocabulary "Style A" recognition games (UltimateGamePage engine: animals, colors, professions, flags, etc.) and literal flip/match pairs games (memory-style). Use proactively when the user wants to add a new card game, a new card deck/category of items, a new card UI variant, or asks about `SimpleCard`/`AdvancedCard`/`GameCardGrid`/`PhotoGameCard` or the memory-match pattern. Also use for card-specific bug fixes (wrong flip state, grid layout, card data shape).
+description: Builds and extends card-based games for this Next.js/React/TypeScript/Zustand kids' game site — both vocabulary "Style A" recognition games (UltimateGamePage engine: animals, colors, professions, flags, etc.) and literal flip/match pairs games (memory-style). Use proactively when the user wants to add a new card game, a new card deck/category of items, a new card UI variant, or asks about `EmojiGameCard`/`StartScreenItemCard`/`GameCardGrid`/`PhotoGameCard` or the memory-match pattern. Also use for card-specific bug fixes (wrong flip state, grid layout, card data shape).
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---
@@ -23,11 +23,13 @@ Building one of these means touching:
 `BaseGameItem` = `GameDataItem{name,hebrew,english,emoji?,color?,sound?[]}` extended with optional `id, svg, digit, shape, colorName, svgPath, plural, funFact, hebrewNikud`.
 
 ### Card rendering components — know which one fits
-- `SimpleCard` — plain button card (item/hebrewText/secondaryText/icon/color/size/shape/shadow/hoverEffect). Reads `showNikud` from `useAudioSettingsStore` to prefer `item.hebrewNikud` automatically — don't hand-roll nikud logic.
-- `AdvancedCard` — richer variant: gradient/aspect/borderRadius/animation/backgroundPattern, emoji+Hebrew+English+digit+description, `isSelected` ring. Uses lookup maps in `cardStyleMaps.ts` — **never generate Tailwind class names dynamically** (e.g. `bg-${color}-400`), add a new entry to the lookup map instead, or the class gets purged at build time.
-- `GameCardGrid<T>` — the grid wrapper almost every Style A game uses: `items, onItemClick, currentChallenge, gridCols, maxWidth, gap, showSoundIcon, compareKey (default 'name'), renderCustomCard, focusedIdx`. Handles shake-on-wrong, correct-ring highlight, hover/long-press English tooltip, grid fillers. Use `renderCustomCard` before reaching for a bespoke grid.
-- `PhotoGameCard` — photo-based cards via `PHOTO_CARD_CONFIGS`/`createPhotoCard(gameType)`, falls back to emoji on image load error. Use for photo-quiz style games only.
-- **Import gotcha**: `components/shared/cards/index.ts` only re-exports `ColoredShapeCard`, `GameCardGrid`, `UnifiedCard`. `SimpleCard`, `AdvancedCard`, `PhotoGameCard` must be imported directly from their file, not the barrel.
+- `EmojiGameCard` — the in-game card (`{ item, onClick }`): the emoji only, no label, so the child recognises the picture; its aria-label is the Hebrew name. The default in `GameCardMap`.
+- `StartScreenItemCard` — the round study card on the start screen (`{ item, onClick, showSoundIcon }`), used by `AutoStartScreen`.
+- `MathGameCard` / `CountingGameCard` — number answer cards (math adds the emoji row).
+- `AnswerCardFrame` — the shared square answer-button frame. `PhotoGameCard` (photo decks via `PHOTO_CARD_CONFIGS`/`createPhotoCard(gameType)`, emoji fallback on image error) and `GeographyCards.tsx` (`FlagsGameCard`, `GeographyGameCard`, `GeographyTextCard`) sit on it; a new answer card with its own content should too.
+- **Never generate Tailwind class names dynamically** (e.g. `bg-${color}-400`): write the full class or add it to a lookup map, or it gets purged at build time.
+- `GameCardGrid<T>` — the grid wrapper every Style A game uses: `items, currentChallenge, gridCols, maxWidth, gap, compareKey (default 'name'), renderCustomCard (required: the card handles its own click), focusedIdx`. Handles the correct-ring highlight, hover/long-press English tooltip and grid fillers.
+- **Imports**: there is no barrel in `components/shared/cards/`; import each card from its own file.
 
 ## Family 2 — Flip/match pairs games (memory-style, Style D custom)
 

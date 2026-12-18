@@ -1,16 +1,13 @@
 "use client";
 import Image from 'next/image';
 import GenericBox from "../displays/GenericBox";
-import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
+import type { ComponentTypes } from "@/lib/types";
 
-export default function GeographyChallengeBox() {
-  const { currentChallenge, showCelebration, gameType } = useUniversalGame();
-
-  if (!currentChallenge || showCelebration) return null;
-
-  const iso2 = currentChallenge.id ?? currentChallenge.name;
+/** Geography challenge: the country's flag with a flags / capitals / continents question. */
+export default function GeographyChallengeBox({ challenge, gameType }: ComponentTypes.ChallengeBoxProps) {
+  const iso2 = challenge.id ?? challenge.name;
   const flagUrl = `https://flagcdn.com/w160/${iso2}.png`;
-  const countryName = currentChallenge.plural ?? currentChallenge.hebrew;
+  const countryName = challenge.plural ?? challenge.hebrew;
 
   let title: string;
   let questionText: string;

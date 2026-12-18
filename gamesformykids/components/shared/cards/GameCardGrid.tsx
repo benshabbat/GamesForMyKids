@@ -4,22 +4,18 @@ import { ComponentTypes } from "@/lib/types";
 import { useGridFillers } from "@/hooks";
 import { useCardGridInteractions } from "@/hooks/shared/ui/useCardGridInteractions";
 import { getItemKey, isSameItem } from "./gameCardGridUtils";
-import { aspectClasses, borderRadiusClasses, hoverClasses, shadowClasses } from "./cardStyleMaps";
 
 type GameItemType = ComponentTypes.GameItemType;
 type GameCardGridProps<T extends GameItemType> = ComponentTypes.GameCardGridProps<T>;
 
 export function GameCardGrid<T extends GameItemType>({
   items,
-  onItemClick: propOnItemClick,
   currentChallenge,
   gridCols = "grid-cols-2 md:grid-cols-3",
   maxWidth = "max-w-3xl",
   gap = "gap-6",
-  showSoundIcon = false,
   compareKey = 'name' as keyof T,
   renderCustomCard,
-  cardClassName = "",
   focusedIdx,
 }: GameCardGridProps<T>) {
   const fillerCount = useGridFillers(
@@ -27,13 +23,7 @@ export function GameCardGrid<T extends GameItemType>({
     typeof gridCols === 'string' ? gridCols : { mobile: gridCols, tablet: gridCols, desktop: gridCols }
   );
 
-  const { tooltipKey, shakeKey, getTooltipHandlers, shake, setItemRef } = useCardGridInteractions(focusedIdx);
-
-  const handleItemClick = (item: T) => {
-    if (!propOnItemClick) return;
-    propOnItemClick(item);
-    if (!isSameItem(item, currentChallenge, compareKey)) shake(getItemKey(item, compareKey));
-  };
+  const { tooltipKey, getTooltipHandlers, setItemRef } = useCardGridInteractions(focusedIdx);
 
   return (
     <div className={`grid ${gridCols} ${gap} ${maxWidth} mx-auto`}>
@@ -65,55 +55,7 @@ export function GameCardGrid<T extends GameItemType>({
                 <div className="w-2 h-2 bg-gray-900 rotate-45 mx-auto -mt-1" />
               </div>
             )}
-            {renderCustomCard ? (
-              renderCustomCard(item, isCorrect)
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleItemClick(item)}
-                aria-label={
-                  'hebrew' in item ? String(itemObj.hebrew)
-                  : 'digit' in item ? String(itemObj.digit)
-                  : itemKey
-                }
-                className={`
-                  w-full ${aspectClasses.square} ${borderRadiusClasses['3xl']} cursor-pointer transition-[transform,box-shadow]
-                  duration-300 ${hoverClasses.scale} ${shadowClasses.xl} ${hoverClasses.glow}
-                  bg-linear-to-br from-gray-400 to-gray-600
-                  border-8 border-white
-                  ${isCorrect ? "ring-4 ring-green-400 ring-offset-4" : ""}
-                  ${shakeKey === itemKey ? "animate-shake" : ""}
-                  ${cardClassName}
-                `}
-              >
-                <div className="w-full h-full flex flex-col items-center justify-center text-white">
-                  {'hebrew' in item && (
-                    <div className="text-4xl md:text-6xl font-bold mb-2">
-                      {String(item.hebrew)}
-                    </div>
-                  )}
-                  {'english' in item && (
-                    <div className="text-lg md:text-xl font-semibold">
-                      {String(item.english)}
-                    </div>
-                  )}
-                  {'digit' in item && (
-                    <div className="text-6xl md:text-8xl font-bold mb-2">
-                      {String(item.digit)}
-                    </div>
-                  )}
-                  {showSoundIcon && (
-                    <div className="mt-2 opacity-70">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 mx-auto">
-                        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                      </svg>
-                    </div>
-                  )}
-                </div>
-              </button>
-            )}
+            {renderCustomCard(item, isCorrect)}
           </div>
         );
       })}

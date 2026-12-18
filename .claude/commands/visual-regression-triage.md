@@ -129,10 +129,10 @@ No critical Tailwind config changes detected. ✅
 
 ### High — shared component changes affecting multiple pages
 
-#### SimpleCard component (components/shared/cards/SimpleCard.tsx)
+#### EmojiGameCard component (components/shared/cards/EmojiGameCard.tsx)
 Change type: className modification
 Diff summary: Removed `overflow-hidden` from card wrapper
-Risk: Content (long text, images) may overflow card boundaries on all games using SimpleCard
+Risk: Content (long text, images) may overflow card boundaries on all games using EmojiGameCard
 Games affected: animals, colors, professions, shapes (and ~30 more)
 
 Manual review needed:
@@ -184,7 +184,7 @@ No RTL-related classes removed. ✅
 ### Summary: what to open in browser
 
 Priority review list (open in this order):
-1. Any game using SimpleCard — check card overflow
+1. Any game using EmojiGameCard — check card overflow
 2. GenericStartScreen on mobile — check step layout
 3. http://localhost:3000/games/animals — check spacing
 
@@ -196,7 +196,7 @@ Total screens to review: 3–5 (fast visual check, ~10 minutes)
 ## Rules
 
 - **Classify changes as "expected" vs "potential bug"** — not everything in the diff is a problem.
-- **Shared components have multiplicative blast radius** — a 2-class change in SimpleCard affects 50+ games.
+- **Shared components have multiplicative blast radius** — a 2-class change in EmojiGameCard affects 50+ games.
 - **RTL is a first-class concern** in this Hebrew-first app — always check RTL-related changes.
 - **Gradient text fallbacks are required** — never accept removal of the solid color fallback.
 - **Produce a short, focused browser review checklist** — not a list of 50 pages.

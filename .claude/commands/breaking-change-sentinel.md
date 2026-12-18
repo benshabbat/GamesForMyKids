@@ -175,8 +175,8 @@ Action: Verify all 7 callers have been updated to handle the removed game type.
 ---
 
 #### 3. [MEDIUM] Component prop removed
-File: components/shared/cards/SimpleCard.tsx
-Symbol: SimpleCardProps
+File: components/shared/cards/EmojiGameCard.tsx
+Symbol: EmojiGameCardProps
 Change: `subtitle?: string` field removed
 Callers affected: 3 files
 Files: components/game/animals/AnimalCard.tsx, ...
@@ -186,7 +186,7 @@ Action: Either keep the prop (mark @deprecated) or update all 3 callers.
 
 ### Non-breaking additions
 
-- `NewOptionalProp?: string` added to SimpleCardProps — callers unaffected
+- `NewOptionalProp?: string` added to EmojiGameCardProps — callers unaffected
 - New export `useNewHelper` added to hooks/shared/ — additive
 
 ---

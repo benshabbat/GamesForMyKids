@@ -2,7 +2,6 @@
 
 import { useGameSessionStore } from "@/lib/stores/gameSessionStore";
 import { GameItemCardProps } from "@/lib/types/components/cards";
-import { hoverClasses } from "./cardStyleMaps";
 
 const COLORS = [
   { bg: "bg-orange-400", hover: "hover:bg-orange-500", border: "border-orange-300" },
@@ -35,7 +34,7 @@ export default function MathGameCard({ item, onClick, showEmojis = true }: GameI
         border-4 rounded-3xl p-4 w-full aspect-square
         flex flex-col items-center justify-center gap-2
         shadow-lg hover:shadow-xl
-        transform ${hoverClasses['scale-sm']} active:scale-95
+        transform hover:scale-105 active:scale-95
         transition-[transform,box-shadow] duration-200 cursor-pointer
       `}
     >
@@ -57,3 +56,7 @@ export default function MathGameCard({ item, onClick, showEmojis = true }: GameI
     </button>
   );
 }
+
+// Counting options are bare numbers (no emoji), so a picture card would be
+// blank: show the numeral instead.
+export const CountingGameCard = (props: GameItemCardProps) => <MathGameCard {...props} showEmojis={false} />;
