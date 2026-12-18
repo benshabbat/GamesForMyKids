@@ -57,12 +57,12 @@ export function useMarketGame() {
   const customerId = customer?.id;
   useEffect(() => {
     if (!customerId || !spokenOrder) return;
-    const id = setTimeout(() => speakHebrew(spokenOrder), 300);
+    const id = setTimeout(() => speakHebrew(spokenOrder, { interrupt: true }), 300);
     return () => clearTimeout(id);
   }, [customerId, spokenOrder]);
 
   const repeatOrder = () => {
-    if (customer) speakHebrew(orderSpeech(customer));
+    if (customer) speakHebrew(orderSpeech(customer), { interrupt: true });
   };
 
   return {

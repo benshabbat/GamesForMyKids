@@ -38,6 +38,6 @@ describe('hebrew-letters audio', () => {
     const bet = hebrewLetters.find((l) => l.letter === 'ב')!;
     useHebrewLettersStore.getState().selectLetter(bet);
     useHebrewLettersStore.getState().playLetterSound(bet.letter);
-    expect(speak).toHaveBeenLastCalledWith(`הָאוֹת ${bet.pronunciationNikud}`, undefined);
+    expect(speak).toHaveBeenLastCalledWith(`הָאוֹת ${bet.pronunciationNikud}`, { interrupt: true });
   });
 });

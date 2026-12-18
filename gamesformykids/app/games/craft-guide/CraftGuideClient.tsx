@@ -14,8 +14,9 @@ export default function CraftGuideClient() {
 
   useEffect(() => {
     if (phase === 'materials' && project) {
-      const matList = project.materials.join(', ');
-      speakHebrew(`נֶהְדָּר! לְ${project.name} תִּצְטָרֵךְ: ${matList}. לְחַץ עַל "בּוֹאוּ נַתְחִיל" כְּשֶׁאַתָּה מוּכָן!`);
+      const matList = (project.materialsNikud ?? project.materials).join(', ');
+      // "לְ" + name would be wrong for names starting with a sheva (לִסְפִינַת), so use "בִּשְׁבִיל".
+      speakHebrew(`נֶהְדָּר! בִּשְׁבִיל ${project.nameNikud ?? project.name} תִּצְטָרֵךְ: ${matList}. לְחַץ עַל "בּוֹאוּ נַתְחִיל" כְּשֶׁאַתָּה מוּכָן!`, { interrupt: true });
     }
   }, [phase, project]);
 

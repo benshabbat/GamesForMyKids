@@ -23,17 +23,9 @@ export function useGameAudio() {
     }
   }, [audioContext, speechEnabled, setSpeechEnabled, setAudioContext]);
 
-  const playSuccessSound = useCallback(() => {
-    playThemedSound(audioContext, 'success', theme);
-  }, [audioContext, theme]);
-
-  const playWrongSound = useCallback(() => {
-    playThemedSound(audioContext, 'wrong', theme);
-  }, [audioContext, theme]);
-
-  const playLevelUpSound = useCallback(() => {
-    playThemedSound(audioContext, 'levelUp', theme);
-  }, [audioContext, theme]);
+  const playSuccessSound = useCallback(() => playThemedSound('success', theme), [theme]);
+  const playWrongSound = useCallback(() => playThemedSound('wrong', theme), [theme]);
+  const playLevelUpSound = useCallback(() => playThemedSound('levelUp', theme), [theme]);
 
   return {
     audioContext,

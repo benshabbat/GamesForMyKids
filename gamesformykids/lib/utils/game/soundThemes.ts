@@ -1,128 +1,71 @@
 /**
- * Synthesized sound theme packs using Web Audio API.
- * No audio files — all sounds are generated in real-time.
+ * Synthesized sound theme packs. No audio files: each sound is a list of tones
+ * played on the shared audio context, so they all respect the sound toggle.
  */
 
 import type { SoundTheme } from '@/lib/stores/soundThemeStore';
-
-function osc(
-  ctx: AudioContext,
-  freq: number,
-  type: OscillatorType,
-  gain: number,
-  startAt: number,
-  duration: number,
-  freqEnd?: number,
-) {
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.connect(g);
-  g.connect(ctx.destination);
-  o.type = type;
-  o.frequency.setValueAtTime(freq, startAt);
-  if (freqEnd !== undefined) {
-    o.frequency.linearRampToValueAtTime(freqEnd, startAt + duration);
-  }
-  g.gain.setValueAtTime(0, startAt);
-  g.gain.linearRampToValueAtTime(gain, startAt + 0.03);
-  g.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
-  o.start(startAt);
-  o.stop(startAt + duration + 0.01);
-}
-
-// ── Default: C-major chord (existing behaviour) ────────────────────────────
-function defaultSuccess(ctx: AudioContext) {
-  const notes = [261.63, 329.63, 392.0]; // C4 E4 G4
-  notes.forEach((freq, i) => osc(ctx, freq, 'sine', 0.1, ctx.currentTime + i * 0.1, 0.3));
-}
-
-function defaultWrong(ctx: AudioContext) {
-  osc(ctx, 180, 'sawtooth', 0.08, ctx.currentTime, 0.25, 120);
-}
-
-function defaultLevelUp(ctx: AudioContext) {
-  [261.63, 329.63, 392.0, 523.25].forEach(
-    (freq, i) => osc(ctx, freq, 'sine', 0.12, ctx.currentTime + i * 0.12, 0.35),
-  );
-}
-
-// ── Farm: Cowbell-like ding + muted thud ──────────────────────────────────
-function farmSuccess(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  osc(ctx, 587, 'triangle', 0.12, t, 0.4);       // cowbell high
-  osc(ctx, 440, 'triangle', 0.08, t + 0.05, 0.35); // cowbell low
-  osc(ctx, 220, 'sine',     0.06, t + 0.1,  0.5);  // warm resonance
-}
-
-function farmWrong(ctx: AudioContext) {
-  osc(ctx, 110, 'square', 0.06, ctx.currentTime, 0.3, 90); // low oink-ish thud
-}
-
-function farmLevelUp(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  [392, 523, 659, 784].forEach(
-    (freq, i) => osc(ctx, freq, 'triangle', 0.1, t + i * 0.1, 0.4),
-  );
-}
-
-// ── Space: Laser sweep ─────────────────────────────────────────────────────
-function spaceSuccess(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  osc(ctx, 300, 'sawtooth', 0.07, t,       0.25, 900); // laser up
-  osc(ctx, 600, 'sine',     0.06, t + 0.2, 0.3,  600); // sparkle
-}
-
-function spaceWrong(ctx: AudioContext) {
-  osc(ctx, 800, 'sawtooth', 0.07, ctx.currentTime, 0.25, 200); // laser down
-}
-
-function spaceLevelUp(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  osc(ctx, 200, 'sawtooth', 0.08, t,       0.6, 1200);
-  osc(ctx, 400, 'sine',     0.06, t + 0.15, 0.5, 800);
-  osc(ctx, 800, 'sine',     0.04, t + 0.3,  0.4, 1600);
-}
-
-// ── Jungle: Bird chirp ─────────────────────────────────────────────────────
-function jungleSuccess(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  osc(ctx, 1200, 'sine', 0.08, t,       0.12, 1800); // chirp up
-  osc(ctx, 1000, 'sine', 0.07, t + 0.15, 0.12, 1400); // second chirp
-  osc(ctx, 800,  'sine', 0.06, t + 0.3,  0.15, 1000); // echo
-}
-
-function jungleWrong(ctx: AudioContext) {
-  osc(ctx, 600, 'sine', 0.07, ctx.currentTime, 0.2, 300); // descending hoot
-}
-
-function jungleLevelUp(ctx: AudioContext) {
-  const t = ctx.currentTime;
-  [1200, 1400, 1600, 2000].forEach(
-    (freq, i) => osc(ctx, freq, 'sine', 0.07, t + i * 0.1, 0.2, freq * 1.3),
-  );
-}
-
-// ── Dispatch table ─────────────────────────────────────────────────────────
-type SoundFn = (ctx: AudioContext) => void;
-
-const THEMES: Record<SoundTheme, { success: SoundFn; wrong: SoundFn; levelUp: SoundFn }> = {
-  default: { success: defaultSuccess, wrong: defaultWrong, levelUp: defaultLevelUp },
-  farm:    { success: farmSuccess,    wrong: farmWrong,    levelUp: farmLevelUp },
-  space:   { success: spaceSuccess,   wrong: spaceWrong,   levelUp: spaceLevelUp },
-  jungle:  { success: jungleSuccess,  wrong: jungleWrong,  levelUp: jungleLevelUp },
-};
+import { useSoundThemeStore } from '@/lib/stores/soundThemeStore';
+import { playTones, type Tone } from '@/lib/utils/audio/playTone';
 
 type SoundType = 'success' | 'wrong' | 'levelUp';
 
+const arpeggio = (
+  frequencies: readonly number[],
+  step: number,
+  rest: Omit<Tone, 'frequency' | 'at'>,
+): Tone[] => frequencies.map((frequency, i) => ({ frequency, at: i * step, ...rest }));
+
+const C_MAJOR = [261.63, 329.63, 392.0];
+
+const THEMES: Record<SoundTheme, Record<SoundType, readonly Tone[]>> = {
+  // C-major chord, broken
+  default: {
+    success: arpeggio(C_MAJOR, 0.1, { duration: 0.3, gain: 0.1 }),
+    wrong: [{ frequency: 180, frequencyEnd: 120, type: 'sawtooth', duration: 0.25, gain: 0.08 }],
+    levelUp: arpeggio([...C_MAJOR, 523.25], 0.12, { duration: 0.35, gain: 0.12 }),
+  },
+  // Cowbell-like ding + muted thud
+  farm: {
+    success: [
+      { frequency: 587, type: 'triangle', duration: 0.4, gain: 0.12 },
+      { frequency: 440, type: 'triangle', at: 0.05, duration: 0.35, gain: 0.08 },
+      { frequency: 220, at: 0.1, duration: 0.5, gain: 0.06 },
+    ],
+    wrong: [{ frequency: 110, frequencyEnd: 90, type: 'square', duration: 0.3, gain: 0.06 }],
+    levelUp: arpeggio([392, 523, 659, 784], 0.1, { type: 'triangle', duration: 0.4, gain: 0.1 }),
+  },
+  // Laser sweeps
+  space: {
+    success: [
+      { frequency: 300, frequencyEnd: 900, type: 'sawtooth', duration: 0.25, gain: 0.07 },
+      { frequency: 600, at: 0.2, duration: 0.3, gain: 0.06 },
+    ],
+    wrong: [{ frequency: 800, frequencyEnd: 200, type: 'sawtooth', duration: 0.25, gain: 0.07 }],
+    levelUp: [
+      { frequency: 200, frequencyEnd: 1200, type: 'sawtooth', duration: 0.6, gain: 0.08 },
+      { frequency: 400, frequencyEnd: 800, at: 0.15, duration: 0.5, gain: 0.06 },
+      { frequency: 800, frequencyEnd: 1600, at: 0.3, duration: 0.4, gain: 0.04 },
+    ],
+  },
+  // Bird chirps
+  jungle: {
+    success: [
+      { frequency: 1200, frequencyEnd: 1800, duration: 0.12, gain: 0.08 },
+      { frequency: 1000, frequencyEnd: 1400, at: 0.15, duration: 0.12, gain: 0.07 },
+      { frequency: 800, frequencyEnd: 1000, at: 0.3, duration: 0.15, gain: 0.06 },
+    ],
+    wrong: [{ frequency: 600, frequencyEnd: 300, duration: 0.2, gain: 0.07 }],
+    levelUp: [1200, 1400, 1600, 2000].map((frequency, i) => ({
+      frequency, frequencyEnd: frequency * 1.3, at: i * 0.1, duration: 0.2, gain: 0.07,
+    })),
+  },
+};
+
+/** Plays a feedback sound in the given theme, or in the one picked in settings. */
 export function playThemedSound(
-  ctx: AudioContext | null,
   type: SoundType,
-  theme: SoundTheme,
+  theme: SoundTheme = useSoundThemeStore.getState().theme,
+  preferred?: AudioContext | null,
 ): void {
-  if (!ctx) return;
-  try {
-    THEMES[theme][type](ctx);
-  } catch {
-    // Ignore AudioContext errors (e.g. closed context)
-  }
+  playTones(THEMES[theme][type], preferred);
 }

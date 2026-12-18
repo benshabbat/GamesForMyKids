@@ -8,6 +8,13 @@ import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { getRandomItem } from '@/lib/utils';
+import { HEBREW_WORD_NIKUD } from '@/lib/constants/hebrewWords';
+
+/** Words in WORDS that HEBREW_WORD_NIKUD does not cover. */
+const EXTRA_NIKUD: Record<string, string> = { 'אוטו': 'אוֹטוֹ', 'ציפור': 'צִפּוֹר', 'עוגה': 'עוּגָה' };
+/** The pointed form of a bubble word, for TTS only. */
+const spoken = (word: string): string =>
+  (HEBREW_WORD_NIKUD as Record<string, string>)[word] ?? EXTRA_NIKUD[word] ?? word;
 
 const WORDS = [
   { word: 'כלב',    color: '#3b82f6' }, { word: 'חתול',   color: '#ef4444' },
@@ -57,7 +64,7 @@ export function useLetterSlicerGame() {
     const t = getRandomItem(pool)!.word;
     targetRef.current = t;
     setTarget(t);
-    speakHebrew(`חֲתוֹךְ אֶת: ${t}`);
+    speakHebrew(`חֲתוֹךְ אֶת: ${spoken(t)}`, { interrupt: true });
   }, []);
 
   const startGame = useCallback((d: Difficulty) => {
@@ -77,7 +84,7 @@ export function useLetterSlicerGame() {
 
   const endGame = useCallback(() => {
     setPhase('result');
-    setTimeout(() => speakHebrew(`כָּל הַכָּבוֹד! קִבַּלְתָּ ${scoreRef.current} נְקֻדּוֹת!`), 300);
+    setTimeout(() => speakHebrew(`כָּל הַכָּבוֹד! קִבַּלְתָּ ${scoreRef.current} נְקֻדּוֹת!`, { interrupt: true }), 300);
   }, [setPhase]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
@@ -180,12 +187,12 @@ export function useLetterSlicerGame() {
         bubblesRef.current.splice(i, 1);
         scoreRef.current += 10; setScore(scoreRef.current);
         successTimer.current = 350;
-        speakHebrew(`כֵּן! ${b.word}!`);
+        speakHebrew(`כֵּן! ${spoken(b.word)}!`, { interrupt: true });
         targetRef.current = ''; setTarget('');
       } else {
         flashTimer.current = 400;
         heartsRef.current -= 1; setHearts(heartsRef.current);
-        speakHebrew('לֹא נָכוֹן!');
+        speakHebrew('לֹא נָכוֹן!', { interrupt: true });
         if (heartsRef.current <= 0) setTimeout(endGame, 500);
       }
       break;

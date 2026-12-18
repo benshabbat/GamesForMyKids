@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useCrosswordStore } from './crosswordStore';
 import CrosswordMenuScreen from './components/CrosswordMenuScreen';
 import CrosswordResultScreen from './components/CrosswordResultScreen';
 import CrosswordPlayScreen from './components/CrosswordPlayScreen';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { ANSWER_NIKUD } from './data/answerNikud';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/speaker';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
 
 const useCrosswordGame = createPhaseGameHook(
@@ -16,6 +17,7 @@ const useCrosswordGame = createPhaseGameHook(
 );
 
 export default function CrosswordClient() {
+  useEffect(() => () => cancelSpeech(), []);
   const {
     phase, puzzle, grid, selectedClue, selectedCell, score, completedClues,
     startGame, selectClue, selectCell, typeLetter, deleteLastLetter, nextPuzzle, restart,
@@ -23,13 +25,13 @@ export default function CrosswordClient() {
 
   const handleSelectClue = useCallback((clue: Parameters<typeof selectClue>[0]) => {
     selectClue(clue);
-    speakHebrew(clue.clue);
+    speakHebrew(clue.clue, { interrupt: true });
   }, [selectClue]);
 
   const handleCellClick = useCallback((row: number, col: number) => {
     selectCell(row, col);
     const { selectedClue: clue } = useCrosswordStore.getState();
-    if (clue) speakHebrew(clue.clue);
+    if (clue) speakHebrew(clue.clue, { interrupt: true });
   }, [selectCell]);
 
   const handleLetter = useCallback((letter: string) => {
@@ -39,7 +41,7 @@ export default function CrosswordClient() {
     // not again when a letter of an already-finished word is retyped.
     const { completedClues: after, puzzle: p } = useCrosswordStore.getState();
     const justDone = p?.clues.find((c) => after.has(c.number) && !before.has(c.number));
-    if (justDone) speakHebrew(`כָּל הַכָּבוֹד! ${justDone.answer}!`);
+    if (justDone) speakHebrew(`כָּל הַכָּבוֹד! ${ANSWER_NIKUD[justDone.answer] ?? justDone.answer}!`, { interrupt: true });
   }, [typeLetter]);
 
   if (phase === 'menu') {

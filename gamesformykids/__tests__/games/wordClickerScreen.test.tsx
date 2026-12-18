@@ -45,6 +45,6 @@ describe('WordClickerScreen', () => {
 
     expect(useWordClickerStore.getState().score).toBe(1);
     expect(speakHebrew).toHaveBeenCalledTimes(1);
-    expect(speakHebrew).toHaveBeenCalledWith(WORD_PRONUNCIATIONS['כלב']);
+    expect(speakHebrew).toHaveBeenCalledWith(WORD_PRONUNCIATIONS['כלב'], { interrupt: true });
   });
 });

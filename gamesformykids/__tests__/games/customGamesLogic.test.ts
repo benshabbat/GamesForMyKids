@@ -226,14 +226,14 @@ describe('team-picker', () => {
 
 describe('market-game', () => {
   it('says the number before a plural noun, agreeing with the noun', () => {
-    expect(quantityPhrase(item('apple'), 1)).toBe('תפוח אֶחָד');
-    expect(quantityPhrase(item('banana'), 1)).toBe('בננה אַחַת');
-    expect(quantityPhrase(item('apple'), 2)).toBe('שְׁנֵי תפוחים');
-    expect(quantityPhrase(item('banana'), 2)).toBe('שְׁתֵּי בננות');
-    expect(quantityPhrase(item('orange'), 5)).toBe('חֲמִשָּׁה תפוזים');
-    expect(quantityPhrase(item('tomato'), 5)).toBe('חָמֵשׁ עגבניות');
-    expect(quantityPhrase(item('carrot'), 12)).toBe('שְׁנֵים עָשָׂר גזרים');
-    expect(quantityPhrase(item('banana'), 20)).toBe('עֶשְׂרִים בננות');
+    expect(quantityPhrase(item('apple'), 1)).toBe('תַּפּוּחַ אֶחָד');
+    expect(quantityPhrase(item('banana'), 1)).toBe('בָּנָנָה אַחַת');
+    expect(quantityPhrase(item('apple'), 2)).toBe('שְׁנֵי תַּפּוּחִים');
+    expect(quantityPhrase(item('banana'), 2)).toBe('שְׁתֵּי בָּנָנוֹת');
+    expect(quantityPhrase(item('orange'), 5)).toBe('חֲמִשָּׁה תַּפּוּזִים');
+    expect(quantityPhrase(item('tomato'), 5)).toBe('חָמֵשׁ עַגְבָנִיּוֹת');
+    expect(quantityPhrase(item('carrot'), 12)).toBe('שְׁנֵים עָשָׂר גְּזָרִים');
+    expect(quantityPhrase(item('banana'), 20)).toBe('עֶשְׂרִים בָּנָנוֹת');
   });
 
   it('has a spoken number for every count the game can ask for', () => {
@@ -244,8 +244,8 @@ describe('market-game', () => {
 
   it('uses the customer\'s gender in the order', () => {
     const order = { item: item('lemon'), count: 3 };
-    expect(orderSpeech({ name: 'מיה', female: true, order })).toBe('מיה אוֹמֶרֶת: אֲנִי רוֹצָה שְׁלוֹשָׁה לימונים!');
-    expect(orderSpeech({ name: 'נועם', female: false, order })).toBe('נועם אוֹמֵר: אֲנִי רוֹצֶה שְׁלוֹשָׁה לימונים!');
+    expect(orderSpeech({ name: 'מיה', female: true, order })).toBe('מיה אוֹמֶרֶת: אֲנִי רוֹצָה שְׁלוֹשָׁה לִימוֹנִים!');
+    expect(orderSpeech({ name: 'נועם', female: false, order })).toBe('נֹעַם אוֹמֵר: אֲנִי רוֹצֶה שְׁלוֹשָׁה לִימוֹנִים!');
   });
 
   it('pairs girls\' names with girl emoji', () => {

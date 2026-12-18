@@ -6,6 +6,7 @@ import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { shuffle as shuffled } from '@/lib/utils/game/cardUtils';
 import { LEVELS, LEVELS_PER_GAME, type Level } from './slingshotLevels';
 import {
@@ -54,7 +55,7 @@ export function useSlingshotGame() {
     setPhase('aiming');
     setLevelIdx(idx);
     levelIdxRef.current = idx;
-    speakHebrew(level.letter);
+    speakHebrew(hebrewLetterName(level.letter), { interrupt: true });
   }, [buildBoxes, setPhase]);
 
   const startGame = useCallback(() => {
@@ -128,7 +129,7 @@ export function useSlingshotGame() {
             setFeedbackText(`❌ ${box.word} לא מתחיל ב-${gameLevelsRef.current[levelIdxRef.current]?.letter}`);
           }
           setFeedbackOk(ok);
-          speakHebrew(box.word);
+          speakHebrew(box.word, { interrupt: true });
           feedbackTimerRef.current = 1800;
           setPhase('feedback');
           break;

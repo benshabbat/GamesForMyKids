@@ -2,6 +2,7 @@
 
 import { QuizProgress, QuizAnswerGrid, QuizFeedback } from '@/components/game/quiz';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import type { WordWheelQuestion as WheelQ } from '@/lib/quiz/data/word-wheel';
 import { useWordWheelSpin } from './useWordWheelSpin';
 
@@ -22,6 +23,11 @@ function buildEmojiMap(q: WheelQ): Record<string, string> {
   };
 }
 
+/** TTS reads a bare letter unpredictably, so say "באות <letter name>" instead of "ב-X". */
+function spokenPrompt(q: WheelQ): string {
+  return q.prompt.replace(`בְּ-${q.letter}`, `בָּאוֹת ${hebrewLetterName(q.letter)}`);
+}
+
 interface Props {
   current: WheelQ;
   choices: string[];
@@ -29,7 +35,7 @@ interface Props {
 }
 
 export default function WordWheelQuestion({ current, choices, onSelect }: Props) {
-  const { spinPhase, rotation, startSpin } = useWordWheelSpin(current.id, () => speakHebrew(current.prompt));
+  const { spinPhase, rotation, startSpin } = useWordWheelSpin(current.id, () => speakHebrew(spokenPrompt(current), { interrupt: true }));
   const emojiMap = buildEmojiMap(current);
 
   return (

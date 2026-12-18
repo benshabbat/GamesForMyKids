@@ -24,7 +24,7 @@ export default function WordSearchClient() {
     if (ok) {
       const { found: newFound, placed: ps } = useWordSearchStore.getState();
       const justFound = ps.find(pw => newFound.has(pw.word) && !found.has(pw.word));
-      if (justFound) speakHebrew(WORD_PRONUNCIATIONS[justFound.word] ?? justFound.word);
+      if (justFound) speakHebrew(WORD_PRONUNCIATIONS[justFound.word] ?? justFound.word, { interrupt: true });
     }
     return ok;
   };

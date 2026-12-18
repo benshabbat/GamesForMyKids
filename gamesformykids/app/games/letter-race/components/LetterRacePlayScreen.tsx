@@ -30,7 +30,7 @@ export default function LetterRacePlayScreen() {
         feedback === 'wrong'   ? 'bg-red-50 ring-4 ring-red-400' : ''
       }`}>
         <button
-          onClick={() => speakHebrew(`בְּאֵיזוֹ אוֹת מַתְחִיל ${q.word}?`)}
+          onClick={() => speakHebrew(`בְּאֵיזוֹ אוֹת מַתְחִיל ${q.spoken}?`, { interrupt: true })}
           className="text-6xl mb-3 block mx-auto leading-none hover:scale-110 transition-transform"
           aria-label={`שמע: ${q.word}`}
         >

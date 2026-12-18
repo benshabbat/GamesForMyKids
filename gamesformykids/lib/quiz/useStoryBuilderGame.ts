@@ -1,7 +1,7 @@
 'use client';
 import { useState, useCallback, useMemo } from 'react';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
-import { STORY_TEMPLATES, type StoryTemplate, type Blank } from './data/storyBuilderData';
+import { STORY_TEMPLATES, buildSpokenStory, type StoryTemplate, type Blank } from './data/storyBuilderData';
 import { useQuizStoreReset } from '@/lib/quiz/useQuizSession';
 import { shuffle } from '@/lib/utils';
 
@@ -44,5 +44,10 @@ export function useStoryBuilderGame() {
     return story.segments.reduce((acc, seg, i) => acc + seg + (filledWords[i] ?? ''), '');
   }, [story, filledWords, blanks.length]);
 
-  return { phase, story, currentBlank, currentBlankIdx: index, filledWords, completedStory, startGame, selectWord, restart };
+  const spokenStory: string | null = useMemo(
+    () => (completedStory === null ? null : buildSpokenStory(story, filledWords)),
+    [completedStory, story, filledWords],
+  );
+
+  return { phase, story, currentBlank, currentBlankIdx: index, filledWords, completedStory, spokenStory, startGame, selectWord, restart };
 }

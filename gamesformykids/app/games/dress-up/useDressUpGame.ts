@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/speaker';
 import { shuffle } from '@/lib/utils';
 
 export type Zone = 'head' | 'neck' | 'torso' | 'hands' | 'legs' | 'feet';
@@ -71,7 +71,7 @@ export function useDressUpGame() {
   // Speak the prompt whenever a new question loads
   useEffect(() => {
     if (!current) return;
-    const id = setTimeout(() => speakHebrew(current.prompt), 300);
+    const id = setTimeout(() => speakHebrew(current.prompt, { interrupt: true }), 300);
     return () => clearTimeout(id);
   }, [current]);
 
@@ -86,11 +86,11 @@ export function useDressUpGame() {
     if (item.name === current.name) {
       setDressed(d => ({ ...d, [current.zone]: current }));
       answer(item.name, true);
-      speakHebrew(`כֵּן! ${current.hebrew}!`);
+      speakHebrew(`כֵּן! ${current.hebrew}!`, { interrupt: true });
       timerRef.current = setTimeout(() => useQuizGameStore.getState().nextQuestion(), ADVANCE_DELAY_MS);
     } else {
       setWrongFlash(true);
-      speakHebrew('לֹא נָכוֹן, נַסֵּה שׁוּב!');
+      speakHebrew('לֹא נָכוֹן, נַסֵּה שׁוּב!', { interrupt: true });
       timerRef.current = setTimeout(() => setWrongFlash(false), RETRY_DELAY_MS);
     }
   }, [current, wrongFlash, answer]);
@@ -102,7 +102,7 @@ export function useDressUpGame() {
     reset(shuffle(CLOTHING).slice(0, QUESTIONS_PER_GAME));
   }, [reset]);
 
-  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); cancelSpeech(); }, []);
 
   return { phase, current, choices, dressed, wrongFlash, startGame, selectAnswer, restart };
 }

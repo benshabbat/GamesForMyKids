@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speak, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { resolveText, type Character, type Setting, type StoryTemplate } from '../data/storyTemplates';
 
 interface Props {
@@ -15,13 +15,16 @@ interface Props {
 export default function PuppetStage({ template, panelIndex, char1, char2, setting, onNext }: Props) {
   const rawText = template.panels[panelIndex] ?? '';
   const text = resolveText(rawText, char1, char2, setting);
+  const spokenText = resolveText(rawText, char1, char2, setting, true);
   const emoji = template.panelEmojis[panelIndex] ?? '🎭';
   const isLast = panelIndex === template.panels.length - 1;
 
   useEffect(() => {
-    const clean = text.replace(/\p{Emoji}/gu, '').trim();
-    if (clean) speak(clean);
-  }, [panelIndex, text]);
+    // speak() drops emoji itself (a /\p{Emoji}/ strip here also removed digits).
+    void speak(spokenText, { interrupt: true });
+  }, [panelIndex, spokenText]);
+
+  useEffect(() => () => cancelSpeech(), []);
 
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-sm">

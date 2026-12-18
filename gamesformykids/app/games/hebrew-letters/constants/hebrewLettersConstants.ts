@@ -33,7 +33,7 @@ export const ENCOURAGEMENT_MESSAGES = [
 
 export const STEP_MESSAGES = {
   0: "התבוננו באות יפה! 👀",
-  1: "עכשיו בואו נעקוב עליה! ✏️", 
+  1: "עכשיו בואו נעקוב אחריה! ✏️", 
   2: "זמן לכתוב בעצמנו! 🎨"
 } as const;
 

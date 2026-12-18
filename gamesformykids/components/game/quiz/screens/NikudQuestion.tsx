@@ -14,7 +14,7 @@ interface Props {
 export default function NikudQuestion({ current, choices, onSelect }: Props) {
   // Auto-play TTS when question changes
   useEffect(() => {
-    speakHebrew(current.syllable);
+    speakHebrew(current.syllable, { interrupt: true });
   }, [current.id, current.syllable]);
 
   return (
@@ -39,7 +39,7 @@ export default function NikudQuestion({ current, choices, onSelect }: Props) {
 
       {/* TTS replay button */}
       <button
-        onClick={() => speakHebrew(current.syllable)}
+        onClick={() => speakHebrew(current.syllable, { interrupt: true })}
         className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-700 text-sm font-medium transition-colors"
         type="button"
       >

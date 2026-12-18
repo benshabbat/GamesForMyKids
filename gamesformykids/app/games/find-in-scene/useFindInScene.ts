@@ -4,6 +4,11 @@ import { useFindInSceneStore } from './findInSceneStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { SCENES } from './components/sceneData';
 
+// All prompt categories are masculine plurals (פֵּירוֹת, יְרָקוֹת, מִשְׂחָקִים...), so the spoken count is masculine.
+const COUNT_WORDS: Record<string, string> = {
+  '3': 'שְׁלוֹשָׁה', '4': 'אַרְבָּעָה', '5': 'חֲמִשָּׁה', '6': 'שִׁשָּׁה', '7': 'שִׁבְעָה', '8': 'שְׁמוֹנָה',
+};
+
 export function useFindInScene() {
   const phase     = useFindInSceneStore(s => s.phase);
   const scene     = useFindInSceneStore(s => s.scene);
@@ -31,14 +36,14 @@ export function useFindInScene() {
 
   // Speak the prompt only when a round starts (not after every correct tap — that would cut off the object's label)
   useEffect(() => {
-    if (phase === 'playing') speakHebrew(prompt.text);
+    if (phase === 'playing') speakHebrew(prompt.text.replace(/\d+/, (n) => COUNT_WORDS[n] ?? n), { interrupt: true });
   }, [phase, prompt.text]);
 
   // Announce the outcome once, when the round ends. No taps happen after that, so the counts are fixed.
   useEffect(() => {
     if (phase !== 'result') return;
     const won = foundIds.size >= targetIds.size;
-    speakHebrew(won ? 'מְעֻלֶּה! מָצָאתָ אֶת כֻּלָּם!' : 'נִגְמַר הַזְּמַן — בּוֹא נְנַסֶּה שׁוּב!');
+    speakHebrew(won ? 'מְעֻלֶּה! מָצָאתָ אֶת כֻּלָּם!' : 'נִגְמַר הַזְּמַן — בּוֹא נְנַסֶּה שׁוּב!', { interrupt: true });
   }, [phase, foundIds.size, targetIds.size]);
 
   const handleStart = (sceneId: string) => {
@@ -49,7 +54,7 @@ export function useFindInScene() {
     const result = tapObject(objectId);
     if (result === 'correct') {
       const obj = scene.objects.find(o => o.id === objectId);
-      if (obj) speakHebrew(obj.label);
+      if (obj) speakHebrew(obj.label, { interrupt: true });
     }
   };
 

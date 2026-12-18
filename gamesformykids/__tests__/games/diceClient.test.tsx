@@ -8,7 +8,7 @@ vi.mock('@/lib/utils/speech/speaker', () => ({ speakHebrew: speakMock }));
 import DiceClient from '@/app/games/dice/DiceClient';
 
 const ROLL_MS = 600;
-const NUMBER_WORDS = ['אחד', 'שניים', 'שלוש', 'ארבע', 'חמש', 'שש'];
+const NUMBER_WORDS = ['אַחַת', 'שְׁתַּיִם', 'שָׁלוֹשׁ', 'אַרְבַּע', 'חָמֵשׁ', 'שֵׁשׁ'];
 
 const typeTab = (label: string) => screen.getByRole('button', { name: new RegExp(label) }) as HTMLButtonElement;
 const countButton = (n: number) => screen.getByRole('button', { name: String(n) }) as HTMLButtonElement;

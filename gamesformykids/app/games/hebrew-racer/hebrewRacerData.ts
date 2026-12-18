@@ -27,7 +27,7 @@ export const RACER_QUESTIONS: RacerQuestion[] = [
   { id: 18, question: 'מָה עוֹשָׂה צִפּוֹר?',                  answer: 'עפה',    wrongOptions: ['שוחה',  'רצה',    'ישנה'],     emoji: '🐦' },
   { id: 19, question: 'מֵאֵיזֶה בַּעַל חַיִּים מְקַבְּלִים חָלָב?',     answer: 'פרה',    wrongOptions: ['כלב',   'חתול',   'עוף'],      emoji: '🐄' },
   { id: 20, question: 'כַּמָּה זֶה 1 + 1?',                   answer: 'שתיים',  wrongOptions: ['שלוש',  'ארבע',   'אחת'],      emoji: '🔢' },
-  { id: 21, question: 'מָה הָאוֹת שֶׁבָּאָה אַחֲרֵי א?',            answer: 'בֵּית',  wrongOptions: ['גִּימֶל','דָּלֶת','הֵא'],    emoji: '🔤' },
+  { id: 21, question: 'מָה הָאוֹת שֶׁבָּאָה אַחֲרֵי אָלֶף?',            answer: 'בֵּית',  wrongOptions: ['גִּימֶל','דָּלֶת','הֵא'],    emoji: '🔤' },
   { id: 22, question: 'כַּמָּה זֶה 5 + 5?',                   answer: 'עשר',    wrongOptions: ['שמונה', 'תשע',    'שתים עשרה'], emoji: '🔢' },
   { id: 23, question: 'כַּמָּה עֵינַיִם יֵשׁ לְאָדָם?',             answer: 'שתיים',  wrongOptions: ['אחת',   'שלוש',   'ארבע'],     emoji: '👀' },
   { id: 24, question: 'אֵיזֶה בַּעַל חַיִּים מְיָאוֹ?',             answer: 'חתול',   wrongOptions: ['כלב',   'פרה',    'כבשה'],     emoji: '🐱' },
@@ -40,3 +40,16 @@ export const RACER_QUESTIONS: RacerQuestion[] = [
 ];
 
 export const TOTAL_CHECKPOINTS = 10;
+
+const NUMBER_WORDS: Record<string, string> = {
+  '1': 'אַחַת', '2': 'שְׁתַּיִם', '3': 'שָׁלוֹשׁ', '4': 'אַרְבַּע', '5': 'חָמֵשׁ',
+  '6': 'שֵׁשׁ', '7': 'שֶׁבַע', '8': 'שְׁמוֹנֶה', '9': 'תֵּשַׁע', '10': 'עֶשֶׂר',
+};
+const OPERATOR_WORDS: Record<string, string> = { '+': 'וְעוֹד', '-': 'פָּחוֹת', '×': 'כָּפוֹל' };
+
+/** What TTS should say for a question: digits and operators become words ("2 + 3" -> "שְׁתַּיִם וְעוֹד שָׁלוֹשׁ"). */
+export function speakableQuestion(question: string): string {
+  return question
+    .replace(/\d+/g, (n) => NUMBER_WORDS[n] ?? n)
+    .replace(/ ([+\-×]) /g, (_, op: string) => ` ${OPERATOR_WORDS[op] ?? op} `);
+}

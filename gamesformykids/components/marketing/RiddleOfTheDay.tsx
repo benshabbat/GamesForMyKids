@@ -13,7 +13,7 @@ export default function RiddleOfTheDay() {
   const reveal = useCallback(() => {
     if (!riddle) return;
     setRevealed(true);
-    speakHebrew(riddle.answer);
+    speakHebrew(riddle.answer, { interrupt: true });
   }, [riddle]);
 
   if (!riddle) {

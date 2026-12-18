@@ -6,6 +6,7 @@ import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameComp
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasAttach } from '@/hooks/canvas/useCanvasAttach';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { GRID_ROWS, R, DIA, BOARD_W, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
 import type { Phase, FlyBubble, PopAnim } from './bubbleShooterConstants';
 import { bx, by, colsInRow, mkGrid, flood, snapToGrid, isGridClear, gridTooLow } from './bubbleShooterGrid';
@@ -61,7 +62,7 @@ export function useBubbleShooterGame() {
       const pts = matched.length * 10;
       scoreRef.current += pts;
       setScore(scoreRef.current);
-      speakHebrew(fly.letter + '!');
+      speakHebrew(hebrewLetterName(fly.letter) + '!', { interrupt: true });
     }
   }, []);
 

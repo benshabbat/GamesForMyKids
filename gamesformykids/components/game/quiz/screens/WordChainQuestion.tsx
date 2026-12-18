@@ -27,7 +27,7 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
   const chainEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    speak(currentWord);
+    speak(currentWord, { interrupt: true });
     chainEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'end' });
   }, [currentWord]);
 
@@ -82,7 +82,7 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
             <span className="text-indigo-600 font-black text-xl mx-1">{lastLetter}</span>
           </p>
           <button
-            onClick={() => speak(currentWord)}
+            onClick={() => speak(currentWord, { interrupt: true })}
             className="mt-2 text-xs text-indigo-400 underline"
             aria-label="שמע שוב"
           >

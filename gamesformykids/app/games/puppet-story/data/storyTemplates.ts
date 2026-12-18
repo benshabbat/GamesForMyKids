@@ -1,6 +1,8 @@
 export interface Character {
   id: string;
   name: string;
+  /** The name with niqqud, for TTS only. */
+  nameNikud?: string;
   emoji: string;
   /** Feminine characters get the feminine verb and adjective forms in the story. */
   female?: boolean;
@@ -9,6 +11,8 @@ export interface Character {
 export interface Setting {
   id: string;
   name: string;
+  /** The name with niqqud, for TTS only. */
+  nameNikud?: string;
   emoji: string;
 }
 
@@ -28,20 +32,20 @@ export interface StoryTemplate {
 }
 
 export const CHARACTERS: Character[] = [
-  { id: 'rabbit',   name: 'ארנב',   emoji: '🐰' },
-  { id: 'fox',      name: 'שועל',   emoji: '🦊' },
-  { id: 'bear',     name: 'דוב',    emoji: '🐻' },
-  { id: 'lion',     name: 'אריה',   emoji: '🦁' },
-  { id: 'prince',   name: 'נסיך',   emoji: '🤴' },
-  { id: 'princess', name: 'נסיכה',  emoji: '👸', female: true },
-  { id: 'fairy',    name: 'פיה',    emoji: '🧚', female: true },
-  { id: 'turtle',   name: 'צב',     emoji: '🐢' },
+  { id: 'rabbit',   name: 'ארנב',   nameNikud: 'אַרְנָב',   emoji: '🐰' },
+  { id: 'fox',      name: 'שועל',   nameNikud: 'שׁוּעָל',   emoji: '🦊' },
+  { id: 'bear',     name: 'דוב',    nameNikud: 'דֹּב',    emoji: '🐻' },
+  { id: 'lion',     name: 'אריה',   nameNikud: 'אַרְיֵה',   emoji: '🦁' },
+  { id: 'prince',   name: 'נסיך',   nameNikud: 'נָסִיךְ',   emoji: '🤴' },
+  { id: 'princess', name: 'נסיכה',  nameNikud: 'נְסִיכָה',  emoji: '👸', female: true },
+  { id: 'fairy',    name: 'פיה',    nameNikud: 'פֵּיָה',    emoji: '🧚', female: true },
+  { id: 'turtle',   name: 'צב',     nameNikud: 'צָב',     emoji: '🐢' },
 ];
 
 export const SETTINGS: Setting[] = [
-  { id: 'forest',  name: 'ביער הקסום',       emoji: '🌲' },
-  { id: 'castle',  name: 'בממלכה קסומה',     emoji: '🏰' },
-  { id: 'sea',     name: 'ליד הים',           emoji: '🌊' },
+  { id: 'forest',  name: 'ביער הקסום',       nameNikud: 'בַּיַּעַר הַקָּסוּם',       emoji: '🌲' },
+  { id: 'castle',  name: 'בממלכה קסומה',     nameNikud: 'בְּמַמְלָכָה קְסוּמָה',     emoji: '🏰' },
+  { id: 'sea',     name: 'ליד הים',           nameNikud: 'לְיַד הַיָּם',           emoji: '🌊' },
 ];
 
 // {c1} = char1.name, {c2} = char2.name, {e1} = char1.emoji, {e2} = char2.emoji, {st} = setting.name, {se} = setting.emoji
@@ -215,16 +219,18 @@ export const STORY_TEMPLATES: StoryTemplate[] = [
   },
 ];
 
-export function resolveText(text: string, c1: Character, c2: Character, setting: Setting): string {
+/** `forSpeech` swaps the character and setting names for their pointed forms (TTS only). */
+export function resolveText(text: string, c1: Character, c2: Character, setting: Setting, forSpeech = false): string {
+  const nameOf = (x: Character | Setting) => (forSpeech ? x.nameNikud ?? x.name : x.name);
   const pick = (female: boolean | undefined, masc: string, fem: string) => (female ? fem : masc);
   return text
     .replace(/\{1:([^|}]*)\|([^}]*)\}/g, (_, m: string, f: string) => pick(c1.female, m, f))
     .replace(/\{2:([^|}]*)\|([^}]*)\}/g, (_, m: string, f: string) => pick(c2.female, m, f))
     .replace(/\{pl:([^|}]*)\|([^}]*)\}/g, (_, m: string, f: string) => pick(c1.female && c2.female, m, f))
-    .replace(/\{c1\}/g, c1.name)
-    .replace(/\{c2\}/g, c2.name)
+    .replace(/\{c1\}/g, nameOf(c1))
+    .replace(/\{c2\}/g, nameOf(c2))
     .replace(/\{e1\}/g, c1.emoji)
     .replace(/\{e2\}/g, c2.emoji)
-    .replace(/\{st\}/g, setting.name)
+    .replace(/\{st\}/g, nameOf(setting))
     .replace(/\{se\}/g, setting.emoji);
 }

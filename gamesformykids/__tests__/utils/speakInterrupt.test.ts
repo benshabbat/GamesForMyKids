@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 // Fresh module state (speaking flag, mute flag, sequence) for every test.
 async function setup() {
   vi.resetModules();
+  localStorage.clear();
   const spoken: SpeechSynthesisUtterance[] = [];
   const synth = {
     speaking: false,
@@ -21,7 +22,8 @@ async function setup() {
   vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
   const mod = await import('@/lib/utils/speech/speaker');
   const voice = await import('@/lib/utils/speech/voiceSelector');
-  return { synth, spoken, ...mod, voice };
+  const mute = await import('@/lib/audio/soundMute');
+  return { synth, spoken, ...mod, voice, mute };
 }
 
 describe('speak({ interrupt })', () => {
@@ -93,8 +95,8 @@ describe('speak({ interrupt })', () => {
   });
 
   it('stays silent and does not cancel anything when muted', async () => {
-    const { speakHebrew, spoken, synth, voice } = await setup();
-    voice.setUserMuted(true);
+    const { speakHebrew, spoken, synth, mute } = await setup();
+    mute.setSoundMuted(true);
     expect(await speakHebrew('quiet', { interrupt: true })).toBe(false);
     await vi.advanceTimersByTimeAsync(500);
     expect(spoken).toHaveLength(0);

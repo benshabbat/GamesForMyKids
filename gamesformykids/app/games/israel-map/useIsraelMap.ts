@@ -11,10 +11,12 @@ export function useIsraelMap() {
 
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Bumped on reset/unmount so a pending "next place" from an earlier answer is ignored.
+  const advanceTokenRef = useRef(0);
 
   useEffect(() => {
     if (current && phase === 'playing') {
-      speakHebrew(`לְחַץ עַל ${current.name}`);
+      speakHebrew(`לְחַץ עַל ${current.nameNikud}`, { interrupt: true });
     }
   }, [current, phase]);
 
@@ -25,15 +27,21 @@ export function useIsraelMap() {
     if (hit) {
       markFound();
       setFeedback('correct');
-      speakHebrew(`נָכוֹן! ${current.fact}`);
-      feedbackTimerRef.current = setTimeout(() => {
+      // Move on once the fact has been read to the end (and at least 2.5s), so the next
+      // prompt doesn't cut the fact off halfway.
+      const token = ++advanceTokenRef.current;
+      void Promise.all([
+        speakHebrew(`נָכוֹן! ${current.factNikud}`, { interrupt: true }),
+        new Promise((resolve) => setTimeout(resolve, 2500)),
+      ]).then(() => {
+        if (advanceTokenRef.current !== token) return;
         setFeedback(null);
         nextLocation();
-      }, 2500);
+      });
     } else {
       markMissed();
       setFeedback('wrong');
-      speakHebrew(`נַסֵּה שׁוּב — לְחַץ עַל ${current.name}`);
+      speakHebrew(`נַסֵּה שׁוּב — לְחַץ עַל ${current.nameNikud}`, { interrupt: true });
       feedbackTimerRef.current = setTimeout(() => {
         setFeedback(null);
         useMapStore.setState({ lastResult: null });
@@ -42,12 +50,14 @@ export function useIsraelMap() {
   }, [current, lastResult, checkTap, markFound, markMissed, nextLocation]);
 
   useEffect(() => () => {
+    advanceTokenRef.current++;
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
   }, []);
 
   // Leaving mid-feedback must cancel the pending nextLocation(): after a reset the queue is
   // empty, so it would jump from the menu straight to the result screen.
   const handleReset = useCallback(() => {
+    advanceTokenRef.current++;
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
     setFeedback(null);
     resetGame();

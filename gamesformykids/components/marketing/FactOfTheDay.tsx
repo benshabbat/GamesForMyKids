@@ -13,7 +13,7 @@ export default function FactOfTheDay() {
   }
 
   const handleTTS = () => {
-    speakHebrew(fact.he);
+    speakHebrew(fact.he, { interrupt: true });
   };
 
   const shareWhatsApp = () => {

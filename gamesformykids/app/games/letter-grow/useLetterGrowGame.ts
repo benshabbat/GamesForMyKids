@@ -6,6 +6,7 @@ import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameComp
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { shuffle as shuffled } from '@/lib/utils/game/cardUtils';
 import {
   LETTER_WORDS,
@@ -96,7 +97,7 @@ export function useLetterGrowGame() {
       spawnTimerRef.current = 0;
       setPhase('playing');
       const nextTarget = roundLettersRef.current[next];
-      if (nextTarget) speakHebrew(nextTarget.letter);
+      if (nextTarget) speakHebrew(hebrewLetterName(nextTarget.letter), { interrupt: true });
     }
   }, [setPhase]);
 
@@ -106,7 +107,7 @@ export function useLetterGrowGame() {
     setPhase('evolving');
     setEvolveInfo(target);
     fallingRef.current = [];
-    speakHebrew(target.word);
+    speakHebrew(target.word, { interrupt: true });
     evolveTimerRef.current = setTimeout(() => advanceRound(), 2800);
   }, [advanceRound, setPhase]);
 
@@ -131,7 +132,7 @@ export function useLetterGrowGame() {
     if (hurtTimerRef.current) clearTimeout(hurtTimerRef.current);
     if (evolveTimerRef.current) clearTimeout(evolveTimerRef.current);
     setPhase('playing');
-    speakHebrew(chosen[0]?.letter ?? '');
+    speakHebrew(hebrewLetterName(chosen[0]?.letter ?? ''), { interrupt: true });
   }, [setPhase]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {

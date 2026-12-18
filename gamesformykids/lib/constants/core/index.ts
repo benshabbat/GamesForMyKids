@@ -66,19 +66,11 @@ export const FEEDBACK_MESSAGES = {
  * הגדרות אודיו ודיבור
  */
 export const AUDIO_CONSTANTS = {
-  DEFAULT_CHORD: [440, 550, 660],
-  SUCCESS_CHORD: [523, 659, 784],
-  ERROR_CHORD: [200, 250, 300],
-  VOLUME: {
-    DEFAULT: 0.3,
-    SUCCESS: 0.5,
-    BACKGROUND: 0.1,
-  },
   SPEECH: {
     HEBREW_RATE: 0.85,     // מהירות דיבור עברית (מותאמת)
-    ENGLISH_RATE: 0.8,     // מהירות דיבור אנגלית
     DEFAULT_PITCH: 1.2,    // גובה הצליל
     DEFAULT_VOLUME: 1.0,   // עוצמת הקול
+    SLOW_MODE_FACTOR: 0.6, // כפתור "דיבור איטי" מאט פי כך
     CANCEL_DELAY: 50,      // השהייה לפני דיבור חדש
     VERIFICATION_DELAY: 100, // השהייה לוודא שהדיבור הקודם נעצר
   },

@@ -24,6 +24,18 @@ export type Room = {
   hotspots: Hotspot[];
 };
 
+// Answer options are shown without nikud; TTS reads them through this map (digits pass through).
+const SPOKEN_CHOICES: Record<string, string> = {
+  'ארוך': 'אָרֹךְ', 'גדול': 'גָּדוֹל', 'רחב': 'רָחָב', 'חזק': 'חָזָק', 'דג': 'דָּג', 'כלב': 'כֶּלֶב',
+  'ציפור': 'צִפּוֹר', 'פרה': 'פָּרָה', 'קטן': 'קָטָן', 'שמח': 'שָׂמֵחַ', 'מהיר': 'מָהִיר',
+  'ירושלים': 'יְרוּשָׁלַיִם', 'תל-אביב': 'תֵּל אָבִיב', 'חיפה': 'חֵיפָה', 'באר-שבע': 'בְּאֵר שֶׁבַע',
+};
+
+/** The spoken form (with nikud) of an answer option. */
+export function spokenChoice(choice: string): string {
+  return SPOKEN_CHOICES[choice] ?? choice;
+}
+
 export const ROOMS: Room[] = [
   {
     id: 'bedroom',

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 
 const { speakMock, saveSpy } = vi.hoisted(() => ({ speakMock: vi.fn(), saveSpy: vi.fn() }));
-vi.mock('@/lib/utils/speech/enhancedSpeechUtils', () => ({ speakHebrew: speakMock }));
+vi.mock('@/lib/utils/speech/enhancedSpeechUtils', () => ({ speakHebrew: speakMock, cancelSpeech: vi.fn() }));
 vi.mock('@/hooks/shared/progress/useGameCompletion', () => ({
   useGameCompletion: () => ({ saveGameResult: saveSpy, saveGameResultRef: { current: saveSpy } }),
 }));
@@ -55,7 +55,7 @@ describe('useRiddlesProGame', () => {
     const { result } = renderHook(() => useRiddlesProGame());
     act(() => result.current.startGame());
 
-    expect(speakMock).toHaveBeenCalledWith(result.current.current!.riddle);
+    expect(speakMock).toHaveBeenCalledWith(result.current.current!.riddle, { interrupt: true });
   });
 
   it('gives 3, 2 or 1 points depending on how many clues were used, and records the answer', () => {

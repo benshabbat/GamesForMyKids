@@ -67,7 +67,7 @@ export function useDragSortDrag() {
         const ok = placeItem(currentDrag.item.id, zone);
         const cat = currentLevel?.categories.find(c => c.id === zone);
         showToast(ok ? `✅ ${currentDrag.item.label} — ${cat?.label}!` : '❌ נסה שוב!', ok);
-        if (ok) speakHebrew(`כָּל הַכָּבוֹד! ${currentDrag.item.label}`);
+        if (ok) speakHebrew(`כָּל הַכָּבוֹד! ${currentDrag.item.label}`, { interrupt: true });
       }
       setDrag(null);
       hoverZoneRef.current = null;
@@ -95,7 +95,7 @@ export function useDragSortDrag() {
 
   const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>, item: DragItem) => {
     e.preventDefault();
-    speakHebrew(item.label);
+    speakHebrew(item.label, { interrupt: true });
     setDrag({ item, x: e.clientX - 44, y: e.clientY - 44 });
   }, []);
 

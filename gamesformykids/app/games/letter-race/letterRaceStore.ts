@@ -1,4 +1,5 @@
 import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
+import { HEBREW_WORD_NIKUD } from '@/lib/constants/hebrewWords';
 import { makePersistStore } from '@/lib/stores/createStore';
 import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
 import { scoreRaceAnswer } from '@/lib/stores/raceScoring';
@@ -57,9 +58,20 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'תרנגול', emoji: '🐓', letter: 'ת' },
 ];
 
+/** Pointed forms of the words HEBREW_WORD_NIKUD does not cover, for TTS only. */
+const EXTRA_NIKUD: Record<string, string> = {
+  'בלון': 'בָּלוֹן', 'דגל': 'דֶּגֶל', 'ורד': 'וֶרֶד', 'זאב': 'זְאֵב', 'טבעת': 'טַבַּעַת',
+  'נחש': 'נָחָשׁ', 'ספל': 'סֵפֶל', 'עוגה': 'עוּגָה', 'צב': 'צָב', 'ראש': 'רֹאשׁ',
+  'אוטובוס': 'אוֹטוֹבּוּס', 'דבורה': 'דְּבוֹרָה', 'הליקופטר': 'הֶלִיקוֹפְּטֶר', 'זברה': 'זֶבְּרָה',
+  'חילזון': 'חִלָּזוֹן', 'לימון': 'לִימוֹן', 'נמלה': 'נְמָלָה', 'עגלה': 'עֶגְלָה',
+  'צפרדע': 'צְפַרְדֵּעַ', 'קשת': 'קֶשֶׁת', 'רכבת': 'רַכֶּבֶת',
+};
+
 interface LetterQuestion {
   emoji: string;
   word: string;
+  /** The word with niqqud, for TTS only. */
+  spoken: string;
   answer: string;
   choices: string[];
 }
@@ -74,6 +86,7 @@ function makeLetterQ(): LetterQuestion {
   return {
     emoji: item.emoji,
     word: item.word,
+    spoken: (HEBREW_WORD_NIKUD as Record<string, string>)[item.word] ?? EXTRA_NIKUD[item.word] ?? item.word,
     answer: item.letter,
     choices: shuffle([...wrong, item.letter]),
   };

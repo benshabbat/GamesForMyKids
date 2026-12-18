@@ -24,7 +24,7 @@ export default function MultiplicationGame() {
     const key = `${question.a}x${question.b}`;
     if (spokenFor.current === key) return;
     spokenFor.current = key;
-    speakHebrew(`${question.a} כפול ${question.b}`);
+    speakHebrew(`${question.a} כָּפוּל ${question.b}`, { interrupt: true });
   }, [phase, question]);
 
   return <TimedMathGame config={MULTIPLICATION_CONFIG} />;

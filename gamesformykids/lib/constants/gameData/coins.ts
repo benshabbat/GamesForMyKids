@@ -4,8 +4,8 @@ import { createPronunciationDictionary } from '@/lib/constants/core';
 export const ISRAELI_COINS: BaseGameItem[] = [
   {
     name: 'coin-10ag',
-    hebrew: 'עשרה אגורות',
-    hebrewNikud: 'עֲשָׂרָה אֲגוֹרוֹת',
+    hebrew: 'עשר אגורות',
+    hebrewNikud: 'עֶשֶׂר אֲגוֹרוֹת',
     english: '10 Agorot',
     emoji: '🪙',
     digit: '10',

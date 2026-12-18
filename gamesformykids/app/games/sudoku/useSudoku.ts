@@ -31,7 +31,7 @@ export function useSudoku() {
   // transition so a child has time to register cause and effect.
   useEffect(() => {
     if (!errorCell) return;
-    speak('אופס, נסה שוב');
+    speak('אוֹפְּס, נַסּוּ שׁוּב', { interrupt: true });
     const timer = setTimeout(clearError, 800);
     return () => clearTimeout(timer);
   }, [errorCell, clearError]);
@@ -54,7 +54,7 @@ export function useSudoku() {
 
   // Speak a congratulation when the puzzle is solved.
   useEffect(() => {
-    if (phase === 'won') speak('כל הכבוד! פתרת את הסודוקו!');
+    if (phase === 'won') speak('כָּל הַכָּבוֹד! הַסּוּדוֹקוּ נִפְתַּר!', { interrupt: true });
   }, [phase]);
 
   // Keyboard: digits fill the selected cell, arrows move selection.

@@ -32,7 +32,7 @@ export { useQuizGameStore } from './quizGameStore';
 
 // Game Actions (startGame / handleItemClick / resetGame / speakItemName / hints)
 
-// Audio Settings (speechRate / speechPitch / volume / enabled — persisted)
+// Display settings (nikud / real photos / English / holiday themes — persisted)
 
 // Home Page (selectedCategory / showAllGames)
 export { useHomePageStore } from './homePageStore';

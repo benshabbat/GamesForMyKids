@@ -1,42 +1,26 @@
 'use client';
 
 import { useEffect } from 'react';
-import { create } from 'zustand';
-import { setUserMuted } from '@/lib/utils/speech/enhancedSpeechUtils';
-import { safeGetItem, safeSetItem } from '@/lib/utils/safeStorage';
-
-const STORAGE_KEY = 'sound_muted';
+import { hydrateSoundMute, setSoundMuted, useSoundMuteStore } from '@/lib/audio/soundMute';
+import { cancelSpeech } from '@/lib/utils/speech/speaker';
 
 /**
- * One mute state for every toggle on screen: game pages show the toggle in the
- * top navigation while other pages show the floating one, and both must agree.
- * `hydrated` stays false until the saved choice is read on the client, so the
- * server render and the first client render match (nothing is drawn).
+ * The sound on/off toggle. Game pages show it in the top navigation while other
+ * pages show the floating one; both read the one site-wide mute switch.
+ * `mounted` stays false until the saved choice is read on the client.
  */
-const useMuteStore = create<{ muted: boolean; hydrated: boolean }>(() => ({
-  muted: false,
-  hydrated: false,
-}));
-
 export function useSoundToggle() {
-  const muted = useMuteStore((s) => s.muted);
-  const mounted = useMuteStore((s) => s.hydrated);
+  const muted = useSoundMuteStore((s) => s.muted);
+  const mounted = useSoundMuteStore((s) => s.hydrated);
 
   useEffect(() => {
-    if (useMuteStore.getState().hydrated) return;
-    const saved = safeGetItem(STORAGE_KEY) === 'true';
-    if (saved) setUserMuted(true);
-    useMuteStore.setState({ muted: saved, hydrated: true });
+    hydrateSoundMute();
   }, []);
 
   const toggle = () => {
-    const newMuted = !useMuteStore.getState().muted;
-    useMuteStore.setState({ muted: newMuted });
-    setUserMuted(newMuted);
-    safeSetItem(STORAGE_KEY, String(newMuted));
-    if (newMuted && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    const newMuted = !useSoundMuteStore.getState().muted;
+    setSoundMuted(newMuted);
+    if (newMuted) cancelSpeech();
   };
 
   return { mounted, muted, toggle };

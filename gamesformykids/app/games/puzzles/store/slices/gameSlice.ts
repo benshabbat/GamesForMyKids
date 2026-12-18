@@ -49,7 +49,7 @@ export const createGameSlice: StateCreator<PuzzleStore, [], [], GameSlice> = (se
         imageLoaded: true,
         difficulty: puzzle.gridSize,
       });
-      get().speak(`הִתְחִיל מִשְׂחָק ${puzzle.name}! בּוֹאוּ נַתְחִיל לְשַׂחֵק`);
+      get().speak(`הִתְחִיל מִשְׂחָק ${puzzle.nameNikud ?? puzzle.name}! בּוֹאוּ נַתְחִיל לְשַׂחֵק`);
     };
     img.onerror = () => get().showFeedback('שגיאה בטעינת התמונה', 'error');
     img.src = puzzle.imageUrl;

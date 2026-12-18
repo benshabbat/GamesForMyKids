@@ -32,7 +32,8 @@ export const createFeedbackSlice: StateCreator<PuzzleStore, [], [], FeedbackSlic
 
   speak: async (message) => {
     if (useGameAudioStore.getState().speechEnabled) {
-      await speakHebrew(message);
+      // Feedback to a tap must not be dropped because an earlier line is still being read.
+      await speakHebrew(message, { interrupt: true });
     }
   },
 });

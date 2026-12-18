@@ -74,6 +74,28 @@ export function amountPhrase(key: string, count: number): string {
   return `${before[count] ?? count} ${ing.many}`;
 }
 
+// Speech only: TTS mispronounces bare Hebrew, but the displayed text stays plain
+// (and pinned by tests), so the spoken phrases go through this word-level nikud map.
+const SPEECH_NIKUD: Record<string, string> = {
+  'ביצה': 'בֵּיצָה', 'ביצים': 'בֵּיצִים', 'עגבנייה': 'עַגְבָנִיָּה', 'עגבניות': 'עַגְבָנִיּוֹת',
+  'פרוסת': 'פְּרוּסַת', 'פרוסות': 'פְּרוּסוֹת', 'גבינה': 'גְּבִינָה', 'כוס': 'כּוֹס', 'כוסות': 'כּוֹסוֹת',
+  'קמח': 'קֶמַח', 'קוביית': 'קוּבִיַּת', 'קוביות': 'קוּבִיּוֹת', 'שוקולד': 'שׁוֹקוֹלָד', 'כף': 'כַּף',
+  'כפות': 'כַּפּוֹת', 'חמאה': 'חֶמְאָה', 'מלפפון': 'מְלָפְפוֹן', 'מלפפונים': 'מְלָפְפוֹנִים',
+  'בצל': 'בָּצָל', 'בצלים': 'בְּצָלִים', 'פלפל': 'פִּלְפֵּל', 'פלפלים': 'פִּלְפֵּלִים', 'שמן': 'שֶׁמֶן',
+  'לחם': 'לֶחֶם', 'עלה': 'עָלֶה', 'עלי': 'עֲלֵי', 'חסה': 'חַסָּה', 'חלב': 'חָלָב', 'כדור': 'כַּדּוּר',
+  'כדורי': 'כַּדּוּרֵי', 'בצק': 'בָּצֵק', 'רוטב': 'רֹטֶב', 'סוכר': 'סֻכָּר',
+  'אחת': 'אַחַת', 'אחד': 'אֶחָד', 'שתיים': 'שְׁתַּיִם', 'שניים': 'שְׁנַיִם', 'שלושה': 'שְׁלוֹשָׁה',
+  'ארבעה': 'אַרְבָּעָה', 'חמישה': 'חֲמִשָּׁה', 'שלוש': 'שָׁלוֹשׁ', 'ארבע': 'אַרְבַּע', 'חמש': 'חָמֵשׁ',
+  'שתי': 'שְׁתֵּי', 'שני': 'שְׁנֵי',
+  'פיצה': 'פִּיצָה', 'עוגת': 'עוּגַת', 'סלט': 'סָלָט', 'ירקות': 'יְרָקוֹת', 'שקשוקה': 'שַׁקְשׁוּקָה',
+  'לביבות': 'לְבִיבוֹת', 'כריך': 'כָּרִיךְ',
+};
+
+/** Adds nikud to each known word of a spoken phrase; unknown words pass through. */
+export function withNikud(text: string): string {
+  return text.split(' ').map((w) => SPEECH_NIKUD[w] ?? w).join(' ');
+}
+
 const SHELF_SIZE = 6;
 type Phase = 'menu' | 'cooking' | 'step-done' | 'recipe-done' | 'game-done';
 
@@ -115,7 +137,7 @@ export function useCookingGame() {
     buildShelf(step.ingredient);
     const amount = amountPhrase(step.ingredient, step.count);
     if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
-    speakTimerRef.current = setTimeout(() => void speakHebrew(`הוֹסֵף ${amount}!`, { interrupt: true }), 200);
+    speakTimerRef.current = setTimeout(() => void speakHebrew(`הוֹסֵף ${withNikud(amount)}!`, { interrupt: true }), 200);
   }, [buildShelf]);
 
   const startGame = useCallback(() => {
@@ -152,11 +174,11 @@ export function useCookingGame() {
 
     if (newTapped < step.count) {
       const remaining = step.count - newTapped;
-      void speakHebrew(`עוֹד ${countWord(remaining, INGREDIENTS[step.ingredient]?.fem)}!`, { interrupt: true });
+      void speakHebrew(`עוֹד ${withNikud(countWord(remaining, INGREDIENTS[step.ingredient]?.fem))}!`, { interrupt: true });
       return;
     }
 
-    void speakHebrew(`כֵּן! ${amountPhrase(step.ingredient, step.count)}!`, { interrupt: true });
+    void speakHebrew(`כֵּן! ${withNikud(amountPhrase(step.ingredient, step.count))}!`, { interrupt: true });
     setScore(s => s + 10 * step.count);
     setPhase('step-done');
     phaseRef.current = 'step-done';
@@ -173,7 +195,7 @@ export function useCookingGame() {
         setPhase('recipe-done');
         phaseRef.current = 'recipe-done';
         if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
-        speakTimerRef.current = setTimeout(() => void speakHebrew(`הֵכַנְתָּ ${recipe.name}! מְעֻלֶּה!`, { interrupt: true }), 100);
+        speakTimerRef.current = setTimeout(() => void speakHebrew(`הֵכַנְתָּ ${withNikud(recipe.name)}! מְעֻלֶּה!`, { interrupt: true }), 100);
       }
     }, 1200);
   }, [beginStep]);

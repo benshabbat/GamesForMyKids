@@ -10,7 +10,9 @@ import {
   uploadAvatar as uploadAvatarService,
 } from '@/lib/supabase/userProfile'
 import { useUserProfileStore } from '@/lib/stores/userProfileStore'
-import { useAudioSettingsStore } from '@/lib/stores/audioSettingsStore'
+import { setSoundMuted } from '@/lib/audio/soundMute'
+import { setAmbientMusicEnabled } from '@/hooks/shared/audio/useAmbientMusic'
+import { cancelSpeech } from '@/lib/utils/speech/speaker'
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore'
 import type { DifficultyLevel } from '@/lib/types'
 
@@ -18,9 +20,21 @@ const DIFFICULTY_MAP: Record<string, DifficultyLevel> = {
   easy: 'easy', medium: 'medium', hard: 'hard', normal: 'medium',
 }
 
-function syncSettingsToLocalStores(settings: { sound_enabled: boolean; difficulty_level: string } | null) {
+/**
+ * Applies saved profile settings to this device. On load, a profile with sounds
+ * off mutes the device, but a profile with sounds on doesn't override a local
+ * mute; when the parent changes the setting (`changed`), it applies both ways.
+ */
+function syncSettingsToLocalStores(
+  settings: { sound_enabled: boolean; music_enabled: boolean; difficulty_level: string } | null,
+  changed: Partial<UserSettings> = {},
+) {
   if (!settings) return
-  useAudioSettingsStore.getState().saveSettings({ enabled: settings.sound_enabled })
+  if ('sound_enabled' in changed || !settings.sound_enabled) {
+    setSoundMuted(!settings.sound_enabled)
+    if (!settings.sound_enabled) cancelSpeech()
+  }
+  if ('music_enabled' in changed) setAmbientMusicEnabled(settings.music_enabled)
   const difficulty = DIFFICULTY_MAP[settings.difficulty_level] ?? 'medium'
   useGameDifficulty.getState().setDifficulty(difficulty)
 }
@@ -113,7 +127,7 @@ export function useUserProfile() {
     try {
       const data = await updateUserSettingsService(user.id, updates)
       setSettings(data)
-      syncSettingsToLocalStores(data)
+      syncSettingsToLocalStores(data, updates)
       return data
     } catch (err) {
       setError(err instanceof Error ? err.message : 'שגיאה בעדכון ההגדרות')

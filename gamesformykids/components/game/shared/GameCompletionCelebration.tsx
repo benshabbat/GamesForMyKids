@@ -62,7 +62,7 @@ export function GameCompletionCelebration({ isPerfect = false }: Props) {
   useEffect(() => {
     playSuccessSound();
     const phrase = getRandomItem([...CELEBRATION_PHRASES]);
-    speakHebrew(phrase);
+    speakHebrew(phrase, { interrupt: true });
     // Sound and the spoken phrase still happen — reduced motion is about
     // movement, not about muting the reward. Only the confetti is skipped.
     if (reducedMotion) {

@@ -14,15 +14,21 @@ interface Props {
   onBack: () => void;
 }
 
+// Spoken step numbers (masculine, agreeing with "שָׁלָב"); digits are a TTS gamble.
+const STEP_WORDS: Record<number, string> = {
+  1: 'אֶחָד', 2: 'שְׁנַיִם', 3: 'שְׁלוֹשָׁה', 4: 'אַרְבָּעָה', 5: 'חֲמִשָּׁה',
+  6: 'שִׁשָּׁה', 7: 'שִׁבְעָה', 8: 'שְׁמוֹנָה', 9: 'תִּשְׁעָה', 10: 'עֲשָׂרָה',
+};
+
 export default function CraftStep({
   step, stepNumber, totalSteps, projectName, projectColor, onNext, onPrev, onBack,
 }: Props) {
   const readStep = () => {
-    void speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`, { interrupt: true });
+    void speakHebrew(`שָׁלָב ${STEP_WORDS[stepNumber] ?? stepNumber}: ${step.instruction}`, { interrupt: true });
   };
 
   useEffect(() => {
-    void speakHebrew(`שָׁלָב ${stepNumber}: ${step.instruction}`, { interrupt: true });
+    void speakHebrew(`שָׁלָב ${STEP_WORDS[stepNumber] ?? stepNumber}: ${step.instruction}`, { interrupt: true });
     return () => cancelSpeech();
   }, [stepNumber, step.instruction]);
 

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useMemoryStore } from "./stores/useMemoryStore";
 import { MEMORY_GAME_CONSTANTS } from "@/lib/constants";
 import { playMemorySuccessSound } from "@/lib/utils/game/gameUtils";
+import { cancelSpeech } from "@/lib/utils/speech/speaker";
 
 interface UseMemoryGameContentReturn {
   phase: import('./stores/memoryStoreTypes').MemoryPhase;
@@ -27,25 +28,9 @@ export function useMemoryGameContent(): UseMemoryGameContentReturn {
     resolveMatch,
   } = useMemoryStore();
 
-  const audioContextRef = useRef<AudioContext | null>(null);
-
-  // Create AudioContext once on first user interaction (browser policy requires this)
-  useEffect(() => {
-    if (audioContextRef.current || typeof window === 'undefined') return;
-    try {
-      const AC = window.AudioContext ||
-        (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (AC) audioContextRef.current = new AC();
-    } catch {
-      // AudioContext unavailable — sounds will be silent
-    }
-  }, []);
-
   // Cancel speech on new game so old utterances don't play into the new game
   useEffect(() => {
-    if (phase === 'playing' && typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
+    if (phase === 'playing') cancelSpeech();
   }, [phase]);
 
   // Resolve card match after flip animation delay
@@ -68,7 +53,7 @@ export function useMemoryGameContent(): UseMemoryGameContentReturn {
   const prevMatchedCountRef = useRef(matchedCount);
   useEffect(() => {
     if (matchedCount > prevMatchedCountRef.current) {
-      playMemorySuccessSound(audioContextRef.current);
+      playMemorySuccessSound(null);
     }
     prevMatchedCountRef.current = matchedCount;
   }, [matchedCount]);

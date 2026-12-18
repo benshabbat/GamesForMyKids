@@ -1,39 +1,58 @@
-import { userMuted } from '@/lib/utils/speech/voiceSelector';
-import { safeGetItem } from '@/lib/utils/safeStorage';
+/**
+ * Synthesized tones on the shared audio context. Every sound effect on the
+ * site (themed success/wrong/level-up, Simon, bubbles, building, memory) is a
+ * list of these, so there is one oscillator helper and one mute check.
+ */
+import { getSoundContext } from './audioContext';
 
-let ctx: AudioContext | null = null;
+export interface Tone {
+  frequency: number;
+  /** Seconds after "now" the tone starts. */
+  at?: number;
+  /** Seconds. */
+  duration: number;
+  /** Peak gain, 0–1. */
+  gain: number;
+  type?: OscillatorType;
+  /** Glide to this frequency over the tone's duration. */
+  frequencyEnd?: number;
+}
 
-function isMuted(): boolean {
-  // `userMuted` is only synced once a sound toggle has mounted, so also read the persisted flag.
-  return userMuted || safeGetItem('sound_muted') === 'true';
+const ATTACK = 0.02;
+
+function scheduleTone(ctx: AudioContext, tone: Tone): void {
+  const start = ctx.currentTime + (tone.at ?? 0);
+  const end = start + tone.duration;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = tone.type ?? 'sine';
+  osc.frequency.setValueAtTime(tone.frequency, start);
+  if (tone.frequencyEnd !== undefined) osc.frequency.linearRampToValueAtTime(tone.frequencyEnd, end);
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(tone.gain, start + Math.min(ATTACK, tone.duration / 2));
+  gain.gain.exponentialRampToValueAtTime(0.001, end);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.onended = () => gain.disconnect();
+  osc.start(start);
+  osc.stop(end + 0.02);
 }
 
 /**
- * Plays one short sine tone with Web Audio. Silent when the global sound setting is muted or
- * when Web Audio is unavailable. Safe to call from any event handler (lazily creates the context).
+ * Plays the tones, silent when sound is off or Web Audio is missing. Safe to
+ * call from any event handler. Pass a game's own context to play on it.
  */
-export function playTone(frequency: number, durationMs = 300, volume = 0.18): void {
-  if (typeof window === 'undefined' || isMuted()) return;
+export function playTones(tones: readonly Tone[], preferred?: AudioContext | null): void {
+  const ctx = getSoundContext(preferred);
+  if (!ctx) return;
   try {
-    const Ctor = window.AudioContext
-      ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctor) return;
-    ctx ??= new Ctor();
-    if (ctx.state === 'suspended') void ctx.resume();
-    const start = ctx.currentTime;
-    const end = start + durationMs / 1000;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(frequency, start);
-    gain.gain.setValueAtTime(0, start);
-    gain.gain.linearRampToValueAtTime(volume, start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, end);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(start);
-    osc.stop(end + 0.02);
+    tones.forEach((tone) => scheduleTone(ctx, tone));
   } catch {
     // Audio is a nicety — never break gameplay over it.
   }
+}
+
+/** One short sine tone. */
+export function playTone(frequency: number, durationMs = 300, volume = 0.18): void {
+  playTones([{ frequency, duration: durationMs / 1000, gain: volume }]);
 }

@@ -21,7 +21,7 @@ export function useLetterDefender() {
   // Announce the word to let through at the start of each wave
   useEffect(() => {
     if (phase === 'playing' && targetWord) {
-      speak(`תְּנוּ לַמִּלָּה ${WAVE_DATA[wave]?.spoken ?? targetWord} לְהַגִּיעַ הַבַּיְתָה!`);
+      speak(`תְּנוּ לַמִּלָּה ${WAVE_DATA[wave]?.spoken ?? targetWord} לְהַגִּיעַ הַבַּיְתָה!`, { interrupt: true });
     }
   }, [wave, phase, targetWord]);
 
