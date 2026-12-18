@@ -17,6 +17,9 @@ interface Props {
   onStart: () => void;
 }
 
+/** A label that already opens with its own emoji is shown as written; otherwise the game emoji leads it. */
+const STARTS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
+
 /** MenuScreen in the quiz look, coloured by the quiz theme, with the stored best score. */
 export function QuizMenuScreen({
   emoji,
@@ -40,7 +43,7 @@ export function QuizMenuScreen({
       title={title}
       description={description}
       onStart={onStart}
-      startLabel={`${emoji} ${buttonLabel}`}
+      startLabel={STARTS_WITH_EMOJI.test(buttonLabel) ? buttonLabel : `${emoji} ${buttonLabel}`}
       buttonClass={t.button}
       footer={prevBest > 0 && (
         <p className={`mt-4 text-sm font-medium ${t.text} opacity-75`}>
