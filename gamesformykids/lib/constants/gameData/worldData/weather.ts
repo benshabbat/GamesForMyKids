@@ -10,8 +10,8 @@ export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   WINDY: { name: "windy", hebrew: "רוח", hebrewNikud: "רוּחַ", english: "Windy", emoji: "💨", color: "bg-teal-500", sound: [349, 440, 523] },
   PARTLY_CLOUDY: { name: "partly_cloudy", hebrew: "חלקית מעונן", hebrewNikud: "חֶלְקִית מְעֻנָּן", english: "Partly Cloudy", emoji: "⛅", color: "bg-orange-400", sound: [330, 415, 494] },
   FOGGY: { name: "foggy", hebrew: "ערפילי", hebrewNikud: "עַרְפִלִּי", english: "Foggy", emoji: "🌫️", color: "bg-gray-400", sound: [220, 277, 330] },
-  HOT: { name: "hot", hebrew: "חם", hebrewNikud: "חַם", english: "Hot", emoji: "🔥", color: "bg-red-600", sound: [440, 550, 660] },
-  COLD: { name: "cold", hebrew: "קר", hebrewNikud: "קַר", english: "Cold", emoji: "🧊", color: "bg-blue-300", sound: [262, 330, 392] },
+  HOT: { name: "hot", hebrew: "חם", hebrewNikud: "חַם", english: "Hot", emoji: "🥵", color: "bg-red-600", sound: [440, 550, 660] },
+  COLD: { name: "cold", hebrew: "קר", hebrewNikud: "קַר", english: "Cold", emoji: "🥶", color: "bg-blue-300", sound: [262, 330, 392] },
 };
 
 export const ALL_WEATHERS = createItemsList(WEATHER_CONSTANTS);
@@ -20,7 +20,6 @@ export const WEATHER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(WEATH
 export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   TORNADO: { name: "tornado", hebrew: "סופת טורנדו", hebrewNikud: "סוּפַת טוֹרְנָדוֹ", english: "Tornado", emoji: "🌪️", color: "bg-gray-600", sound: [220, 330, 440] },
   AURORA: { name: "aurora", hebrew: "זוהר צפוני", hebrewNikud: "זוֹהַר צְפוֹנִי", english: "Aurora", emoji: "🌌", color: "bg-purple-500", sound: [523, 659, 784] },
-  TYPHOON: { name: "typhoon", hebrew: "סופת טייפון", hebrewNikud: "סוּפַת טַיְפוּן", english: "Typhoon", emoji: "🌊", color: "bg-blue-700", sound: [196, 294, 392] },
   HAIL: { name: "hail", hebrew: "ברד", hebrewNikud: "בָּרָד", english: "Hail", emoji: "🧊", color: "bg-cyan-400", sound: [659, 784, 880] },
   MONSOON: { name: "monsoon", hebrew: "מונסון", hebrewNikud: "מוֹנְסוּן", english: "Monsoon", emoji: "🌧️", color: "bg-blue-500", sound: [330, 415, 523] },
   BLIZZARD: { name: "blizzard", hebrew: "סופת שלגים", hebrewNikud: "סוּפַת שְׁלָגִים", english: "Blizzard", emoji: "🌨️", color: "bg-white", sound: [440, 554, 659] },

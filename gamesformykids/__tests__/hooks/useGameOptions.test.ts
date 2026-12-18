@@ -49,6 +49,25 @@ describe('useGameOptions', () => {
       const challenge = result.current.getRandomChallenge();
       expect(result.current.availableItems).toContainEqual(challenge);
     });
+
+    it('does not ask the previous item again straight away', () => {
+      const items = makeItems(6);
+      const { result } = renderHook(() =>
+        useGameOptions({ allItems: items, level: 1, baseCount: 4 })
+      );
+      const previous = result.current.availableItems[0]!;
+      for (let i = 0; i < 50; i++) {
+        expect(result.current.getRandomChallenge(previous)?.name).not.toBe(previous.name);
+      }
+    });
+
+    it('asks the previous item again when it is the only one', () => {
+      const items = makeItems(1);
+      const { result } = renderHook(() =>
+        useGameOptions({ allItems: items, level: 1, baseCount: 4 })
+      );
+      expect(result.current.getRandomChallenge(items[0])).toEqual(items[0]);
+    });
   });
 
   describe('getOptionsForChallenge', () => {

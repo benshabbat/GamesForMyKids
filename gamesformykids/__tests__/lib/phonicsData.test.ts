@@ -1,41 +1,51 @@
 import { describe, it, expect } from 'vitest';
-import { PHONICS_QUESTIONS, SAME_SOUND_LETTERS, phonicsSpeech } from '@/lib/quiz/data/phonics';
+import { PHONICS_ITEMS, PHONICS_PROMPTS, SAME_SOUND_GROUPS } from '@/lib/constants/gameData/phonics';
 import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
 import { LETTER_PICTURE_WORDS } from '@/lib/constants/hebrewWords';
+import { generateUniqueGroupOptions } from '@/lib/utils/game/gameUtils';
 
 const HEBREW_LETTER = /[\u05D0-\u05EA]/;
 const NIKUD = /[\u05B0-\u05C7]/;
 
-describe('phonics questions', () => {
-  it('covers the 22 letters once each', () => {
-    expect(PHONICS_QUESTIONS.map(q => q.letter).sort()).toEqual([...HEBREW_ALPHABET].sort());
+describe('phonics cards', () => {
+  it('has one card per letter of the 22', () => {
+    expect(PHONICS_ITEMS.map((item) => item.hebrew).sort()).toEqual([...HEBREW_ALPHABET].sort());
+    expect(new Set(PHONICS_ITEMS.map((item) => item.name)).size).toBe(22);
   });
 
-  it('reads a vocalized syllable of the letter, then the picture word', () => {
-    for (const q of PHONICS_QUESTIONS) {
+  it('gives each letter its kamatz syllable as the pointed form', () => {
+    for (const item of PHONICS_ITEMS) {
       // "בבבב"-style repeated bare letters cannot be pronounced by TTS.
-      expect(q.syllable.match(new RegExp(HEBREW_LETTER, 'g'))).toEqual([q.letter]);
-      expect(q.syllable).toMatch(NIKUD);
-      expect(q.word.startsWith(q.letter)).toBe(true);
-      expect(phonicsSpeech(q)).toBe(`${q.syllable}, ${q.word}`);
+      expect(item.hebrewNikud!.match(new RegExp(HEBREW_LETTER, 'g'))).toEqual([item.hebrew]);
+      expect(item.hebrewNikud).toMatch(NIKUD);
     }
   });
 
-  it('shows the picture of the word it reads', () => {
-    for (const q of PHONICS_QUESTIONS) {
-      const picture = LETTER_PICTURE_WORDS.find(w => w.letter === q.letter);
-      expect({ word: q.word, emoji: q.emoji }).toEqual({ word: picture?.word, emoji: picture?.emoji });
+  it('asks which letter the picture word starts with', () => {
+    for (const item of PHONICS_ITEMS) {
+      const picture = LETTER_PICTURE_WORDS.find((w) => w.letter === item.hebrew)!;
+      expect(picture.word.startsWith(item.hebrew)).toBe(true);
+      expect(item.emoji).toBe(picture.emoji);
+      expect(PHONICS_PROMPTS[item.name]).toBe(`מֵאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה ${picture.word}?`);
     }
   });
 
-  it('offers three different wrong letters, none sounding like the answer', () => {
-    const sameSound = (a: string, b: string) =>
-      SAME_SOUND_LETTERS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
-    for (const q of PHONICS_QUESTIONS) {
-      expect(new Set([q.letter, ...q.wrongOptions]).size, `question ${q.letter}`).toBe(4);
-      for (const wrong of q.wrongOptions) {
-        expect(HEBREW_ALPHABET).toContain(wrong);
-        expect(sameSound(q.letter, wrong), `${q.letter} vs ${wrong}`).toBe(false);
+  it('puts letters that sound alike in one group, and every other letter in its own', () => {
+    const groupOf = (letter: string) => PHONICS_ITEMS.find((item) => item.hebrew === letter)!.group;
+    for (const group of SAME_SOUND_GROUPS) {
+      expect(new Set(group.map(groupOf)).size, group.join('')).toBe(1);
+    }
+    const grouped = new Set(SAME_SOUND_GROUPS.flat());
+    const loners = PHONICS_ITEMS.filter((item) => !grouped.has(item.hebrew)).map((item) => item.group);
+    expect(new Set(loners).size).toBe(loners.length);
+  });
+
+  it('never offers a same-sounding letter as a wrong answer', () => {
+    for (const answer of PHONICS_ITEMS) {
+      for (let round = 0; round < 20; round++) {
+        const options = generateUniqueGroupOptions(answer, PHONICS_ITEMS, 4, 'group');
+        expect(options).toContain(answer);
+        expect(new Set(options.map((o) => o.group)).size, `${answer.hebrew}: ${options.map((o) => o.hebrew)}`).toBe(options.length);
       }
     }
   });

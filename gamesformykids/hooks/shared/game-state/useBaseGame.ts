@@ -200,7 +200,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
         currentLevel + 1,
       );
       
-      const challenge = getRandomChallenge() as T;
+      const challenge = getRandomChallenge(currentChallenge) as T;
       const newOptions = getOptionsForChallenge(challenge) as T[];
       
       const onComplete = async () => {

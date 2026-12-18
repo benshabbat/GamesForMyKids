@@ -18,7 +18,7 @@ This codebase has rich shared infrastructure. Before writing anything that looks
 | A new canvas game loop | `useCanvasLoop\|createCanvasArcadeHook\|useCanvasReady\|useCanvasResize` in `hooks/canvas/` — see also the [[canvas-arcade-patterns]] skill |
 | A new score/progress bar | `GameResultCard\|ProgressDisplay\|LivesDisplay` in `components/` |
 | A new celebration/feedback | `GameCompletionCelebration\|CelebrationBox\|feedbackUtils` |
-| A new card/grid layout | `SimpleCard\|AdvancedCard\|GameCardGrid\|PhotoGameCard` in `components/shared/cards/` |
+| A new card/grid layout | `EmojiGameCard\|StartScreenItemCard\|AnswerCardFrame\|GameCardGrid\|PhotoGameCard` in `components/shared/cards/` |
 | A new start button | `SimpleGameStartButton\|GameStatsButton` in `components/shared/buttons/` |
 | A new game client wrapper | `makeGameClient` in `components/game/shared/` |
 | A new phase-based hook | `createPhaseGameHook` in `hooks/shared/progress/` |

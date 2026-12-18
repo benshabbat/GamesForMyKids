@@ -87,16 +87,8 @@ const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
     hebrew: "מעבר חציה",
     hebrewNikud: "מַעֲבַר חֲצִיָּה",
     english: "Crosswalk",
-    emoji: "🚶",
+    emoji: "🚸",
     color: "bg-gradient-to-br from-slate-400 to-slate-600",
-  },
-  LIFEGUARD: {
-    name: "lifeguard",
-    hebrew: "מציל",
-    hebrewNikud: "מַצִּיל",
-    english: "Lifeguard",
-    emoji: "🏊",
-    color: "bg-gradient-to-br from-cyan-400 to-blue-500",
   },
 };
 

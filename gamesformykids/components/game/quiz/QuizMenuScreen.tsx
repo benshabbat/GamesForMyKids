@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
+import MenuScreen, { MENU_LOOKS } from '@/components/game/shared/MenuScreen';
 import { QUIZ_THEMES, type QuizTheme } from './quizTheme';
 import { useGameStore } from '@/lib/stores/gameStore';
 import { useGameTypeStore } from '@/lib/stores/gameTypeStore';
@@ -16,6 +17,10 @@ interface Props {
   onStart: () => void;
 }
 
+/** A label that already opens with its own emoji is shown as written; otherwise the game emoji leads it. */
+const STARTS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
+
+/** MenuScreen in the quiz look, coloured by the quiz theme, with the stored best score. */
 export function QuizMenuScreen({
   emoji,
   title,
@@ -30,24 +35,23 @@ export function QuizMenuScreen({
   const prevBest = useGameStore((s) => s.highScores[gameType ?? ''] ?? 0);
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br ${t.gradient} flex flex-col items-center justify-center p-4`} dir="rtl">
-      <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-w-md w-full text-center">
-        <div className="text-8xl mb-6">{emoji}</div>
-        <h1 className={`text-3xl font-bold ${t.text} mb-2`}>{title}</h1>
-        <p className="text-gray-500 mb-5">{description}</p>
-        {preview && <div className={`${t.card} rounded-2xl p-4 mb-6`}>{preview}</div>}
-        <button
-          onClick={onStart}
-          className={`w-full py-4 rounded-2xl ${t.button} text-white text-xl font-bold transition-opacity shadow-lg`}
-        >
-          {emoji} {buttonLabel}
-        </button>
-        {prevBest > 0 && (
-          <p className={`mt-4 text-sm font-medium ${t.text} opacity-75`}>
-            🏅 השיא שלך: {prevBest} — אפשר יותר?
-          </p>
-        )}
-      </div>
-    </div>
+    <MenuScreen
+      look={MENU_LOOKS.quiz}
+      gradientClass={t.gradient}
+      titleColor={t.text}
+      emoji={emoji}
+      title={title}
+      description={description}
+      onStart={onStart}
+      startLabel={STARTS_WITH_EMOJI.test(buttonLabel) ? buttonLabel : `${emoji} ${buttonLabel}`}
+      buttonClass={t.button}
+      footer={prevBest > 0 && (
+        <p className={`mt-4 text-sm font-medium ${t.text} opacity-75`}>
+          🏅 השיא שלך: {prevBest} — אפשר יותר?
+        </p>
+      )}
+    >
+      {preview && <div className={`${t.card} rounded-2xl p-4 mb-6`}>{preview}</div>}
+    </MenuScreen>
   );
 }

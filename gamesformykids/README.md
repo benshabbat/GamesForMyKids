@@ -80,7 +80,7 @@ gamesformykids/
  components/
     game/
       universal/              # UltimateGamePage, CardGamePage, GameLogicSync
-      shared/                 # Shared UI: GameMenuCard, GameResultCard, etc.
+      shared/                 # Shared UI: MenuScreen, GameResultCard, etc.
     layout/                   # Header, Footer, LoadingScreen
     marketing/                # CategorizedGamesGrid, GameRecommendations
  hooks/

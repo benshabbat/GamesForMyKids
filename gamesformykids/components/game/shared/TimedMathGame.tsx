@@ -1,6 +1,6 @@
 'use client';
 import { ReactNode, useEffect } from 'react';
-import GameMenuGrid, { type MenuCardConfig } from './GameMenuGrid';
+import MenuScreen, { MenuOptions } from './MenuScreen';
 import GameResultCard from './GameResultCard';
 
 interface TimedMathStore<Level, Q> {
@@ -20,6 +20,10 @@ interface TimedMathStore<Level, Q> {
   tick: () => void;
   goMenu: () => void;
 }
+
+// Full class strings so Tailwind keeps them.
+const LEVEL_COLS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 5: 'sm:grid-cols-5' } as const;
+const LEVEL_GAP = { 2: 'gap-2', 3: 'gap-3', 4: 'gap-4', 6: 'gap-6' } as const;
 
 export interface TimedMathConfig<Level, Q extends { answer: number; choices: number[] }> {
   useStore: () => TimedMathStore<Level, Q>;
@@ -82,24 +86,18 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
   }, [phase, selected, tick]);
 
   if (phase === 'menu') {
-    const menuCard: MenuCardConfig = {
-      emoji: config.emoji,
-      title: config.title,
-      description: config.description,
-      gradientClass: config.gradient,
-    };
     return (
-      <GameMenuGrid<Level>
-        card={menuCard}
-        items={config.levels}
-        getKey={config.getKey}
-        onSelect={startGame}
-        renderItem={config.renderLevelItem}
-        buttonClass={config.levelButtonClass}
-        {...(config.levelColumns !== undefined && { columns: config.levelColumns })}
-        {...(config.levelGap !== undefined && { gap: config.levelGap })}
-        {...(config.menuFooter !== undefined && { footer: config.menuFooter })}
-      />
+      <MenuScreen emoji={config.emoji} title={config.title} description={config.description} gradientClass={config.gradient}>
+        <MenuOptions
+          items={config.levels}
+          getKey={config.getKey}
+          onSelect={(lv) => startGame(lv)}
+          renderItem={config.renderLevelItem}
+          itemClassName={config.levelButtonClass}
+          className={`grid grid-cols-2 ${LEVEL_COLS[config.levelColumns ?? 2]} ${LEVEL_GAP[config.levelGap ?? 3]}`}
+        />
+        {config.menuFooter}
+      </MenuScreen>
     );
   }
 

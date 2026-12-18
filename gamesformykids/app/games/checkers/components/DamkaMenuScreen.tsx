@@ -1,6 +1,6 @@
 'use client';
 
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { DifficultyPicker } from '@/components/game/shared/DifficultyPicker';
 import { useDamkaStore } from '../damkaStore';
 
@@ -10,7 +10,7 @@ export default function DamkaMenuScreen() {
   const startGame     = useDamkaStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="♟️"
       title="דמקה"
       description="משחק הדמקה הקלאסי נגד המחשב!"
@@ -35,6 +35,6 @@ export default function DamkaMenuScreen() {
         <p>🏆 נצח כשלמחשב אין אסימונים או מהלכים</p>
         <p>🤝 תיקו אם 40 מהלכים עוברים בלי לכידה</p>
       </div>
-    </GameMenuCard>
+    </MenuScreen>
   );
 }

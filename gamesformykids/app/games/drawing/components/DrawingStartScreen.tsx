@@ -1,12 +1,12 @@
 'use client';
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { useDrawingStore } from '../store/drawingStore';
 
 export default function DrawingStartScreen() {
   const startGame = useDrawingStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🎨"
       title="משחק ציורים"
       description="בואו ניצור יצירות אמנות יפות! בחרו צבעים, ציירו ומחקו כל מה שבא לכם"
@@ -36,6 +36,6 @@ export default function DrawingStartScreen() {
           </div>
         </div>
       </div>
-    </GameMenuCard>
+    </MenuScreen>
   );
 }

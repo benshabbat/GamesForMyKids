@@ -1,29 +1,17 @@
 import { useRef, useState } from 'react';
 import GenericBox from "../displays/GenericBox";
-import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
 import { useAudioSettingsStore } from '@/lib/stores/audioSettingsStore';
 import type { ComponentTypes } from "@/lib/types";
 
-export default function ChallengeBox({
-  className = ""
-}: ComponentTypes.ContextBasedComponentProps) {
-  const {
-    config,
-    currentChallenge,
-    speakItemName,
-    showCelebration
-  } = useUniversalGame();
+/** Default card-game challenge: the word the child heard, with a replay button. */
+export default function ChallengeBox({ challenge, config, speakItemName }: ComponentTypes.ChallengeBoxProps) {
   const showNikud = useAudioSettingsStore((s) => s.showNikud);
 
   const cooldownRef = useRef(false);
   const [speaking, setSpeaking] = useState(false);
 
-  if (!currentChallenge || showCelebration) {
-    return null;
-  }
-
   const title = config.challengeTitle || "איזה פריט שמעת?";
-  const icon = config.challengeIcon || "🎯";
+  const icon = (config.challengePicture && challenge.emoji) || config.challengeIcon || "🎯";
   const iconColor = config.colors?.header || "text-purple-600";
   const description = config.challengeDescription || "בחר את הפריט הנכון!";
 
@@ -31,7 +19,7 @@ export default function ChallengeBox({
     if (cooldownRef.current) return;
     cooldownRef.current = true;
     setSpeaking(true);
-    speakItemName(currentChallenge.name);
+    speakItemName(challenge.name);
     setTimeout(() => {
       cooldownRef.current = false;
       setSpeaking(false);
@@ -39,12 +27,7 @@ export default function ChallengeBox({
   };
 
   return (
-    <GenericBox
-      title={title}
-      variant="challenge"
-      size="large"
-      className={className}
-    >
+    <GenericBox title={title} variant="challenge" size="large">
       <div
         className={`font-bold mb-4 cursor-pointer hover:scale-110 transition-transform leading-tight [overflow-wrap:anywhere] ${iconColor}`}
         // Some games use several emojis here (e.g. 1️⃣2️⃣3️⃣🔢); scale with the screen so they fit a phone.
@@ -54,9 +37,11 @@ export default function ChallengeBox({
       >
         {icon}
       </div>
-      <p className="text-3xl font-bold text-blue-800 mb-6">
-        &ldquo;{showNikud && currentChallenge.hebrewNikud ? currentChallenge.hebrewNikud : currentChallenge.hebrew}&rdquo;
-      </p>
+      {!config.challengePicture && (
+        <p className="text-3xl font-bold text-blue-800 mb-6">
+          &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
+        </p>
+      )}
       <p className="text-xl text-gray-600 mb-4">{description}</p>
       <button
         onClick={handleSpeak}

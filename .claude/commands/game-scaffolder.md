@@ -157,8 +157,9 @@ Only if style = C.
 **New files to create:**
 - `gamesformykids/lib/quiz/data/<game-id>.ts` — same shape as Style B
 - `gamesformykids/lib/quiz/use<GameId>Game.ts` — game hook
-- `gamesformykids/components/game/quiz/screens/<GameId>MenuScreen.tsx`
 - `gamesformykids/components/game/quiz/screens/<GameId>Question.tsx`
+
+No menu file: the menu is an inline `<QuizMenuScreen emoji=… title=… description=… theme=… buttonLabel=… onStart={startGame} />` in the `makeQuizGame` call.
 
 **Hook template** (`use<GameId>Game.ts`):
 ```typescript
@@ -278,7 +279,7 @@ Only if style = E (Complex Quiz — own standalone component).
 **New files to create:**
 - `gamesformykids/app/games/<game-id>/<GameId>Game.tsx` — top-level 'use client' component that manages all phases
 - `gamesformykids/app/games/<game-id>/<gameId>Store.ts` — Zustand store (optional; may use hook-only state)
-- `gamesformykids/app/games/<game-id>/components/<GameId>MenuScreen.tsx`
+- `gamesformykids/app/games/<game-id>/components/<GameId>MenuScreen.tsx` — a thin config over `MenuScreen` (`components/game/shared/MenuScreen.tsx`, pick a `MENU_LOOKS` look and pass the game's own colours), or `createGameMenuScreen` for a difficulty picker; don't hand-write the menu layout
 - `gamesformykids/app/games/<game-id>/components/<GameId>Question.tsx`
 - `gamesformykids/app/games/<game-id>/components/<GameId>ResultScreen.tsx`
 

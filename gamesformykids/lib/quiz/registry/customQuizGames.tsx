@@ -3,6 +3,8 @@ import type { ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 import { makeQuizGame } from '../makeQuizGame';
 import { QuizMenuScreen, QuizResultScreen, CategoryIndexedQuestion } from '@/components/game/quiz';
+import MenuScreen, { MENU_LOOKS, MenuOptions, type MenuLook } from '@/components/game/shared/MenuScreen';
+import ClockFace from '@/components/game/quiz/screens/ClockFace';
 import { useNikudGame } from '@/lib/quiz/useNikudGame';
 import { useDivisionGame } from '@/lib/quiz/useDivisionGame';
 import { useStoryBuilderGame } from '@/lib/quiz/useStoryBuilderGame';
@@ -11,13 +13,12 @@ import { useTriviaCategoriesGame } from '@/lib/quiz/useTriviaCategoriesGame';
 import { useCityBuilderGame } from '@/lib/quiz/useCityBuilderGame';
 import { useWordWheelGame } from '@/lib/quiz/useWordWheelGame';
 import { useSoundQuizGame } from '@/app/games/sound-quiz/useSoundQuizGame';
-import type { SoundCategory } from '@/app/games/sound-quiz/data/soundClips';
+import { SOUND_CATEGORIES, CATEGORY_LABELS as SOUND_LABELS } from '@/app/games/sound-quiz/data/soundClips';
 import { useNikudDragGame } from '@/app/games/nikud-drag/useNikudDragGame';
 import { useDressUpGame, type ClothingItem, type Zone } from '@/app/games/dress-up/useDressUpGame';
 
 // Hooks — small, kept static so tree-shaking inlines only what's used
 import { useClockGame } from '@/lib/quiz/useClockGame';
-import { usePhonicsGame } from '@/lib/quiz/usePhonicsGame';
 import { useColorMixGame } from '@/lib/quiz/useColorMixGame';
 import { useSequencesGame } from '@/lib/quiz/useSequencesGame';
 import { useHumanBodyGame } from '@/lib/quiz/useHumanBodyGame';
@@ -32,11 +33,12 @@ import { useLifeCyclesGame } from '@/lib/quiz/useLifeCyclesGame';
 
 // Category data constants needed synchronously in render props
 import type { TriviaCatCategory, TriviaCatDifficulty } from '@/lib/quiz/data/trivia-categories';
-import type { NatureCategory } from '@/lib/quiz/data/nature';
-import { NATURE_CATEGORY_COLORS as NATURE_COLORS } from '@/lib/quiz/data/nature';
+import { NATURE_CATEGORIES, NATURE_CATEGORY_COLORS as NATURE_COLORS } from '@/lib/quiz/data/nature';
 import type { SoccerCategory } from '@/lib/quiz/data/soccer';
-import type { IsraelCategory } from '@/lib/quiz/data/israel';
-import { ISRAEL_CATEGORY_COLORS as ISRAEL_COLORS } from '@/lib/quiz/data/israel';
+import { ISRAEL_CATEGORIES, ISRAEL_CATEGORY_COLORS as ISRAEL_COLORS } from '@/lib/quiz/data/israel';
+import { BODY_CATEGORIES, BODY_CATEGORY_LABELS, CATEGORY_GRADIENT_COLORS as BODY_COLORS } from '@/lib/quiz/data/body';
+import { TOPICS as SCIENCE_TOPICS, TOPIC_EMOJIS as SCIENCE_EMOJIS } from '@/lib/quiz/data/science';
+import { TRIVIA_CATEGORIES, TRIVIA_CATEGORY_EMOJIS } from '@/lib/quiz/data/trivia';
 
 import QuizGameSkeleton from '@/components/ui/QuizGameSkeleton';
 
@@ -46,24 +48,16 @@ const WordWheelQuestion    = dynamic(() => import('@/components/game/quiz/screen
 const RiddleProQuestion  = dynamic(() => import('@/components/game/quiz/screens/RiddleProQuestion'), { loading: () => <QuizGameSkeleton /> });
 const TriviaCategoryPicker = dynamic(() => import('@/components/game/quiz/screens/TriviaCategoryPicker'), { loading: () => <QuizGameSkeleton /> });
 const TriviaCategoriesQuestion = dynamic(() => import('@/components/game/quiz/screens/TriviaCategoriesQuestion'), { loading: () => <QuizGameSkeleton /> });
-const ClockMenuScreen    = dynamic(() => import('@/components/game/quiz/screens/ClockMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const ClockQuestion      = dynamic(() => import('@/components/game/quiz/screens/ClockQuestion'), { loading: () => <QuizGameSkeleton /> });
 const ClockResultScreen  = dynamic(() => import('@/components/game/quiz/screens/ClockResultScreen'), { loading: () => <QuizGameSkeleton /> });
 const ColorMixQuestion   = dynamic(() => import('@/components/game/quiz/screens/ColorMixQuestion'), { loading: () => <QuizGameSkeleton /> });
-const SequencesMenuScreen = dynamic(() => import('@/components/game/quiz/screens/SequencesMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const SequencesQuestion  = dynamic(() => import('@/components/game/quiz/screens/SequencesQuestion'), { loading: () => <QuizGameSkeleton /> });
-const HumanBodyMenuScreen = dynamic(() => import('@/components/game/quiz/screens/HumanBodyMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const HumanBodyQuestion  = dynamic(() => import('@/components/game/quiz/screens/HumanBodyQuestion'), { loading: () => <QuizGameSkeleton /> });
-const TriviaMenuScreen   = dynamic(() => import('@/components/game/quiz/screens/TriviaMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const TriviaQuestion     = dynamic(() => import('@/components/game/quiz/screens/TriviaQuestion'), { loading: () => <QuizGameSkeleton /> });
-const ScienceMenuScreen  = dynamic(() => import('@/components/game/quiz/screens/ScienceMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const ScienceQuestion    = dynamic(() => import('@/components/game/quiz/screens/ScienceQuestion'), { loading: () => <QuizGameSkeleton /> });
-const NatureMenuScreen   = dynamic(() => import('@/components/game/quiz/screens/NatureMenuScreen'), { loading: () => <QuizGameSkeleton /> });
-const IsraelMenuScreen   = dynamic(() => import('@/components/game/quiz/screens/IsraelMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const SoccerMenuScreen   = dynamic(() => import('@/app/games/soccer/components/SoccerMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const SoccerQuestion     = dynamic(() => import('@/app/games/soccer/components/SoccerQuestion'), { loading: () => <QuizGameSkeleton /> });
 const SoccerResultScreen = dynamic(() => import('@/app/games/soccer/components/SoccerResultScreen'), { loading: () => <QuizGameSkeleton /> });
-const PhonicsQuestion    = dynamic(() => import('@/components/game/quiz/screens/PhonicsQuestion'), { loading: () => <QuizGameSkeleton /> });
 const SortingQuestion    = dynamic(() => import('@/components/game/quiz/screens/SortingQuestion'), { loading: () => <QuizGameSkeleton /> });
 const PatternQuestion    = dynamic(() => import('@/components/game/quiz/screens/PatternQuestion'), { loading: () => <QuizGameSkeleton /> });
 const LifeCyclesQuestion = dynamic(() => import('@/components/game/quiz/screens/LifeCyclesQuestion'), { loading: () => <QuizGameSkeleton /> });
@@ -72,13 +66,26 @@ const DivisionQuestion     = dynamic(() => import('@/components/game/quiz/screen
 const StoryBuilderQuestion = dynamic(() => import('@/components/game/quiz/screens/StoryBuilderQuestion'), { loading: () => <QuizGameSkeleton /> });
 const StoryBuilderResult   = dynamic(() => import('@/components/game/quiz/screens/StoryBuilderResult'), { loading: () => <QuizGameSkeleton /> });
 const CityBuilderStage     = dynamic(() => import('@/components/game/quiz/screens/CityBuilderStage'),   { loading: () => <QuizGameSkeleton /> });
-const SoundQuizMenuScreen  = dynamic(() => import('@/app/games/sound-quiz/components/SoundQuizMenuScreen'), { loading: () => <QuizGameSkeleton /> });
 const SoundQuizQuestion    = dynamic(() => import('@/app/games/sound-quiz/components/SoundQuizQuestion'), { loading: () => <QuizGameSkeleton /> });
 const NikudDragQuestion    = dynamic(() => import('@/app/games/nikud-drag/components/NikudDragQuestion'), { loading: () => <QuizGameSkeleton /> });
 const DressUpQuestion      = dynamic(() => import('@/app/games/dress-up/components/DressUpQuestion'), { loading: () => <QuizGameSkeleton /> });
 
+// Menu looks/classes shared by the category and topic menus below.
+const QUIZ_CATEGORY_LOOK: MenuLook = { ...MENU_LOOKS.quiz, emoji: 'text-6xl mb-6', description: 'mb-4' };
+const CLOCK_LOOK: MenuLook = {
+  frame: 'min-h-screen p-6 flex items-center',
+  card: 'max-w-md mx-auto w-full text-center',
+  emoji: 'flex justify-center mb-4',
+  title: 'text-3xl font-bold mb-3',
+  description: 'mb-8',
+  button: 'w-full py-5 rounded-2xl text-white font-bold text-2xl shadow-xl hover:opacity-90 active:scale-95 transition-[transform,opacity]',
+};
+const TOPIC_ALL_BTN = 'w-full mb-5 p-5 rounded-2xl text-white font-bold text-xl shadow-lg hover:scale-105 active:scale-95 transition-transform bg-gradient-to-l';
+const TOPIC_BTN = 'p-4 rounded-2xl font-bold text-start shadow-md hover:scale-105 active:scale-95 transition-transform';
+const topicLabel = (emoji: string, topic: string) => <><div className="text-3xl mb-1">{emoji}</div><div>{topic}</div></>;
+
 /**
- * Games built with makeQuizGame — custom hooks + lazy-loaded screen components.
+ * Games built with makeQuizGame — custom hooks, menus as MenuScreen configs, lazy-loaded question/result screens.
  * Opening /games/clock does NOT download soccer/phonics/nature screens (and vice versa).
  */
 export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
@@ -103,7 +110,13 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'clock': makeQuizGame(
     useClockGame,
     ({ current, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <ClockMenuScreen onStart={startGame} />,
+      menu: (
+        <MenuScreen
+          look={CLOCK_LOOK} gradientClass="from-violet-50 to-indigo-100" titleColor="text-indigo-800" descriptionColor="text-indigo-600"
+          emoji={<ClockFace hour={10} minute={10} size={160} />} title="הכרת השעון" description="ראה את השעון — בחר את השעה הנכונה!"
+          startLabel="🕐 התחל!" buttonClass="bg-gradient-to-l from-violet-500 to-indigo-600" onStart={startGame}
+        />
+      ),
       question: current ? <ClockQuestion current={current} choices={choices} onSelect={selectAnswer} /> : null,
       result:   <ClockResultScreen onRestart={restart} />,
     }),
@@ -121,7 +134,18 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'sequences': makeQuizGame(
     useSequencesGame,
     ({ level, levels, current, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <SequencesMenuScreen levels={levels} onStart={startGame} />,
+      menu: (
+        <MenuScreen
+          look={MENU_LOOKS.page} gradientClass="from-sky-50 to-cyan-100" titleColor="text-cyan-800" descriptionColor="text-cyan-600"
+          emoji="🔢" title="סדרות מספרים" description="מה המספר הבא בסדרה?"
+        >
+          <MenuOptions
+            items={levels} getKey={(_, i) => i} onSelect={(lv) => startGame(lv)} className="grid grid-cols-2 gap-4"
+            itemClassName="p-5 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition-transform text-start bg-gradient-to-br from-cyan-500 to-sky-600 font-bold"
+            renderItem={(lv) => <><div className="text-2xl font-black mb-1">{lv.emoji} {lv.label}</div><div className="text-sm opacity-80">{lv.desc}</div></>}
+          />
+        </MenuScreen>
+      ),
       question: current ? <SequencesQuestion level={level} current={current} choices={choices as number[]} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="sky" />,
     }),
@@ -130,7 +154,18 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'human-body': makeQuizGame(
     useHumanBodyGame,
     ({ currentQuestion, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <HumanBodyMenuScreen onStart={startGame} />,
+      menu: (
+        <MenuScreen
+          look={MENU_LOOKS.plain} gradientClass="from-red-50 to-pink-100" titleColor="text-red-700"
+          emoji="🦴" title="גוף האדם" description="גלה את הפלאות של גוף האדם!"
+        >
+          <MenuOptions
+            items={BODY_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3 mb-8 w-full max-w-sm"
+            itemClassName={(cat) => `py-3 px-4 rounded-xl font-bold text-white shadow-md active:scale-95 transition-transform bg-gradient-to-r ${BODY_COLORS[cat] ?? 'from-gray-400 to-gray-600'} ${cat === 'הכל' ? 'col-span-2' : ''}`}
+            renderItem={(cat) => BODY_CATEGORY_LABELS[cat]}
+          />
+        </MenuScreen>
+      ),
       question: currentQuestion ? <HumanBodyQuestion currentQuestion={currentQuestion} choices={choices} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="red" />,
     }),
@@ -139,7 +174,19 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'trivia': makeQuizGame(
     useTriviaGame,
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
-      menu:     <TriviaMenuScreen onStart={startGame} />,
+      menu: (
+        <MenuScreen
+          look={MENU_LOOKS.page} gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800" descriptionColor="text-amber-600"
+          emoji="🎯" title="ידע כללי" description="בחר נושא או שחק הכל!"
+        >
+          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-amber-500 to-yellow-500`}>🎯 שאלות מכל הנושאים!</button>
+          <MenuOptions
+            items={TRIVIA_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3"
+            itemClassName={`${TOPIC_BTN} bg-white border-2 border-amber-200 hover:border-amber-400 hover:bg-amber-50 text-gray-700`}
+            renderItem={(cat) => topicLabel(TRIVIA_CATEGORY_EMOJIS[cat], cat)}
+          />
+        </MenuScreen>
+      ),
       question: current ? <TriviaQuestion current={current} choices={choices} correctLabel={correctLabel} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="amber" />,
     }),
@@ -148,7 +195,19 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'science': makeQuizGame(
     useScienceGame,
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
-      menu:     <ScienceMenuScreen onStart={startGame} />,
+      menu: (
+        <MenuScreen
+          look={MENU_LOOKS.page} gradientClass="from-cyan-50 to-indigo-100" titleColor="text-indigo-800" descriptionColor="text-indigo-600"
+          emoji="🔬" title="מדע לילדים" description="גלה סודות המדע!"
+        >
+          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-cyan-500 to-indigo-600`}>🌟 כל הנושאים</button>
+          <MenuOptions
+            items={SCIENCE_TOPICS} onSelect={(topic) => startGame(topic)} className="grid grid-cols-2 gap-3"
+            itemClassName={`${TOPIC_BTN} bg-white border-2 border-indigo-200 hover:border-indigo-400 text-indigo-800`}
+            renderItem={(topic) => topicLabel(SCIENCE_EMOJIS[topic], topic)}
+          />
+        </MenuScreen>
+      ),
       question: current ? <ScienceQuestion current={current} choices={choices} correctLabel={correctLabel} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="cyan" />,
     }),
@@ -157,7 +216,17 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'nature': makeQuizGame(
     useNatureGame,
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
-      menu:     <NatureMenuScreen onStart={startGame as (cat: NatureCategory) => void} />,
+      menu: (
+        <MenuScreen
+          look={QUIZ_CATEGORY_LOOK} gradientClass="from-green-50 to-emerald-100" titleColor="text-green-700"
+          emoji="🌱" title="עולם הטבע" description="בחר קטגוריה ולמד על הטבע!"
+        >
+          <MenuOptions
+            items={NATURE_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2 mb-6"
+            itemClassName={(cat) => `py-3 rounded-xl font-bold text-sm transition-opacity shadow hover:opacity-90 ${NATURE_COLORS[cat] ?? 'bg-gray-400 text-white'}`}
+          />
+        </MenuScreen>
+      ),
       question: current ? <CategoryIndexedQuestion current={current} choices={choices} correctLabel={correctLabel} onSelect={selectAnswer} theme="green" categoryColors={NATURE_COLORS} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="green" />,
     }),
@@ -166,7 +235,17 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'israel': makeQuizGame(
     useIsraelGame,
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
-      menu:     <IsraelMenuScreen onStart={startGame as (cat: IsraelCategory) => void} />,
+      menu: (
+        <MenuScreen
+          look={QUIZ_CATEGORY_LOOK} gradientClass="from-blue-50 to-cyan-100" titleColor="text-blue-700"
+          emoji="🇮🇱" title="ישראל שלי" description="בחר קטגוריה ובחן את הידע שלך!"
+        >
+          <MenuOptions
+            items={ISRAEL_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2 mb-6"
+            itemClassName={(cat) => `py-3 px-2 rounded-xl font-bold text-sm transition-opacity shadow hover:opacity-90 ${ISRAEL_COLORS[cat] ?? 'bg-gray-400 text-white'}`}
+          />
+        </MenuScreen>
+      ),
       question: current ? <CategoryIndexedQuestion current={current} choices={choices} correctLabel={correctLabel} onSelect={selectAnswer} theme="blue" categoryColors={ISRAEL_COLORS} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="blue" />,
     }),
@@ -178,15 +257,6 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
       menu:     <SoccerMenuScreen onStart={startGame as (cat: SoccerCategory) => void} />,
       question: current ? <SoccerQuestion current={current} showGoal={showGoal} onSelect={selectAnswer} /> : null,
       result:   <SoccerResultScreen onRestart={restart} />,
-    }),
-  ),
-
-  'phonics': makeQuizGame(
-    usePhonicsGame,
-    ({ current, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <QuizMenuScreen emoji="🔊" title="פוניקה עברית" description="שמע צליל ובחר את האות הנכונה!" theme="violet" buttonLabel="🔊 בואו נתחיל!" onStart={startGame} />,
-      question: current ? <PhonicsQuestion current={current} choices={choices as string[]} onSelect={selectAnswer} /> : null,
-      result:   <QuizResultScreen onRestart={restart} theme="violet" />,
     }),
   ),
 
@@ -265,7 +335,20 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'sound-quiz': makeQuizGame(
     useSoundQuizGame,
     ({ current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart }) => ({
-      menu:     <SoundQuizMenuScreen onStart={startGame as (cat: SoundCategory | 'all') => void} />,
+      menu: (
+        <MenuScreen
+          look={MENU_LOOKS.picker} background="linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%)" titleColor="text-teal-800" descriptionColor="text-teal-600"
+          emoji="🔊" title="מה הצליל?" description="שמע את הצליל ובחר מה עשה אותו!"
+        >
+          <MenuOptions
+            items={['all', ...SOUND_CATEGORIES] as const} onSelect={(cat) => startGame(cat)} className="flex flex-col gap-3"
+            itemClassName={(cat) => cat === 'all'
+              ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold py-3 rounded-2xl text-lg shadow-md hover:opacity-90 active:scale-95 transition-all'
+              : 'bg-white border-2 border-teal-200 hover:border-teal-400 hover:bg-teal-50 text-gray-700 font-bold py-3 rounded-2xl transition-all active:scale-95'}
+            renderItem={(cat) => (cat === 'all' ? '🎲 כל הצלילים!' : SOUND_LABELS[cat])}
+          />
+        </MenuScreen>
+      ),
       question: current ? <SoundQuizQuestion current={current} choicesRevealed={choicesRevealed as boolean} onPlaySound={playSound as () => void} onReplaySound={replaySound as () => void} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="teal" title="כל הכבוד!" />,
     }),

@@ -9,7 +9,6 @@ export const SHOPPING_MONEY_CONSTANTS: Record<string, BaseGameItem> = {
   SHEKEL_5: { name: "shekel-5", hebrew: "5 שקלים", hebrewNikud: "5 שְׁקָלִים", english: "5 Shekels", emoji: "🪙", digit: "₪5", color: "bg-yellow-600", sound: [330, 415, 494] },
   SHEKEL_10: { name: "shekel-10", hebrew: "10 שקלים", hebrewNikud: "10 שְׁקָלִים", english: "10 Shekels", emoji: "🪙", digit: "₪10", color: "bg-green-500", sound: [262, 330, 392] },
   SHOPPING_CART: { name: "shopping-cart", hebrew: "עגלת קניות", hebrewNikud: "עֶגְלַת קְנִיּוֹת", english: "Shopping Cart", emoji: "🛒", color: "bg-blue-500", sound: [523, 659, 784] },
-  CASHIER: { name: "cashier", hebrew: "קופאי", hebrewNikud: "קוּפַּאי", english: "Cashier", emoji: "👨‍💼", color: "bg-purple-500", sound: [587, 698, 831] },
   RECEIPT: { name: "receipt", hebrew: "קבלה", hebrewNikud: "קַבָּלָה", english: "Receipt", emoji: "🧾", color: "bg-white", sound: [196, 247, 294] },
   CREDIT_CARD: { name: "credit-card", hebrew: "כרטיס אשראי", hebrewNikud: "כַּרְטִיס אַשְׁרַאי", english: "Credit Card", emoji: "💳", color: "bg-blue-600", sound: [277, 349, 415] },
 };

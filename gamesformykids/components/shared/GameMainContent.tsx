@@ -27,7 +27,6 @@ export default function GameMainContent() {
       <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
         <GameCardGrid
           items={game.options as BaseGameItem[]}
-          onItemClick={game.handleItemClick}
           currentChallenge={game.currentChallenge}
           gridCols="grid-cols-2 md:grid-cols-4"
           maxWidth="max-w-4xl"

@@ -10,7 +10,7 @@ export const EMOTION_CONSTANTS: Record<string, BaseGameItem> = {
   EXCITED: { name: "excited", hebrew: "נרגש", hebrewNikud: "נִרְגָּשׁ", english: "Excited", emoji: "🤩", color: "bg-gradient-to-br from-pink-400 to-pink-600", sound: [587, 698, 784], plural: "נרגשים" },
   TIRED: { name: "tired", hebrew: "עייף", hebrewNikud: "עָיֵף", english: "Tired", emoji: "😴", color: "bg-gradient-to-br from-gray-400 to-gray-600", sound: [262, 330, 392], plural: "עייפים" },
   CONFUSED: { name: "confused", hebrew: "מבולבל", hebrewNikud: "מְבֻלְבָּל", english: "Confused", emoji: "😕", color: "bg-gradient-to-br from-amber-400 to-amber-600", sound: [349, 440, 523], plural: "מבולבלים" },
-  PROUD: { name: "proud", hebrew: "גאה", hebrewNikud: "גֵּאֶה", english: "Proud", emoji: "😌", color: "bg-gradient-to-br from-green-400 to-green-600", sound: [392, 494, 587], plural: "גאים" },
+  CALM: { name: "calm", hebrew: "רגוע", hebrewNikud: "רָגוּעַ", english: "Calm", emoji: "😌", color: "bg-gradient-to-br from-green-400 to-green-600", sound: [392, 494, 587], plural: "רגועים" },
   LAUGHING: { name: "laughing", hebrew: "צוחק", hebrewNikud: "צוֹחֵק", english: "Laughing", emoji: "😂", color: "bg-gradient-to-br from-teal-400 to-teal-600", sound: [659, 784, 880], plural: "צוחקים" },
   LOVING: { name: "loving", hebrew: "אוהב", hebrewNikud: "אוֹהֵב", english: "Loving", emoji: "🥰", color: "bg-gradient-to-br from-pink-400 to-pink-600", sound: [392, 494, 587], plural: "אוהבים" },
 };

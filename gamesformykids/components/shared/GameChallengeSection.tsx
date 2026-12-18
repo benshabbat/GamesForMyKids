@@ -1,32 +1,33 @@
 "use client";
 
+import type { ComponentType } from 'react';
 import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
+import type { ComponentTypes } from '@/lib/types';
+import type { GameType } from '@/lib/types/core/base';
 import ChallengeBox from "./feedback/ChallengeBox";
 import CelebrationBox from "./feedback/CelebrationBox";
-import MathChallengeBox from "./feedback/MathChallengeBox";
-import CountingChallengeBox from "./feedback/CountingChallengeBox";
+import { MathChallengeBox, CountingChallengeBox } from "./feedback/NumberChallengeBoxes";
 import GeographyChallengeBox from "./feedback/GeographyChallengeBox";
 
-const GEOGRAPHY_TYPES = new Set(['geography-flags', 'geography-capitals', 'geography-continents']);
+/** Games with their own challenge box; every other card game uses ChallengeBox. */
+const CHALLENGE_BOX_MAP: Partial<Record<GameType, ComponentType<ComponentTypes.ChallengeBoxProps>>> = {
+  math: MathChallengeBox,
+  counting: CountingChallengeBox,
+  'geography-flags': GeographyChallengeBox,
+  'geography-capitals': GeographyChallengeBox,
+  'geography-continents': GeographyChallengeBox,
+};
 
 export default function GameChallengeSection() {
-  const { currentChallenge, showCelebration, gameType } = useUniversalGame();
+  const { currentChallenge, showCelebration, gameType, config, speakItemName } = useUniversalGame();
 
   if (!currentChallenge) return null;
 
+  const Box = showCelebration ? CelebrationBox : (CHALLENGE_BOX_MAP[gameType] ?? ChallengeBox);
+
   return (
     <div className="mb-6">
-      {showCelebration ? (
-        <CelebrationBox />
-      ) : gameType === 'math' ? (
-        <MathChallengeBox />
-      ) : gameType === 'counting' ? (
-        <CountingChallengeBox />
-      ) : GEOGRAPHY_TYPES.has(gameType) ? (
-        <GeographyChallengeBox />
-      ) : (
-        <ChallengeBox />
-      )}
+      <Box challenge={currentChallenge} config={config} gameType={gameType} speakItemName={speakItemName} />
     </div>
   );
 }

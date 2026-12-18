@@ -10,6 +10,7 @@ import { useMathGame } from "@/app/games/math/hooks/useMathGame";
 import { useCountingGame } from "@/app/games/counting/useCountingGame";
 import { useNatureSoundsGame } from "@/app/games/nature-sounds/useNatureSoundsGame";
 import { useGeographyCapitalsGame, useGeographyContinentsGame } from "@/hooks/games/useGeographyGames";
+import { usePhonicsGame } from "@/hooks/games/usePhonicsGame";
 import type { BaseGameItem, GameType } from "@/lib/types/core/base";
 
 type AnyGameHookFn = () => {
@@ -40,6 +41,7 @@ const HOOKS = {
   vegetables:         g('vegetables'),
   clothing:           g('clothing'),
   letters:            g('letters'),
+  phonics:            usePhonicsGame,
   shapes:             g('shapes'),
   'colored-shapes':   g('colored-shapes'),
   numbers:            g('numbers'),

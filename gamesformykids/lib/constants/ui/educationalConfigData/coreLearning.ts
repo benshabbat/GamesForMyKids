@@ -72,6 +72,40 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
     },
   },
 
+  phonics: {
+    title: "🔊 פוניקה עברית 🔤",
+    subTitle: "שמע מילה — מצא באיזו אות היא מתחילה!",
+    itemsTitle: "האותיות והמילים שלהן:",
+    itemsDescription: "לחץ על תמונה כדי לשמוע את השאלה!",
+    steps: [
+      { icon: "👂", title: "1. תשמע", description: "את המילה של התמונה" },
+      { icon: "🤔", title: "2. תחשוב", description: "איזה צליל יש בהתחלה" },
+      { icon: "👆", title: "3. תלחץ", description: "על האות הנכונה" },
+    ],
+    colors: {
+      background: "linear-gradient(135deg, #ede9fe 0%, #c4b5fd 30%, #a78bfa 60%, #7c3aed 100%)",
+      header: "text-white",
+      subHeader: "text-violet-100",
+      itemsDescription: "text-violet-100",
+      button: { from: "violet", to: "purple" },
+      stepsBg: "bg-violet-100/90",
+    },
+    grid: {
+      className: "grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 max-w-4xl mx-auto",
+      showSpeaker: false,
+    },
+    challengeTitle: "מֵאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?",
+    challengePicture: true,
+    challengeDescription: "לחץ על האות הנכונה!",
+    itemLabel: "אות",
+    tip: "💡 טיפ: הקשב לצליל הראשון של המילה!",
+    tipDescription: "לחץ על התמונה למעלה כדי לשמוע שוב",
+    metadata: {
+      keywords: "פוניקה, צליל ראשון, אותיות, קריאה ראשונה, גיל 4-7, עברית",
+      description: "משחק פוניקה בעברית: שומעים מילה ובוחרים באיזו אות היא מתחילה. מתאים לגילאי 4-7.",
+    },
+  },
+
   shapes: {
     title: "🔺 משחק צורות 🟡",
     subTitle: "למד צורות דרך שמיעה!",

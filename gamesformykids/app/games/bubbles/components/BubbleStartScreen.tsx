@@ -1,5 +1,5 @@
 'use client';
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 
 interface BubbleStartScreenProps {
   startGame: () => void;
@@ -7,7 +7,7 @@ interface BubbleStartScreenProps {
 
 export default function BubbleStartScreen({ startGame }: BubbleStartScreenProps) {
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🧼"
       title="משחק הבועות"
       description="לחצו על הבועות כשהן מופיעות על המסך!"

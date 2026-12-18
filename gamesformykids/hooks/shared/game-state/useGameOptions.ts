@@ -31,8 +31,10 @@ export function useGameOptions({
     return allItems.slice(0, totalItems);
   }, [allItems, level, baseCount, increment, levelThreshold]);
 
-  const getRandomChallenge = () => {
-    return getRandomItem(availableItems);
+  /** A random item in play; never `previous` again straight away when there is another to ask. */
+  const getRandomChallenge = (previous?: BaseGameItem | null) => {
+    const others = previous ? availableItems.filter((item) => item.name !== previous.name) : availableItems;
+    return getRandomItem(others.length > 0 ? others : availableItems);
   };
 
   const getOptionsForChallenge = (challenge: BaseGameItem) => {

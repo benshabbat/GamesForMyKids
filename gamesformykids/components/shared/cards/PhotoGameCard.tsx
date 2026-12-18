@@ -8,7 +8,7 @@ import {
   PhotoCardConfig,
   PhotoCardGameType,
 } from "@/lib/constants/ui/photoCardConfigs";
-import { aspectClasses, borderRadiusClasses, hoverClasses, shadowClasses } from "./cardStyleMaps";
+import AnswerCardFrame from "./AnswerCardFrame";
 
 // ─── Generic Component ────────────────────────────────────────────────────────
 
@@ -16,25 +16,20 @@ interface PhotoGameCardProps extends GameItemCardProps {
   config: PhotoCardConfig;
 }
 
-function PhotoGameCard({ item, onClick, isSelected, config }: PhotoGameCardProps) {
+function PhotoGameCard({ item, onClick, config }: PhotoGameCardProps) {
   const [imageError, setImageError] = useState(false);
   const showNikud = useAudioSettingsStore((s) => s.showNikud);
   const showEnglish = useAudioSettingsStore((s) => s.showEnglish);
 
   const imageUrl = config.imageUrls[item.name];
   const cardBg = config.cardBgMap?.[item.name] ?? config.cardBg;
-  const border = isSelected ? config.selectedBorder : config.defaultBorder;
   const resolvedHebrew = showNikud && item.hebrewNikud ? item.hebrewNikud : item.hebrew;
 
   return (
-    <button
-      onClick={() => onClick(item)}
-      className={`
-        w-full ${aspectClasses.square} ${borderRadiusClasses['3xl']} cursor-pointer transition-[transform,box-shadow] duration-300
-        transform ${hoverClasses.scale} ${shadowClasses.xl} ${hoverClasses.glow}
-        ${cardBg} flex flex-col items-center justify-center overflow-hidden
-        border-8 ${border}
-      `}
+    <AnswerCardFrame
+      item={item}
+      onClick={onClick}
+      className={`${cardBg} flex flex-col items-center justify-center overflow-hidden border-8 ${config.defaultBorder}`}
     >
       {/* Image area */}
       <div
@@ -71,7 +66,7 @@ function PhotoGameCard({ item, onClick, isSelected, config }: PhotoGameCardProps
           </span>
         )}
       </div>
-    </button>
+    </AnswerCardFrame>
   );
 }
 

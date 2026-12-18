@@ -2,7 +2,7 @@ import { BaseGameItem } from "@/lib/types/core/base";
 import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
 
 export const ANIMALS: Record<string, BaseGameItem> = {
-  DOG: { name: "dog", hebrew: "כלב", hebrewNikud: "כֶּלֶב", english: "Dog", emoji: "🐶", color: "bg-brown-500", sound: [200, 300, 150], funFact: "לכלבים יש חוש ריח חזק פי 100,000 מהאדם!" },
+  DOG: { name: "dog", hebrew: "כלב", hebrewNikud: "כֶּלֶב", english: "Dog", emoji: "🐶", color: "bg-amber-700", sound: [200, 300, 150], funFact: "לכלבים יש חוש ריח חזק פי 100,000 מהאדם!" },
   CAT: { name: "cat", hebrew: "חתול", hebrewNikud: "חָתוּל", english: "Cat", emoji: "🐱", color: "bg-gray-500", sound: [800, 1000, 600], funFact: "חתולים ישנים כ-16 שעות ביום!" },
   COW: { name: "cow", hebrew: "פרה", hebrewNikud: "פָּרָה", english: "Cow", emoji: "🐄", color: "bg-pink-300", sound: [100, 200, 150], funFact: "פרה אחת נותנת כ-25 ליטר חלב ביום!" },
   HORSE: { name: "horse", hebrew: "סוס", hebrewNikud: "סוּס", english: "Horse", emoji: "🐴", color: "bg-amber-600", sound: [300, 500, 400], funFact: "סוסים יכולים לישון עומדים על רגליהם!" },

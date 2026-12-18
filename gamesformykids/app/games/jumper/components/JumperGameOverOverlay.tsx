@@ -14,13 +14,12 @@ export default function JumperGameOverOverlay({ onRestart }: Props) {
       emoji="😵"
       title="נפלת!"
       score={score}
-      scoreSuffix="m"
+      suffix="m"
       scoreLabel="גובה"
       scoreBgClass="bg-indigo-50"
       scoreTextClass="text-indigo-600"
       scoreLabelClass="text-indigo-400"
       best={best}
-      bestSuffix="m"
       buttonClass="bg-indigo-600"
       onRestart={onRestart}
       backdropClass="bg-black/70"

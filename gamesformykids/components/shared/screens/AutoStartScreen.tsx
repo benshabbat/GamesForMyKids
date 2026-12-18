@@ -4,7 +4,7 @@ import { useState, useCallback } from 'react';
 import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
 import type { BaseGameItem } from '@/lib/types';
 import GenericStartScreen from "./GenericStartScreen";
-import UnifiedCard from "../cards/UnifiedCard";
+import StartScreenItemCard from "../cards/StartScreenItemCard";
 import { StudyFirstPhase } from './StudyFirstPhase';
 import RealPhotoToggleButton from '../buttons/RealPhotoToggleButton';
 import PrintWorksheetButton from '../buttons/PrintWorksheetButton';
@@ -52,17 +52,11 @@ export default function AutoStartScreen() {
       renderItem={(item) => {
         if (!item || typeof item !== 'object') return null;
         return (
-          <UnifiedCard
+          <StartScreenItemCard
             key={item.name || String(item)}
-            variant="simple"
             item={item}
-            hebrewText={item.hebrew || ''}
-            color={item.color}
-            icon={<span className="text-3xl">{item.emoji || '🎯'}</span>}
-            shape="circle"
-            size="large"
             onClick={() => speakItemName?.(item.name || '')}
-            hideSoundIcon={!config.grid?.showSpeaker}
+            showSoundIcon={!!config.grid?.showSpeaker}
           />
         );
       }}

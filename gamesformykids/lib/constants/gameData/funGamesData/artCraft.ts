@@ -8,10 +8,9 @@ export const ART_CRAFT_CONSTANTS: Record<string, BaseGameItem> = {
   YARN: { name: "yarn", hebrew: "צמר", hebrewNikud: "צֶמֶר", english: "Yarn", emoji: "🧶", color: "bg-amber-300", sound: [220, 277, 330] },
   CLAY: { name: "clay", hebrew: "חימר", hebrewNikud: "חֵימָר", english: "Clay", emoji: "🏺", color: "bg-orange-600", sound: [196, 247, 294] },
   PAPER: { name: "paper", hebrew: "נייר", hebrewNikud: "נְיָר", english: "Paper", emoji: "📄", color: "bg-pink-400", sound: [523, 622, 740] },
-  STICKERS: { name: "stickers", hebrew: "מדבקות", hebrewNikud: "מַדְבָּקוֹת", english: "Stickers", emoji: "⭐", color: "bg-yellow-300", sound: [659, 784, 932] },
   PALETTE: { name: "palette", hebrew: "לוח צבעים", hebrewNikud: "לוּחַ צְבָעִים", english: "Palette", emoji: "🎨", color: "bg-gradient-to-br from-red-400 to-blue-400", sound: [587, 698, 831] },
   CRAYON: { name: "crayon", hebrew: "צבע שעווה", hebrewNikud: "צֶבַע שַׁעֲוָה", english: "Crayon", emoji: "🖍️", color: "bg-orange-400", sound: [392, 494, 587] },
-  CANVAS: { name: "canvas", hebrew: "בד ציור", hebrewNikud: "בַּד צִיּוּר", english: "Canvas", emoji: "🖼️", color: "bg-amber-100", sound: [349, 440, 523] },
+  PICTURE: { name: "picture", hebrew: "תמונה", hebrewNikud: "תְּמוּנָה", english: "Picture", emoji: "🖼️", color: "bg-amber-100", sound: [349, 440, 523] },
   PEN: { name: "pen", hebrew: "עט", hebrewNikud: "עֵט", english: "Pen", emoji: "🖊️", color: "bg-blue-500", sound: [262, 330, 392] },
   RULER: { name: "ruler", hebrew: "סרגל", hebrewNikud: "סַרְגֵּל", english: "Ruler", emoji: "📏", color: "bg-yellow-600", sound: [277, 349, 415] },
 };

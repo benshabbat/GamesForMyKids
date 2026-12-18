@@ -1,9 +1,9 @@
 'use client';
 
+import GameResultCard from '@/components/game/shared/GameResultCard';
 import { useSoccerResult } from '../hooks/useSoccerResult';
 import { PitchBackground } from './SoccerShared';
 import SoccerScoreDisplay from './SoccerScoreDisplay';
-import SoccerResultActions from './SoccerResultActions';
 
 interface Props {
   onRestart: () => void;
@@ -14,12 +14,21 @@ export default function SoccerResultScreen({ onRestart }: Props) {
 
   return (
     <PitchBackground>
-      <div className="flex flex-col items-center justify-center min-h-screen p-6">
-        <div className="text-9xl mb-4">{trophy}</div>
-        <h2 className="text-4xl font-black text-white mb-3">{msg}</h2>
+      <GameResultCard
+        variant="plain"
+        emoji={trophy}
+        title={msg}
+        classes={{
+          emoji: 'text-9xl mb-4',
+          title: 'text-4xl font-black text-white mb-3',
+          actions: 'flex gap-4',
+          button: 'px-6 py-3 bg-yellow-400 text-green-900 rounded-xl font-black shadow-lg active:scale-95',
+        }}
+        onRestart={onRestart}
+        restartLabel="שחק שוב ⚽"
+      >
         <SoccerScoreDisplay />
-        <SoccerResultActions onRestart={onRestart} />
-      </div>
+      </GameResultCard>
     </PitchBackground>
   );
 }

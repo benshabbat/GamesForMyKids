@@ -30,7 +30,7 @@ Always grep for existing infrastructure before creating anything new:
 | New canvas game loop            | `useCanvasLoop\|useCanvasReady` in `hooks/canvas/`         |
 | New score/progress bar          | `GameResultCard\|ProgressDisplay\|LivesDisplay` in `components/` |
 | New celebration/feedback        | `GameCompletionCelebration\|CelebrationBox\|feedbackUtils` |
-| New card/grid layout            | `SimpleCard\|AdvancedCard\|GameCardGrid\|PhotoGameCard` in `components/shared/cards/` |
+| New card/grid layout            | `EmojiGameCard\|StartScreenItemCard\|AnswerCardFrame\|GameCardGrid\|PhotoGameCard` in `components/shared/cards/` |
 | New game client wrapper         | `makeGameClient` in `components/game/shared/`              |
 | New phase-based hook            | `createPhaseGameHook` in `hooks/shared/progress/`          |
 | New game item data              | `lib/constants/gameData/` — may already exist              |

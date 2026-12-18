@@ -1,11 +1,11 @@
 'use client';
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 
 interface Props { best: number; onStart: () => void; }
 
 export default function SimonMenuScreen({ best, onStart }: Props) {
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🔴"
       title="סיימון אומר"
       description="צפה בסדר הצבעים וחזור עליהם בדיוק!"

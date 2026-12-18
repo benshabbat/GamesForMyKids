@@ -9,8 +9,7 @@ export const NATURE_SOUNDS_CONSTANTS: Record<string, BaseGameItem> = {
   THUNDER: { name: "thunder", hebrew: "רעם", hebrewNikud: "רַעַם", english: "Thunder", emoji: "⛈️", color: "bg-gray-700", sound: [98, 123, 147] },
   CRICKET: { name: "cricket", hebrew: "צרצר", hebrewNikud: "צְרָצַר", english: "Cricket", emoji: "🦗", color: "bg-green-400", sound: [880, 1108, 1319] },
   FROG: { name: "frog", hebrew: "צפרדע", hebrewNikud: "צְפַרְדֵּעַ", english: "Frog", emoji: "🐸", color: "bg-green-500", sound: [165, 208, 247] },
-  WATERFALL: { name: "waterfall", hebrew: "מפל", hebrewNikud: "מַפָּל", english: "Waterfall", emoji: "💦", color: "bg-cyan-400", sound: [147, 185, 220] },
-  OWL: { name: "owl", hebrew: "ינשוף", hebrewNikud: "יַנְשׁוּף", english: "Owl", emoji: "🦉", color: "bg-brown-500", sound: [131, 165, 196] },
+  OWL: { name: "owl", hebrew: "ינשוף", hebrewNikud: "יַנְשׁוּף", english: "Owl", emoji: "🦉", color: "bg-amber-700", sound: [131, 165, 196] },
   BEE: { name: "bee", hebrew: "דבורה", hebrewNikud: "דְּבוֹרָה", english: "Bee", emoji: "🐝", color: "bg-yellow-500", sound: [523, 659, 784] },
 };
 

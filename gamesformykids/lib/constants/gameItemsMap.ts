@@ -19,6 +19,7 @@ import { ALL_HOUSE_ITEMS, ALL_CLOTHING, ALL_INSTRUMENTS, ALL_PROFESSIONS, ALL_EM
 import { MAGIC_FAIRY_TALES_ITEMS, CIRCUS_SHOW_ITEMS } from "@/lib/constants/gameData/special";
 import { SPORTS_ITEMS } from "@/lib/constants/gameData/sports";
 import { KITCHEN_ITEMS } from "@/lib/constants/gameData/cooking";
+import { PHONICS_ITEMS } from "@/lib/constants/gameData/phonics";
 import { BODY_PARTS_ITEMS } from "@/lib/constants/gameData/body";
 import { FAMILY_ITEMS } from "@/lib/constants/gameData/family";
 import { DINOSAURS_ITEMS } from "@/lib/constants/gameData/dinosaurs";
@@ -80,6 +81,7 @@ export const GAME_ITEMS_MAP: Partial<Record<GameType, BaseGameItem[]>> = {
   vegetables: ALL_VEGETABLES,
   clothing: ALL_CLOTHING,
   letters: ALL_LETTERS,
+  phonics: PHONICS_ITEMS,
   shapes: ALL_SHAPES,
   numbers: ALL_NUMBERS,
   weather: ALL_WEATHERS,

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { DifficultyPicker } from '@/components/game/shared/DifficultyPicker';
 import { useMemoryStore } from '../stores/useMemoryStore';
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
@@ -27,7 +27,7 @@ export default function MemoryStartScreen() {
   const hint = `${MEMORY_GAME_CONSTANTS.DIFFICULTY_LEVELS[difficulty].pairs} זוגות`;
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🧠"
       title="משחק הזיכרון"
       description="מצאו את הזוגות הזהים על הלוח!"
@@ -86,6 +86,6 @@ export default function MemoryStartScreen() {
           />
         </div>
       )}
-    </GameMenuCard>
+    </MenuScreen>
   );
 }
