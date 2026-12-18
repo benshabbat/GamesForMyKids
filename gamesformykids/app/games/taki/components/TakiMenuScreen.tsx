@@ -1,6 +1,6 @@
 'use client';
 
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { useTakiStore } from '../takiGameStore';
 
 export default function TakiMenuScreen() {
@@ -9,7 +9,7 @@ export default function TakiMenuScreen() {
   const startGame     = useTakiStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🃏"
       title="טאקי"
       description="משחק הקלפים הישראלי הקלאסי — שחק נגד המחשב!"
@@ -33,6 +33,6 @@ export default function TakiMenuScreen() {
         <p>👑 <strong>מלך</strong> — שנה צבע + עצור</p>
         <p>⭐ <strong>סופר טאקי</strong> — טאקי עם כל צבע</p>
       </div>
-    </GameMenuCard>
+    </MenuScreen>
   );
 }

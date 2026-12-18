@@ -1,12 +1,12 @@
 'use client';
 import { useBuildingStore } from '@/app/games/building/store/buildingStore';
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 
 export default function BuildingStartScreen() {
   const startGame = useBuildingStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🏗️"
       title="משחק הבנייה"
       description="בנו עולמות מדהימים עם צורות, צבעים ויצירתיות!"
@@ -36,6 +36,6 @@ export default function BuildingStartScreen() {
           </div>
         </div>
       </div>
-    </GameMenuCard>
+    </MenuScreen>
   );
 }

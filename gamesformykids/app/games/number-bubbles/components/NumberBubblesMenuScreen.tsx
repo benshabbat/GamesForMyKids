@@ -1,6 +1,6 @@
 'use client';
 
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { useNumberBubblesStore } from '../numberBubblesStore';
 
 export default function NumberBubblesMenuScreen() {
@@ -8,7 +8,7 @@ export default function NumberBubblesMenuScreen() {
   const startGame = useNumberBubblesStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="🔢"
       title="בועות מספרים"
       description="פוצץ את הבועות לפי הסדר: 1, 2, 3..."
@@ -21,6 +21,6 @@ export default function NumberBubblesMenuScreen() {
       {best && (
         <p className="text-yellow-600 font-bold mb-2">🏆 שיא: רמה {best.level} ב-{best.time} שנ׳</p>
       )}
-    </GameMenuCard>
+    </MenuScreen>
   );
 }

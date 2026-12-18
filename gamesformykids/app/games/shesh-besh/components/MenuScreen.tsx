@@ -1,6 +1,6 @@
 'use client';
 
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import SharedMenuScreen from '@/components/game/shared/MenuScreen';
 import { useGameScores }  from '../hooks';
 import { useGameActions } from '../hooks';
 
@@ -9,7 +9,7 @@ export function MenuScreen() {
   const { startGame }                  = useGameActions();
 
   return (
-    <GameMenuCard
+    <SharedMenuScreen
       emoji="🎲"
       title="שש-בש"
       description="המשחק הקלאסי נגד המחשב"
@@ -46,6 +46,6 @@ export function MenuScreen() {
           </div>
         ))}
       </div>
-    </GameMenuCard>
+    </SharedMenuScreen>
   );
 }

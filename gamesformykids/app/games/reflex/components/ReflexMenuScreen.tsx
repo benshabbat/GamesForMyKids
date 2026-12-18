@@ -1,6 +1,6 @@
 'use client';
 
-import GameMenuCard from '@/components/game/shared/GameMenuCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { useReflexStore } from '../reflexStore';
 import { GAME_DURATION } from '../data/targets';
 
@@ -8,7 +8,7 @@ export default function ReflexMenuScreen() {
   const startGame = useReflexStore((s) => s.startGame);
 
   return (
-    <GameMenuCard
+    <MenuScreen
       emoji="⚡"
       title="מהירות תגובה"
       description="לחץ על הסמלים לפני שהם נעלמים!"
@@ -22,6 +22,6 @@ export default function ReflexMenuScreen() {
         <p>⚡ ככל שאוספים יותר — הסמלים מהירים יותר</p>
         <p>❌ סמל שנעלם = פספוס</p>
       </div>
-    </GameMenuCard>
+    </MenuScreen>
   );
 }
