@@ -1,7 +1,7 @@
 'use client';
 import { create } from 'zustand';
 import { shuffle } from '@/lib/utils';
-import { RACER_QUESTIONS, TOTAL_CHECKPOINTS, type RacerQuestion } from './hebrewRacerData';
+import { RACER_QUESTIONS, TOTAL_CHECKPOINTS, speakableQuestion, type RacerQuestion } from './hebrewRacerData';
 
 const MAX_LIVES = 3;
 
@@ -69,7 +69,7 @@ export const useHebrewRacerStore = create<HebrewRacerState & HebrewRacerActions>
       currentQuestion: q,
       choices: shuffle([q.answer, ...q.wrongOptions]),
       usedQuestionIds: [...usedQuestionIds, q.id],
-      speakText: q.question,
+      speakText: speakableQuestion(q.question),
     });
   },
 

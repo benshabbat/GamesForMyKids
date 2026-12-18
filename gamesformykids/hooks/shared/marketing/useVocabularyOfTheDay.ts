@@ -60,7 +60,7 @@ export function useVocabularyOfTheDay() {
         setVisible(true);
 
         speakTimer = setTimeout(() => {
-          speak(`הַמִּלָּה שֶׁל הַיּוֹם הִיא ${item.hebrew}`).catch(() => {});
+          speak(`הַמִּלָּה שֶׁל הַיּוֹם הִיא ${item.hebrewNikud ?? item.hebrew}`).catch(() => {});
         }, 600);
         hideTimer = setTimeout(() => setVisible(false), 4600);
       })

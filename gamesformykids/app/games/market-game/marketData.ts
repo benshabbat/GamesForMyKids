@@ -57,15 +57,25 @@ const FEMININE: Record<number, string> = {
   19: 'תְּשַׁע עֶשְׂרֵה', 20: 'עֶשְׂרִים',
 };
 
+/** Pointed forms of the item and customer names, for TTS only (the shelf and cards show them plain). */
+const SPEECH_NIKUD: Record<string, string> = {
+  'תפוח': 'תַּפּוּחַ', 'תפוחים': 'תַּפּוּחִים', 'בננה': 'בָּנָנָה', 'בננות': 'בָּנָנוֹת',
+  'תפוז': 'תַּפּוּז', 'תפוזים': 'תַּפּוּזִים', 'ענב': 'עֵנָב', 'ענבים': 'עֲנָבִים',
+  'גזר': 'גֶּזֶר', 'גזרים': 'גְּזָרִים', 'עגבנייה': 'עַגְבָנִיָּה', 'עגבניות': 'עַגְבָנִיּוֹת',
+  'לימון': 'לִימוֹן', 'לימונים': 'לִימוֹנִים', 'אבטיח': 'אֲבַטִּיחַ', 'אבטיחים': 'אֲבַטִּיחִים',
+  'נועם': 'נֹעַם', 'איתי': 'אִיתַי', 'יעל': 'יָעֵל', 'עדן': 'עֵדֶן', 'ארי': 'אֲרִי', 'תום': 'תּוֹם',
+};
+const pointed = (word: string): string => SPEECH_NIKUD[word] ?? word;
+
 /** "תפוח אחד", "שתי בננות", "חמישה תפוזים" — number and noun agreeing in gender and number. */
 export function quantityPhrase(item: MarketItem, count: number): string {
   const number = (item.feminine ? FEMININE : MASCULINE)[count] ?? String(count);
-  return count === 1 ? `${item.name} ${number}` : `${number} ${item.plural}`;
+  return count === 1 ? `${pointed(item.name)} ${number}` : `${number} ${pointed(item.plural)}`;
 }
 
 /** What the customer says when they arrive (and when the order card is tapped). */
 export function orderSpeech(customer: { name: string; female: boolean; order: { item: MarketItem; count: number } }): string {
   const says  = customer.female ? 'אוֹמֶרֶת' : 'אוֹמֵר';
   const wants = customer.female ? 'רוֹצָה' : 'רוֹצֶה';
-  return `${customer.name} ${says}: אֲנִי ${wants} ${quantityPhrase(customer.order.item, customer.order.count)}!`;
+  return `${pointed(customer.name)} ${says}: אֲנִי ${wants} ${quantityPhrase(customer.order.item, customer.order.count)}!`;
 }

@@ -584,7 +584,7 @@ export const gamesRegistryBatch4: GameRegistration[] = [
   {
     id: "coins-match",
     title: "מטבעות ישראליים",
-    description: "למד לזהות מטבעות ישראל — מעשרה אגורות ועד עשרה שקלים!",
+    description: "למד לזהות מטבעות ישראל — מעשר אגורות ועד עשרה שקלים!",
     icon: Calculator,
     emoji: "🪙",
     color: "bg-yellow-500 hover:bg-yellow-600",

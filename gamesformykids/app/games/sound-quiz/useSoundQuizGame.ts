@@ -55,7 +55,8 @@ export function useSoundQuizGame() {
     if (!current) return;
     const correct = clip.id === current.clip.id;
     answer(clip.id, correct);
-    speakHebrew(correct ? `נָכוֹן! ${current.clip.name}` : `לֹא נָכוֹן. הַתְּשׁוּבָה הַנְּכוֹנָה הִיא ${current.clip.name}`);
+    const spokenName = current.clip.nameNikud ?? current.clip.name;
+    speakHebrew(correct ? `נָכוֹן! ${spokenName}` : `לֹא נָכוֹן. הַתְּשׁוּבָה הַנְּכוֹנָה הִיא ${spokenName}`, { interrupt: true });
     advanceTimer.set(() => useQuizGameStore.getState().nextQuestion(), ADVANCE_DELAY_MS);
   }, [current, answer, advanceTimer]);
 

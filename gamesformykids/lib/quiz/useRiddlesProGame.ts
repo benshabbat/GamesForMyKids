@@ -1,13 +1,19 @@
 'use client';
 import { useState, useCallback, useRef, useMemo, useEffect } from 'react';
 import { RIDDLES_PRO, type RiddlePro } from './data/riddles-pro';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { shuffle } from '@/lib/utils';
 import { useQuizSession } from './useQuizSession';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 
 const SESSION_SIZE = 10;
 const ADVANCE_DELAY_MS = 1800;
+// Spoken form of the points awarded (1..3), with correct number agreement
+const POINTS_SPOKEN: Record<number, string> = {
+  1: 'נְקֻדָּה אַחַת',
+  2: 'שְׁתֵּי נְקֻדּוֹת',
+  3: 'שָׁלוֹשׁ נְקֻדּוֹת',
+};
 
 export type RiddlesProPhase = 'menu' | 'playing' | 'result';
 
@@ -69,11 +75,11 @@ export function useRiddlesProGame(): RiddlesProState {
 
   // Read each riddle aloud when it appears
   useEffect(() => {
-    if (phase === 'playing' && current) speakHebrew(current.riddle);
+    if (phase === 'playing' && current) speakHebrew(current.riddle, { interrupt: true });
   }, [phase, current]);
 
   // Don't move on (or speak) after the player has left the page
-  useEffect(() => clearAdvanceTimer, [clearAdvanceTimer]);
+  useEffect(() => () => { clearAdvanceTimer(); cancelSpeech(); }, [clearAdvanceTimer]);
 
   const startGame = useCallback(() => {
     clearAdvanceTimer();
@@ -101,9 +107,9 @@ export function useRiddlesProGame(): RiddlesProState {
     setLastPoints(isCorrect ? points : null);
     if (isCorrect) {
       setScore(s => s + points);
-      speakHebrew(`נָכוֹן! ${current.answer}! קִבַּלְתָּ ${points} נְקֻדּוֹת`);
+      speakHebrew(`נָכוֹן! ${current.answer}! קִבַּלְתָּ ${POINTS_SPOKEN[points] ?? 'נְקֻדּוֹת'}`, { interrupt: true });
     } else {
-      speakHebrew(`לֹא נָכוֹן — הַתְּשׁוּבָה הִיא ${current.answer}`);
+      speakHebrew(`לֹא נָכוֹן — הַתְּשׁוּבָה הִיא ${current.answer}`, { interrupt: true });
     }
     answer(choice, isCorrect);
     advanceTimerRef.current = setTimeout(() => {

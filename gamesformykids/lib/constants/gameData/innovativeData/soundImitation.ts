@@ -3,7 +3,7 @@ import { createItemsList, createPronunciationDictionary } from "@/lib/constants/
 
 export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   // קולות חיות
-  DOG_BARK: { name: "dog_bark", hebrew: "נביחת כלב", hebrewNikud: "נְבִי-חַת כֶּלֶב", english: "Dog Bark", emoji: "🐕", color: "bg-amber-700", sound: [196, 261, 330] },
+  DOG_BARK: { name: "dog_bark", hebrew: "נביחת כלב", hebrewNikud: "נְבִיחַת כֶּלֶב", english: "Dog Bark", emoji: "🐕", color: "bg-amber-700", sound: [196, 261, 330] },
   CAT_MEOW: { name: "cat_meow", hebrew: "מיאו של חתול", hebrewNikud: "מִיַּאו שֶׁל חָתוּל", english: "Cat Meow", emoji: "🐱", color: "bg-orange-400", sound: [523, 622, 740] },
   COW_MOO: { name: "cow_moo", hebrew: "געיית פרה", hebrewNikud: "גְּעִיַּת פָּרָה", english: "Cow Moo", emoji: "🐄", color: "bg-white", sound: [131, 165, 196] },
   ROOSTER_CROW: { name: "rooster_crow", hebrew: "קריאת תרנגול", hebrewNikud: "קְרִיאַת תַּרְנְגוֹל", english: "Rooster Crow", emoji: "🐓", color: "bg-red-500", sound: [440, 554, 659] },

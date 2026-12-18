@@ -1,7 +1,7 @@
 'use client';
 import { useEscapeRoomStore } from './escapeRoomStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
-import { ROOMS } from './components/puzzleData';
+import { ROOMS, spokenChoice } from './components/puzzleData';
 
 export function useEscapeRoom() {
   const phase          = useEscapeRoomStore(s => s.phase);
@@ -16,16 +16,16 @@ export function useEscapeRoom() {
 
   const handleStart = (roomId: string) => {
     startGame(roomId);
-    speakHebrew('בּוֹאוּ נִפְרֹץ אֶת הַחֶדֶר!');
+    speakHebrew('בּוֹאוּ נִפְרֹץ אֶת הַחֶדֶר!', { interrupt: true });
   };
 
   const handleClickHotspot = (hotspotId: string) => {
     clickHotspot(hotspotId);
     const state = useEscapeRoomStore.getState();
     if (state.activePuzzle) {
-      speakHebrew(state.activePuzzle.puzzle.question);
+      speakHebrew(state.activePuzzle.puzzle.question, { interrupt: true });
     } else if (state.funMessage) {
-      speakHebrew(state.funMessage);
+      speakHebrew(state.funMessage, { interrupt: true });
     }
   };
 
@@ -37,16 +37,16 @@ export function useEscapeRoom() {
       const msg = state.phase === 'result'
         ? 'פָּרַצְתָּ אֶת הַחֶדֶר! כָּל הַכָּבוֹד!'
         : `נָכוֹן! סִפְרָה ${latestDigit} הִתְגַּלְּתָה!`;
-      speakHebrew(msg);
+      speakHebrew(msg, { interrupt: true });
     } else {
-      speakHebrew('לֹא נָכוֹן — נַסֵּה שׁוּב!');
+      speakHebrew('לֹא נָכוֹן — נַסֵּה שׁוּב!', { interrupt: true });
     }
     return isCorrect;
   };
 
   const handleHint = () => {
     const hint = applyHint();
-    if (hint) speakHebrew(hint);
+    if (hint) speakHebrew(`הָרֶמֶז: הַתְּשׁוּבָה הִיא לֹא ${spokenChoice(hint.match(/"(.+)"/)?.[1] ?? '')}.`, { interrupt: true });
     return hint;
   };
 

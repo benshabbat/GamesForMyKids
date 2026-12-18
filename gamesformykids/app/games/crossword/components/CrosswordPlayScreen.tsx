@@ -53,7 +53,7 @@ export default function CrosswordPlayScreen({
       {selectedClue && (
         <div
           className="bg-white rounded-xl p-3 mb-4 shadow-md border-2 border-indigo-200 flex items-center gap-3 cursor-pointer"
-          onClick={() => speakHebrew(selectedClue.clue)}
+          onClick={() => speakHebrew(selectedClue.clue, { interrupt: true })}
         >
           <span className="text-3xl">{selectedClue.emoji}</span>
           <div>

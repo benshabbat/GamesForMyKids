@@ -6,10 +6,12 @@ import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 interface Props {
   story: StoryTemplate;
   completedStory: string;
+  /** Voweled text for TTS; falls back to completedStory. */
+  spokenStory?: string | null;
   onRestart: () => void;
 }
 
-export default function StoryBuilderResult({ story, completedStory, onRestart }: Props) {
+export default function StoryBuilderResult({ story, completedStory, spokenStory, onRestart }: Props) {
   return (
     <GameResultCard
       variant="plain"
@@ -25,7 +27,7 @@ export default function StoryBuilderResult({ story, completedStory, onRestart }:
         actions: 'flex flex-col gap-3 w-full',
       }}
       actions={[
-        { label: '🔊 קרא את הסיפור!', onClick: () => speakHebrew(completedStory), className: 'w-full py-3 bg-amber-400 hover:bg-amber-500 text-white font-black text-lg rounded-2xl transition-colors' },
+        { label: '🔊 קרא את הסיפור!', onClick: () => speakHebrew(spokenStory ?? completedStory, { interrupt: true }), className: 'w-full py-3 bg-amber-400 hover:bg-amber-500 text-white font-black text-lg rounded-2xl transition-colors' },
         { label: '📖 סיפור חדש!', onClick: onRestart, className: 'w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-lg rounded-2xl transition-colors' },
       ]}
     >

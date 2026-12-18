@@ -32,7 +32,7 @@ export function useDiceGame() {
       setResults(newResults);
       setRolling(false);
 
-      speakHebrew(newResults.map((i) => `קִבַּלְתָּ: ${dice.tts[i]}`).join('. '));
+      speakHebrew(`קִבַּלְתָּ: ${newResults.map((i) => dice.tts[i]).join('. ')}`, { interrupt: true });
     }, ROLL_DURATION_MS);
   };
 

@@ -65,6 +65,12 @@ function generateMathOptions(correctAnswer: number, level: number): number[] {
   return shuffle([...pool.slice(0, 3), correctAnswer]);
 }
 
+/** Pointed plurals of MATH_ITEMS, for TTS only (the cards show them plain). */
+const PLURAL_NIKUD: Record<string, string> = {
+  'תפוחים': 'תַּפּוּחִים', 'כוכבים': 'כּוֹכָבִים', 'כלבים': 'כְּלָבִים',
+  'בלונים': 'בָּלוֹנִים', 'סוכריות': 'סֻכָּרִיּוֹת', 'פרפרים': 'פַּרְפָּרִים',
+};
+
 function toChallengeItem(challenge: MathChallenge): BaseGameItem {
   return { name: String(challenge.answer), hebrew: challenge.question, english: challenge.question, emoji: challenge.emoji, color: '#FF7043' };
 }
@@ -84,9 +90,10 @@ export function useMathGame() {
     if (!speechEnabled) return;
     try {
       const operationText = challenge.operator === '+' ? 'וְעוֹד' : 'פָּחוֹת';
-      await speakHebrew(`${challenge.operand1} ${challenge.itemPlural} ${operationText} ${challenge.operand2} ${challenge.itemPlural}, `);
+      const plural = PLURAL_NIKUD[challenge.itemPlural] ?? challenge.itemPlural;
+      await speakHebrew(`${challenge.operand1} ${plural} ${operationText} ${challenge.operand2} ${plural}, `, { interrupt: true });
       await delay(500);
-      await speakHebrew(`כַּמָּה ${challenge.itemPlural} יֵשׁ?`);
+      await speakHebrew(`כַּמָּה ${plural} יֵשׁ?`, { interrupt: true });
     } catch (error) {
       console.error("שגיאה בהשמעת השאלה:", error);
     }

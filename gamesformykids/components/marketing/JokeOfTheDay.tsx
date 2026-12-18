@@ -13,7 +13,7 @@ export default function JokeOfTheDay() {
   const reveal = useCallback(() => {
     if (!joke) return;
     setRevealed(true);
-    speakHebrew(joke.punchline);
+    speakHebrew(joke.punchline, { interrupt: true });
   }, [joke]);
 
   if (!joke) {

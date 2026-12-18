@@ -36,7 +36,7 @@ export function useTypingRaceGame() {
 
   useEffect(() => {
     if (phase === 'playing' && currentWord) {
-      speakHebrew(TYPING_WORD_PRONUNCIATIONS[currentWord] ?? currentWord);
+      speakHebrew(TYPING_WORD_PRONUNCIATIONS[currentWord] ?? currentWord, { interrupt: true });
     }
   }, [phase, currentWord, currentIndex]);
 

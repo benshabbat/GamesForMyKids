@@ -1,6 +1,8 @@
 export interface SimplePuzzle {
   id: number;
   name: string;
+  /** The name with niqqud, for TTS only. */
+  nameNikud?: string;
   emoji: string;
   color: string;
   imageUrl: string;
@@ -13,6 +15,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 1,
     name: "שועל חמוד עם יו-יו",
+    nameNikud: "שׁוּעָל חָמוּד עִם יוֹ-יוֹ",
     emoji: "🦊",
     color: "#FF8C00",
     imageUrl: "/images/Fox with Yo-Yo.png",
@@ -22,6 +25,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 2,
     name: "שועל מגניב",
+    nameNikud: "שׁוּעָל מַגְנִיב",
     emoji: "🦊",
     color: "#FF6347",
     imageUrl: "/images/Cool Fox Character.png",
@@ -31,6 +35,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 3,
     name: "חיות חמודות עם קשת בענן",
+    nameNikud: "חַיּוֹת חֲמוּדוֹת עִם קֶשֶׁת בֶּעָנָן",
     emoji: "🌈",
     color: "#FF69B4",
     imageUrl: "/images/Cute Animals with Rainbow.png",
@@ -40,6 +45,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 4,
     name: "חברים יפים ביער",
+    nameNikud: "חֲבֵרִים יָפִים בַּיַּעַר",
     emoji: "🌲",
     color: "#32CD32",
     imageUrl: "/images/Happy Forest Friends.png",
@@ -49,6 +55,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 5,
     name: "משחקים בחוץ",
+    nameNikud: "מְשַׂחֲקִים בַּחוּץ",
     emoji: "🎈",
     color: "#87CEEB",
     imageUrl: "/images/Playing Outdoors.png",
@@ -58,6 +65,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 6,
     name: "נסיכה עם צבי ביער",
+    nameNikud: "נְסִיכָה עִם צְבִי בַּיַּעַר",
     emoji: "👸",
     color: "#DDA0DD",
     imageUrl: "/images/Princess with Deer.png",
@@ -67,6 +75,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 7,
     name: "מסיבה ביער",
+    nameNikud: "מְסִיבָּה בַּיַּעַר",
     emoji: "🎉",
     color: "#FFD700",
     imageUrl: "/images/Forest Party.png",
@@ -76,6 +85,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 8,
     name: "ארץ הפטריות הקסומה",
+    nameNikud: "אֶרֶץ הַפִּטְרִיּוֹת הַקְּסוּמָה",
     emoji: "🍄",
     color: "#FF1493",
     imageUrl: "/images/Magical Mushroom Land.png",
@@ -85,6 +95,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
   {
     id: 9,
     name: "נסיכה ביער הקסום",
+    nameNikud: "נְסִיכָה בַּיַּעַר הַקָּסוּם",
     emoji: "🏰",
     color: "#9370DB",
     imageUrl: "/images/Princess in Magical Forest.png",

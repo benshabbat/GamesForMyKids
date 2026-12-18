@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { speak, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { shuffleOptions } from '@/lib/quiz/shuffleOptions';
 import { resolveText, type Character, type Setting, type StoryQuestion } from '../data/storyTemplates';
 
@@ -18,6 +19,12 @@ export default function PuppetQuestion({ question, questionNum, total, char1, ch
   // Shuffled once per question (the parent keys this component by question index) so the
   // right answer is not always the first button.
   const [{ options, order }] = useState(() => shuffleOptions(question.options, question.correctIndex));
+
+  const spokenQuestion = resolveText(question.question, char1, char2, setting, true);
+  useEffect(() => {
+    void speak(spokenQuestion, { interrupt: true });
+    return () => cancelSpeech();
+  }, [spokenQuestion]);
 
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-sm" dir="rtl">

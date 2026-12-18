@@ -92,7 +92,7 @@ export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
     set({ hintsUsed: hintsUsed + 1 });
     const wrong = activePuzzle.puzzle.wrongOptions;
     const eliminated = getRandomItem(wrong)!;
-    return `הרמז: "${eliminated}" היא תשובה שגויה.`;
+    return `הרמז: התשובה היא לא "${eliminated}".`;
   },
 
   resetGame: () => {

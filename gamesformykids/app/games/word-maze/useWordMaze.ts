@@ -1,6 +1,6 @@
 'use client';
 import { useState, useCallback, useRef } from 'react';
-import { MAZE_WORDS, type MazeDifficulty } from '@/lib/constants/wordMazeWords';
+import { MAZE_WORDS, MAZE_WORD_NIKUD, type MazeDifficulty } from '@/lib/constants/wordMazeWords';
 import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { shuffle } from '@/lib/utils/game/cardUtils';
@@ -144,14 +144,14 @@ export function useWordMaze() {
     if (hit) {
       if (hit.index === nextIdxRef.current) {
         hit.collected = true;
-        speakHebrew(hebrewLetterName(hit.letter));
+        speakHebrew(hebrewLetterName(hit.letter), { interrupt: true });
         const newNext = nextIdxRef.current + 1;
         nextIdxRef.current = newNext;
         setNextLetterIndex(newNext);
 
         if (newNext === lettersRef.current.length) {
           phaseRef.current = 'win';
-          speakHebrew(targetWordRef.current + '! כָּל הַכָּבוֹד!');
+          speakHebrew(`${MAZE_WORD_NIKUD[targetWordRef.current] ?? targetWordRef.current}! כָּל הַכָּבוֹד!`, { interrupt: true });
           setScore(s => s + 1);
           setWordsCompleted(w => w + 1);
           winTimer.set(() => setPhase('win'), WIN_DELAY_MS);

@@ -19,7 +19,7 @@ export function useWordClickerFeedback() {
   // completion is read from wordComplete instead.
   useEffect(() => {
     if (wordComplete && word) {
-      void speakHebrew(WORD_PRONUNCIATIONS[word] ?? word);
+      void speakHebrew(WORD_PRONUNCIATIONS[word] ?? word, { interrupt: true });
     }
   }, [wordComplete, word]);
 

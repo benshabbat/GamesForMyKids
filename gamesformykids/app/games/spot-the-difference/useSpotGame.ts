@@ -4,7 +4,7 @@ import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { useTimeout } from '@/hooks/shared/useTimeout';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
-import { SCENES, TIMER_START, DIFF_POINTS } from './data';
+import { SCENES, TIMER_START, DIFF_POINTS, SPOKEN_HINTS, SPOKEN_SCENE_PHRASES, SPOKEN_COUNTS } from './data';
 
 type Phase = 'menu' | 'playing' | 'result';
 
@@ -49,7 +49,7 @@ export function useSpotGame() {
     setPhase('playing');
     const s = SCENES[idx]!;
     resultTimer.clear();
-    introTimer.set(() => speakHebrew(`מְצָא ${s.diffs.length} הֶבְדֵּלִים בְּ${s.name}!`), 300);
+    introTimer.set(() => speakHebrew(`מְצָא ${SPOKEN_COUNTS[s.diffs.length] ?? s.diffs.length} הֶבְדֵּלִים ${SPOKEN_SCENE_PHRASES[s.name] ?? s.name}!`, { interrupt: true }), 300);
   }, [introTimer, resultTimer]);
 
   const startGame = useCallback(() => {
@@ -84,19 +84,19 @@ export function useSpotGame() {
       setFound(newFound);
       const newScore = scoreRef.current + DIFF_POINTS;
       setScore(newScore);
-      speakHebrew(`כֵּן! מָצָאתָ! ${diff.hint}`);
+      speakHebrew(`כֵּן! מָצָאתָ! ${SPOKEN_HINTS[diff.hint] ?? diff.hint}`, { interrupt: true });
 
       if (newFound.size >= scene.diffs.length) {
         stopTimer();
         resultTimer.set(() => {
           setPhase('result');
-          speakHebrew(`מַדְהִים! מָצָאתָ אֶת כָּל ${scene.diffs.length} הַהֶבְדֵּלִים!`);
+          speakHebrew(`מַדְהִים! מָצָאתָ אֶת כָּל הַהֶבְדֵּלִים!`, { interrupt: true });
         }, 600);
       }
     } else {
       setWrongIdx(index);
       setShake(true);
-      speakHebrew('לֹא הֶבְדֵּל כָּאן!');
+      speakHebrew('לֹא הֶבְדֵּל כָּאן!', { interrupt: true });
       flashTimer.set(() => {
         setWrongIdx(null);
         setShake(false);

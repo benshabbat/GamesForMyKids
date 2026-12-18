@@ -63,7 +63,7 @@ export default function DressUpQuestion({ current, choices, dressed, wrongFlash,
         'border-purple-200'
       }`}>
         <button
-          onClick={() => speakHebrew(current.prompt)}
+          onClick={() => speakHebrew(current.prompt, { interrupt: true })}
           className="text-2xl font-bold text-purple-700 flex items-center justify-center gap-2 w-full"
         >
           <span className="text-3xl">🔊</span>

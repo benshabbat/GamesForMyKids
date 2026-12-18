@@ -184,7 +184,7 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const speakItemName = useCallback(async (itemName: string): Promise<void> => {
     if (!speechEnabled) return;
     try {
-      await speakHebrew(itemName);
+      await speakHebrew(itemName, { interrupt: true });
     } catch {
       // ignore speech errors
     }

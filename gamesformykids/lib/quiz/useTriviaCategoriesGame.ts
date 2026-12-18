@@ -3,7 +3,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { shuffle } from '@/lib/utils';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import {
   TRIVIA_CAT_QUESTIONS,
   type TriviaCatCategory,
@@ -23,6 +23,7 @@ export function useTriviaCategoriesGame() {
   const correctLabel = current ? String(current.correctIndex) : '';
 
   const startGame = useCallback((cat: TriviaCatCategory, diff: TriviaCatDifficulty) => {
+    spokenIdRef.current = null;
     setCategory(cat);
     setDifficulty(diff);
     setStreak(0);
@@ -48,6 +49,7 @@ export function useTriviaCategoriesGame() {
 
   const restart = useCallback(() => {
     if (!category) return;
+    spokenIdRef.current = null;
     setStreak(0);
     setMaxStreak(0);
     const pool = TRIVIA_CAT_QUESTIONS.filter(q => q.category === category && q.difficulty === difficulty);
@@ -58,9 +60,12 @@ export function useTriviaCategoriesGame() {
   useEffect(() => {
     if (phase === 'playing' && current && current.id !== spokenIdRef.current) {
       spokenIdRef.current = current.id;
-      speakHebrew(current.question);
+      speakHebrew(current.questionNikud ?? current.question, { interrupt: true });
     }
   }, [phase, current]);
+
+  // Stop reading when the player leaves the game
+  useEffect(() => cancelSpeech, []);
 
   return {
     phase,

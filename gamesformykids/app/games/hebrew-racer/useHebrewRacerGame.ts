@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useHebrewRacerStore } from './hebrewRacerStore';
-import { TOTAL_CHECKPOINTS } from './hebrewRacerData';
-import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { TOTAL_CHECKPOINTS, speakableQuestion } from './hebrewRacerData';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/speaker';
 import { useSpeakQueuedText } from '@/hooks/shared/audio/useSpeakQueuedText';
 import { getRandomItem } from '@/lib/utils';
 
@@ -41,8 +41,10 @@ export function useHebrewRacerGame() {
 
   useSpeakQueuedText(speakText, clearSpeakText);
 
+  useEffect(() => () => cancelSpeech(), []);
+
   const replayQuestion = () => {
-    if (currentQuestion) void speakHebrew(currentQuestion.question);
+    if (currentQuestion) void speakHebrew(speakableQuestion(currentQuestion.question), { interrupt: true });
   };
 
   return {

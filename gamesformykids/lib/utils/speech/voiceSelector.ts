@@ -1,99 +1,68 @@
-import { AUDIO_CONSTANTS } from "../../constants/core";
-import { isSlowModeActive } from "../../audio/slowSpeechMode";
+/**
+ * Speech availability, the shared "speaking now" flag, and which Hebrew voice to use.
+ */
 
 export interface SpeechOptions {
-  lang?: string;
-  rate?: number;
-  pitch?: number;
-  volume?: number;
   /** Stop whatever is being read and speak this text instead (default: drop it if already speaking). */
   interrupt?: boolean;
 }
 
-// מצב גלובלי פשוט
 export let isSpeaking = false;
 export let speechEnabled = false;
-// explicit user mute — overrides speechEnabled; checked in speak() before every utterance
-export let userMuted = false;
-export function setUserMuted(muted: boolean): void {
-  userMuted = muted;
-}
 
-// setter — used by speaker.ts to update isSpeaking
+/** Used by speaker.ts to update isSpeaking. */
 export function setIsSpeaking(value: boolean): void {
   isSpeaking = value;
 }
 
-// אתחול Speech API
+/** undefined = no Hebrew voice installed; null = not chosen yet (or the voice list changed). */
+let hebrewVoice: SpeechSynthesisVoice | undefined | null = null;
+
 export function initializeSpeech(): void {
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    speechEnabled = true;
+  if (speechEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  speechEnabled = true;
 
-    // טען קולות אם הם לא נטענו עדיין
-    const loadVoices = () => {
-      window.speechSynthesis.getVoices();
-    };
-
-    if (window.speechSynthesis.getVoices().length === 0) {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    } else {
-      loadVoices();
-    }
-  }
+  // Chrome fills the voice list in asynchronously; pick again whenever it changes.
+  const synth = window.speechSynthesis;
+  const forget = () => { hebrewVoice = null; };
+  if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', forget);
+  else synth.onvoiceschanged = forget;
+  synth.getVoices();
 }
 
-// קריאה ראשונית רק אם אנחנו בצד הלקוח
-if (typeof window !== "undefined") {
+if (typeof window !== 'undefined') {
   initializeSpeech();
 }
 
-// מציאת קול עברי (מהקוד הקיים ב-shapes)
-export function findHebrewVoice(voices?: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
-  if (!speechEnabled || typeof window === "undefined") return undefined;
-
-  const availableVoices = voices || window.speechSynthesis.getVoices();
-
-  // חפש קול עברי נשי מועדף
-  return (
-    availableVoices.find(
-      (voice) =>
-        (voice.lang.includes("he") ||
-          voice.lang.includes("iw") ||
-          voice.name.toLowerCase().includes("hebrew")) &&
-        (voice.name.toLowerCase().includes("female") ||
-          voice.name.toLowerCase().includes("woman") ||
-          voice.name.toLowerCase().includes("carmit") ||
-          voice.name.toLowerCase().includes("dana") ||
-          !voice.name.toLowerCase().includes("male"))
-    ) ||
-    availableVoices.find(
-      (voice) =>
-        voice.lang.includes("he") ||
-        voice.lang.includes("iw") ||
-        voice.name.toLowerCase().includes("hebrew")
-    )
-  );
+function isHebrewVoice(voice: SpeechSynthesisVoice): boolean {
+  return /^(he|iw)([-_]|$)/i.test(voice.lang) || /hebrew|עברית/i.test(voice.name);
 }
 
-// פונקציה להקטנת השהייה בהשמעת דיבור
-export function getOptimizedSpeechSettings(options: SpeechOptions = {}) {
-  // נסה לטעון הגדרות מושמרות
-  let savedSettings = null;
-  if (typeof window !== 'undefined') {
-    try {
-      const saved = localStorage.getItem('games-audio-settings');
-      if (saved) {
-        savedSettings = JSON.parse(saved);
-      }
-    } catch {
-      // אם יש שגיאה, השתמש בהגדרות ברירת מחדל
-    }
-  }
+/**
+ * Higher is better. Neural/online voices (Edge "Hila Online (Natural)", Apple
+ * "Enhanced") sound far more natural than the old local ones; a female voice
+ * is preferred for young children, as before.
+ */
+function voiceScore(voice: SpeechSynthesisVoice): number {
+  const name = voice.name.toLowerCase();
+  let score = 0;
+  if (/natural|neural|enhanced|premium/.test(name)) score += 4;
+  else if (/online|google/.test(name)) score += 2;
+  if (/hila|carmit|dana|female|woman/.test(name)) score += 1;
+  return score;
+}
 
-  return {
-    lang: options.lang || "he-IL",
-    rate: options.rate || ((savedSettings?.speechRate || AUDIO_CONSTANTS.SPEECH.HEBREW_RATE) * (isSlowModeActive() ? 0.5 : 1)),
-    pitch: options.pitch || savedSettings?.speechPitch || AUDIO_CONSTANTS.SPEECH.DEFAULT_PITCH,
-    volume: options.volume || savedSettings?.volume || AUDIO_CONSTANTS.SPEECH.DEFAULT_VOLUME,
-  };
+/** The best installed Hebrew voice, chosen once per voice list. */
+export function getHebrewVoice(): SpeechSynthesisVoice | undefined {
+  if (!speechEnabled) return undefined;
+  if (hebrewVoice !== null) return hebrewVoice;
+
+  const voices = window.speechSynthesis.getVoices();
+  // An empty list usually means "not loaded yet": don't remember "no voice".
+  if (voices.length === 0) return undefined;
+
+  hebrewVoice = voices
+    .filter(isHebrewVoice)
+    .sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+  return hebrewVoice;
 }

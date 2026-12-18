@@ -6,9 +6,13 @@ export interface CraftStep {
 export interface CraftProject {
   id: string;
   name: string;
+  /** Name with nikud, spoken only (display uses `name`). */
+  nameNikud?: string;
   emoji: string;
   color: string;
   materials: string[];
+  /** Materials with nikud, parallel to `materials`, spoken only. */
+  materialsNikud?: string[];
   steps: CraftStep[];
 }
 
@@ -16,9 +20,11 @@ export const CRAFT_PROJECTS: CraftProject[] = [
   {
     id: 'paper-boat',
     name: 'ספינת נייר',
+    nameNikud: 'סְפִינַת נְיָיר',
     emoji: '⛵',
     color: 'from-blue-400 to-cyan-600',
     materials: ['דף נייר A4'],
+    materialsNikud: ['דף נייר A4'],
     steps: [
       { emoji: '📄', instruction: 'הנח את הנייר לפניך לרוחב על שולחן ישר.' },
       { emoji: '📐', instruction: 'קפל את הנייר לחצי מלמעלה למטה — עכשיו יש לך מלבן.' },
@@ -34,9 +40,11 @@ export const CRAFT_PROJECTS: CraftProject[] = [
   {
     id: 'greeting-card',
     name: 'כרטיס ברכה',
+    nameNikud: 'כַּרְטִיס בְּרָכָה',
     emoji: '💌',
     color: 'from-pink-400 to-rose-600',
     materials: ['נייר צבעוני', 'עפרונות צבעוניים', 'מדבקות'],
+    materialsNikud: ['נְיָיר צִבְעוֹנִי', 'עֲפָרוֹנוֹת צִבְעוֹנִיִּים', 'מַדְבֵּקוֹת'],
     steps: [
       { emoji: '📄', instruction: 'קח גיליון נייר צבעוני וקפל אותו לחצי — זו הכריכה של הכרטיס.' },
       { emoji: '🎨', instruction: 'צייר ציור יפה על הכריכה — פרח, לב, כוכב — מה שתרצה!' },
@@ -48,9 +56,11 @@ export const CRAFT_PROJECTS: CraftProject[] = [
   {
     id: 'sock-puppet',
     name: 'בובת גרב',
+    nameNikud: 'בֻּבַּת גֶּרֶב',
     emoji: '🧦',
     color: 'from-orange-400 to-amber-600',
     materials: ['גרב ישנה', 'עיניים מלאכותיות או כפתורים', 'נייר אדום', 'חוטי צמר', 'דבק', 'מספריים'],
+    materialsNikud: ['גֶּרֶב יְשָׁנָה', 'עֵינַיִם מְלָאכוּתִיּוֹת אוֹ כַּפְתּוֹרִים', 'נְיָיר אָדֹם', 'חוּטֵי צֶמֶר', 'דֶּבֶק', 'מִסְפָּרַיִם'],
     steps: [
       { emoji: '🧦', instruction: 'הכנס את ידך לתוך הגרב — אצבעות כלפי הקצה, האגודל למטה.' },
       { emoji: '👁️', instruction: 'הדבק שתי עיניים מלאכותיות או שני כפתורים לחלק העליון.' },
@@ -63,9 +73,11 @@ export const CRAFT_PROJECTS: CraftProject[] = [
   {
     id: 'window-art',
     name: 'קישוט חלון',
+    nameNikud: 'קִשּׁוּט חַלּוֹן',
     emoji: '🌈',
     color: 'from-violet-400 to-purple-600',
     materials: ['נייר אורז שקוף', 'צבעי מים', 'נייר דבק שקוף', 'מספריים'],
+    materialsNikud: ['נְיַיר אֹרֶז שָׁקוּף', 'צִבְעֵי מַיִם', 'נְיַיר דֶּבֶק שָׁקוּף', 'מִסְפָּרַיִם'],
     steps: [
       { emoji: '🎨', instruction: 'הכן נייר אורז שקוף לפניך על שטח נקי.' },
       { emoji: '🖌️', instruction: 'צבע צורות יפות בצבעי מים — כוכבים, לבבות, פרחים, קשת.' },
@@ -77,9 +89,11 @@ export const CRAFT_PROJECTS: CraftProject[] = [
   {
     id: 'bookmark',
     name: 'סימנייה',
+    nameNikud: 'סִימָנִיָּה',
     emoji: '📚',
     color: 'from-emerald-400 to-green-600',
     materials: ['קרטון', 'עפרונות צבעוניים', 'מספריים'],
+    materialsNikud: ['קַרְטוֹן', 'עֲפָרוֹנוֹת צִבְעוֹנִיִּים', 'מִסְפָּרַיִם'],
     steps: [
       { emoji: '✂️', instruction: 'גזור (בעזרת מבוגר) פס קרטון ברוחב 5 ס"מ ואורך 20 ס"מ.' },
       { emoji: '🎨', instruction: 'צבע את הרקע בצבע האהוב עליך.' },

@@ -1,139 +1,161 @@
 import { AUDIO_CONSTANTS } from "../../constants/core";
+import { isSlowModeActive } from "../../audio/slowSpeechMode";
+import { isSoundMuted } from "../../audio/soundMute";
+import { getAudioContext } from "../audio/audioContext";
 import {
   type SpeechOptions,
   isSpeaking,
   speechEnabled,
-  userMuted,
   setIsSpeaking,
-  findHebrewVoice,
-  getOptimizedSpeechSettings,
+  getHebrewVoice,
   initializeSpeech,
 } from "./voiceSelector";
+
+const { SPEECH } = AUDIO_CONSTANTS;
 
 // Incremented every time a speak() actually starts. Delayed cancels / timeouts / end events
 // compare against it so they never touch an utterance that started after them.
 let speakSeq = 0;
 
-// פונקציית דיבור משותפת (משופרת)
+// Emoji, flags, skin tones and their joiners: TTS engines read these out by name
+// ("check mark button"), which is noise to a child.
+const PICTOGRAPHS = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\u{20E3}]/gu;
+// Dashes, arrows and bullets used as separators in display text: read as a pause.
+const SEPARATORS = /\s*[—–→←•|]\s*/g;
+const NIKUD = /[\u0591-\u05C7]/g;
+
+/** The text as the engine should hear it: no emoji, separators turned into pauses. */
+export function toSpeakableText(text: string): string {
+  return text
+    .replace(PICTOGRAPHS, "")
+    .replace(SEPARATORS, ", ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.!?:;])/g, "$1")
+    .replace(/([,.!?:;])(?:\s*,)+/g, "$1")
+    .replace(/^[\s,]+|[\s,]+$/g, "");
+}
+
+// Chrome stops a single utterance after about 15 seconds without firing `end`, so long
+// text (stories, instructions) is read as a queue of sentence-sized utterances.
+const MAX_CHUNK_LETTERS = 120;
+
+const letterCount = (text: string) => text.replace(NIKUD, "").length;
+
+export function splitForSpeech(text: string): string[] {
+  const sentences = text.split(/(?<=[.!?:;])\s+/).filter(Boolean);
+  const chunks: string[] = [];
+  let current = "";
+  for (const sentence of sentences) {
+    const joined = current ? `${current} ${sentence}` : sentence;
+    if (current && letterCount(joined) > MAX_CHUNK_LETTERS) {
+      chunks.push(current);
+      current = sentence;
+    } else {
+      current = joined;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const currentRate = () => SPEECH.HEBREW_RATE * (isSlowModeActive() ? SPEECH.SLOW_MODE_FACTOR : 1);
+
+/**
+ * An utterance with the site's Hebrew voice, rate (slow mode included), pitch and volume.
+ * For callers that drive the engine themselves (e.g. word highlighting in songs).
+ */
+export function createHebrewUtterance(text: string): SpeechSynthesisUtterance {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "he-IL";
+  utterance.rate = currentRate();
+  utterance.pitch = SPEECH.DEFAULT_PITCH;
+  utterance.volume = SPEECH.DEFAULT_VOLUME;
+  const voice = getHebrewVoice();
+  if (voice) utterance.voice = voice;
+  return utterance;
+}
+
+/**
+ * Reads Hebrew text aloud. Resolves true when it was read to the end, false when it was
+ * muted, dropped (something else is being read and `interrupt` was not set), cut off by
+ * a newer utterance, or failed.
+ */
 export async function speak(
   text: string,
   options: SpeechOptions = {}
 ): Promise<boolean> {
-  // בדיקת זמינות ה-API
-  if (!speechEnabled || userMuted || typeof window === "undefined" || !("speechSynthesis" in window)) {
+  if (!speechEnabled || isSoundMuted() || typeof window === "undefined" || !("speechSynthesis" in window)) {
     return false;
   }
 
-  // אם כבר מדבר, אל תתחיל דיבור נוסף
+  const spoken = toSpeakableText(text);
+  if (!spoken) return false;
+
   if (isSpeaking && !options.interrupt) {
     return false;
   }
   const mySeq = ++speakSeq;
 
-  // השתמש בהגדרות מותאמות
-  const { lang, rate, pitch, volume } = getOptimizedSpeechSettings(options);
+  const rate = currentRate();
 
   try {
-    // סמן שמדבר
     setIsSpeaking(true);
 
-    // עצור כל דיבור קודם
+    // Stop anything still queued. Safari drops an utterance spoken right after cancel(),
+    // hence the short waits.
     window.speechSynthesis.cancel();
-
-    // השהייה מינימלית - מקבועים מרכזיים
-    await new Promise((resolve) => setTimeout(resolve, AUDIO_CONSTANTS.SPEECH.CANCEL_DELAY));
-    // A newer speak() (interrupt) took over while we waited
+    await wait(SPEECH.CANCEL_DELAY);
     if (mySeq !== speakSeq) return false;
 
-    // בדיקה נוספת - מקבועים מרכזיים
     if (window.speechSynthesis.speaking) {
-      await new Promise((resolve) => setTimeout(resolve, AUDIO_CONSTANTS.SPEECH.VERIFICATION_DELAY));
+      await wait(SPEECH.VERIFICATION_DELAY);
       if (mySeq !== speakSeq) return false;
     }
 
-    // יצירת אובייקט דיבור חדש
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterances = splitForSpeech(spoken).map(createHebrewUtterance);
 
-    // הגדר את המאפיינים
-    utterance.lang = lang;
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-    utterance.volume = volume;
-
-    // השתמש בקול עברי עבור טקסט בעברית
-    if (lang.includes("he")) {
-      const voices = window.speechSynthesis.getVoices();
-      const hebrewVoice = findHebrewVoice(voices);
-      if (hebrewVoice) {
-        utterance.voice = hebrewVoice;
-      }
-    }
-
-    // החזר Promise שיושלם כאשר הדיבור יסתיים
-    return new Promise<boolean>((resolve) => {
+    return await new Promise<boolean>((resolve) => {
       let resolved = false;
 
-      // פונקציית עזר לסיום הדיבור
-      const finishSpeaking = (success: boolean) => {
-        if (!resolved) {
-          resolved = true;
-          // Only the latest utterance owns the shared speaking flag
-          if (mySeq === speakSeq) setIsSpeaking(false);
-          resolve(success);
-        }
+      const finish = (success: boolean) => {
+        if (resolved) return;
+        resolved = true;
+        clearTimeout(watchdog);
+        // Only the latest utterance owns the shared speaking flag
+        if (mySeq === speakSeq) setIsSpeaking(false);
+        resolve(success);
       };
 
-      // טיפול באירועים
-      utterance.onend = () => {
-        finishSpeaking(true);
-      };
+      utterances.forEach((utterance, i) => {
+        utterance.onerror = () => finish(false);
+        if (i === utterances.length - 1) utterance.onend = () => finish(true);
+      });
 
-      utterance.onerror = () => {
-        finishSpeaking(false);
-      };
+      // Never stay "speaking" forever if the engine swallows the end event:
+      // ~150ms a letter at the normal rate, longer when slowed down, at least 8s.
+      const timeoutMs = Math.max(8000, letterCount(spoken) * 150 * (SPEECH.HEBREW_RATE / rate));
+      const watchdog = setTimeout(() => {
+        if (mySeq === speakSeq) window.speechSynthesis.cancel();
+        finish(false);
+      }, timeoutMs);
 
-      utterance.onstart = () => {
-        // Speech started
-      };
-
-      // הגבלת זמן מקסימלי למניעת "תקיעה" - זמן ארוך יותר לתיאורים ארוכים
-      const timeout = Math.max(8000, text.length * 100); // לפחות 8 שניות או 100ms לכל תו
-      setTimeout(() => {
-        if (!resolved) {
-          // Speech timeout, cancelling (never cancel a newer utterance)
-          if (mySeq === speakSeq) window.speechSynthesis.cancel();
-          finishSpeaking(false);
-        }
-      }, timeout);
-
-      // התחל את הדיבור
-      window.speechSynthesis.speak(utterance);
+      utterances.forEach((utterance) => window.speechSynthesis.speak(utterance));
     });
   } catch (error) {
-    // טיפול בשגיאות בלתי צפויות
     console.error("Speech failed with error:", error);
     if (mySeq === speakSeq) setIsSpeaking(false);
     return false;
   }
 }
 
-// פונקציות ספציפיות לעברית ואנגלית
-export async function speakHebrew(
-  text: string,
-  options: Pick<SpeechOptions, "interrupt"> = {}
-): Promise<boolean> {
-  return speak(text, {
-    ...options,
-    lang: "he-IL",
-    rate: AUDIO_CONSTANTS.SPEECH.HEBREW_RATE,
-    pitch: AUDIO_CONSTANTS.SPEECH.DEFAULT_PITCH,
-    volume: AUDIO_CONSTANTS.SPEECH.DEFAULT_VOLUME,
-  });
-}
+/** Same as speak(): every utterance on the site is Hebrew. Kept for its many call sites. */
+export const speakHebrew = speak;
 
 // פונקציה לבדיקת שמע
 export async function testSpeech(): Promise<boolean> {
-  return speakHebrew("בדיקה");
+  return speak("בְּדִיקָה");
 }
 
 // עצירת דיבור
@@ -143,7 +165,6 @@ export function cancelSpeech(): void {
     typeof window !== "undefined" &&
     "speechSynthesis" in window
   ) {
-    // Cancelling speech
     window.speechSynthesis.cancel();
     setIsSpeaking(false);
 
@@ -152,7 +173,6 @@ export function cancelSpeech(): void {
     setTimeout(() => {
       // Skip if a speak() started after this cancel — it would be killed
       if (seqAtCancel === speakSeq && window.speechSynthesis.speaking) {
-        // Speech still active after cancel, forcing stop
         window.speechSynthesis.cancel();
       }
     }, 100);
@@ -164,29 +184,15 @@ export function isSpeechEnabled(): boolean {
   return speechEnabled;
 }
 
-// בדיקה אם כרגע מדבר
-
-// אתחול שמע ואודיו (מהקוד הקיים)
+/** Turns speech on and hands the shared sound-effect context to the game audio store. */
 export function initSpeechAndAudio(
   setSpeechEnabled: (enabled: boolean) => void,
   setAudioContext: (ctx: AudioContext | null) => void
 ) {
   if (typeof window === "undefined") return;
 
-  // אתחול Speech API באמצעות הפונקציה הקיימת
   initializeSpeech();
+  if (speechEnabled) setSpeechEnabled(true);
 
-  // עדכון ה-state החיצוני
-  if (speechEnabled) {
-    setSpeechEnabled(true);
-  }
-
-  // אתחול AudioContext
-  const AudioContextClass =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (AudioContextClass) {
-    setAudioContext(new AudioContextClass());
-  }
+  setAudioContext(getAudioContext());
 }

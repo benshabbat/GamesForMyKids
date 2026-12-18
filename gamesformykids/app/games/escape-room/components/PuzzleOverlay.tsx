@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { useTimeout } from '@/hooks/shared/useTimeout';
-import type { Hotspot, Puzzle } from './puzzleData';
+import { spokenChoice, type Hotspot, type Puzzle } from './puzzleData';
 import { shuffle } from '@/lib/utils';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
@@ -38,7 +38,7 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
 
   // Pre-readers cannot read the options, so let them hear the question and every option
   const handleReadAloud = () => {
-    speakHebrew(`${puzzle.question} ${choices.join('. ')}`);
+    speakHebrew(`${puzzle.question} ${choices.map(spokenChoice).join('. ')}`, { interrupt: true });
   };
 
   const handleHint = () => {

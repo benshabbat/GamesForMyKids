@@ -26,12 +26,12 @@ export const createControlsSlice: StateCreator<PuzzleStore, [], [], ControlsSlic
 
   changeDifficulty: (newDifficulty) => {
     const { speak, image, initializeGame } = get();
-    const name = newDifficulty === 4 ? 'קל' : newDifficulty === 9 ? 'בינוני' : newDifficulty === 16 ? 'קשה' : 'מומחה';
-    speak(`רָמָה חֲדָשָׁה נִבְחֲרָה: ${name} עִם ${newDifficulty} חֲלָקִים`);
+    const name = newDifficulty === 4 ? 'קַל' : newDifficulty === 9 ? 'בֵּינוֹנִי' : newDifficulty === 16 ? 'קָשֶׁה' : 'מֻמְחֶה';
+    // One announcement: a second speak() right after the first would be dropped.
+    speak(`רָמָה חֲדָשָׁה נִבְחֲרָה: ${name} עִם ${newDifficulty} חֲלָקִים${image ? '. הַמִּשְׂחָק הִתְחִיל מֵחָדָשׁ' : ''}`);
     set({ difficulty: newDifficulty });
     if (image) {
       initializeGame(image, newDifficulty);
-      speak(`הַמִּשְׂחָק הִתְחִיל מֵחָדָשׁ בְּרָמַת ${name}`);
     }
   },
 });

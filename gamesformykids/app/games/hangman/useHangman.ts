@@ -20,7 +20,7 @@ export function useHangman() {
     if (guessed.has(letter)) return;
     state.guessLetter(letter);
     // Say the letter's pointed name: a bare glyph is mispronounced by TTS.
-    if (wordHasLetter(entry.word, letter)) speakHebrew(hebrewLetterName(letter));
+    if (wordHasLetter(entry.word, letter)) speakHebrew(hebrewLetterName(letter), { interrupt: true });
   };
 
   return {

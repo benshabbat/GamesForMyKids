@@ -11,16 +11,18 @@
  */
 
 import { SYNTH_MAP } from "./natureSounds/sounds";
+import { getSoundContext } from "./audioContext";
 
 /**
  * משמיע צליל טבע סינתטי לפי שם הפריט.
- * אם אין מיפוי לשם הזה, אין צליל (ללא שגיאה).
+ * אם אין מיפוי לשם הזה, או שהשמע כבוי, אין צליל (ללא שגיאה).
  */
 export async function playNatureSound(
   itemName: string,
-  audioContext: AudioContext,
+  audioContext?: AudioContext | null,
 ): Promise<void> {
   const synth = SYNTH_MAP[itemName];
-  if (!synth) return;
-  await synth(audioContext);
+  const ctx = getSoundContext(audioContext);
+  if (!synth || !ctx) return;
+  await synth(ctx);
 }

@@ -1,6 +1,8 @@
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { SongData } from '../data/songs';
+import { createHebrewUtterance } from '@/lib/utils/speech/speaker';
+import { isSoundMuted } from '@/lib/audio/soundMute';
 
 interface Options {
   song: SongData;
@@ -39,7 +41,9 @@ export function useLyricsPlayer({ song, onFinish }: Options) {
     setPlaying(true);
 
     const line = song.lines[idx] ?? '';
-    const words = line.split(' ');
+    // Sing the pointed line when there is one; it has the same words, so the highlight lines up.
+    const spokenLine = song.linesNikud?.[idx] ?? line;
+    const words = spokenLine.split(' ');
 
     const wordStarts: number[] = [];
     let pos = 0;
@@ -48,15 +52,13 @@ export function useLyricsPlayer({ song, onFinish }: Options) {
       pos += word.length + 1;
     }
 
-    // No speech engine (some in-app browsers): show the line and let the child tap "next".
-    if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+    // No speech engine (some in-app browsers) or sound is off: show the line and let the child tap "next".
+    if (isSoundMuted() || typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
       setPlaying(false);
       return;
     }
 
-    const utter = new SpeechSynthesisUtterance(line);
-    utter.lang = 'he-IL';
-    utter.rate = 0.85;
+    const utter = createHebrewUtterance(spokenLine);
     utterRef.current = utter;
 
     utter.onboundary = (e: SpeechSynthesisEvent) => {

@@ -1,7 +1,6 @@
 'use client';
 
 import { useSoundThemeStore, type SoundTheme } from '@/lib/stores/soundThemeStore';
-import { useGameAudioStore } from '@/lib/stores/gameAudioStore';
 import { playThemedSound } from '@/lib/utils/game/soundThemes';
 import { SectionContainer } from './SectionContainer';
 
@@ -15,14 +14,11 @@ const THEMES: { value: SoundTheme; label: string; emoji: string; desc: string }[
 export function SoundThemeSection() {
   const theme = useSoundThemeStore((s) => s.theme);
   const setTheme = useSoundThemeStore((s) => s.setTheme);
-  const audioContext = useGameAudioStore((s) => s.audioContext);
 
   const handleSelect = (value: SoundTheme) => {
     setTheme(value);
-    // Preview the sound
-    if (audioContext) {
-      playThemedSound(audioContext, 'success', value);
-    }
+    // Preview the sound (the click itself unlocks audio, so this works on a fresh page too)
+    playThemedSound('success', value);
   };
 
   return (

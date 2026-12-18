@@ -316,10 +316,10 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
 
   'story-builder': makeQuizGame(
     useStoryBuilderGame,
-    ({ story, currentBlank, currentBlankIdx, filledWords, completedStory, startGame, selectWord, restart }) => ({
+    ({ story, currentBlank, currentBlankIdx, filledWords, completedStory, spokenStory, startGame, selectWord, restart }) => ({
       menu:     <QuizMenuScreen emoji="📖" title="בניית סיפור" description="מלא את החסר — בנה סיפור מצחיק בעברית!" theme="amber" buttonLabel="📖 בואו נכתוב!" onStart={startGame} />,
       question: currentBlank ? <StoryBuilderQuestion story={story} currentBlank={currentBlank} currentBlankIdx={currentBlankIdx} filledWords={filledWords} onSelect={selectWord} /> : null,
-      result:   completedStory ? <StoryBuilderResult story={story} completedStory={completedStory} onRestart={restart} /> : <QuizResultScreen onRestart={restart} theme="amber" />,
+      result:   completedStory ? <StoryBuilderResult story={story} completedStory={completedStory} spokenStory={spokenStory} onRestart={restart} /> : <QuizResultScreen onRestart={restart} theme="amber" />,
     }),
   ),
 

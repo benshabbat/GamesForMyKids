@@ -45,7 +45,7 @@ describe('hangman letter speech', () => {
   it('says the letter name, not the bare letter, for a correct guess', () => {
     const { result } = renderHook(() => useHangman());
     act(() => result.current.handleGuess('ב'));
-    expect(speakHebrew).toHaveBeenCalledWith('בֵּית');
+    expect(speakHebrew).toHaveBeenCalledWith('בֵּית', { interrupt: true });
     expect(speakHebrew).not.toHaveBeenCalledWith('ב');
   });
 });
@@ -73,6 +73,6 @@ describe('word-maze letter speech', () => {
     act(() => result.current.movePlayer(step[0], step[1]));
 
     expect(first.collected).toBe(true);
-    expect(speakHebrew).toHaveBeenLastCalledWith(hebrewLetterName(first.letter));
+    expect(speakHebrew).toHaveBeenLastCalledWith(hebrewLetterName(first.letter), { interrupt: true });
   });
 });
