@@ -1,5 +1,8 @@
+"use client";
+
 import { Volume2 } from "lucide-react";
 import type { BaseGameItem } from "@/lib/types";
+import { useAudioSettingsStore } from "@/lib/stores/audioSettingsStore";
 
 interface StartScreenItemCardProps {
   item: BaseGameItem;
@@ -9,6 +12,9 @@ interface StartScreenItemCardProps {
 
 /** Round item preview on a card game's start screen: the emoji above the Hebrew name. */
 export default function StartScreenItemCard({ item, onClick, showSoundIcon }: StartScreenItemCardProps) {
+  const showNikud = useAudioSettingsStore((s) => s.showNikud);
+  const hebrew = showNikud && item.hebrewNikud ? item.hebrewNikud : item.hebrew;
+
   return (
     <button
       type="button"
@@ -20,7 +26,7 @@ export default function StartScreenItemCard({ item, onClick, showSoundIcon }: St
         flex flex-col items-center justify-center p-2
       `}
       onClick={onClick}
-      aria-label={item.hebrew || undefined}
+      aria-label={hebrew || undefined}
     >
       <div className="mb-1">
         <span className="text-3xl">{item.emoji || "🎯"}</span>
@@ -28,7 +34,7 @@ export default function StartScreenItemCard({ item, onClick, showSoundIcon }: St
       {/* The card colour comes from the item (pastels, yellows, greys…), so the name
           sits on its own light pill to stay readable whatever the colour is. */}
       <div className="font-bold text-center leading-tight rounded-full bg-white/85 px-1 text-gray-900">
-        {item.hebrew}
+        {hebrew}
       </div>
       {showSoundIcon && <Volume2 className="w-3 h-3 opacity-70 mt-1" aria-hidden="true" />}
     </button>

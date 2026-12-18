@@ -23,7 +23,7 @@ export function GameCardGrid<T extends GameItemType>({
     typeof gridCols === 'string' ? gridCols : { mobile: gridCols, tablet: gridCols, desktop: gridCols }
   );
 
-  const { tooltipKey, getTooltipHandlers, setItemRef } = useCardGridInteractions(focusedIdx);
+  const { tooltipKey, shakeKey, shake, getTooltipHandlers, setItemRef } = useCardGridInteractions(focusedIdx);
 
   return (
     <div className={`grid ${gridCols} ${gap} ${maxWidth} mx-auto`}>
@@ -43,7 +43,9 @@ export function GameCardGrid<T extends GameItemType>({
             ref={setItemRef(idx)}
             tabIndex={-1}
             aria-current={isFocused ? 'true' : undefined}
-            className={`relative outline-none ${isFocused ? 'ring-4 ring-blue-400 ring-offset-2 rounded-3xl' : ''}`}
+            className={`relative outline-none ${isFocused ? 'ring-4 ring-blue-400 ring-offset-2 rounded-3xl' : ''} ${shakeKey === itemKey ? 'animate-shake' : ''}`}
+            // A wrong pick shakes its card; the game itself handles the answer through the card's own onClick.
+            onClickCapture={currentChallenge && !isCorrect ? () => shake(itemKey) : undefined}
             {...(englishLabel ? getTooltipHandlers(itemKey) : {})}
           >
             {tooltipKey === itemKey && englishLabel && (
