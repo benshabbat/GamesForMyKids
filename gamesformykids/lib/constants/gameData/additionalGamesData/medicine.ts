@@ -2,7 +2,7 @@ import { BaseGameItem } from "@/lib/types/core/base";
 import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
 
 export const MEDICINE_CONSTANTS: Record<string, BaseGameItem> = {
-  STETHOSCOPE: { name: "stethoscope", hebrew: "סטטוסקופ", hebrewNikud: "סְטֶתוֹסְקוֹפּ", english: "Stethoscope", emoji: "🩺", color: "bg-blue-500", sound: [440, 550, 660] },
+  STETHOSCOPE: { name: "stethoscope", hebrew: "סטטוסקופ", hebrewNikud: "סְטֶטוֹסְקוֹפּ", english: "Stethoscope", emoji: "🩺", color: "bg-blue-500", sound: [440, 550, 660] },
   THERMOMETER: { name: "thermometer", hebrew: "מד חום", hebrewNikud: "מַד חֹם", english: "Thermometer", emoji: "🌡️", color: "bg-red-500", sound: [392, 494, 587] },
   BANDAGE: { name: "bandage", hebrew: "תחבושת", hebrewNikud: "תַּחְבֹּשֶׁת", english: "Bandage", emoji: "🩹", color: "bg-pink-300", sound: [349, 440, 523] },
   SYRINGE: { name: "syringe", hebrew: "מזרק", hebrewNikud: "מַזְרֵק", english: "Syringe", emoji: "💉", color: "bg-gray-500", sound: [294, 370, 440] },

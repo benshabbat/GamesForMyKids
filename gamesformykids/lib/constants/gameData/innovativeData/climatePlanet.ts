@@ -5,7 +5,7 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
   // אזורי אקלים
   DESERT_HOT: { name: "desert_hot", hebrew: "מדבר חם", hebrewNikud: "מִדְבָּר חַם", english: "Hot Desert", emoji: "🏜️", color: "bg-yellow-600", sound: [294, 330, 370] },
   RAINFOREST_WET: { name: "rainforest_wet", hebrew: "יער גשם רטוב", hebrewNikud: "יַעַר גֶּשֶׁם רָטֹב", english: "Wet Rainforest", emoji: "🌳", color: "bg-green-600", sound: [392, 440, 494] },
-  ARCTIC_COLD: { name: "arctic_cold", hebrew: "ארקטיק קר", hebrewNikud: "אַרְקְטִי קַר", english: "Cold Arctic", emoji: "🧊", color: "bg-blue-200", sound: [220, 262, 311] },
+  ARCTIC_COLD: { name: "arctic_cold", hebrew: "קור ארקטי", hebrewNikud: "קוֹר אַרְקְטִי", english: "Cold Arctic", emoji: "🧊", color: "bg-blue-200", sound: [220, 262, 311] },
   GRASSLAND_MILD: { name: "grassland_mild", hebrew: "ערבות מתונות", hebrewNikud: "עֲרָבוֹת מְתוּנוֹת", english: "Mild Grassland", emoji: "🌾", color: "bg-green-400", sound: [349, 392, 440] },
 
   // יבשות

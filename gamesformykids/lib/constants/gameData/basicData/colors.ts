@@ -29,9 +29,9 @@ export const ADVANCED_COLORS_CONSTANTS: Record<string, BaseGameItem> = {
   RUBY: { name: "ruby", hebrew: "רובי", hebrewNikud: "רוּ-בִי", english: "Ruby", emoji: "🔴", color: "bg-red-600", sound: [740, 831, 880] },
   SAPPHIRE: { name: "sapphire", hebrew: "ספיר", hebrewNikud: "סַ-פִּיר", english: "Sapphire", emoji: "🔵", color: "bg-blue-600", sound: [349, 392, 440] },
   LAVENDER: { name: "lavender", hebrew: "לבנדר", hebrewNikud: "לַ-בֶנְ-דֶר", english: "Lavender", emoji: "💜", color: "bg-purple-300", sound: [622, 698, 784] },
-  BURGUNDY: { name: "burgundy", hebrew: "בורגונדי", hebrewNikud: "בּוּר-גוּן-דִי", english: "Burgundy", emoji: "🍷", color: "bg-red-800", sound: [311, 349, 392] },
+  BURGUNDY: { name: "burgundy", hebrew: "בורגונדי", hebrewNikud: "בּוּרְגוּנְדִּי", english: "Burgundy", emoji: "🍷", color: "bg-red-800", sound: [311, 349, 392] },
   OLIVE: { name: "olive", hebrew: "זית", hebrewNikud: "זַ-יִת", english: "Olive", emoji: "🫒", color: "bg-green-600", sound: [277, 311, 349] },
-  IVORY: { name: "ivory", hebrew: "שנהב", hebrewNikud: "שֶׁן-הָב", english: "Ivory", emoji: "🤍", color: "bg-yellow-50", sound: [831, 880, 988] },
+  IVORY: { name: "ivory", hebrew: "שנהב", hebrewNikud: "שֶׁנְהָב", english: "Ivory", emoji: "🤍", color: "bg-yellow-50", sound: [831, 880, 988] },
   PLATINUM: { name: "platinum", hebrew: "פלטינום", hebrewNikud: "פְּלַ-טִי-נוּם", english: "Platinum", emoji: "⚪", color: "bg-gray-300", sound: [247, 277, 311] }
 };
 

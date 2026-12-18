@@ -26,7 +26,7 @@ export const NIKUD_QUESTIONS: NikudQuestion[] = [
   { id: 3,  consonant: 'כ', targetNikudId: 'tsere',   syllable: 'כֵ', ttsText: 'כֵּ'  },
   { id: 4,  consonant: 'ד', targetNikudId: 'segol',   syllable: 'דֶ', ttsText: 'דֶּ'  },
   { id: 5,  consonant: 'ל', targetNikudId: 'holam',   syllable: 'לוֹ', ttsText: 'לוֹ' },
-  { id: 6,  consonant: 'ש', targetNikudId: 'kamatz',  syllable: 'שָ', ttsText: 'שָׁ'  },
+  { id: 6,  consonant: 'ש', targetNikudId: 'kamatz',  syllable: 'שָׁ', ttsText: 'שָׁ'  },
   { id: 7,  consonant: 'ת', targetNikudId: 'chirik',  syllable: 'תִ', ttsText: 'תִּ'  },
   { id: 8,  consonant: 'פ', targetNikudId: 'tsere',   syllable: 'פֵ', ttsText: 'פֵּ'  },
   { id: 9,  consonant: 'ר', targetNikudId: 'holam',   syllable: 'רוֹ', ttsText: 'רוֹ' },

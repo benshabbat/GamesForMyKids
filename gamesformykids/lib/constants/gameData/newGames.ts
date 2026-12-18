@@ -12,7 +12,7 @@ import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } f
  */
 export const WORLD_FOOD_CONSTANTS: Record<string, BaseGameItem> = {
   PIZZA: { name: "pizza", hebrew: "פיצה", hebrewNikud: "פִּיצָה", english: "Pizza", emoji: "🍕", color: "bg-red-500", sound: [440, 550, 660] },
-  FALAFEL: { name: "falafel", hebrew: "פלאפל", hebrewNikud: "פָּלָאפֶל", english: "Falafel", emoji: "🧆", color: "bg-green-500", sound: [392, 494, 587] },
+  FALAFEL: { name: "falafel", hebrew: "פלאפל", hebrewNikud: "פָלָאפֶל", english: "Falafel", emoji: "🧆", color: "bg-green-500", sound: [392, 494, 587] },
   SUSHI: { name: "sushi", hebrew: "סושי", hebrewNikud: "סוּשִׁי", english: "Sushi", emoji: "🍣", color: "bg-blue-500", sound: [349, 440, 523] },
   TACO: { name: "taco", hebrew: "טאקו", hebrewNikud: "טָאקוֹ", english: "Taco", emoji: "🌮", color: "bg-yellow-500", sound: [294, 370, 440] },
   PASTA: { name: "pasta", hebrew: "פסטה", hebrewNikud: "פַּסְטָה", english: "Pasta", emoji: "🍝", color: "bg-orange-500", sound: [330, 415, 494] },

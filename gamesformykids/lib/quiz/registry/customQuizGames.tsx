@@ -220,7 +220,7 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
   'nikud': makeQuizGame(
     useNikudGame,
     ({ current, choices, startGame, selectAnswer, restart }) => ({
-      menu:     <QuizMenuScreen emoji="🔤" title="ניקוד עברי" description="זהה את הניקוד — פַּתַח, חִירִיק, חוֹלֵם ועוד!" theme="violet" buttonLabel="🔤 בואו נלמד!" onStart={startGame} />,
+      menu:     <QuizMenuScreen emoji="🔤" title="ניקוד עברי" description="זהה את הניקוד — פַּתַח, חִירִיק, חוֹלָם ועוד!" theme="violet" buttonLabel="🔤 בואו נלמד!" onStart={startGame} />,
       question: current ? <NikudQuestion current={current} choices={choices as string[]} onSelect={selectAnswer} /> : null,
       result:   <QuizResultScreen onRestart={restart} theme="violet" />,
     }),
