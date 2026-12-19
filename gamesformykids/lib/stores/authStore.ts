@@ -9,7 +9,7 @@
 
 import { makeStore } from './createStore';
 import type { User, Session } from '@supabase/supabase-js';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
+import { isSupabaseConfigured, loadSupabase } from '@/lib/supabase/config';
 
 interface AuthState {
   user: User | null;
@@ -40,7 +40,8 @@ export async function signOutIntentionally(): Promise<void> {
   if (!isSupabaseConfigured) return;
   intentionalSignOut = true;
   try {
-    await supabase.auth.signOut().catch(() => {});
+    const supabase = await loadSupabase().catch(() => null);
+    await supabase?.auth.signOut().catch(() => {});
   } finally {
     intentionalSignOut = false;
   }

@@ -5,7 +5,8 @@ import { useHaptic } from '@/hooks/shared/haptic/useHaptic';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { getRandomItem } from '@/lib/utils';
 
-const WRONG_PHRASES = ['כמעט!', 'נסה שוב!', 'לא נורא, תנסה שוב!'] as const;
+// Spoken only, so with nikud.
+const WRONG_PHRASES = ['כִּמְעַט!', 'נַסֵּה שׁוּב!', 'לֹא נוֹרָא, נַסֵּה שׁוּב!'] as const;
 
 export function useWrongAnswerFeedback(
   selected: string | null,

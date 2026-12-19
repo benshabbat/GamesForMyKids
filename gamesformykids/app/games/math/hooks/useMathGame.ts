@@ -10,6 +10,7 @@ import { MATH_GAME_CONSTANTS } from "@/lib/constants";
 import { useMathChallengeStore } from "@/lib/stores/mathChallengeStore";
 import { useNumericQuizRuntime } from "@/hooks/games/useNumericQuizRuntime";
 import { MATH_ITEMS } from "@/lib/constants/gameData/math";
+import { countNoun, type CountableNoun } from "@/lib/utils/speech/hebrewCount";
 
 // ---------------------------------------------------------------------------
 // Pure helpers (defined outside hook — stable references, no closures)
@@ -65,10 +66,14 @@ function generateMathOptions(correctAnswer: number, level: number): number[] {
   return shuffle([...pool.slice(0, 3), correctAnswer]);
 }
 
-/** Pointed plurals of MATH_ITEMS, for TTS only (the cards show them plain). */
-const PLURAL_NIKUD: Record<string, string> = {
-  'תפוחים': 'תַּפּוּחִים', 'כוכבים': 'כּוֹכָבִים', 'כלבים': 'כְּלָבִים',
-  'בלונים': 'בָּלוֹנִים', 'סוכריות': 'סֻכָּרִיּוֹת', 'פרפרים': 'פַּרְפָּרִים',
+/** MATH_ITEMS as spoken nouns, keyed by plural — for TTS only (the cards show them plain). */
+const SPOKEN_NOUNS: Record<string, CountableNoun> = {
+  'תפוחים': { one: 'תַּפּוּחַ', many: 'תַּפּוּחִים', feminine: false },
+  'כוכבים': { one: 'כּוֹכָב', many: 'כּוֹכָבִים', feminine: false },
+  'כלבים': { one: 'כֶּלֶב', many: 'כְּלָבִים', feminine: false },
+  'בלונים': { one: 'בָּלוֹן', many: 'בָּלוֹנִים', feminine: false },
+  'סוכריות': { one: 'סֻכָּרִיָּה', many: 'סֻכָּרִיּוֹת', feminine: true },
+  'פרפרים': { one: 'פַּרְפַּר', many: 'פַּרְפָּרִים', feminine: false },
 };
 
 function toChallengeItem(challenge: MathChallenge): BaseGameItem {
@@ -90,10 +95,17 @@ export function useMathGame() {
     if (!speechEnabled) return;
     try {
       const operationText = challenge.operator === '+' ? 'וְעוֹד' : 'פָּחוֹת';
-      const plural = PLURAL_NIKUD[challenge.itemPlural] ?? challenge.itemPlural;
-      await speakHebrew(`${challenge.operand1} ${plural} ${operationText} ${challenge.operand2} ${plural}, `, { interrupt: true });
+      const noun = SPOKEN_NOUNS[challenge.itemPlural]
+        ?? { one: challenge.itemName, many: challenge.itemPlural, feminine: false };
+      const finished = await speakHebrew(
+        `${countNoun(challenge.operand1, noun)} ${operationText} ${countNoun(challenge.operand2, noun)}, `,
+        { interrupt: true },
+      );
+      // Cut off (the child already answered) — don't ask the old question again.
+      if (!finished) return;
       await delay(500);
-      await speakHebrew(`כַּמָּה ${plural} יֵשׁ?`, { interrupt: true });
+      // Not an interrupt: if feedback started during the pause, it wins.
+      await speakHebrew(`כַּמָּה ${noun.many} יֵשׁ?`);
     } catch (error) {
       console.error("שגיאה בהשמעת השאלה:", error);
     }

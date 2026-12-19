@@ -6,7 +6,8 @@
  * Inserts happen server-side only (app/api/coloring/generate/route.ts).
  */
 
-import { supabase } from './client';
+// The client loads on first call, so pages that import these helpers don't ship it up front.
+import { loadSupabase } from './config';
 
 export interface GeneratedColoringPage {
   id: string;
@@ -20,6 +21,7 @@ export interface GeneratedColoringPage {
 
 /** Fetch a user's own generated coloring pages, most recent first. */
 export async function fetchGeneratedColoringPages(userId: string): Promise<GeneratedColoringPage[]> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('generated_coloring_pages')
     .select('*')

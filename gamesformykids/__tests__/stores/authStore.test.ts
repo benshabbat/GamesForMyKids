@@ -2,9 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const signOutMock = vi.fn();
 
-vi.mock('@/lib/supabase/client', () => ({
-  supabase: { auth: { signOut: (...args: unknown[]) => signOutMock(...args) } },
+vi.mock('@/lib/supabase/config', () => ({
   isSupabaseConfigured: true,
+  loadSupabase: async () => ({ auth: { signOut: (...args: unknown[]) => signOutMock(...args) } }),
 }));
 
 import { isIntentionalSignOut, signOutIntentionally } from '@/lib/stores/authStore';

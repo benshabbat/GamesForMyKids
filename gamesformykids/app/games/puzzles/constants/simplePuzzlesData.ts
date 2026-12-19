@@ -18,7 +18,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "שׁוּעָל חָמוּד עִם יוֹ-יוֹ",
     emoji: "🦊",
     color: "#FF8C00",
-    imageUrl: "/images/Fox with Yo-Yo.png",
+    imageUrl: "/images/Fox with Yo-Yo.webp",
     gridSize: 4, // 2x2
     difficulty: "easy"
   },
@@ -28,7 +28,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "שׁוּעָל מַגְנִיב",
     emoji: "🦊",
     color: "#FF6347",
-    imageUrl: "/images/Cool Fox Character.png",
+    imageUrl: "/images/Cool Fox Character.webp",
     gridSize: 4, // 2x2
     difficulty: "easy"
   },
@@ -38,7 +38,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "חַיּוֹת חֲמוּדוֹת עִם קֶשֶׁת בֶּעָנָן",
     emoji: "🌈",
     color: "#FF69B4",
-    imageUrl: "/images/Cute Animals with Rainbow.png",
+    imageUrl: "/images/Cute Animals with Rainbow.webp",
     gridSize: 9, // 3x3
     difficulty: "medium"
   },
@@ -48,7 +48,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "חֲבֵרִים יָפִים בַּיַּעַר",
     emoji: "🌲",
     color: "#32CD32",
-    imageUrl: "/images/Happy Forest Friends.png",
+    imageUrl: "/images/Happy Forest Friends.webp",
     gridSize: 9, // 3x3
     difficulty: "medium"
   },
@@ -58,7 +58,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "מְשַׂחֲקִים בַּחוּץ",
     emoji: "🎈",
     color: "#87CEEB",
-    imageUrl: "/images/Playing Outdoors.png",
+    imageUrl: "/images/Playing Outdoors.webp",
     gridSize: 16, // 4x4
     difficulty: "hard"
   },
@@ -68,7 +68,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "נְסִיכָה עִם צְבִי בַּיַּעַר",
     emoji: "👸",
     color: "#DDA0DD",
-    imageUrl: "/images/Princess with Deer.png",
+    imageUrl: "/images/Princess with Deer.webp",
     gridSize: 16, // 4x4
     difficulty: "hard"
   },
@@ -78,7 +78,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "מְסִיבָּה בַּיַּעַר",
     emoji: "🎉",
     color: "#FFD700",
-    imageUrl: "/images/Forest Party.png",
+    imageUrl: "/images/Forest Party.webp",
     gridSize: 9, // 3x3
     difficulty: "medium"
   },
@@ -88,7 +88,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "אֶרֶץ הַפִּטְרִיּוֹת הַקְּסוּמָה",
     emoji: "🍄",
     color: "#FF1493",
-    imageUrl: "/images/Magical Mushroom Land.png",
+    imageUrl: "/images/Magical Mushroom Land.webp",
     gridSize: 16, // 4x4
     difficulty: "hard"
   },
@@ -98,7 +98,7 @@ export const SIMPLE_PUZZLES: SimplePuzzle[] = [
     nameNikud: "נְסִיכָה בַּיַּעַר הַקָּסוּם",
     emoji: "🏰",
     color: "#9370DB",
-    imageUrl: "/images/Princess in Magical Forest.png",
+    imageUrl: "/images/Princess in Magical Forest.webp",
     gridSize: 9, // 3x3
     difficulty: "medium"
   }

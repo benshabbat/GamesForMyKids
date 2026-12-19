@@ -86,6 +86,26 @@ describe('speak', () => {
     expect(await done).toBe(true);
   });
 
+  it('cancelSpeech stops a line that has not started yet (mute, leaving a game)', async () => {
+    const { speak, cancelSpeech, spoken } = await setup();
+    const done = speak('כָּל הַכָּבוֹד');
+    cancelSpeech(); // still inside the short start-up wait
+    await vi.advanceTimersByTimeAsync(300);
+    expect(spoken).toHaveLength(0);
+    expect(await done).toBe(false);
+  });
+
+  it('does not start a line when sound is muted during its start-up wait', async () => {
+    const { speak, spoken, voice } = await setup();
+    const { setSoundMuted } = await import('@/lib/audio/soundMute');
+    const done = speak('כָּל הַכָּבוֹד');
+    setSoundMuted(true);
+    await vi.advanceTimersByTimeAsync(300);
+    expect(spoken).toHaveLength(0);
+    expect(await done).toBe(false);
+    expect(voice.isSpeaking).toBe(false);
+  });
+
   it('slows speakHebrew down too when slow mode is on', async () => {
     const { speakHebrew, spoken, slow } = await setup();
     void speakHebrew('אַרְיֵה');

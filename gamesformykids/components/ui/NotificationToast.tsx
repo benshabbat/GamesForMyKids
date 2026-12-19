@@ -17,7 +17,8 @@
  *   useUIStore.getState().addNotification('שמרת!', 'success');
  */
 
-import { useNotifications, useUIStore } from '@/lib/stores'
+// Straight from uiStore: the '@/lib/stores' barrel would pull every store into every page.
+import { useNotifications, useUIStore } from '@/lib/stores/uiStore'
 import type { Notification, NotificationType } from '@/lib/stores'
 import { useToastTimer } from './useToastTimer'
 

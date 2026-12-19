@@ -6,7 +6,8 @@
  * Hooks import these functions instead of calling supabase directly.
  */
 
-import { supabase } from './client';
+// The client loads on first call, so pages that import these helpers don't ship it up front.
+import { loadSupabase } from './config';
 import type { Achievement } from '@/hooks/shared/progress/useAchievements';
 
 type NewAchievement = Omit<Achievement, 'id' | 'user_id' | 'earned_at'>;
@@ -16,6 +17,7 @@ export async function fetchAchievements(
   userId: string,
   gameType?: string,
 ): Promise<Achievement[]> {
+  const supabase = await loadSupabase();
   let query = supabase
     .from('achievements')
     .select('*')
@@ -43,6 +45,7 @@ export async function findAchievement(
   achievementType: string,
   gameType: string,
 ): Promise<{ id: string } | null> {
+  const supabase = await loadSupabase();
   let query = supabase
     .from('achievements')
     .select('id')
@@ -70,6 +73,7 @@ export async function insertAchievement(
   userId: string,
   achievement: NewAchievement,
 ): Promise<Achievement | null> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('achievements')
     .insert({
