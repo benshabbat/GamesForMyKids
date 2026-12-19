@@ -20,7 +20,7 @@ export default function EncyclopediaEntryGrid() {
             onClick={backToCategories}
             className="bg-white rounded-xl px-3 py-2 shadow text-blue-700 font-bold"
           >
-            ← חזרה
+            → חזרה
           </button>
           <h2 className="text-2xl font-bold text-blue-800">
             {cat?.emoji} {cat?.name}

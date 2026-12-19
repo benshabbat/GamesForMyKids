@@ -24,10 +24,11 @@ import { useToastTimer } from './useToastTimer'
 
 // ── Style helpers ──────────────────────────────────────────
 const typeStyles: Record<NotificationType, { bg: string; icon: string }> = {
-  success: { bg: 'bg-green-500',  icon: '✓' },
-  error:   { bg: 'bg-red-500',    icon: '✕' },
-  warning: { bg: 'bg-yellow-500', icon: '⚠' },
-  info:    { bg: 'bg-blue-500',   icon: 'ℹ' },
+  // 600–700 shades: white text on the 500s (yellow especially) was hard to read.
+  success: { bg: 'bg-green-700',  icon: '✓' },
+  error:   { bg: 'bg-red-600',    icon: '✕' },
+  warning: { bg: 'bg-amber-700',  icon: '⚠' },
+  info:    { bg: 'bg-blue-600',   icon: 'ℹ' },
 }
 
 function Toast({ notif }: { notif: Notification }) {
@@ -41,7 +42,7 @@ function Toast({ notif }: { notif: Notification }) {
   return (
     <div
       role="alert"
-      className={`relative flex items-start gap-3 w-80 rounded-xl shadow-lg px-4 py-3 text-white overflow-hidden ${bg}`}
+      className={`relative flex items-start gap-3 w-80 max-w-[calc(100vw-2rem)] rounded-xl shadow-lg px-4 py-3 text-white overflow-hidden ${bg}`}
       style={{ direction: 'rtl' }}
     >
       {/* Icon */}
@@ -54,7 +55,7 @@ function Toast({ notif }: { notif: Notification }) {
       <button
         onClick={() => remove(notif.id)}
         aria-label="סגור"
-        className="shrink-0 text-white/70 hover:text-white text-lg leading-none mt-0.5 transition-colors"
+        className="shrink-0 -m-2 flex min-h-11 min-w-11 items-center justify-center text-white/90 hover:text-white text-xl leading-none transition-colors"
       >
         ×
       </button>
@@ -78,7 +79,8 @@ export default function NotificationToast() {
   return (
     <div
       aria-live="assertive"
-      className="fixed bottom-6 start-6 z-[9999] flex flex-col gap-2 pointer-events-none"
+      // Bottom centre, above the floating QR / sound buttons in the corners and any bottom bars.
+      className="fixed inset-x-0 bottom-[calc(4.5rem_+_var(--gfk-offline-bar-h,0px)_+_var(--gfk-champ-bar-h,0px))] z-[9999] flex flex-col items-center gap-2 pointer-events-none"
     >
       {notifications.map((n) => (
         <div key={n.id} className="pointer-events-auto animate-slide-in-up">

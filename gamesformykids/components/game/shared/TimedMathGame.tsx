@@ -111,7 +111,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
       <div className={`min-h-screen bg-gradient-to-br ${config.gradient} p-4`} dir="rtl">
         <div className="max-w-xl mx-auto">
           <div className="flex justify-between items-center mb-3">
-            <button onClick={goMenu} className={`${config.accentText500} text-base font-bold ${config.accentBg100} rounded-full px-4 py-2 active:scale-95 transition-transform`}>← חזור</button>
+            <button onClick={goMenu} className={`${config.accentText500} text-base font-bold ${config.accentBg100} rounded-full px-4 py-2 active:scale-95 transition-transform`}>→ חזור</button>
             <span className={`font-bold ${config.accentText700}`}>{config.renderLevelLabel(level)} | שאלה {questionNum + 1}/{config.totalQuestions}</span>
             <span className={`font-bold ${config.accentText700}`}>⭐ {score}</span>
           </div>

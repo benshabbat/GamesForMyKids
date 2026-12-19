@@ -21,6 +21,7 @@ export function useSnakeGame() {
 
   const st = useRef<SnakeRefs>({
     phase: 'menu',
+    waiting: false,
     snake: [{ x: 10, y: 10 }],
     dir: 'R',
     nextDir: 'R',
@@ -104,17 +105,24 @@ export function useSnakeGame() {
     s.score = 0;
     s.level = 1;
     s.startTime = Date.now();
+    s.waiting = true;
     useGameProgressStore.getState().resetProgress();
     useGameProgressStore.getState().setGameActive(true);
     useGameStore.getState().startGame('snake');
     useSnakeStore.getState().setPhase('playing');
+    // No scheduleStep() here: the first direction input starts the snake (onFirstMove).
+  };
+
+  const onFirstMove = () => {
+    const s = st.current;
+    s.startTime = Date.now();
     scheduleStep();
   };
 
   // ─── Sub-hooks ───────────────────────────────────────────────────────────────
 
   const canvasRef = useSnakeDraw(st);
-  const { handleTouchStart, handleTouchEnd, controlDir } = useSnakeInput(st);
+  const { handleTouchStart, handleTouchEnd, controlDir } = useSnakeInput(st, onFirstMove);
 
   // The Zustand stores outlive this component (client-side navigation) but `st` above
   // starts at phase 'menu' on every mount. Reset the store when leaving mid-game so a
@@ -125,6 +133,7 @@ export function useSnakeGame() {
     const s = st.current;
     clearTimeout(s.timer as ReturnType<typeof setTimeout>);
     s.phase = 'menu';
+    s.waiting = false;
     useSnakeStore.getState().setPhase('menu');
     useGameProgressStore.getState().setGameActive(false);
   }, []);

@@ -1,19 +1,32 @@
 'use client';
 import { useSpeedBurst } from '@/hooks/shared/game-modes/useSpeedBurst';
+import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
 
 interface Props {
   gameType: string;
 }
 
 export default function SpeedBurstTimer({ gameType }: Props) {
+  // "שחק שוב" bumps runId: remounting the round restarts its countdown and score baseline.
+  const runId = useSpeedBurstStore((s) => s.runId);
+  return <SpeedBurstRound key={runId} gameType={gameType} />;
+}
+
+function SpeedBurstRound({ gameType }: Props) {
   const { timeLeft, done, personalBest, correct, total, pct, barColor, handleRestart } = useSpeedBurst(gameType);
 
   return (
     <>
-      {/* Timer bar — fixed at top of viewport */}
+      {/* Timer bar — fixed just below the game navigation (top-4 + its buttons, the band
+          app/games/layout.tsx reserves with pt-16 / md:pt-20), so the nav never hides it.
+          UltimateGamePage pads the game by the bar's height while speed mode is on. */}
       {!done && (
-        <div className="fixed top-0 inset-x-0 z-40">
-          <div className="flex items-center gap-2 px-3 py-1 bg-black/70 text-white text-sm font-bold">
+        <div className="fixed top-16 md:top-20 inset-x-0 z-40 px-2 sm:px-4 pointer-events-none">
+          <div
+            role="timer"
+            aria-label={`נותרו ${timeLeft} שניות`}
+            className="max-w-5xl mx-auto flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 text-white text-sm font-bold shadow-md"
+          >
             <span>⚡</span>
             <div className="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
               <div

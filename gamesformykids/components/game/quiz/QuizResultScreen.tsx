@@ -53,16 +53,17 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
       celebrate={pct >= 60}
       perfect={pct === 100}
       actions={[
-        ...(nextGame ? [{
-          href: nextGame.href,
-          label: <><span>{nextGame.emoji} {nextGame.title}</span><span aria-hidden>←</span></>,
-          className: `w-full py-3 rounded-2xl ${t.button} text-white font-bold text-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-[transform,opacity]`,
-        }] : []),
+        // Replay is the primary action, as on every other result screen.
         {
           label: 'שחק שוב',
           onClick: onRestart,
-          className: 'mt-3 w-full py-3 rounded-2xl border-2 border-gray-200 text-gray-600 font-bold text-lg hover:bg-gray-50 active:scale-95 transition-[transform,background-color]',
+          className: `w-full py-4 rounded-2xl ${t.button} text-white font-bold text-xl shadow-lg hover:opacity-90 active:scale-95 transition-[transform,opacity]`,
         },
+        ...(nextGame ? [{
+          href: nextGame.href,
+          label: <><span>{nextGame.emoji} {nextGame.title}</span><span aria-hidden>←</span></>,
+          className: 'mt-3 w-full py-3 rounded-2xl border-2 border-gray-200 text-gray-700 font-bold text-lg flex items-center justify-center gap-2 hover:bg-gray-50 active:scale-95 transition-[transform,background-color]',
+        }] : []),
       ]}
       footer={
         <>
@@ -71,7 +72,7 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
           {pct >= 80 && <CertificateButton emoji={emoji} title={title} scorePercent={pct} />}
           <Link
             href="/"
-            className="mt-3 flex items-center justify-center gap-1.5 w-full py-2 text-gray-400 text-sm hover:text-gray-600 transition-colors"
+            className="mt-3 flex items-center justify-center gap-1.5 w-full py-2 text-gray-600 text-sm hover:text-gray-800 transition-colors"
           >
             <span aria-hidden>🏠</span>
             <span>חזור לדף הבית</span>

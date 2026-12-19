@@ -37,7 +37,7 @@ export default function GenericBox({
       case "small":
         return "p-2 text-sm";
       case "large":
-        return "p-6 text-lg";
+        return "p-4 md:p-6 text-lg";
       default:
         return "p-4 text-base";
     }
@@ -51,9 +51,9 @@ export default function GenericBox({
         <div className="flex items-center gap-2 mb-2">
           {icon && <span className="text-xl">{icon}</span>}
           {title && (
-            <h3 className="font-bold text-lg">
+            <h2 className="font-bold text-lg">
               {title}
-            </h3>
+            </h2>
           )}
         </div>
       )}

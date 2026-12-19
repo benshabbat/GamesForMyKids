@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useMemoryStore } from "../stores/useMemoryStore";
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
-import { useUniversalGameNavigation } from '@/components/game/universal/navigation/useUniversalGameNavigation';
+import { useGameNavigationLinks } from '@/components/game/universal/navigation/useUniversalGameNavigation';
 import WinStatsGrid from "./WinStatsGrid";
 import WinAchievements from "./WinAchievements";
 import type { DuoPlayer } from '../stores/memoryStoreTypes';
@@ -62,7 +62,9 @@ export default function GameWinMessage() {
   const performance = getPerformanceLevel();
 
   const { saveGameResultRef } = useGameCompletion('memory');
-  const { navigation } = useUniversalGameNavigation({ showHomeButton: false });
+  // Links only: useUniversalGameNavigation belongs to the nav bar — calling it here made this
+  // screen's unmount clear the bar's data-game-nav flag, bringing back the floating sound toggle.
+  const { navigation } = useGameNavigationLinks();
 
   // Fires once on mount — this component only renders when the game is won.
   useEffect(() => {

@@ -10,6 +10,16 @@ import { MATH_STORY_QUESTIONS } from '@/lib/quiz/data/math-stories';
 import FractionBar from '@/components/game/quiz/FractionBar';
 import { defineConfig } from './types';
 
+/** "2, 4, ___, 8" → "מה המספר החסר בין 4 לבין 8?"; a gap at the end → "2, 4, 6, מה המספר הבא?". */
+function skipCountingSpeech(sequence: string): string {
+  const parts = sequence.split(',').map(s => s.trim());
+  const gap = parts.findIndex(p => p.includes('_'));
+  if (gap > 0 && gap === parts.length - 1) return `${parts.slice(0, gap).join(', ')}, מה המספר הבא?`;
+  const before = parts[gap - 1];
+  const after = parts[gap + 1];
+  return before && after ? `מה המספר החסר בין ${before} לבין ${after}?` : 'מה המספר החסר?';
+}
+
 export const gematriaConfig = defineConfig({
   gameType: 'gematria', emoji: 'א', title: 'גמטריה',
   description: 'למד את ערכי האותיות העבריות וחשב גמטריה!', theme: 'violet',
@@ -63,6 +73,8 @@ export const visualAdditionConfig = defineConfig({
       <p className="text-gray-600 text-sm mb-2">{'כמה סה"כ?'}</p>
       <p className="text-3xl font-black text-green-700">{q.question}</p></>
   ),
+  // The sum itself is drawn in emoji, which the speaker can't read: say only what to do.
+  speakText: () => 'כמה יש בסך הכול?',
 });
 
 export const skipCountingConfig = defineConfig({
@@ -77,6 +89,7 @@ export const skipCountingConfig = defineConfig({
       <p className="text-gray-600 text-sm mb-2">מה המספר החסר?</p>
       <p className="text-2xl font-bold text-blue-700 mb-1">{q.question}</p></>
   ),
+  speakText: (q) => skipCountingSpeech(q.question),
 });
 
 export const fractionsConfig = defineConfig({
@@ -90,14 +103,15 @@ export const fractionsConfig = defineConfig({
     </div>
   ),
   questions: FRACTION_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => shuffle([q.display, ...q.wrongOptions]),
+  // All choices are written as fractions: the old mix (the answer in digits, the
+  // wrong ones in words) and the big "1/2" above the bar gave the answer away.
+  getChoices: (q) => shuffle([q.display, ...q.wrongDisplays]),
   isCorrect: (c, q) => c === q.display,
   getCorrectLabel: (q) => q.display,
+  speakText: () => 'מה השבר הצבוע כאן?',
   renderQuestion: (q) => (
-    <><p className="text-gray-600 text-sm mb-2">מה השבר המיוצג כאן?</p>
-      <div className="text-4xl font-bold text-purple-700 mb-3">{q.numerator}/{q.denominator}</div>
-      <FractionBar numerator={q.numerator} denominator={q.denominator} />
-      <p className="text-xs text-gray-500 mt-2">({q.numerator} חלקים מתוך {q.denominator})</p></>
+    <><p className="text-gray-700 text-lg font-medium mb-3">מה השבר הצבוע כאן?</p>
+      <FractionBar numerator={q.numerator} denominator={q.denominator} /></>
   ),
 });
 
@@ -142,6 +156,8 @@ export const misparBondsConfig = defineConfig({
       <p className="text-3xl font-black text-green-700" dir="ltr">{q.question}</p>
     </div>
   ),
+  // "1 + __ = 3" → "1 ועוד כמה שווה 3?"
+  speakText: (q) => `${q.question.replace('__', 'כמה').replace('+', 'ועוד').replace('=', 'שווה')}?`,
 });
 
 export const mathStoriesConfig = defineConfig({

@@ -14,7 +14,7 @@ export const EMOTION_QUESTIONS: EmotionQuestion[] = [
   { id: 4,  emoji: '😨', emotion: 'מפוחד',   scenario: 'שמעת רעש חזק ומפתיע בלילה חשוך.',               wrongOptions: ['שמח', 'כועס', 'עצוב'] },
   { id: 5,  emoji: '😲', emotion: 'מופתע',   scenario: 'חברים הסתתרו וצעקו "הפתעה!" ביום הולדת שלך.',   wrongOptions: ['עצוב', 'מפוחד', 'כועס'] },
   { id: 6,  emoji: '😳', emotion: 'נבוך',    scenario: 'נפלת בכיתה וכולם הסתכלו עליך.',              wrongOptions: ['שמח', 'כועס', 'מופתע'] },
-  { id: 7,  emoji: '🥰', emotion: 'אוהב',    scenario: 'ביליתם יום מיוחד עם סבתא שלך.',                 wrongOptions: ['עצוב', 'כועס', 'נבוך'] },
+  { id: 7,  emoji: '🥰', emotion: 'אוהב',    scenario: 'בילית יום מיוחד עם סבתא שלך.',                  wrongOptions: ['עצוב', 'כועס', 'נבוך'] },
   { id: 8,  emoji: '😤', emotion: 'תסכול',   scenario: 'ניסית לפתור חידה הרבה פעמים ולא הצלחת.',       wrongOptions: ['שמח', 'עצוב', 'אוהב'] },
   { id: 9,  emoji: '😌', emotion: 'רגוע',    scenario: 'שכבת על הדשא בפארק והסתכלת בעננים.',             wrongOptions: ['מפוחד', 'כועס', 'נבוך'] },
   { id: 10, emoji: '🤩', emotion: 'נלהב',    scenario: 'הודיעו לכם שתסעו לפארק שעשועים מחר!',           wrongOptions: ['עצוב', 'רגוע', 'נבוך'] },

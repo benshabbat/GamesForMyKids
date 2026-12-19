@@ -71,7 +71,7 @@ export default function FindInSceneClient() {
       {/* Header bar */}
       <div className="flex items-center justify-between w-full max-w-2xl">
         <button onClick={resetGame} className="text-white/70 hover:text-white text-sm font-bold px-3 py-1.5 rounded-xl bg-white/10">
-          ← חזור
+          → חזור
         </button>
         <div className={`font-extrabold text-2xl ${timerColor}`}>⏱ {timeLeft}</div>
         <div className="text-white font-bold text-sm">ניקוד: {score}</div>

@@ -97,9 +97,9 @@ export default function PictureDictionaryClient() {
       )}
 
       {/* Main content */}
-      <main className="px-4 py-5 max-w-2xl mx-auto">
+      <div className="px-4 py-5 max-w-2xl mx-auto">
         {browseMode === 'collection' ? <CollectionTab /> : <DictionaryBrowse />}
-      </main>
+      </div>
 
       {/* Expanded card overlay */}
       {expandedItem && <DictionaryCard item={expandedItem} />}

@@ -23,7 +23,6 @@ interface ScreenTimeActions {
   setTimeLimit: (minutes: number | null) => void;
   ensureSessionStart: () => void;
   extend5Minutes: () => void;
-  resetSession: () => void;
 }
 
 export const useScreenTimeStore = makePersistStore<ScreenTimeState & ScreenTimeActions>(
@@ -50,8 +49,6 @@ export const useScreenTimeStore = makePersistStore<ScreenTimeState & ScreenTimeA
     },
 
     extend5Minutes: () => set({ extended: true }, false, 'screenTime/extend'),
-
-    resetSession: () => set({ sessionStartMs: Date.now(), extended: false }, false, 'screenTime/reset'),
   }),
   { version: 1 },
 );

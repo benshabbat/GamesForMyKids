@@ -11,8 +11,9 @@ export default function HebrewLettersHub() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-4">
       <div className="max-w-6xl mx-auto">
         <HubHeader />
-        <HebrewLettersStats />
+        {/* Letters first: on a phone the stats panel pushed every letter below the fold. */}
         <LettersGrid />
+        <HebrewLettersStats />
         <HubInstructions />
         <HubFunFacts />
       </div>

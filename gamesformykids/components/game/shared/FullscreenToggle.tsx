@@ -33,7 +33,7 @@ export function FullscreenToggle() {
       onClick={toggle}
       aria-label={isFullscreen ? 'יציאה ממסך מלא' : 'מסך מלא'}
       title={isFullscreen ? 'יציאה ממסך מלא' : 'מסך מלא'}
-      className="px-2.5 py-2 rounded-lg shadow-lg text-sm font-bold bg-white/80 text-gray-600 hover:bg-white hover:scale-105 transition-[transform,background-color] duration-200"
+      className="flex min-h-11 min-w-11 items-center justify-center px-2.5 py-2 rounded-xl shadow text-base font-bold bg-white/90 text-gray-700 border-2 border-gray-300 hover:bg-white hover:scale-105 transition-[transform,background-color] duration-200"
     >
       {isFullscreen ? '⊠' : '⛶'}
     </button>

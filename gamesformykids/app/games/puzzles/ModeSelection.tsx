@@ -13,9 +13,9 @@ export default function ModeSelection({ onSimple, onCustom }: ModeSelectionProps
     <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-indigo-200 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-purple-800 mb-4">🧩 משחקי פאזלים 🎨</h1>
+          <h1 className="text-3xl md:text-5xl font-bold text-purple-800 mb-4">🧩 משחקי פאזלים</h1>
           <p className="text-xl text-purple-600">בחר את סוג הפאזל שאתה רוצה לשחק!</p>
-          <p className="text-sm text-purple-500 mt-2">💡 על מכשירים ניידים: געו וגררו את החלקים למקומם</p>
+          <p className="text-sm text-purple-700 mt-2">💡 על מכשירים ניידים: געו וגררו את החלקים למקומם</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">

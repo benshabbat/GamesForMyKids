@@ -16,6 +16,15 @@ export default function GenericQuizGame() {
   return <GenericQuizGameContent config={config} />;
 }
 
+/** What the question says aloud: the config's own text, else a plain `question` field. '' means silence. */
+function getSpeakText(config: QuizGameConfig, q: unknown): string | undefined {
+  if (config.speakText) return config.speakText(q) || undefined;
+  if (typeof q === 'object' && q !== null && 'question' in q && typeof q.question === 'string') {
+    return q.question || undefined;
+  }
+  return undefined;
+}
+
 function GenericQuizGameContent({ config }: { config: QuizGameConfig }) {
   const { current, choices, correctLabel, startGame, selectAnswer, restart } = useGenericQuizGame(config);
   return (
@@ -37,6 +46,7 @@ function GenericQuizGameContent({ config }: { config: QuizGameConfig }) {
           onSelect={selectAnswer}
           correctMsg={config.correctMsg}
           wrongMsg={config.wrongMsg?.(current)}
+          speakText={getSpeakText(config, current)}
         >
           {config.renderQuestion(current)}
         </QuizQuestionShell>

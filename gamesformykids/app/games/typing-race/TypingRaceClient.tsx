@@ -49,7 +49,7 @@ export default function TypingRaceClient() {
             ))}
           </div>
           <Link href="/" className="mt-6 inline-block text-sm text-gray-400 hover:text-gray-600">
-            ← חזרה לבית
+            → חזרה לבית
           </Link>
         </div>
       </div>

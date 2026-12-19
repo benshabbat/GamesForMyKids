@@ -45,8 +45,8 @@ export default function MemoryStartScreen() {
           onClick={() => handleModeChange('solo')}
           className={`flex-1 py-2 text-sm font-bold transition-colors ${
             mode === 'solo'
-              ? 'bg-purple-500 text-white'
-              : 'bg-white text-gray-500 hover:bg-purple-50'
+              ? 'bg-purple-600 text-white'
+              : 'bg-white text-gray-600 hover:bg-purple-50'
           }`}
         >
           👤 יחיד
@@ -55,8 +55,8 @@ export default function MemoryStartScreen() {
           onClick={() => handleModeChange('duo')}
           className={`flex-1 py-2 text-sm font-bold transition-colors ${
             mode === 'duo'
-              ? 'bg-pink-500 text-white'
-              : 'bg-white text-gray-500 hover:bg-pink-50'
+              ? 'bg-pink-600 text-white'
+              : 'bg-white text-gray-600 hover:bg-pink-50'
           }`}
         >
           👥 שני שחקנים

@@ -28,7 +28,7 @@ export default function EncyclopediaCollection() {
             onClick={backToCategories}
             className="bg-white rounded-xl px-3 py-2 shadow text-amber-700 font-bold"
           >
-            ← חזרה
+            → חזרה
           </button>
           <h2 className="text-2xl font-bold text-amber-800">⭐ האוסף שלי</h2>
           <span className="bg-amber-400 text-white rounded-full px-3 py-0.5 font-bold">

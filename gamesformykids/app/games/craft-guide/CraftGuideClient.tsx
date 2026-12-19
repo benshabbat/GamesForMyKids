@@ -48,7 +48,7 @@ export default function CraftGuideClient() {
           <div className="grid grid-cols-2 gap-3">
             <button onClick={backToMenu}
               className="bg-white border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-2xl active:scale-95 transition-transform">
-              ← חזרה
+              → חזרה
             </button>
             <button onClick={startSteps}
               className={`bg-linear-to-br ${project.color} text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform`}>

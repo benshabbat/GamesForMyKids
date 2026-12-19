@@ -11,7 +11,7 @@ vi.mock('@/hooks/shared/auth/useAuth', () => ({
   useAuth: () => ({ user: { id: 'test-user' } }),
 }));
 vi.mock('@/components/game/universal/navigation/useUniversalGameNavigation', () => ({
-  useUniversalGameNavigation: () => ({ navigation: { next: null, prev: null } }),
+  useGameNavigationLinks: () => ({ navigation: { next: null, prev: null } }),
 }));
 vi.mock('@/lib/utils/game/gameUtils', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/utils/game/gameUtils')>()),

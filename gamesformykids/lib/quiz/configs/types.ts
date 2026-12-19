@@ -26,4 +26,10 @@ export interface QuizGameConfig<Q = unknown> {
   renderQuestion(q: Q): ReactNode;
   correctMsg?: string;
   wrongMsg?(q: Q): string;
+  /**
+   * The question as read aloud, so children who can't read yet can play. Without it, a
+   * string `question` field on the question object is read. Must match what is shown and
+   * never give away the answer; emoji are dropped by the speaker. Return '' for no speech.
+   */
+  speakText?(q: Q): string;
 }

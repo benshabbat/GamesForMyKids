@@ -32,7 +32,7 @@ export default function SortingQuestion({ current, onSelect }: Props) {
         );
       }}
     >
-      <p className="text-sm font-semibold text-gray-400 mb-3">לאיזו קבוצה שייך?</p>
+      <p className="text-lg font-medium text-gray-700 mb-3">לאיזו קבוצה שייך?</p>
       <div className="text-7xl mb-3">{item.emoji}</div>
       <p className="text-3xl font-black text-gray-800">{item.name}</p>
     </QuizQuestionShell>

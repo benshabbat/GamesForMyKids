@@ -47,7 +47,7 @@ export default function TriviaCategoryPicker({ onStart }: Props) {
           onClick={() => setSelectedCategory(null)}
           className="mb-4 text-amber-600 hover:text-amber-800 text-sm font-medium flex items-center gap-1"
         >
-          ← חזרה לנושאים
+          → חזרה לנושאים
         </button>
         <div className="text-5xl mb-3">{TRIVIA_CAT_CATEGORY_EMOJIS[selectedCategory]}</div>
         <h2 className="text-2xl font-bold text-amber-800 mb-2">{selectedCategory}</h2>

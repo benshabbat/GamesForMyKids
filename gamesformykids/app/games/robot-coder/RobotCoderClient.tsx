@@ -93,7 +93,7 @@ export default function RobotCoderClient() {
       {/* Header */}
       <div className="flex items-center justify-between w-full max-w-lg">
         <button onClick={resetGame} className="text-white/70 hover:text-white text-sm font-bold px-3 py-1.5 rounded-xl bg-white/10">
-          ← חזור
+          → חזור
         </button>
         <div className="text-white font-bold text-sm">שלב {levelIdx + 1}/{totalLevels}</div>
       </div>

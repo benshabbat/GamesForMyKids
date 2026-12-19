@@ -13,7 +13,7 @@
  *
  * Callers: UltimateGamePage, UltimateStartScreen, AutoStartScreen, and all
  * shared game UI components (GameChallengeSection, GameMainContent,
- * GameStartButton, GameStatsButton, ColoredShapeCard, CelebrationBox, …).
+ * GameHeaderSection, GameStartButton, ColoredShapeCard, CelebrationBox, …).
  *
  * For the component tree that must also *drive* the game (invoke the
  * game-specific hook), use `useAutoGame` instead.

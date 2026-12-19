@@ -26,6 +26,7 @@ export const spellingConfig = defineConfig({
       <p className="text-xl font-bold text-gray-700">{q.hint}</p>
       <p className="text-gray-400 text-sm mt-1">מה האיות הנכון?</p></>
   ),
+  speakText: (q) => `${q.hint}. מה האיות הנכון?`,
   correctMsg: '✅ נכון!',
   wrongMsg: (q) => `💙 הנכון: "${q.word}"`,
 });
@@ -49,6 +50,7 @@ export const oppositesConfig = defineConfig({
       <div className="text-5xl mb-2">{q.emoji}</div>
       <p className="text-4xl font-black text-gray-800">{q.word}</p></>
   ),
+  speakText: (q) => `מה ההפך של ${q.word}?`,
 });
 
 export const englishWordsConfig = defineConfig({
@@ -70,6 +72,7 @@ export const englishWordsConfig = defineConfig({
       <p className="text-3xl font-black text-gray-800">{q.hebrew}</p>
       <p className="text-gray-500 text-sm mt-2">כיצד אומרים באנגלית?</p></>
   ),
+  speakText: (q) => `איך אומרים ${q.hebrew} באנגלית?`,
 });
 
 export const rhymingConfig = defineConfig({
@@ -92,6 +95,7 @@ export const rhymingConfig = defineConfig({
       <p className="text-gray-500 text-sm mb-1">מה מתחרז עם...</p>
       <p className="text-4xl font-black text-gray-800">{q.word}</p></>
   ),
+  speakText: (q) => `מה מתחרז עם ${q.word}?`,
 });
 
 export const adjectivesConfig = defineConfig({
@@ -219,4 +223,6 @@ export const worldLanguagesConfig = defineConfig({
       <div className="text-7xl mb-2">{q.flag}</div>
       <p className="text-3xl font-black text-gray-800">{q.country}</p></>
   ),
+  // The country name carries its flag emoji; the speaker drops it.
+  speakText: (q) => `באיזו שפה מדברים ב${q.country}?`,
 });

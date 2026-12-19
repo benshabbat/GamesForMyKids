@@ -19,7 +19,7 @@ export default function HebrewLettersStats() {
       <div className="absolute inset-0 bg-gradient-to-r from-blue-200/20 to-purple-200/20"></div>
 
       <div className="relative z-10">
-        <h3 className="text-2xl font-bold text-purple-600 mb-4 text-center flex items-center justify-center gap-2">
+        <h2 className="text-2xl font-bold text-purple-600 mb-4 text-center flex items-center justify-center gap-2">
           📊 הסטטיסטיקות שלך
           {completedCount > 0 && (
             <motion.span
@@ -30,7 +30,7 @@ export default function HebrewLettersStats() {
               🌟
             </motion.span>
           )}
-        </h3>
+        </h2>
 
         <StatsGrid />
 

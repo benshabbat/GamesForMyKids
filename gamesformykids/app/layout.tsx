@@ -48,7 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <OfflineBanner />
         <AuthProvider>
           <GameOverridesProvider>
-            {children}
+            {/* The one <main> landmark for every page; pages must not add their own. */}
+            <main>{children}</main>
             <NotificationToast />
             <SoundToggleButton />
           </GameOverridesProvider>

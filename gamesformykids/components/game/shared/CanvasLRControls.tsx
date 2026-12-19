@@ -37,6 +37,7 @@ export function CanvasLRControls({
         onPointerLeave={onRightRelease}
         onPointerCancel={onRightRelease}
         className={buttonClass}
+        aria-label="ימינה"
       >
         ▶
       </button>
@@ -57,6 +58,7 @@ export function CanvasLRControls({
         onPointerLeave={onLeftRelease}
         onPointerCancel={onLeftRelease}
         className={buttonClass}
+        aria-label="שמאלה"
       >
         ◄
       </button>

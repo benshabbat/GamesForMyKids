@@ -8,7 +8,7 @@ const DURATION = 60;
 const lsKey = (gt: string) => `gfk_speed_best_${gt}`;
 
 export function useSpeedBurst(gameType: string) {
-  const resetBurst = useSpeedBurstStore((s) => s.reset);
+  const restartBurst = useSpeedBurstStore((s) => s.restart);
 
   const [timeLeft, setTimeLeft]     = useState(DURATION);
   const [done, setDone]             = useState(false);
@@ -55,7 +55,9 @@ export function useSpeedBurst(gameType: string) {
     return () => clearInterval(id);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleRestart = useCallback(() => { resetBurst(); }, [resetBurst]);
+  // A new round, still in speed mode: SpeedBurstTimer remounts this hook (keyed on runId),
+  // which restarts the countdown and re-reads the score baseline.
+  const handleRestart = useCallback(() => { restartBurst(); }, [restartBurst]);
 
   const pct = (timeLeft / DURATION) * 100;
   const barColor = pct > 50 ? 'bg-green-400' : pct > 25 ? 'bg-yellow-400' : 'bg-red-500';

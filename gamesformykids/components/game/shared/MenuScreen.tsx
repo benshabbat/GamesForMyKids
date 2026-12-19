@@ -4,6 +4,7 @@ import type { Key, ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useKeyboardControls } from '@/hooks/shared/game-controls/useKeyboardControls';
+import { ROUTES } from '@/lib/constants/routes';
 
 /** Class strings for each part of a menu screen. */
 export interface MenuLook {
@@ -26,7 +27,7 @@ export interface MenuLook {
   spacer?: string;
   /** Start button (`buttonClass` is appended). */
   button?: string;
-  /** Home link + Escape goes back. */
+  /** Home link + Escape goes home. */
   nav?: boolean;
 }
 
@@ -190,10 +191,13 @@ export default function MenuScreen({
 
 function HomeLink() {
   const router = useRouter();
-  useKeyboardControls({ Escape: () => router.back() });
+  // Same destination as the link (and as the game nav's own Esc). useKeyboardControls calls
+  // preventDefault(), so the nav's handler stands down instead of navigating a second time;
+  // router.back() here used to race it, and could leave the site after a direct visit.
+  useKeyboardControls({ Escape: () => router.push(ROUTES.HOME) });
   return (
     <Link
-      href="/"
+      href={ROUTES.HOME}
       className="mt-4 flex items-center justify-center gap-1.5 w-full py-2 text-gray-500 dark:text-gray-400 text-sm hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
     >
       <span aria-hidden>🏠</span>

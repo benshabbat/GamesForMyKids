@@ -29,20 +29,20 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
   return (
     <GenericBox title={title} variant="challenge" size="large">
       <div
-        className={`font-bold mb-4 cursor-pointer hover:scale-110 transition-transform leading-tight [overflow-wrap:anywhere] ${iconColor}`}
+        className={`font-bold mb-2 md:mb-4 cursor-pointer hover:scale-110 transition-transform leading-tight [overflow-wrap:anywhere] ${iconColor}`}
         // Some games use several emojis here (e.g. 1️⃣2️⃣3️⃣🔢); scale with the screen so they fit a phone.
-        style={{ fontSize: "clamp(2.25rem, 13vw, 4rem)" }}
+        style={{ fontSize: "clamp(2rem, 11vw, 4rem)" }}
         onClick={handleSpeak}
         aria-hidden="true"
       >
         {icon}
       </div>
       {!config.challengePicture && (
-        <p className="text-3xl font-bold text-blue-800 mb-6">
+        <p className="text-3xl font-bold text-blue-800 mb-3 md:mb-6">
           &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
         </p>
       )}
-      <p className="text-xl text-gray-600 mb-4">{description}</p>
+      <p className="text-base md:text-xl text-gray-700 mb-3 md:mb-4">{description}</p>
       <button
         onClick={handleSpeak}
         aria-label="שמע שוב"

@@ -68,18 +68,6 @@ export default function GameCard({ game, animationDelay }: GameCardProps) {
                 <ContentTypePill contentType={game.contentType} />
               </div>
             )}
-            {/* כפתור מועדפים — כוכב */}
-            <button
-              onClick={(e) => { e.preventDefault(); toggleFavorite(game.id); }}
-              aria-label={isFav ? 'הסר ממועדפים' : 'הוסף למועדפים'}
-              className={`absolute top-1 inset-s-1 md:top-2 md:inset-s-2 p-2 min-w-11 min-h-11 flex items-center justify-center rounded-full transition-[transform,opacity] duration-200 z-10 ${
-                isFav ? 'scale-125' : 'opacity-60 hover:opacity-100 hover:scale-110'
-              }`}
-            >
-              <Star className={`w-4 h-4 md:w-5 md:h-5 drop-shadow-sm transition-colors duration-200 ${
-                isFav ? 'text-yellow-300 fill-current' : 'text-white'
-              }`} />
-            </button>
             {/* כוכבי שליטה */}
             {masteryStars > 0 && (
               <div
@@ -95,6 +83,19 @@ export default function GameCard({ game, animationDelay }: GameCardProps) {
             </div>
           </div>
         </Link>
+        {/* כפתור מועדפים — כוכב. Sibling of the Link, not inside it: a button nested in a link is invalid and confusing to screen readers. */}
+        <button
+          type="button"
+          onClick={() => toggleFavorite(game.id)}
+          aria-label={isFav ? 'הסר ממועדפים' : 'הוסף למועדפים'}
+          className={`absolute top-1 inset-s-1 md:top-2 md:inset-s-2 p-2 min-w-11 min-h-11 flex items-center justify-center rounded-full transition-[transform,opacity] duration-200 z-10 ${
+            isFav ? 'scale-125' : 'opacity-60 hover:opacity-100 hover:scale-110'
+          }`}
+        >
+          <Star className={`w-4 h-4 md:w-5 md:h-5 drop-shadow-sm transition-colors duration-200 ${
+            isFav ? 'text-yellow-300 fill-current' : 'text-white'
+          }`} />
+        </button>
       </div>
     );
   }

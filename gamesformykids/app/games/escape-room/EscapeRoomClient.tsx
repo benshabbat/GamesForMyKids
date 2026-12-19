@@ -74,7 +74,7 @@ export default function EscapeRoomClient() {
       {/* Header */}
       <div className="flex items-center justify-between w-full max-w-2xl">
         <button onClick={resetGame} className="text-white/70 hover:text-white text-sm font-bold px-3 py-1.5 rounded-xl bg-white/10 transition">
-          ← חזור
+          → חזור
         </button>
         <h2 className="text-white font-extrabold text-xl">{room.emoji} {room.title}</h2>
         <div className="text-white/80 text-sm font-bold">ניקוד: {score}</div>

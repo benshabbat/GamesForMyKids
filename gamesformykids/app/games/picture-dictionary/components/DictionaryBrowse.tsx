@@ -104,7 +104,7 @@ export default function DictionaryBrowse() {
           onClick={() => selectCategory(null)}
           className="self-start flex items-center gap-2 text-purple-600 hover:text-purple-800 font-semibold"
         >
-          ← חזרה לקטגוריות
+          → חזרה לקטגוריות
         </button>
       )}
 

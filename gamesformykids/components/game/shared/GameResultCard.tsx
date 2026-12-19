@@ -157,14 +157,14 @@ export function scoreBestStats(
     label = 'ניקוד',
     bgClass = 'bg-gray-50',
     textClass = 'text-gray-700',
-    labelClass = 'text-gray-400',
+    labelClass = 'text-gray-600',
     suffix = '',
     countUp = false,
   }: ScoreCellOptions = {},
 ): ResultStat[] {
   return [
     { value: countUp ? score : `${score}${suffix}`, label, bgClass, textClass, labelClass, countUp },
-    { value: `${best}${suffix}`, label: 'שיא', bgClass: 'bg-yellow-50', textClass: 'text-yellow-500', labelClass: 'text-yellow-400' },
+    { value: `${best}${suffix}`, label: 'שיא', bgClass: 'bg-yellow-50', textClass: 'text-yellow-700', labelClass: 'text-yellow-800' },
   ];
 }
 
@@ -172,7 +172,7 @@ export function CertificateButton({ emoji, title, scorePercent }: { emoji: strin
   return (
     <button
       onClick={() => printCertificate({ emoji, title, scorePercent })}
-      className="mt-3 w-full py-2.5 rounded-2xl border-2 border-amber-200 text-amber-600 font-semibold text-sm hover:bg-amber-50 active:scale-95 transition-[transform,background-color]"
+      className="mt-3 w-full py-2.5 rounded-2xl border-2 border-amber-300 text-amber-700 font-semibold text-sm hover:bg-amber-50 active:scale-95 transition-[transform,background-color]"
     >
       🖨️ הדפס תעודה
     </button>

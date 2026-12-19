@@ -35,6 +35,7 @@ export const riddlesConfig = defineConfig({
     <><div className="text-5xl mb-3">{q.emoji}</div>
       <p className="text-gray-700 text-lg font-medium leading-relaxed">{q.riddle}</p></>
   ),
+  speakText: (q) => q.riddle,
 });
 
 export const capitalsConfig = defineConfig({
@@ -56,6 +57,7 @@ export const capitalsConfig = defineConfig({
       <p className="text-gray-500 text-sm mb-1">מה הבירה של</p>
       <p className="text-2xl font-bold text-red-800">{q.country}?</p></>
   ),
+  speakText: (q) => `מה הבירה של ${q.country}?`,
 });
 
 export const instrumentsConfig = defineConfig({
@@ -80,6 +82,7 @@ export const instrumentsConfig = defineConfig({
       <p className="text-gray-700 text-base mt-3 leading-relaxed">{q.description}</p>
       <p className="text-amber-700 font-bold mt-2">שם כלי הנגינה הוא?</p></>
   ),
+  speakText: (q) => `${q.description}. מה שם כלי הנגינה?`,
   correctMsg: '🎵 נכון מאוד!',
 });
 
@@ -172,6 +175,7 @@ export const proverbsConfig = defineConfig({
       </p>
     </div>
   ),
+  speakText: (q) => `השלם את הפתגם: ${q.firstHalf}`,
 });
 
 export const blessingsConfig = defineConfig({
@@ -200,6 +204,7 @@ export const blessingsConfig = defineConfig({
       </p>
     </div>
   ),
+  speakText: (q) => `${q.situation}. מה הברכה המתאימה?`,
 });
 
 export const continentsConfig = defineConfig({

@@ -10,9 +10,9 @@ export default function HubFunFacts() {
       transition={{ delay: 0.4 }}
       className="mt-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 border-2 border-purple-300"
     >
-      <h3 className="text-2xl font-bold text-purple-600 mb-4 text-center">
+      <h2 className="text-2xl font-bold text-purple-600 mb-4 text-center">
         🌟 עובדות מעניינות על האלפבית העברי
-      </h3>
+      </h2>
       <div className="grid md:grid-cols-2 gap-4 text-purple-800">
         <div className="space-y-2">
           <p><strong>22 אותיות</strong> יש באלפבית העברי</p>

@@ -56,9 +56,10 @@ export default function HomePageClient() {
           <VocabularyOfTheDay />
           <Header />
           <ChildProfileSwitcher />
-          <CategoryJumpBar />
+          {/* The category sections live in the games tab: jumping from another tab switches to it. */}
+          <CategoryJumpBar onJump={() => handleTabChange('games')} />
           <ContentTypeTabBar active={activeTab} onChange={handleTabChange} />
-          <main>
+          <div>
             {activeTab === 'games' && (
               <>
                 <HolidayLane />
@@ -82,7 +83,7 @@ export default function HomePageClient() {
             {activeTab !== 'games' && (
               <ContentTypeGrid contentType={activeTab} />
             )}
-          </main>
+          </div>
           <DeferredRender>
             <Footer />
           </DeferredRender>

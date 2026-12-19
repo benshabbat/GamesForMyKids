@@ -12,7 +12,7 @@ export default function SnakeGameOverOverlay({ onRestart }: Props) {
   const best = useGameStore(s => s.highScores['snake'] ?? 0);
   return (
     <CanvasGameOverOverlay
-      emoji="💀"
+      emoji="😵"
       title="נגמר!"
       score={score}
       scoreBgClass="bg-green-50"
