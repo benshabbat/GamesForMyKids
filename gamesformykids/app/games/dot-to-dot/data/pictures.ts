@@ -89,8 +89,8 @@ const DOT_TO_DOT_PICTURES: DotToDotPicture[] = [
     theme: 'animals',
     viewBox: '0 0 300 300',
     closed: true,
-    imageSrc: '/images/dot-to-dot/butterfly.png',
-    // Auto-detected from public/images/dot-to-dot/butterfly.png via the
+    imageSrc: '/images/dot-to-dot/butterfly.webp',
+    // Auto-detected from the butterfly picture (public/images/dot-to-dot/) via the
     // dot-to-dot editor's outline-detection (contourTrace.ts): threshold,
     // fill, trace the outer silhouette, simplify, and resample to 24 points.
     points: [

@@ -6,7 +6,8 @@
  * Hooks import these functions instead of calling supabase directly.
  */
 
-import { supabase } from './client';
+// The client loads on first call, so pages that import these helpers don't ship it up front.
+import { loadSupabase } from './config';
 import type { GameProgress } from '@/hooks/shared/progress/useGameProgress';
 
 /** Fetch all progress rows for a user, optionally filtered by game type. */
@@ -14,6 +15,7 @@ export async function fetchGameProgress(
   userId: string,
   gameType?: string,
 ): Promise<GameProgress[]> {
+  const supabase = await loadSupabase();
   let query = supabase
     .from('game_progress')
     .select('*')
@@ -33,6 +35,7 @@ export async function upsertGameProgress(
   userId: string,
   data: Omit<GameProgress, 'id' | 'user_id' | 'created_at'>,
 ): Promise<GameProgress> {
+  const supabase = await loadSupabase();
   const { data: row, error } = await supabase
     .from('game_progress')
     .upsert(
@@ -52,6 +55,7 @@ export async function updateGameProgress(
   gameType: string,
   updates: Partial<GameProgress>,
 ): Promise<GameProgress> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('game_progress')
     .upsert(

@@ -105,13 +105,21 @@ export async function speak(
 
     // Stop anything still queued. Safari drops an utterance spoken right after cancel(),
     // hence the short waits.
+    // cancelSpeech() and newer utterances bump speakSeq; the sound may also have been
+    // muted during a wait. Either way this line must not start.
+    const stillWanted = (): boolean => {
+      if (mySeq !== speakSeq) return false;
+      if (isSoundMuted()) { setIsSpeaking(false); return false; }
+      return true;
+    };
+
     window.speechSynthesis.cancel();
     await wait(SPEECH.CANCEL_DELAY);
-    if (mySeq !== speakSeq) return false;
+    if (!stillWanted()) return false;
 
     if (window.speechSynthesis.speaking) {
       await wait(SPEECH.VERIFICATION_DELAY);
-      if (mySeq !== speakSeq) return false;
+      if (!stillWanted()) return false;
     }
 
     const utterances = splitForSpeech(spoken).map(createHebrewUtterance);
@@ -165,11 +173,12 @@ export function cancelSpeech(): void {
     typeof window !== "undefined" &&
     "speechSynthesis" in window
   ) {
+    // Also stops a speak() that is still in its short start-up wait (mute, leaving a game).
+    const seqAtCancel = ++speakSeq;
     window.speechSynthesis.cancel();
     setIsSpeaking(false);
 
     // השהייה קצרה כדי לוודא שהביטול הושלם
-    const seqAtCancel = speakSeq;
     setTimeout(() => {
       // Skip if a speak() started after this cancel — it would be killed
       if (seqAtCancel === speakSeq && window.speechSynthesis.speaking) {

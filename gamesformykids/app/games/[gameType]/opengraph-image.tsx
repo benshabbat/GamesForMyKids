@@ -1,15 +1,14 @@
 import { ImageResponse } from 'next/og';
 import { GAME_UI_CONFIGS } from '@/lib/constants/ui/gameConfigs';
 import { GAMES_REGISTRY } from '@/lib/registry/gamesRegistryData';
-import { buildStaticParams } from './gamePageUtils';
 
 export const alt = 'GamesForMyKids — משחקים חינוכיים לילדים';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export function generateStaticParams() {
-  return buildStaticParams();
-}
+// No generateStaticParams: the image is rendered on first request and cached, as it
+// was before Next 16.5. Prerendering all ~130 at build time makes the build fetch
+// emoji art from a CDN for each one, so a network hiccup would fail the deploy.
 
 const FALLBACK_BG = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
 

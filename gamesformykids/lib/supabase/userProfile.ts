@@ -7,11 +7,13 @@
  * Hooks import these functions instead of calling supabase directly.
  */
 
-import { supabase } from './client';
+// The client loads on first call, so pages that import these helpers don't ship it up front.
+import { loadSupabase } from './config';
 import type { UserProfile, UserSettings } from '@/hooks/shared/user/useUserProfile';
 
 /** Fetch the profile row for a user. Returns null if no row exists yet. */
 export async function fetchUserProfile(userId: string): Promise<UserProfile | null> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -28,6 +30,7 @@ export async function fetchUserProfile(userId: string): Promise<UserProfile | nu
 
 /** Fetch the settings row for a user. Returns null if no row exists yet. */
 export async function fetchUserSettings(userId: string): Promise<UserSettings | null> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('user_settings')
     .select('*')
@@ -46,6 +49,7 @@ export async function updateUserProfile(
   userId: string,
   updates: Partial<UserProfile>,
 ): Promise<UserProfile> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('profiles')
     .upsert({ id: userId, ...updates, updated_at: new Date().toISOString() })
@@ -61,6 +65,7 @@ export async function updateUserSettings(
   userId: string,
   updates: Partial<UserSettings>,
 ): Promise<UserSettings> {
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('user_settings')
     .upsert({ id: userId, ...updates, updated_at: new Date().toISOString() })
@@ -73,6 +78,7 @@ export async function updateUserSettings(
 
 /** Upload an avatar file and return the public URL. */
 export async function uploadAvatar(userId: string, file: File): Promise<string> {
+  const supabase = await loadSupabase();
   const fileExt = file.name.split('.').pop();
   const filePath = `avatars/${userId}.${fileExt}`;
 

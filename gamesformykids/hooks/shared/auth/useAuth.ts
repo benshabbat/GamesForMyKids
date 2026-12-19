@@ -6,7 +6,7 @@
 
 import { useCallback } from 'react'
 import type { User, Session } from '@supabase/supabase-js'
-import { supabase, isSupabaseConfigured } from '@/lib/supabase/client'
+import { isSupabaseConfigured, loadSupabase } from '@/lib/supabase/config'
 import { useAuthStore, signOutIntentionally } from '@/lib/stores/authStore'
 
 interface AuthHookReturn {
@@ -44,6 +44,8 @@ export function useAuth(): AuthHookReturn {
 
   const signInWithGoogle = useCallback(async () => {
     if (!isSupabaseConfigured) return
+    const supabase = await loadSupabase().catch(() => null)
+    if (!supabase) return
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin + '/auth/callback' },
@@ -52,6 +54,8 @@ export function useAuth(): AuthHookReturn {
 
   const signInWithGitHub = useCallback(async () => {
     if (!isSupabaseConfigured) return
+    const supabase = await loadSupabase().catch(() => null)
+    if (!supabase) return
     await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: { redirectTo: window.location.origin + '/auth/callback' },
@@ -61,6 +65,7 @@ export function useAuth(): AuthHookReturn {
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     if (!isSupabaseConfigured) return { error: 'שירות ההתחברות אינו זמין כרגע' }
     try {
+      const supabase = await loadSupabase()
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       return error ? { error: error.message } : {}
     } catch {
@@ -71,6 +76,7 @@ export function useAuth(): AuthHookReturn {
   const signUpWithEmail = useCallback(async (email: string, password: string, name?: string) => {
     if (!isSupabaseConfigured) return { error: 'שירות ההתחברות אינו זמין כרגע' }
     try {
+      const supabase = await loadSupabase()
       const { error } = await supabase.auth.signUp({
         email,
         password,

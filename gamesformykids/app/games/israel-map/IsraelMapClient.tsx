@@ -107,11 +107,13 @@ export default function IsraelMapClient() {
         )}
       </div>
 
-      {/* Repeat TTS button */}
+      {/* Repeat TTS button — hidden (space kept) while the fact about a found place is read,
+          so a tap can't cut it off and announce a place that's already done. */}
       {current && phase === 'playing' && (
         <button
+          disabled={feedback === 'correct'}
           onClick={() => speakHebrew(`לְחַץ עַל ${current.nameNikud}`, { interrupt: true })}
-          className="mt-4 bg-white border-2 border-blue-400 text-blue-700 px-6 py-2 rounded-xl font-medium hover:bg-blue-50 transition-colors"
+          className="mt-4 bg-white border-2 border-blue-400 text-blue-700 px-6 py-2 rounded-xl font-medium hover:bg-blue-50 transition-colors disabled:invisible"
         >
           🔊 שמע שוב
         </button>
