@@ -110,7 +110,7 @@ export const itemByName = <T extends BaseGameItem>(
 /**
  * פונקציה ליצירת קונפיגורציית משחק
  */
-export const createGameConfig = (
+const createGameConfig = (
   baseCount: number = GAME_CONSTANTS.BASE_ITEMS_COUNT,
   increment: number = GAME_CONSTANTS.LEVEL_INCREMENT,
   levelThreshold: number = GAME_CONSTANTS.LEVEL_THRESHOLD

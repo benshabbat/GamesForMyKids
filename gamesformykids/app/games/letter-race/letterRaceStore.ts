@@ -7,7 +7,7 @@ import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import type { PhaseDead as Phase } from '@/lib/types';
 import { shuffle, getRandomItem } from '@/lib/utils';
 
-export const GAME_TIME = 30;
+const GAME_TIME = 30;
 
 export const DIFFICULTY_TIME = { easy: 45, medium: 30, hard: 20 } as const;
 

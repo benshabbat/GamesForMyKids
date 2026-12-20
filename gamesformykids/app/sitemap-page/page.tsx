@@ -44,9 +44,9 @@ export default async function SitemapPage() {
                 </Link>
               </li>
               <li>
-                <Link href="/games" className="text-blue-600 hover:text-blue-800 transition-colors">
+                <a href="#all-games" className="text-blue-600 hover:text-blue-800 transition-colors">
                   כל המשחקים
-                </Link>
+                </a>
               </li>
               <li>
                 <Link href="/games/hebrew-letters" className="text-blue-600 hover:text-blue-800 transition-colors">
@@ -57,7 +57,7 @@ export default async function SitemapPage() {
           </div>
 
           {/* כל המשחקים */}
-          <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+          <div id="all-games" className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg scroll-mt-4">
             <h2 className="text-2xl font-bold text-purple-800 mb-4 flex items-center gap-2">
               🎮 כל המשחקים ({games.length})
             </h2>

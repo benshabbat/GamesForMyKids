@@ -14,8 +14,8 @@ export type Fish = {
 };
 
 const FISH_COLORS = ['#0ea5e9', '#8b5cf6', '#f97316', '#10b981', '#f43f5e'];
-export const TOP_MARGIN = 60;
-export const BOTTOM_MARGIN = 20;
+const TOP_MARGIN = 60;
+const BOTTOM_MARGIN = 20;
 const MIN_FISH_GAP = FISH_RADIUS * 2.3;
 export const LABEL_FONT_PX = 20;
 

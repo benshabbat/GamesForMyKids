@@ -1,5 +1,4 @@
 import type { BaseGameItem } from '@/lib/types/core/base';
-import { createPronunciationDictionary } from '@/lib/constants/core';
 
 export const ISRAELI_COINS: BaseGameItem[] = [
   {
@@ -63,5 +62,3 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     funFact: 'המטבע הגדול ביותר בישראל',
   },
 ];
-
-export const COINS_PRONUNCIATIONS = createPronunciationDictionary(ISRAELI_COINS);

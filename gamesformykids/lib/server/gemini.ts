@@ -21,7 +21,7 @@ export function getGeminiClient(): GoogleGenAI {
   return client;
 }
 
-export const IMAGE_MODEL = 'imagen-4.0-fast-generate-001';
+const IMAGE_MODEL = 'imagen-4.0-fast-generate-001';
 
 /**
  * Generates one square PNG with the strictest child-safe settings: aggressive
