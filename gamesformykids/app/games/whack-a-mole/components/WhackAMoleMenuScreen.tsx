@@ -7,7 +7,7 @@ export default createGameMenuScreen(
     title: 'חבט על החפרפרת!',
     description: 'הקש על החפרפרות לפני שהן נעלמות · הימנע מהפצצות 💣',
     gradientClass: 'from-yellow-50 to-amber-100',
-    buttonClass: 'from-amber-500 to-orange-500',
+    buttonClass: 'from-amber-600 to-orange-600',
     startLabel: '🔨 התחל!',
     animateEmoji: true,
   },

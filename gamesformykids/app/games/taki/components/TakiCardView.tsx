@@ -30,7 +30,7 @@ export default function TakiCardView({ card, onClick, disabled, small, canPlay =
         disabled={disabled}
         className={[
           size,
-          isWild ? 'bg-gradient-to-br from-purple-500 to-pink-500' : bg,
+          isWild ? 'bg-gradient-to-br from-purple-600 to-pink-600' : bg,
           border,
           text,
           'border-2 flex flex-col items-center justify-center font-bold shadow-md',

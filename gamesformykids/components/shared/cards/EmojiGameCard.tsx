@@ -16,6 +16,8 @@ export default function EmojiGameCard({ item, onClick }: GameItemCardProps) {
   // For number items the emoji is a keycap glyph of the same digit (e.g. "1️⃣") — only show once
   const digitIsSameAsEmoji =
     !!item.emoji && !!item.digit && item.emoji.replace(/[\uFE0F\u20E3]/g, "") === item.digit;
+  // White text by default; a light item colour (e.g. a gold coin) brings its own text colour in item.color.
+  const textColor = /(?:^|\s)text-/.test(item.color ?? "") ? "" : "text-white";
 
   return (
     <button
@@ -31,7 +33,7 @@ export default function EmojiGameCard({ item, onClick }: GameItemCardProps) {
         relative overflow-hidden
       `}
     >
-      <div className="w-full h-full flex flex-col items-center justify-center text-white relative z-10">
+      <div className={`w-full h-full flex flex-col items-center justify-center relative z-10 ${textColor}`}>
         {item.emoji && <div className="text-6xl md:text-8xl mb-2">{item.emoji}</div>}
 
         {item.digit && !digitIsSameAsEmoji && (

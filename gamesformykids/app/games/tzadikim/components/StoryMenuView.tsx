@@ -61,13 +61,13 @@ export default function StoryMenuView({
                     <h2 className="text-xl font-bold text-gray-800">{story.name}</h2>
                     {index < currentIndex && <span className="text-green-500 text-lg">✅</span>}
                     {index === currentIndex && (
-                      <span className="text-xs bg-amber-500 text-white rounded-full px-2 py-0.5 font-bold">
+                      <span className="text-xs bg-amber-700 text-white rounded-full px-2 py-0.5 font-bold">
                         ► הבא
                       </span>
                     )}
                   </div>
-                  <p className="text-gray-500 text-sm">{story.shortTitle}</p>
-                  <p className="text-gray-400 text-xs mt-0.5">{story.years}</p>
+                  <p className="text-gray-600 text-sm">{story.shortTitle}</p>
+                  <p className="text-gray-600 text-xs mt-0.5">{story.years}</p>
                 </div>
                 <div className="text-gray-300 text-2xl">←</div>
               </div>

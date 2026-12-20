@@ -40,8 +40,8 @@ function TetrisGame(){
           gameStepsBgClass="bg-white/20"
           items={[]}
           customOnStart={startNewGame}
-          buttonFromColor="from-yellow-400"
-          buttonToColor="to-orange-500"
+          buttonFromColor="amber"
+          buttonToColor="orange"
           backgroundStyle="bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-700"
           itemsTitle="איך משחקים:"
           itemsDescription="למד את החוקים והתחל לשחק!"

@@ -24,7 +24,7 @@ export const emotionsConfig = defineConfig({
   renderQuestion: (q) => (
     <><div className="text-6xl mb-3">{q.emoji}</div>
       <p className="text-gray-700 text-base leading-relaxed font-medium">{q.scenario}</p>
-      <p className="text-orange-600 font-bold mt-3 text-sm">מה הרגש המתואר?</p></>
+      <p className="text-orange-700 font-bold mt-3 text-sm">מה הרגש המתואר?</p></>
   ),
   speakText: (q) => `${q.scenario} מה הרגש המתואר?`,
 });

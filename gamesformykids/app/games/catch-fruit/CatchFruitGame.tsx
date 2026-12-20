@@ -36,7 +36,7 @@ export default function CatchFruitGame() {
             best={best}
             scoreBgClass="bg-purple-50"
             scoreTextClass="text-purple-600"
-            scoreLabelClass="text-purple-400"
+            scoreLabelClass="text-purple-700"
             buttonClass="bg-gradient-to-l from-purple-500 to-indigo-600"
             backdropClass="bg-black/50"
             onRestart={startGame}

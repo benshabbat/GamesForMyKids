@@ -49,9 +49,9 @@ function Footer() {
 
           {/* Section links */}
           <div className="flex flex-wrap justify-center gap-3 md:gap-5 text-sm mt-5 md:mt-6">
-            <Link href="/tools"          className="text-teal-600 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 font-medium transition-colors">🎲 כלי כיתה</Link>
+            <Link href="/tools"          className="text-teal-700 dark:text-teal-400 hover:text-teal-900 dark:hover:text-teal-300 font-medium transition-colors">🎲 כלי כיתה</Link>
             <Link href="/creative"       className="text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 font-medium transition-colors">🎨 יצירה</Link>
-            <Link href="/riddles"        className="text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-300 font-medium transition-colors">🤣 חידות</Link>
+            <Link href="/riddles"        className="text-orange-700 dark:text-orange-400 hover:text-orange-900 dark:hover:text-orange-300 font-medium transition-colors">🤣 חידות</Link>
             <Link href="/learning-paths" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-medium transition-colors">🗺️ מסלולי למידה</Link>
             <Link href="/"               className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors">🎮 משחקים</Link>
           </div>
@@ -67,7 +67,7 @@ function Footer() {
             >
               דוד-חן בן שבת
             </a>
-            <div className="text-xs text-gray-500 dark:text-gray-500 mt-1">💼 LinkedIn Profile</div>
+            <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">💼 LinkedIn Profile</div>
           </div>
         </div>
       </div>

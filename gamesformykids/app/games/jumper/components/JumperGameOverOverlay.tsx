@@ -18,7 +18,7 @@ export default function JumperGameOverOverlay({ onRestart }: Props) {
       scoreLabel="גובה"
       scoreBgClass="bg-indigo-50"
       scoreTextClass="text-indigo-600"
-      scoreLabelClass="text-indigo-400"
+      scoreLabelClass="text-indigo-700"
       best={best}
       buttonClass="bg-indigo-600"
       onRestart={onRestart}

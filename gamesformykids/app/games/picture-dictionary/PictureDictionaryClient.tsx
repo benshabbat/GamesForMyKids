@@ -58,7 +58,7 @@ export default function PictureDictionaryClient() {
       {/* Header */}
       <header className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-5 text-center shadow-lg">
         <h1 className="text-3xl font-bold">📖 מילון בתמונות</h1>
-        <p className="text-purple-200 mt-1 text-sm">גלה מילים עבריות עם תמונות וקול</p>
+        <p className="text-purple-100 mt-1 text-sm">גלה מילים עבריות עם תמונות וקול</p>
       </header>
 
       {/* Tabs */}

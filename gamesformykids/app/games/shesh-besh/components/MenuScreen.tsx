@@ -14,7 +14,7 @@ export function MenuScreen() {
       title="שש-בש"
       description="המשחק הקלאסי נגד המחשב"
       gradientClass="from-stone-950 via-amber-950 to-stone-950"
-      buttonClass="from-amber-300 to-amber-500"
+      buttonClass="from-amber-600 to-amber-700"
       onStart={startGame}
       startLabel="🎮 התחל משחק"
     >

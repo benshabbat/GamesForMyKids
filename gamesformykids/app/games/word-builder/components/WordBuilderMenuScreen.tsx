@@ -7,7 +7,7 @@ export default createGameMenuScreen(
     title: 'בניית מילים',
     description: 'סדר את האותיות ובנה את המילה הנכונה!',
     gradientClass: 'from-orange-50 to-amber-100',
-    buttonClass: 'from-orange-500 to-amber-500',
+    buttonClass: 'from-orange-600 to-amber-600',
     startLabel: '🚀 התחל!',
   },
   useWordBuilderGame,

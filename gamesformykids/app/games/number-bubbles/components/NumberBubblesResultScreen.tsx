@@ -13,7 +13,7 @@ export default function NumberBubblesResultScreen() {
       emoji="🎉"
       title="כל הכבוד!"
       gradientClass="from-sky-100 to-blue-200"
-      buttonClass="from-sky-500 to-blue-600"
+      buttonClass="from-sky-600 to-blue-600"
       onRestart={() => nextLevel()}
       restartLabel={`➡️ רמה ${level + 1}`}
       secondaryAction={{ label: '🔄 מחדש', onClick: startGame }}

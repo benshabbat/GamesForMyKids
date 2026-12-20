@@ -14,7 +14,7 @@ export default function TakiMenuScreen() {
       title="טאקי"
       description="משחק הקלפים הישראלי הקלאסי — שחק נגד המחשב!"
       gradientClass="from-green-50 to-teal-100"
-      buttonClass="from-teal-500 to-emerald-600"
+      buttonClass="from-teal-600 to-emerald-600"
       onStart={startGame}
       startLabel="🎮 התחל משחק"
     >

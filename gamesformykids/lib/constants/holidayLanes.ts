@@ -54,7 +54,7 @@ export const HOLIDAY_CONFIGS: HolidayConfig[] = [
     id: 'purim',
     name: 'פורים',
     emoji: '🎭',
-    color: 'from-purple-500 to-pink-500',
+    color: 'from-purple-600 to-pink-600',
     confettiEmojis: ['🎭', '👑', '🎉', '🎁', '🌟', '🎊', '💫', '✨'],
     gameIds: ['jewish-holidays', 'emotions', 'clothing', 'superheroes', 'art-craft', 'drawing'],
     occurrences: [

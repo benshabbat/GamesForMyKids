@@ -41,7 +41,7 @@ export default function WordSearchClient() {
               <button
                 key={ws.name}
                 onClick={() => startGame(i)}
-                className="bg-gradient-to-br from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-2xl py-4 px-3 flex flex-col items-center gap-1 transition active:scale-95 shadow-md"
+                className="bg-gradient-to-br from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold rounded-2xl py-4 px-3 flex flex-col items-center gap-1 transition active:scale-95 shadow-md"
               >
                 <span className="text-3xl">{ws.emoji}</span>
                 <span className="text-sm">{ws.name}</span>

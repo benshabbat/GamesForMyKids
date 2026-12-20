@@ -37,7 +37,7 @@ export default function SpaceDefenderGame() {
             best={best}
             scoreBgClass="bg-indigo-50"
             scoreTextClass="text-indigo-600"
-            scoreLabelClass="text-indigo-400"
+            scoreLabelClass="text-indigo-700"
             buttonClass="bg-gradient-to-l from-indigo-500 to-blue-600"
             onRestart={startGame}
           />

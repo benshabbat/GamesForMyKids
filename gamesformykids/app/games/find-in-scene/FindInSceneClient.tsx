@@ -25,7 +25,7 @@ export default function FindInSceneClient() {
               <button
                 key={s.id}
                 onClick={() => handleStart(s.id)}
-                className="w-full bg-gradient-to-r from-teal-500 to-sky-600 hover:from-teal-600 hover:to-sky-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+                className="w-full bg-gradient-to-r from-teal-700 to-sky-700 hover:from-teal-800 hover:to-sky-800 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
               >
                 <span className="text-3xl">{s.emoji}</span>
                 <span>{s.title}</span>
@@ -44,7 +44,7 @@ export default function FindInSceneClient() {
         emoji={won ? '🎉' : '⏰'}
         title={won ? 'מצאת את כולם!' : 'נגמר הזמן!'}
         gradientClass="from-teal-50 to-sky-100"
-        buttonClass="from-teal-500 to-sky-600"
+        buttonClass="from-teal-600 to-sky-700"
         onRestart={resetGame}
         restartLabel="משחק נוסף"
         score={score}

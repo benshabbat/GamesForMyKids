@@ -18,7 +18,7 @@ export default function DrawingTools() {
             onClick={selectDrawMode}
             className={`px-4 py-3 rounded-xl text-sm font-medium transition duration-200 shadow-md ${styles.toolButton} ${
               !isErasing 
-                ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-blue-200' 
+                ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-blue-200' 
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -28,7 +28,7 @@ export default function DrawingTools() {
             onClick={toggleEraser}
             className={`px-4 py-3 rounded-xl text-sm font-medium transition duration-200 shadow-md ${styles.toolButton} ${
               isErasing 
-                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-orange-200' 
+                ? 'bg-gradient-to-r from-orange-700 to-orange-800 text-white shadow-orange-200' 
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >

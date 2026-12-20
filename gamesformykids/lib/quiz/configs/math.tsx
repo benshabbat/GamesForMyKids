@@ -41,13 +41,13 @@ export const gematriaConfig = defineConfig({
       <div className="text-5xl mb-3 font-hebrew">{q.emoji}</div>
       <p className="text-gray-700 text-lg font-bold mb-1 text-center" dir="rtl">{q.question}</p>
       {q.type === 'letter' && (
-        <p className="text-xs text-violet-500 mt-1">כל אות עברית שווה מספר מיוחד</p>
+        <p className="text-xs text-violet-600 mt-1">כל אות עברית שווה מספר מיוחד</p>
       )}
       {q.type === 'word' && (
-        <p className="text-xs text-violet-500 mt-1">חבר את ערכי כל האותיות</p>
+        <p className="text-xs text-violet-600 mt-1">חבר את ערכי כל האותיות</p>
       )}
       {q.type === 'reverse' && (
-        <p className="text-xs text-violet-500 mt-1">איזו אות מתאימה למספר זה?</p>
+        <p className="text-xs text-violet-600 mt-1">איזו אות מתאימה למספר זה?</p>
       )}
     </>
   ),

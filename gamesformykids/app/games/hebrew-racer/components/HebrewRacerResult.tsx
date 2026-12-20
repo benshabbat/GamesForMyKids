@@ -17,7 +17,7 @@ export default function HebrewRacerResult({
         title: 'text-3xl font-black text-sky-800 mb-2 text-center',
         subtitle: 'text-sky-600 text-xl font-bold mb-1',
         actions: '',
-        button: 'bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all',
+        button: 'bg-sky-700 hover:bg-sky-800 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all',
       }}
       onRestart={onRestart}
       restartLabel="שחק שוב! 🔄"

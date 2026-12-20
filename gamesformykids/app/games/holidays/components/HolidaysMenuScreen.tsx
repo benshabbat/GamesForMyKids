@@ -32,7 +32,7 @@ export default function HolidaysMenuScreen({ holidays, score, maxScore, onStart 
           <>
             <div className="text-4xl mb-2">{h.emoji}</div>
             <div className="font-bold text-sm">{h.name}</div>
-            <div className="text-xs opacity-80 mt-0.5">{h.when}</div>
+            <div className="text-xs mt-0.5">{h.when}</div>
           </>
         )}
       />

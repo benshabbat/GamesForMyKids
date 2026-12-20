@@ -10,7 +10,7 @@ export default createScoreBestResultScreen(
     buttonClass: 'from-pink-500 to-rose-500',
     scoreBgClass: 'bg-pink-50',
     scoreTextClass: 'text-pink-500',
-    scoreLabelClass: 'text-pink-400',
+    scoreLabelClass: 'text-pink-700',
     restartLabel: '🔄 שוב!',
     shareTextFn: (score) => `🎈 קיבלתי ${score} נקודות בפוצץ בלונים!`,
   },

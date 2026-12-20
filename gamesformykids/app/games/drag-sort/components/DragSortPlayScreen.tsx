@@ -81,7 +81,7 @@ export function DragSortPlayScreen({
             </div>
           ))}
           {unplaced.length === 0 && (
-            <p className="text-gray-400 text-sm mt-4">כל הפריטים מוינו! 🎉</p>
+            <p className="text-gray-600 text-sm mt-4">כל הפריטים מוינו! 🎉</p>
           )}
         </div>
       </div>

@@ -35,7 +35,7 @@ export default function FroggerGame() {
             onStart={startGame}
             backdropClass="rounded-2xl bg-black/75"
             titleColor="text-gray-700" startLabel="🐸 התחל!"
-            buttonClass="bg-green-500 hover:bg-green-600"
+            buttonClass="bg-green-600 hover:bg-green-700"
           />
         )}
         {phase === 'dead' && (
@@ -45,9 +45,9 @@ export default function FroggerGame() {
             score={score}
             scoreBgClass="bg-green-50"
             scoreTextClass="text-green-600"
-            scoreLabelClass="text-green-400"
+            scoreLabelClass="text-green-700"
             best={best}
-            buttonClass="bg-green-500"
+            buttonClass="bg-green-700"
             onRestart={startGame}
             backdropClass="bg-black/75"
           />

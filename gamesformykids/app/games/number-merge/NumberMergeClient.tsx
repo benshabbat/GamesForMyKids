@@ -7,9 +7,9 @@ import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook
 const MergeCanvas = dynamic(() => import('./components/MergeCanvas'), { ssr: false });
 
 const DIFFICULTY_LABELS: Record<Difficulty, { label: string; desc: string; emoji: string; color: string }> = {
-  easy:   { label: 'קל',    desc: 'הגע ל-200',  emoji: '⭐',  color: 'bg-green-400 hover:bg-green-500' },
-  medium: { label: 'בינוני', desc: 'הגע ל-500',  emoji: '⭐⭐', color: 'bg-yellow-400 hover:bg-yellow-500' },
-  hard:   { label: 'קשה',   desc: 'הגע ל-1000', emoji: '⭐⭐⭐', color: 'bg-red-400 hover:bg-red-500' },
+  easy:   { label: 'קל',    desc: 'הגע ל-200',  emoji: '⭐',  color: 'bg-green-700 hover:bg-green-800 text-white' },
+  medium: { label: 'בינוני', desc: 'הגע ל-500',  emoji: '⭐⭐', color: 'bg-yellow-400 hover:bg-yellow-500 text-gray-900' },
+  hard:   { label: 'קשה',   desc: 'הגע ל-1000', emoji: '⭐⭐⭐', color: 'bg-red-600 hover:bg-red-700 text-white' },
 };
 
 const DIFFICULTY_LEVEL: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
@@ -57,10 +57,10 @@ export default function NumberMergeClient() {
                 <button
                   key={d}
                   onClick={() => startGame(d)}
-                  className={`${color} text-white rounded-xl py-3 px-4 font-bold text-lg transition-all flex items-center justify-between`}
+                  className={`${color} rounded-xl py-3 px-4 font-bold text-lg transition-all flex items-center justify-between`}
                 >
                   <span>{emoji} {label}</span>
-                  <span className="text-sm opacity-80">{desc}</span>
+                  <span className="text-sm">{desc}</span>
                 </button>
               );
             })}

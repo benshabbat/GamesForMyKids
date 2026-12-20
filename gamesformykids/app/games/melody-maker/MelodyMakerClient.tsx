@@ -65,7 +65,7 @@ export default function MelodyMakerClient() {
             {!isRecording ? (
               <button
                 onClick={startRecording}
-                className="bg-red-500 text-white rounded-xl px-5 py-3 font-bold hover:bg-red-600 shadow flex items-center gap-2"
+                className="bg-red-600 text-white rounded-xl px-5 py-3 font-bold hover:bg-red-700 shadow flex items-center gap-2"
               >
                 🔴 הקלט
               </button>
@@ -80,14 +80,14 @@ export default function MelodyMakerClient() {
             <button
               onClick={playbackRecording}
               disabled={recording.length === 0 || isPlayingBack}
-              className="bg-green-500 text-white rounded-xl px-5 py-3 font-bold hover:bg-green-600 shadow disabled:opacity-40 flex items-center gap-2"
+              className="bg-green-700 text-white rounded-xl px-5 py-3 font-bold hover:bg-green-800 shadow disabled:opacity-40 flex items-center gap-2"
             >
               ▶️ נגן
             </button>
           </div>
 
           {isRecording && (
-            <p className="text-red-500 font-bold text-sm animate-pulse">● מקליט...</p>
+            <p className="text-red-700 font-bold text-sm animate-pulse">● מקליט...</p>
           )}
 
           {recording.length > 0 && (

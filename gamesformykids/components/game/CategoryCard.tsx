@@ -24,7 +24,7 @@ export default function CategoryCard({
         <h3 className="text-base md:text-lg lg:text-2xl font-bold mb-1 md:mb-2 leading-tight">
           {category.title}
         </h3>
-        <p className="text-xs md:text-sm lg:text-base opacity-90 mb-2 md:mb-3 hidden sm:block">
+        <p className="text-xs md:text-sm lg:text-base mb-2 md:mb-3 hidden sm:block">
           {category.description}
         </p>
         <div className="bg-black/25 rounded-full py-1 px-2 md:py-2 md:px-4 inline-block border border-white/30 shadow-md">

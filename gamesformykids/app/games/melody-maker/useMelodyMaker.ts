@@ -9,14 +9,14 @@ import { isSoundMuted, useSoundMuteStore } from '@/lib/audio/soundMute';
 const NOTE_FREQUENCIES: number[] = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
 export const NOTE_NAMES_HE: string[] = ['דּוֹ', 'רֵה', 'מִי', 'פָּה', 'סוֹל', 'לָה', 'סִי', 'דּוֹ'];
 export const NOTE_COLORS: string[] = [
-  'bg-red-500 hover:bg-red-400 active:bg-red-600',
-  'bg-orange-500 hover:bg-orange-400 active:bg-orange-600',
-  'bg-yellow-500 hover:bg-yellow-400 active:bg-yellow-600',
-  'bg-green-500 hover:bg-green-400 active:bg-green-600',
-  'bg-teal-500 hover:bg-teal-400 active:bg-teal-600',
-  'bg-blue-500 hover:bg-blue-400 active:bg-blue-600',
-  'bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-600',
-  'bg-pink-500 hover:bg-pink-400 active:bg-pink-600',
+  'bg-red-500 hover:bg-red-400 active:bg-red-600 text-gray-900',
+  'bg-orange-500 hover:bg-orange-400 active:bg-orange-600 text-gray-900',
+  'bg-yellow-500 hover:bg-yellow-400 active:bg-yellow-600 text-gray-900',
+  'bg-green-500 hover:bg-green-400 active:bg-green-600 text-gray-900',
+  'bg-teal-500 hover:bg-teal-400 active:bg-teal-600 text-gray-900',
+  'bg-blue-500 hover:bg-blue-400 active:bg-blue-600 text-gray-900',
+  'bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-600 text-white',
+  'bg-pink-500 hover:bg-pink-400 active:bg-pink-600 text-gray-900',
 ];
 
 function playOscillator(ctx: AudioContext, freq: number, startTime: number, duration: number) {

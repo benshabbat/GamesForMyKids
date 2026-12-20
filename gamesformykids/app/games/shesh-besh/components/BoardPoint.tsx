@@ -29,7 +29,7 @@ export function BoardPoint({ idx, pt, isTop, isSelected, isTarget, onClick, regi
       aria-label={label}
       aria-pressed={isSelected}
       className={[
-        'group relative flex flex-col items-center flex-1 min-w-0 h-full cursor-pointer select-none outline-none',
+        'group relative flex flex-col items-center flex-1 min-w-0 h-full cursor-pointer select-none outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sky-400',
         'transition duration-150 overflow-hidden',
         isTop ? 'justify-start pt-[2%]' : 'justify-end pb-[2%]',
       ].join(' ')}

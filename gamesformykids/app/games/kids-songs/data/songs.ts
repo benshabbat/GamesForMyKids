@@ -20,7 +20,7 @@ export const SONGS: SongData[] = [
     id: 'kochav-katan',
     title: 'כוכב קטן',
     emoji: '⭐',
-    color: 'from-indigo-400 to-purple-600',
+    color: 'from-indigo-600 to-purple-700',
     lines: [
       'כוכב כוכב קטן',
       'מה אתה עושה שם בשמיים',
@@ -54,7 +54,7 @@ export const SONGS: SongData[] = [
     id: 'geshem',
     title: 'שיר הגשם',
     emoji: '🌧️',
-    color: 'from-blue-400 to-cyan-600',
+    color: 'from-blue-600 to-cyan-700',
     lines: [
       'יורד הגשם יורד',
       'על הגג על הגג',
@@ -88,7 +88,7 @@ export const SONGS: SongData[] = [
     id: 'rosh-hashana',
     title: 'ראש השנה',
     emoji: '🍎',
-    color: 'from-red-400 to-orange-500',
+    color: 'from-red-600 to-orange-700',
     lines: [
       'ראש השנה בא',
       'ראש השנה בא',
@@ -122,7 +122,7 @@ export const SONGS: SongData[] = [
     id: 'haver',
     title: 'יש לי חבר',
     emoji: '🤝',
-    color: 'from-green-400 to-teal-600',
+    color: 'from-green-700 to-teal-700',
     lines: [
       'יש לי חבר',
       'חבר טוב יש לי',
@@ -156,7 +156,7 @@ export const SONGS: SongData[] = [
     id: 'ima',
     title: 'אמא אמא',
     emoji: '💕',
-    color: 'from-pink-400 to-rose-600',
+    color: 'from-pink-600 to-rose-700',
     lines: [
       'אמא אמא',
       'כמה אני אוהב אותך',
@@ -190,7 +190,7 @@ export const SONGS: SongData[] = [
     id: 'shabbat',
     title: 'שבת שלום',
     emoji: '🕯️',
-    color: 'from-yellow-400 to-amber-600',
+    color: 'from-yellow-700 to-amber-700',
     lines: [
       'שבת שלום שבת שלום',
       'שבת שלום ומבורך',
@@ -224,7 +224,7 @@ export const SONGS: SongData[] = [
     id: 'chanukah',
     title: 'חנוכה',
     emoji: '🕎',
-    color: 'from-blue-500 to-indigo-700',
+    color: 'from-blue-600 to-indigo-700',
     lines: [
       'חנוכה חנוכה',
       'חג יפה כל כך',
@@ -258,7 +258,7 @@ export const SONGS: SongData[] = [
     id: 'boker-tov',
     title: 'בוקר טוב',
     emoji: '☀️',
-    color: 'from-orange-300 to-yellow-500',
+    color: 'from-orange-700 to-yellow-700',
     lines: [
       'בוקר טוב בוקר טוב',
       'יום חדש עלה',

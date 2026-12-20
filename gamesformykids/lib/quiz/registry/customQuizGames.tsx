@@ -141,8 +141,8 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
         >
           <MenuOptions
             items={levels} getKey={(_, i) => i} onSelect={(lv) => startGame(lv)} className="grid grid-cols-2 gap-4"
-            itemClassName="p-5 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition-transform text-start bg-gradient-to-br from-cyan-500 to-sky-600 font-bold"
-            renderItem={(lv) => <><div className="text-2xl font-black mb-1">{lv.emoji} {lv.label}</div><div className="text-sm opacity-80">{lv.desc}</div></>}
+            itemClassName="p-5 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition-transform text-start bg-gradient-to-br from-cyan-700 to-sky-700 font-bold"
+            renderItem={(lv) => <><div className="text-2xl font-black mb-1">{lv.emoji} {lv.label}</div><div className="text-sm">{lv.desc}</div></>}
           />
         </MenuScreen>
       ),
@@ -161,7 +161,7 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
         >
           <MenuOptions
             items={BODY_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3 mb-8 w-full max-w-sm"
-            itemClassName={(cat) => `py-3 px-4 rounded-xl font-bold text-white shadow-md active:scale-95 transition-transform bg-gradient-to-r ${BODY_COLORS[cat] ?? 'from-gray-400 to-gray-600'} ${cat === 'הכל' ? 'col-span-2' : ''}`}
+            itemClassName={(cat) => `py-3 px-4 rounded-xl font-bold text-white shadow-md active:scale-95 transition-transform bg-gradient-to-r ${BODY_COLORS[cat] ?? 'from-gray-500 to-gray-700'} ${cat === 'הכל' ? 'col-span-2' : ''}`}
             renderItem={(cat) => BODY_CATEGORY_LABELS[cat]}
           />
         </MenuScreen>
@@ -179,7 +179,7 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
           look={MENU_LOOKS.page} gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800" descriptionColor="text-amber-600"
           emoji="🎯" title="ידע כללי" description="בחר נושא או שחק הכל!"
         >
-          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-amber-500 to-yellow-500`}>🎯 שאלות מכל הנושאים!</button>
+          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-amber-600 to-yellow-700`}>🎯 שאלות מכל הנושאים!</button>
           <MenuOptions
             items={TRIVIA_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3"
             itemClassName={`${TOPIC_BTN} bg-white border-2 border-amber-200 hover:border-amber-400 hover:bg-amber-50 text-gray-700`}
@@ -200,7 +200,7 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
           look={MENU_LOOKS.page} gradientClass="from-cyan-50 to-indigo-100" titleColor="text-indigo-800" descriptionColor="text-indigo-600"
           emoji="🔬" title="מדע לילדים" description="גלה סודות המדע!"
         >
-          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-cyan-500 to-indigo-600`}>🌟 כל הנושאים</button>
+          <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-cyan-600 to-indigo-600`}>🌟 כל הנושאים</button>
           <MenuOptions
             items={SCIENCE_TOPICS} onSelect={(topic) => startGame(topic)} className="grid grid-cols-2 gap-3"
             itemClassName={`${TOPIC_BTN} bg-white border-2 border-indigo-200 hover:border-indigo-400 text-indigo-800`}
@@ -337,13 +337,13 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.picker} background="linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%)" titleColor="text-teal-800" descriptionColor="text-teal-600"
+          look={MENU_LOOKS.picker} background="linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%)" titleColor="text-teal-800" descriptionColor="text-teal-700"
           emoji="🔊" title="מה הצליל?" description="שמע את הצליל ובחר מה עשה אותו!"
         >
           <MenuOptions
             items={['all', ...SOUND_CATEGORIES] as const} onSelect={(cat) => startGame(cat)} className="flex flex-col gap-3"
             itemClassName={(cat) => cat === 'all'
-              ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold py-3 rounded-2xl text-lg shadow-md hover:opacity-90 active:scale-95 transition-all'
+              ? 'bg-gradient-to-r from-teal-700 to-cyan-700 text-white font-bold py-3 rounded-2xl text-lg shadow-md hover:opacity-90 active:scale-95 transition-all'
               : 'bg-white border-2 border-teal-200 hover:border-teal-400 hover:bg-teal-50 text-gray-700 font-bold py-3 rounded-2xl transition-all active:scale-95'}
             renderItem={(cat) => (cat === 'all' ? '🎲 כל הצלילים!' : SOUND_LABELS[cat])}
           />
@@ -374,7 +374,7 @@ export const CUSTOM_QUIZ_GAMES: Record<string, ComponentType> = {
           theme="rose"
           buttonLabel="🎮 התחל!"
           preview={
-            <div className="flex gap-4 text-lg text-purple-500 flex-wrap justify-center">
+            <div className="flex gap-4 text-lg text-purple-600 flex-wrap justify-center">
               <span>👕 יומיומי</span>
               <span>🧥 עונתי</span>
               <span>🎓 מקצועי</span>

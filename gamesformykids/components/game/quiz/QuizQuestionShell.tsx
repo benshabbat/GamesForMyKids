@@ -65,7 +65,7 @@ export function QuizQuestionShell({
   return (
     <div className={`min-h-screen bg-gradient-to-br ${t.gradient} flex flex-col items-center justify-center p-4`} dir="rtl">
       <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 max-w-lg w-full">
-        <QuizProgress theme={theme} />
+        <QuizProgress theme={theme} darkCard />
         <div className={cardCls}>
           {children}
         </div>

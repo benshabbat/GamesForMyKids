@@ -15,7 +15,7 @@ export default function DamkaMenuScreen() {
       title="דמקה"
       description="משחק הדמקה הקלאסי נגד המחשב!"
       gradientClass="from-amber-900 to-stone-950"
-      buttonClass="from-amber-400 to-amber-500"
+      buttonClass="from-amber-600 to-amber-700"
       onStart={startGame}
       startLabel="🎮 התחל משחק"
     >

@@ -27,9 +27,9 @@ export default function RiddleOfTheDay() {
 
   return (
     <div dir="rtl" className="max-w-6xl mx-auto px-4 mt-3">
-      <div className="rounded-2xl bg-linear-to-l from-violet-500 to-purple-600 text-white shadow-lg overflow-hidden">
+      <div className="rounded-2xl bg-linear-to-l from-violet-600 to-purple-700 text-white shadow-lg overflow-hidden">
         <div className="px-4 py-3">
-          <p className="text-xs opacity-80 font-bold mb-2">🤔 חידה של היום</p>
+          <p className="text-xs font-bold mb-2">🤔 חידה של היום</p>
           <div className="flex items-start gap-3">
             <span className="text-4xl shrink-0 leading-none mt-0.5">{riddle.emoji}</span>
             <div className="flex-1 min-w-0">
@@ -51,7 +51,7 @@ export default function RiddleOfTheDay() {
               ) : (
                 <button
                   onClick={reveal}
-                  className="mt-2 shrink-0 bg-white text-purple-600 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-purple-50 active:scale-95 transition-transform"
+                  className="mt-2 shrink-0 bg-white text-purple-700 font-bold text-sm px-4 py-1.5 rounded-xl hover:bg-purple-50 active:scale-95 transition-transform"
                 >
                   גלה תשובה 👇
                 </button>

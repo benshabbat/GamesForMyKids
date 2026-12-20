@@ -3,10 +3,10 @@
 export type TabContentType = 'games' | 'creative' | 'riddles' | 'tools';
 
 const TABS: { id: TabContentType; label: string; emoji: string; color: string }[] = [
-  { id: 'games',    label: 'משחקים', emoji: '🎮', color: 'from-blue-500 to-indigo-600' },
-  { id: 'creative', label: 'יצירה',  emoji: '🎨', color: 'from-pink-500 to-purple-600' },
-  { id: 'riddles',  label: 'חידות',  emoji: '🤣', color: 'from-yellow-500 to-orange-500' },
-  { id: 'tools',    label: 'כלים',   emoji: '🎲', color: 'from-teal-500 to-green-600' },
+  { id: 'games',    label: 'משחקים', emoji: '🎮', color: 'from-blue-600 to-indigo-700' },
+  { id: 'creative', label: 'יצירה',  emoji: '🎨', color: 'from-pink-600 to-purple-700' },
+  { id: 'riddles',  label: 'חידות',  emoji: '🤣', color: 'from-orange-600 to-orange-700' },
+  { id: 'tools',    label: 'כלים',   emoji: '🎲', color: 'from-teal-700 to-green-700' },
 ];
 
 interface Props {

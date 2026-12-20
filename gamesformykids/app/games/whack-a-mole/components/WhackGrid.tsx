@@ -14,6 +14,7 @@ export default function WhackGrid({ onWhack }: Props) {
           <button
             key={i}
             onClick={() => onWhack(i)}
+            aria-label={state === 'mole' || state === 'bad' ? `חור ${i + 1}: ${holeValues[i]}` : `חור ${i + 1}`}
             className={`relative aspect-square rounded-2xl overflow-hidden shadow-lg active:scale-90 transition-transform ${
               state === 'hit' ? 'bg-yellow-200' : state === 'miss' ? 'bg-amber-200' : 'bg-amber-900'
             }`}

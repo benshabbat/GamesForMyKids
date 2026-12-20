@@ -20,7 +20,7 @@ export default function WordClickerScreen() {
 
         {/* Target word */}
         <div className="bg-white rounded-2xl p-5 shadow-md mb-4 text-center">
-          <p className="text-xs text-gray-400 mb-1">בנה את המילה:</p>
+          <p className="text-xs text-gray-600 mb-1">בנה את המילה:</p>
           <p className="text-5xl font-black text-pink-700" dir="rtl">{word}</p>
 
           {/* Progress bar */}

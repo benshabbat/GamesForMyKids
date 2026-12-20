@@ -18,7 +18,7 @@ export default function StoryAgentMenu({ onStart }: Props) {
       </div>
       <button
         onClick={onStart}
-        className="w-full bg-gradient-to-l from-indigo-500 to-purple-500 text-white font-bold text-lg py-4 rounded-2xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform"
+        className="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-bold text-lg py-4 rounded-2xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform"
       >
         ✨ התחל הרפתקה חדשה
       </button>

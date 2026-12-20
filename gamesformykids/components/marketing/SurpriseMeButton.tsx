@@ -29,7 +29,7 @@ export default function SurpriseMeButton() {
       <button
         onClick={handleClick}
         disabled={spinning}
-        className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-xl text-white shadow-xl bg-linear-to-r from-fuchsia-500 to-orange-400 hover:from-fuchsia-600 hover:to-orange-500 active:scale-95 transition-[transform,opacity,background] duration-200 disabled:opacity-80"
+        className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-xl text-white shadow-xl bg-linear-to-r from-fuchsia-600 to-orange-600 hover:from-fuchsia-700 hover:to-orange-700 active:scale-95 transition-[transform,opacity,background] duration-200 disabled:opacity-80"
       >
         <span
           className={`text-3xl transition-transform duration-300 ${spinning ? 'animate-spin' : ''}`}

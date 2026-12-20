@@ -27,9 +27,9 @@ export default function JokeOfTheDay() {
 
   return (
     <div dir="rtl" className="max-w-6xl mx-auto px-4 mt-3">
-      <div className="rounded-2xl bg-linear-to-l from-yellow-400 to-amber-500 text-white shadow-lg overflow-hidden">
+      <div className="rounded-2xl bg-linear-to-l from-yellow-300 to-amber-400 text-amber-950 shadow-lg overflow-hidden">
         <div className="px-4 py-3">
-          <p className="text-xs opacity-80 font-bold mb-2">😂 בדיחה של היום</p>
+          <p className="text-xs font-bold mb-2">😂 בדיחה של היום</p>
           <div className="flex items-start gap-3">
             <span className="text-4xl shrink-0 leading-none mt-0.5">{joke.emoji}</span>
             <div className="flex-1 min-w-0">
@@ -37,7 +37,7 @@ export default function JokeOfTheDay() {
 
               {revealed ? (
                 <div className="mt-2 animate-fade-in-up">
-                  <p className="text-sm font-semibold bg-white/20 rounded-xl px-3 py-2 leading-snug">
+                  <p className="text-sm font-semibold bg-white/50 rounded-xl px-3 py-2 leading-snug">
                     {joke.punchline}
                   </p>
                   <button

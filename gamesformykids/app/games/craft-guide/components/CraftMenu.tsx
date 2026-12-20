@@ -25,7 +25,7 @@ export default function CraftMenu({ projects, onSelect }: Props) {
             >
               <span className="text-4xl">{p.emoji}</span>
               <span className="text-xl font-bold">{p.name}</span>
-              <span className="mr-auto text-white/70 text-sm">{p.steps.length} שלבים</span>
+              <span className="mr-auto text-white text-sm">{p.steps.length} שלבים</span>
             </button>
           ))}
         </div>

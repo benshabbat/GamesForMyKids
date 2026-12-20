@@ -39,7 +39,7 @@ export default function NumberSlideClient() {
           </p>
           <button
             onClick={startGame}
-            className="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
+            className="bg-amber-700 hover:bg-amber-800 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
           >
             🚀 התחל משחק
           </button>

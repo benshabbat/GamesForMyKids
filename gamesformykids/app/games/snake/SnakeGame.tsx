@@ -44,7 +44,7 @@ export default function SnakeGame() {
             best={best} onStart={startGame}
             backdropClass="rounded-2xl bg-black/50" cardWidth="w-64"
             emojiSize="text-6xl" titleSize="text-3xl" titleColor="text-green-700"
-            buttonClass="bg-gradient-to-l from-green-500 to-emerald-600 shadow-lg hover:opacity-90"
+            buttonClass="bg-gradient-to-l from-green-600 to-emerald-700 shadow-lg hover:opacity-90"
           />
         )}
         {phase === 'dead' && <SnakeGameOverOverlay onRestart={startGame} />}

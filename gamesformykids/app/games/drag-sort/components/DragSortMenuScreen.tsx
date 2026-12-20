@@ -13,7 +13,7 @@ export function DragSortMenuScreen({ onStart }: { onStart: (i: number) => void }
       title="מיון גרירה"
       description="גרור כל פריט לקטגוריה הנכונה!"
       footer={
-        <Link href="/" className="mt-5 inline-block text-sm text-gray-400 hover:text-gray-600">
+        <Link href="/" className="mt-5 inline-block text-sm text-gray-600 hover:text-gray-800">
           → חזרה לבית
         </Link>
       }
@@ -23,7 +23,7 @@ export function DragSortMenuScreen({ onStart }: { onStart: (i: number) => void }
         getKey={(level) => level.id}
         onSelect={(_, i) => onStart(i)}
         className="flex flex-col gap-3"
-        itemClassName="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all active:scale-95"
+        itemClassName="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-all active:scale-95"
         renderItem={(level, i) => <>{i + 1}. {level.title}</>}
       />
     </MenuScreen>

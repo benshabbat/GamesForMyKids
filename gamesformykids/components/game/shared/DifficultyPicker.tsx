@@ -27,7 +27,7 @@ const LEVELS: { value: DifficultyLevel; label: string; ariaLabel: string; active
   },
 ];
 
-export function DifficultyPicker({ labelClassName = 'text-gray-500' }: { labelClassName?: string }) {
+export function DifficultyPicker({ labelClassName = 'text-gray-600 dark:text-gray-300' }: { labelClassName?: string }) {
   const { difficulty, setDifficulty } = useGameDifficulty();
 
   return (

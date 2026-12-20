@@ -19,13 +19,13 @@ export function ColoringActions() {
       <button
         onClick={undo}
         disabled={!canUndo}
-        className="bg-purple-400 hover:bg-purple-500 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md disabled:opacity-40 disabled:hover:bg-purple-400"
+        className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md disabled:opacity-40 disabled:hover:bg-purple-600"
       >
         ↩️ בטל
       </button>
       <button
         onClick={clearImage}
-        className="bg-red-400 hover:bg-red-500 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md"
+        className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-md"
       >
         🗑️ נקה
       </button>

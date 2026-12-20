@@ -67,7 +67,7 @@ export default function CompleteView({ score, maxScore, onRestart }: CompleteVie
           <button
             onClick={onRestart}
             className="w-full py-4 rounded-2xl text-white font-bold text-xl shadow-lg
-              bg-gradient-to-l from-amber-500 to-orange-500
+              bg-gradient-to-l from-amber-600 to-orange-600
               hover:opacity-90 active:scale-95 transition"
           >
             🔄 שחק שוב

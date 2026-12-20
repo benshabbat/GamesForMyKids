@@ -34,7 +34,7 @@ export default function SpotClient() {
         </div>
         <button
           onClick={startGame}
-          className="bg-linear-to-r from-purple-500 to-pink-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
+          className="bg-linear-to-r from-purple-600 to-pink-600 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
         >
           התחל! 🔍
         </button>

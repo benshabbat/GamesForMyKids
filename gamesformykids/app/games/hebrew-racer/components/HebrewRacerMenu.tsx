@@ -26,7 +26,7 @@ export default function HebrewRacerMenu({ onStart }: { onStart: () => void }) {
       </div>
       <button
         onClick={onStart}
-        className="bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all"
+        className="bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all"
       >
         התחל לרוץ! 🏍️
       </button>

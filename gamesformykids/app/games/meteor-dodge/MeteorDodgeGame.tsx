@@ -21,7 +21,7 @@ export default function MeteorDodgeGame() {
         <CanvasScoreBar
           stats={[
             { value: score, label: "ניקוד", valueClass: "text-2xl font-black text-yellow-300", labelClass: "text-xs text-yellow-500" },
-            { value: best,  label: "שיא",   valueClass: "text-2xl font-black text-gray-400",   labelClass: "text-xs text-gray-500" },
+            { value: best,  label: "שיא",   valueClass: "text-2xl font-black text-gray-400",   labelClass: "text-xs text-gray-400" },
           ]}
           className="text-white"
         />
@@ -44,7 +44,7 @@ export default function MeteorDodgeGame() {
             score={score}
             scoreBgClass="bg-violet-50"
             scoreTextClass="text-violet-600"
-            scoreLabelClass="text-violet-400"
+            scoreLabelClass="text-violet-700"
             best={best}
             buttonClass="bg-gradient-to-l from-violet-600 to-purple-700"
             onRestart={startGame}

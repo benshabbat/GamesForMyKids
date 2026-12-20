@@ -73,7 +73,7 @@ export default function CommandStrip({ commands, maxCommands, isRunning, animSte
         </button>
       </div>
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-gray-600">
         {commands.length}/{maxCommands} פקודות • לחץ על פקודה להסרה
       </p>
     </div>

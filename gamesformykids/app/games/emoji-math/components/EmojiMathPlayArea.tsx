@@ -43,7 +43,7 @@ export default function EmojiMathPlayArea() {
         feedback === 'correct' ? 'ring-4 ring-green-400 bg-green-50' :
         feedback === 'wrong' ? 'ring-4 ring-amber-400 bg-amber-50' : ''
       }`}>
-        <p className="text-center text-gray-400 text-xs mb-3">רמה {level}</p>
+        <p className="text-center text-gray-600 text-xs mb-3">רמה {level}</p>
         <div className="flex flex-wrap gap-1 justify-center mb-3 min-h-12 p-2 bg-orange-50 rounded-2xl">
           {renderEmojis(q.a, q.emojiA)}
         </div>

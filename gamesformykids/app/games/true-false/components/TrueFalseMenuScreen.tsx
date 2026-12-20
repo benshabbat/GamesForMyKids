@@ -10,7 +10,7 @@ export default createGameMenuScreen(
     description: 'קרא את המשפט ולחץ ✅ או ❌',
     difficultyHint: (d) => `${DEFAULT_DIFFICULTY_LIVES[d]} חיים · ${DIFFICULTY_TIME_TF[d]} שניות לכל שאלה`,
     gradientClass: 'from-teal-100 to-cyan-200',
-    buttonClass: 'from-teal-500 to-cyan-600',
+    buttonClass: 'from-teal-600 to-cyan-700',
     startLabel: '✅ התחל!',
   },
   useTrueFalseGame,

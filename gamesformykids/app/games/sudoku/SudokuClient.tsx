@@ -76,7 +76,7 @@ export default function SudokuClient() {
                 key={opt.value}
                 onClick={() => setPickedSize(opt.value)}
                 className={`px-3 py-2 rounded-xl font-bold transition-colors ${
-                  pickedSize === opt.value ? 'bg-sky-600 text-white' : 'bg-sky-100 text-sky-700'
+                  pickedSize === opt.value ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-700'
                 }`}
               >
                 <MiniBoardPreview size={opt.value} />
@@ -92,7 +92,7 @@ export default function SudokuClient() {
                 key={opt.value}
                 onClick={() => setPickedDifficulty(opt.value)}
                 className={`px-3 py-2 rounded-xl font-bold transition-colors ${
-                  pickedDifficulty === opt.value ? 'bg-sky-600 text-white' : 'bg-sky-100 text-sky-700'
+                  pickedDifficulty === opt.value ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-700'
                 }`}
               >
                 {opt.label}
@@ -102,12 +102,12 @@ export default function SudokuClient() {
 
           <button
             onClick={() => chooseSetup(pickedSize, pickedDifficulty)}
-            className="bg-sky-500 hover:bg-sky-600 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
+            className="bg-sky-700 hover:bg-sky-800 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
           >
             🚀 התחל משחק
           </button>
 
-          <Link href="/" className="mt-4 block text-sm text-sky-400 hover:text-sky-600" dir="rtl">
+          <Link href="/" className="mt-4 block text-sm text-sky-700 hover:text-sky-900" dir="rtl">
             → חזרה לבית
           </Link>
         </div>

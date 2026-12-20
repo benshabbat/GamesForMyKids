@@ -14,11 +14,11 @@ interface EncyclopediaCategory {
 }
 
 export const ENCYCLOPEDIA_CATEGORIES: EncyclopediaCategory[] = [
-  { id: 'animals', emoji: '🐾', name: 'בעלי חיים', color: 'bg-green-500', bgGradient: 'from-green-400 to-emerald-600' },
+  { id: 'animals', emoji: '🐾', name: 'בעלי חיים', color: 'bg-green-500', bgGradient: 'from-green-600 to-emerald-700' },
   { id: 'space',   emoji: '🚀', name: 'חלל',       color: 'bg-indigo-600', bgGradient: 'from-indigo-500 to-purple-700' },
-  { id: 'body',    emoji: '🫀', name: 'גוף האדם',  color: 'bg-red-500',   bgGradient: 'from-red-400 to-rose-600' },
-  { id: 'israel',  emoji: '🇮🇱', name: 'ישראל',    color: 'bg-blue-500',  bgGradient: 'from-blue-400 to-sky-600' },
-  { id: 'dinos',   emoji: '🦕', name: 'דינוזאורים', color: 'bg-amber-600', bgGradient: 'from-amber-500 to-orange-600' },
+  { id: 'body',    emoji: '🫀', name: 'גוף האדם',  color: 'bg-red-500',   bgGradient: 'from-red-500 to-rose-600' },
+  { id: 'israel',  emoji: '🇮🇱', name: 'ישראל',    color: 'bg-blue-500',  bgGradient: 'from-blue-500 to-sky-600' },
+  { id: 'dinos',   emoji: '🦕', name: 'דינוזאורים', color: 'bg-amber-600', bgGradient: 'from-amber-600 to-orange-700' },
 ];
 
 export const ENCYCLOPEDIA_ENTRIES: Record<string, EncyclopediaEntry[]> = {

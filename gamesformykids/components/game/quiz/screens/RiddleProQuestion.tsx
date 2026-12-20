@@ -95,7 +95,7 @@ export default function RiddleProQuestion({
         <div className="w-full max-w-sm flex flex-col gap-2">
           {cluesRevealed < 3 && !answersShown && (
             <button onClick={onRevealClue}
-              className="w-full bg-linear-to-br from-purple-400 to-violet-500 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
+              className="w-full bg-linear-to-br from-purple-600 to-violet-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
               🔍 הצג רמז {cluesRevealed + 1} ({2 - cluesRevealed} נק׳)
             </button>
           )}

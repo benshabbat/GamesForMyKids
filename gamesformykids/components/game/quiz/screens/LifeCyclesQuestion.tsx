@@ -21,7 +21,7 @@ export default function LifeCyclesQuestion({ current, onComplete }: Props) {
 
         {/* Header */}
         <div className="bg-green-50 rounded-2xl p-4 mb-4 text-center">
-          <p className="text-base text-green-600 font-semibold mb-1">סדר את מחזור החיים:</p>
+          <p className="text-base text-green-700 font-semibold mb-1">סדר את מחזור החיים:</p>
           <p className="text-xl font-black text-green-800">{current.name}</p>
         </div>
 

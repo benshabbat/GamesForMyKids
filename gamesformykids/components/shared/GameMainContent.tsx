@@ -70,8 +70,8 @@ export default function GameMainContent() {
         <button
           onClick={() => game.setShowProgressModal(true)}
           className="
-            px-6 py-3 bg-linear-to-r from-purple-500 to-pink-500 text-white rounded-xl shadow-lg
-            hover:from-purple-600 hover:to-pink-600 transform hover:scale-105
+            px-6 py-3 bg-linear-to-r from-purple-600 to-pink-600 text-white rounded-xl shadow-lg
+            hover:from-purple-700 hover:to-pink-700 transform hover:scale-105
             transition-transform duration-200 font-bold
           "
         >

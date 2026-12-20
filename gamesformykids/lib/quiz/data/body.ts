@@ -33,10 +33,10 @@ export const BODY_CATEGORIES = ['הכל', 'ראש', 'גוף', 'גפיים', 'א�
 export type BodyCategory = typeof BODY_CATEGORIES[number];
 
 export const CATEGORY_GRADIENT_COLORS: Partial<Record<BodyCategory, string>> = {
-  'ראש':            'from-blue-400 to-blue-600',
-  'גוף':            'from-green-400 to-green-600',
-  'גפיים':          'from-orange-400 to-orange-600',
-  'איברים פנימיים': 'from-red-400 to-red-600',
+  'ראש':            'from-blue-600 to-blue-700',
+  'גוף':            'from-green-700 to-green-800',
+  'גפיים':          'from-orange-700 to-orange-800',
+  'איברים פנימיים': 'from-red-600 to-red-700',
 };
 
 export const BODY_CATEGORY_LABELS: Record<BodyCategory, string> = {

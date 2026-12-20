@@ -69,14 +69,14 @@ export default function TimerClient() {
           <button
             onClick={start}
             disabled={remaining === 0}
-            className="px-8 py-3 rounded-2xl bg-green-500 hover:bg-green-400 active:scale-95 transition-transform text-white font-black text-lg disabled:opacity-40"
+            className="px-8 py-3 rounded-2xl bg-green-700 hover:bg-green-800 active:scale-95 transition-transform text-white font-black text-lg disabled:opacity-40"
           >
             ▶ התחל
           </button>
         ) : (
           <button
             onClick={pause}
-            className="px-8 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-95 transition-transform text-white font-black text-lg"
+            className="px-8 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-95 transition-transform text-gray-900 font-black text-lg"
           >
             ❙❙ עצור
           </button>
@@ -138,7 +138,7 @@ export default function TimerClient() {
         />
         <button
           onClick={() => applyCustom(customMin, customSec)}
-          className="px-3 py-1.5 bg-blue-400 hover:bg-blue-300 active:scale-95 transition-transform text-white font-bold rounded-xl text-sm"
+          className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-95 transition-transform text-white font-bold rounded-xl text-sm"
         >
           הגדר
         </button>

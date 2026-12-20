@@ -21,17 +21,17 @@ export default function LetterTraceMenu({ onStart }: Props) {
         <div className="flex flex-col gap-4">
           <button
             onClick={() => onStart('guided')}
-            className="bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl text-lg transition-all shadow-md"
+            className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl text-lg transition-all shadow-md"
           >
             🌟 מודרך
-            <p className="text-xs font-normal opacity-80 mt-0.5">עם קו עזר</p>
+            <p className="text-xs font-normal mt-0.5">עם קו עזר</p>
           </button>
           <button
             onClick={() => onStart('free')}
-            className="bg-purple-500 hover:bg-purple-600 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl text-lg transition-all shadow-md"
+            className="bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl text-lg transition-all shadow-md"
           >
             🚀 חופשי
-            <p className="text-xs font-normal opacity-80 mt-0.5">ללא קו עזר</p>
+            <p className="text-xs font-normal mt-0.5">ללא קו עזר</p>
           </button>
         </div>
 

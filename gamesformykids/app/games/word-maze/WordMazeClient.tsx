@@ -30,7 +30,7 @@ export default function WordMazeClient() {
           <div className="space-y-3">
             {(['easy', 'medium', 'hard'] as MazeDifficulty[]).map((lvl) => (
               <button key={lvl} onClick={() => startGame(lvl)}
-                className="w-full bg-linear-to-br from-amber-400 to-orange-500 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
+                className="w-full bg-linear-to-br from-amber-700 to-orange-700 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
                 {LEVEL_LABELS[lvl]}
               </button>
             ))}
@@ -61,7 +61,7 @@ export default function WordMazeClient() {
               שוב! 🎮
             </button>
             <button onClick={nextLevel}
-              className="bg-linear-to-br from-amber-400 to-orange-500 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
+              className="bg-linear-to-br from-amber-700 to-orange-700 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
               הבא! →
             </button>
           </div>

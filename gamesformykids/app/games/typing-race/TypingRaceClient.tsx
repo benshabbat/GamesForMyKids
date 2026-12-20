@@ -48,7 +48,7 @@ export default function TypingRaceClient() {
               </button>
             ))}
           </div>
-          <Link href="/" className="mt-6 inline-block text-sm text-gray-400 hover:text-gray-600">
+          <Link href="/" className="mt-6 inline-block text-sm text-gray-600 hover:text-gray-800">
             → חזרה לבית
           </Link>
         </div>

@@ -25,11 +25,11 @@ export function getValueEmoji(value: CardValue): string {
 }
 
 export const COLOR_BG: Record<CardColor, string> = {
-  red:    'bg-red-500',
-  green:  'bg-green-500',
-  blue:   'bg-blue-500',
+  red:    'bg-red-600',
+  green:  'bg-green-700',
+  blue:   'bg-blue-600',
   yellow: 'bg-yellow-400',
-  wild:   'bg-gradient-to-br from-purple-500 to-pink-500',
+  wild:   'bg-gradient-to-br from-purple-600 to-pink-600',
 };
 
 export const COLOR_BORDER: Record<CardColor, string> = {

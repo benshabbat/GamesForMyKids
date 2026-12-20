@@ -35,9 +35,9 @@ export default function StoryMenu({ stories, getEndingsCount, onSelect }: Props)
                 <span className="text-5xl">{story.emoji}</span>
                 <div className="flex-1">
                   <h2 className="text-xl font-bold">{story.title}</h2>
-                  <p className="text-sm opacity-90 mt-0.5">{story.description}</p>
+                  <p className="text-sm mt-0.5">{story.description}</p>
                   {found > 0 && (
-                    <p className="text-xs mt-1 opacity-80">
+                    <p className="text-xs mt-1">
                       🔍 גילית {found}/{total} סיומים
                     </p>
                   )}

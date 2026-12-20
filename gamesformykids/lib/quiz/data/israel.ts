@@ -32,9 +32,9 @@ export type IsraelCategory = typeof ISRAEL_CATEGORIES[number];
 
 export const ISRAEL_CATEGORY_COLORS: Record<IsraelCategory, string> = {
   'הכל':      'bg-blue-600 text-white',
-  'גאוגרפיה': 'bg-teal-500 text-white',
-  'היסטוריה': 'bg-amber-500 text-white',
-  'תרבות':    'bg-purple-500 text-white',
-  'טבע':      'bg-green-500 text-white',
-  'ערים':     'bg-rose-500 text-white',
+  'גאוגרפיה': 'bg-teal-700 text-white',
+  'היסטוריה': 'bg-amber-700 text-white',
+  'תרבות':    'bg-purple-600 text-white',
+  'טבע':      'bg-green-700 text-white',
+  'ערים':     'bg-rose-600 text-white',
 };

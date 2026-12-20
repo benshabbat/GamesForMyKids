@@ -33,12 +33,12 @@ export function PitchBackground({ children }: { children: React.ReactNode }) {
 }
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  'הכל':    'from-green-500 to-emerald-600',
-  'כללי':   'from-blue-500 to-blue-700',
-  'שחקנים': 'from-yellow-500 to-orange-500',
-  'קבוצות': 'from-red-500 to-red-700',
-  'חוקים':  'from-purple-500 to-purple-700',
-  'טכניקה': 'from-teal-500 to-teal-700',
+  'הכל':    'from-green-600 to-emerald-600',
+  'כללי':   'from-blue-600 to-blue-700',
+  'שחקנים': 'from-yellow-700 to-orange-700',
+  'קבוצות': 'from-red-600 to-red-700',
+  'חוקים':  'from-purple-600 to-purple-700',
+  'טכניקה': 'from-teal-700 to-teal-800',
 };
 
 export const CATEGORY_ICONS: Record<string, string> = {
