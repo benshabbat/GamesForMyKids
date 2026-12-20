@@ -61,7 +61,7 @@ export default function AgeCalculatorClient() {
             <button
               onClick={calculate}
               disabled={!birthdayInput}
-              className="w-full bg-linear-to-br from-purple-500 to-pink-500 text-white text-xl font-bold py-4 rounded-2xl shadow-lg disabled:opacity-40 active:scale-95 transition-transform"
+              className="w-full bg-linear-to-br from-purple-600 to-pink-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg disabled:opacity-40 active:scale-95 transition-transform"
             >
               חשב! 🎉
             </button>

@@ -12,7 +12,7 @@ export default function BubbleStartScreen({ startGame }: BubbleStartScreenProps)
       title="משחק הבועות"
       description="לחצו על הבועות כשהן מופיעות על המסך!"
       gradientClass="from-sky-200 via-blue-200 to-cyan-200"
-      buttonClass="from-purple-500 to-pink-500"
+      buttonClass="from-purple-600 to-pink-600"
       startLabel="🚀 התחל משחק"
       onStart={startGame}
     />

@@ -17,9 +17,9 @@ export default function SnakeGameOverOverlay({ onRestart }: Props) {
       score={score}
       scoreBgClass="bg-green-50"
       scoreTextClass="text-green-600"
-      scoreLabelClass="text-green-400"
+      scoreLabelClass="text-green-700"
       best={best}
-      buttonClass="bg-gradient-to-l from-green-500 to-emerald-600"
+      buttonClass="bg-gradient-to-l from-green-600 to-emerald-700"
       onRestart={onRestart}
       backdropClass="bg-black/50"
       cardClass="p-7 w-64"

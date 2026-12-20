@@ -35,7 +35,7 @@ export default function StackGame() {
             scoreLabel="לבנים"
             scoreBgClass="bg-blue-50"
             scoreTextClass="text-blue-600"
-            scoreLabelClass="text-blue-400"
+            scoreLabelClass="text-blue-700"
             best={best}
             buttonClass="bg-blue-600"
             onRestart={startGame}

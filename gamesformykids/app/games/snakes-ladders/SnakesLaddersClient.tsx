@@ -22,7 +22,7 @@ export default function SnakesLaddersClient() {
           <p className="text-center text-gray-600 text-sm" dir="rtl">
             הטל קוביה, התקדם בלוח וענה על שאלות מתמטיות — עלה בסולמות והימנע מהנחשים!
           </p>
-          <div className="bg-green-50 rounded-2xl p-4 w-full text-sm" dir="rtl">
+          <div className="bg-green-50 rounded-2xl p-4 w-full text-sm text-gray-800" dir="rtl">
             <p className="font-bold text-green-800 mb-2">איך משחקים?</p>
             <p>🪜 נחת על סולם → ענה נכון → עלה!</p>
             <p>🐍 נחת על נחש → ענה נכון → הישאר!</p>
@@ -30,13 +30,13 @@ export default function SnakesLaddersClient() {
           <div className="flex flex-col gap-3 w-full">
             <button
               onClick={() => startGame('solo')}
-              className="w-full py-4 bg-green-600 hover:bg-green-700 text-white font-black text-lg rounded-2xl transition-colors"
+              className="w-full py-4 bg-green-700 hover:bg-green-800 text-white font-black text-lg rounded-2xl transition-colors"
             >
               🤖 נגד המחשב
             </button>
             <button
               onClick={() => startGame('two-player')}
-              className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-black text-lg rounded-2xl transition-colors"
+              className="w-full py-4 bg-orange-700 hover:bg-orange-800 text-white font-black text-lg rounded-2xl transition-colors"
             >
               👥 שני שחקנים
             </button>

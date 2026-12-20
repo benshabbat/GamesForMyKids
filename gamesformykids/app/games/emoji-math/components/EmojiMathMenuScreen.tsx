@@ -10,7 +10,7 @@ export default createGameMenuScreen(
     description: "ספור את האמוג'י ופתור את התרגיל!",
     difficultyHint: (d) => `${DEFAULT_DIFFICULTY_LIVES[d]} חיים · ${DIFFICULTY_TIME_EM[d]} שניות · רצף מנצח = +20 נקודות`,
     gradientClass: 'from-yellow-100 to-orange-200',
-    buttonClass: 'from-yellow-400 to-orange-500',
+    buttonClass: 'from-amber-600 to-orange-600',
     startLabel: '🧮 התחל!',
   },
   useEmojiMathGame,

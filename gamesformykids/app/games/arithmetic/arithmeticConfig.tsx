@@ -25,7 +25,7 @@ export const ARITHMETIC_CONFIG: TimedMathConfig<ArithmeticLevel, ArithmeticQuest
     <>
       <div className="text-2xl mb-1">{LEVEL_EMOJIS[lv.id]}</div>
       <div>{lv.label}</div>
-      <div className="text-xs opacity-70 mt-1 font-normal">עד {lv.maxNum}{lv.operations.includes('×') ? ' × ' + lv.maxNum : ''}</div>
+      <div className="text-xs mt-1 font-normal">עד {lv.maxNum}{lv.operations.includes('×') ? ' × ' + lv.maxNum : ''}</div>
     </>
   ),
   levelColumns: 2,

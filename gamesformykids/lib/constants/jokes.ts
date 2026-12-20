@@ -89,7 +89,7 @@ export const JOKE_CATEGORY_LABELS: Record<JokeCategory, string> = {
 };
 
 export const JOKE_CATEGORY_COLORS: Record<JokeCategory, string> = {
-  animals: 'from-green-400 to-emerald-500',
-  school:  'from-blue-400 to-indigo-500',
-  food:    'from-orange-400 to-amber-500',
+  animals: 'from-green-600 to-emerald-600',
+  school:  'from-blue-500 to-indigo-500',
+  food:    'from-orange-600 to-amber-600',
 };

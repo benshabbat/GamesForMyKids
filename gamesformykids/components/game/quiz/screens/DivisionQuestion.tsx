@@ -14,7 +14,7 @@ function ItemGrid({ dividend, divisor, quotient, emoji }: { dividend: number; di
     return (
       <div className="flex flex-col items-center gap-1">
         <div className="text-4xl">{emoji}</div>
-        <p className="text-sm text-gray-500">סה&quot;כ {dividend} פריטים ב-{divisor} קבוצות</p>
+        <p className="text-sm text-gray-600">סה&quot;כ {dividend} פריטים ב-{divisor} קבוצות</p>
       </div>
     );
   }

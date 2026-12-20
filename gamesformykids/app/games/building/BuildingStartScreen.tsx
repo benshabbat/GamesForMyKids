@@ -11,13 +11,13 @@ export default function BuildingStartScreen() {
       title="משחק הבנייה"
       description="בנו עולמות מדהימים עם צורות, צבעים ויצירתיות!"
       gradientClass="from-purple-600 via-pink-500 to-blue-600"
-      buttonClass="from-purple-500 to-pink-500"
+      buttonClass="from-purple-600 to-pink-600"
       startLabel="🚀 בואו נבנה!"
       onStart={startGame}
     >
       <div>
-        <h3 className="text-lg font-semibold text-purple-700 mb-3">מה תוכלו לבנות:</h3>
-        <div className="grid grid-cols-2 gap-4 text-sm">
+        <h3 className="text-lg font-semibold text-purple-700 dark:text-purple-300 mb-3">מה תוכלו לבנות:</h3>
+        <div className="grid grid-cols-2 gap-4 text-sm text-gray-800">
           <div className="bg-purple-100 p-3 rounded-lg">
             <div className="text-2xl mb-1">🟦</div>
             <div>צורות גיאומטריות</div>

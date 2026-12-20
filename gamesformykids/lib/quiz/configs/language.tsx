@@ -24,7 +24,7 @@ export const spellingConfig = defineConfig({
   renderQuestion: (q) => (
     <><div className="text-7xl mb-3">{q.emoji}</div>
       <p className="text-xl font-bold text-gray-700">{q.hint}</p>
-      <p className="text-gray-400 text-sm mt-1">מה האיות הנכון?</p></>
+      <p className="text-gray-600 text-sm mt-1">מה האיות הנכון?</p></>
   ),
   speakText: (q) => `${q.hint}. מה האיות הנכון?`,
   correctMsg: '✅ נכון!',
@@ -46,7 +46,7 @@ export const oppositesConfig = defineConfig({
   isCorrect: (c, q) => c === q.opposite,
   getCorrectLabel: (q) => q.opposite,
   renderQuestion: (q) => (
-    <><p className="text-sm font-semibold text-gray-400 mb-2">מה ההפך של...</p>
+    <><p className="text-sm font-semibold text-gray-600 mb-2">מה ההפך של...</p>
       <div className="text-5xl mb-2">{q.emoji}</div>
       <p className="text-4xl font-black text-gray-800">{q.word}</p></>
   ),
@@ -70,7 +70,7 @@ export const englishWordsConfig = defineConfig({
   renderQuestion: (q) => (
     <><div className="text-6xl mb-3">{q.emoji}</div>
       <p className="text-3xl font-black text-gray-800">{q.hebrew}</p>
-      <p className="text-gray-500 text-sm mt-2">כיצד אומרים באנגלית?</p></>
+      <p className="text-gray-600 text-sm mt-2">כיצד אומרים באנגלית?</p></>
   ),
   speakText: (q) => `איך אומרים ${q.hebrew} באנגלית?`,
 });
@@ -92,7 +92,7 @@ export const rhymingConfig = defineConfig({
   getCorrectLabel: (q) => q.answer,
   renderQuestion: (q) => (
     <><div className="text-6xl mb-3">{q.emoji}</div>
-      <p className="text-gray-500 text-sm mb-1">מה מתחרז עם...</p>
+      <p className="text-gray-600 text-sm mb-1">מה מתחרז עם...</p>
       <p className="text-4xl font-black text-gray-800">{q.word}</p></>
   ),
   speakText: (q) => `מה מתחרז עם ${q.word}?`,
@@ -219,7 +219,7 @@ export const worldLanguagesConfig = defineConfig({
   isCorrect: (c, q) => c === q.language,
   getCorrectLabel: (q) => q.language,
   renderQuestion: (q) => (
-    <><p className="text-sm font-semibold text-gray-400 mb-2">באיזו שפה מדברים ב...</p>
+    <><p className="text-sm font-semibold text-gray-600 mb-2">באיזו שפה מדברים ב...</p>
       <div className="text-7xl mb-2">{q.flag}</div>
       <p className="text-3xl font-black text-gray-800">{q.country}</p></>
   ),

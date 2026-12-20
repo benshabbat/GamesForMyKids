@@ -33,7 +33,7 @@ export default function CookingClient() {
         </div>
         <button
           onClick={startGame}
-          className="bg-linear-to-r from-orange-400 to-red-400 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
+          className="bg-linear-to-r from-orange-600 to-red-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
         >
           בואו נבשל! 👨‍🍳
         </button>

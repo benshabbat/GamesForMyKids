@@ -78,7 +78,7 @@ export default function WordWheelQuestion({ current, choices, onSelect }: Props)
             <p className="text-base font-bold text-purple-700 mb-4">לחץ לסובב את הגלגל!</p>
             <button
               onClick={startSpin}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-xl px-10 py-3 rounded-full shadow-lg hover:opacity-90 active:scale-95 transition-all"
+              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black text-xl px-10 py-3 rounded-full shadow-lg hover:opacity-90 active:scale-95 transition-all"
             >
               🌀 סובב!
             </button>

@@ -9,7 +9,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '10 Agorot',
     emoji: '🪙',
     digit: '10',
-    color: 'bg-gradient-to-br from-gray-300 to-gray-500',
+    color: 'bg-gradient-to-br from-gray-300 to-gray-500 text-gray-900',
     funFact: 'המטבע הקטן ביותר בישראל',
   },
   {
@@ -19,7 +19,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '50 Agorot',
     emoji: '🪙',
     digit: '50',
-    color: 'bg-gradient-to-br from-gray-400 to-gray-600',
+    color: 'bg-gradient-to-br from-gray-500 to-gray-700',
     funFact: 'חצי שקל — בדיוק',
   },
   {
@@ -29,7 +29,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '1 Shekel',
     emoji: '🪙',
     digit: '₪1',
-    color: 'bg-gradient-to-br from-yellow-300 to-yellow-500',
+    color: 'bg-gradient-to-br from-yellow-300 to-yellow-500 text-amber-950',
     funFact: 'המטבע הבסיסי של ישראל',
   },
   {
@@ -39,7 +39,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '2 Shekels',
     emoji: '🪙',
     digit: '₪2',
-    color: 'bg-gradient-to-br from-yellow-400 to-amber-500',
+    color: 'bg-gradient-to-br from-yellow-400 to-amber-500 text-amber-950',
     funFact: 'מטבע כספי עם לב זהב במרכז',
   },
   {
@@ -49,7 +49,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '5 Shekels',
     emoji: '🪙',
     digit: '₪5',
-    color: 'bg-gradient-to-br from-amber-400 to-orange-500',
+    color: 'bg-gradient-to-br from-amber-400 to-orange-500 text-amber-950',
     funFact: 'מטבע גדול עם ציון לרבית',
   },
   {
@@ -59,7 +59,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '10 Shekels',
     emoji: '🪙',
     digit: '₪10',
-    color: 'bg-gradient-to-br from-amber-500 to-yellow-700',
+    color: 'bg-gradient-to-br from-amber-500 to-yellow-700 text-gray-950',
     funFact: 'המטבע הגדול ביותר בישראל',
   },
 ];

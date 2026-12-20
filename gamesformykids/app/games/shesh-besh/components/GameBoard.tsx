@@ -90,7 +90,7 @@ export function GameBoard() {
     <div className="flex flex-col h-full" style={{ flex: '480 480 0%' }}>
       {renderPointRow(top, true)}
       <div className="flex items-center justify-center" style={{ flex: '32 32 0%' }}>
-        <span className="text-[clamp(6px,1.4vw,10px)] text-amber-700/40 font-bold select-none">{label}</span>
+        <span className="text-[clamp(6px,1.4vw,10px)] text-amber-500 font-bold select-none">{label}</span>
       </div>
       {renderPointRow(bottom, false)}
     </div>

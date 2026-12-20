@@ -32,9 +32,9 @@ export const TRANSPORT_TYPES = ['הכל', 'יבשה', 'ים', 'אוויר', 'מ�
 export type TransportType = typeof TRANSPORT_TYPES[number];
 
 export const TYPE_STYLES: Record<TransportType, { icon: string; color: string }> = {
-  'הכל':   { icon: '🌐', color: 'from-slate-400 to-slate-600' },
-  'יבשה':  { icon: '🚗', color: 'from-green-400 to-green-600' },
-  'ים':    { icon: '🚢', color: 'from-blue-400 to-blue-600' },
-  'אוויר': { icon: '✈️', color: 'from-sky-400 to-sky-600' },
-  'מסילה': { icon: '🚂', color: 'from-amber-400 to-amber-600' },
+  'הכל':   { icon: '🌐', color: 'from-slate-500 to-slate-600' },
+  'יבשה':  { icon: '🚗', color: 'from-green-700 to-green-800' },
+  'ים':    { icon: '🚢', color: 'from-blue-600 to-blue-700' },
+  'אוויר': { icon: '✈️', color: 'from-sky-700 to-sky-800' },
+  'מסילה': { icon: '🚂', color: 'from-amber-700 to-amber-800' },
 };

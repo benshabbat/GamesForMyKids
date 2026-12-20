@@ -70,10 +70,10 @@ export default function EncyclopediaCard() {
         </button>
 
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-          <div className={`bg-linear-to-br ${cat?.bgGradient ?? 'from-blue-400 to-blue-600'} p-8 text-center`}>
+          <div className={`bg-linear-to-br ${cat?.bgGradient ?? 'from-blue-600 to-blue-700'} p-8 text-center`}>
             <p className="text-8xl mb-2">{entry.emoji}</p>
             <h2 className="text-3xl font-bold text-white">{entry.name}</h2>
-            <p className="text-white/80 text-sm">{cat?.emoji} {cat?.name}</p>
+            <p className="text-white text-sm">{cat?.emoji} {cat?.name}</p>
           </div>
 
           <div className="p-6">

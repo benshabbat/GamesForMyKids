@@ -16,14 +16,14 @@ export default function ColorTapPlayArea() {
       <div className="flex gap-8 mb-5 text-center">
         <div>
           <p className="text-2xl font-black text-pink-600">{score}</p>
-          <p className="text-xs text-pink-400">ניקוד</p>
+          <p className="text-xs text-pink-700">ניקוד</p>
         </div>
         <div className="flex gap-1 items-center">
           <LivesDisplay lives={lives} />
         </div>
         <div>
           <p className={`font-black transition-colors ${timeLeft <= 2 ? 'text-orange-500 text-3xl scale-110' : 'text-purple-600 text-2xl'}`}>{timeLeft}</p>
-          <p className="text-xs text-purple-400">שניות</p>
+          <p className="text-xs text-purple-700">שניות</p>
         </div>
       </div>
 
@@ -31,7 +31,7 @@ export default function ColorTapPlayArea() {
         feedback === 'correct' ? 'bg-green-100 ring-4 ring-green-400' :
         feedback === 'wrong' ? 'bg-amber-50 ring-4 ring-amber-400' : 'bg-white'
       }`}>
-        <p className="text-gray-400 text-sm mb-3">בחר את הצבע:</p>
+        <p className="text-gray-600 text-sm mb-3">בחר את הצבע:</p>
         <div className="flex items-center gap-4 justify-center mb-3">
           <div className={`w-16 h-16 rounded-full ${question.target.bg} shadow-lg`} />
           <p className="text-4xl font-black text-gray-700">{question.target.name}</p>
@@ -49,7 +49,7 @@ export default function ColorTapPlayArea() {
             key={color.name}
             onClick={() => handleTap(color)}
             disabled={!!feedback}
-            className={`${color.bg} h-24 rounded-3xl shadow-xl font-black text-white text-lg flex items-center justify-center gap-2 active:scale-90 transition hover:brightness-110 disabled:opacity-80`}
+            className={`${color.bg} ${color.text} h-24 rounded-3xl shadow-xl font-black text-lg flex items-center justify-center gap-2 active:scale-90 transition hover:brightness-110 disabled:opacity-80`}
           >
             <span className="text-3xl">{color.emoji}</span>
             <span>{color.name}</span>

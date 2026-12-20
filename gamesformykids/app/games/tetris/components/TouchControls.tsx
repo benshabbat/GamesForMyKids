@@ -56,7 +56,7 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
             <h2 className="text-2xl font-bold mb-2">⏸️ המשחק מושהה</h2>
             <button
               onClick={handleTogglePause}
-              className="bg-gradient-to-br from-green-400 to-emerald-500 text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform duration-200"
+              className="bg-gradient-to-br from-green-700 to-emerald-700 text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-transform duration-200"
             >
               ▶️ המשך משחק
             </button>
@@ -130,7 +130,7 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
         <button
           onClick={handleRotate}
           aria-label="סובב חלק"
-          className="bg-gradient-to-br from-green-400 to-emerald-500 text-white px-6 py-3 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-green-300/30 touch-manipulation"
+          className="bg-gradient-to-br from-green-700 to-emerald-700 text-white px-6 py-3 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-green-300/30 touch-manipulation"
           disabled={!isGameRunning}
         >
           🔄 סיבוב
@@ -179,7 +179,7 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
       {/* Start Button */}
       <button
         onClick={onStartGame}
-        className="w-full bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 text-white px-6 py-4 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-white/30 touch-manipulation"
+        className="w-full bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-700 text-white px-6 py-4 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-white/30 touch-manipulation"
       >
         {gameOver ? '🔄 משחק חדש' : isGameRunning || isPaused ? '🔄 התחל מחדש' : '▶️ התחל לשחק'}
       </button>

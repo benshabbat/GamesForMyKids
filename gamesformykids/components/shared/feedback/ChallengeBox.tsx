@@ -3,6 +3,8 @@ import GenericBox from "../displays/GenericBox";
 import { useAudioSettingsStore } from '@/lib/stores/audioSettingsStore';
 import type { ComponentTypes } from "@/lib/types";
 
+const LIGHT_TEXT_CLASS = /^text-(white|[a-z]+-(50|100|200|300))$/;
+
 /** Default card-game challenge: the word the child heard, with a replay button. */
 export default function ChallengeBox({ challenge, config, speakItemName }: ComponentTypes.ChallengeBoxProps) {
   const showNikud = useAudioSettingsStore((s) => s.showNikud);
@@ -12,7 +14,10 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
 
   const title = config.challengeTitle || "איזה פריט שמעת?";
   const icon = (config.challengePicture && challenge.emoji) || config.challengeIcon || "🎯";
-  const iconColor = config.colors?.header || "text-purple-600";
+  // colors.header is chosen for the coloured start screen; a light one (e.g. text-white) would be
+  // invisible on this light box, so fall back to the default there.
+  const header = config.colors?.header;
+  const iconColor = header && !LIGHT_TEXT_CLASS.test(header) ? header : "text-purple-600";
   const description = config.challengeDescription || "בחר את הפריט הנכון!";
 
   const handleSpeak = () => {

@@ -27,7 +27,7 @@ export default function BubbleGame() {
         </div>
         <button
           onClick={stopGame}
-          className="sm:order-1 shrink-0 px-5 py-2.5 bg-blue-500 text-white rounded-full font-bold hover:bg-blue-600 transition-colors shadow-lg"
+          className="sm:order-1 shrink-0 px-5 py-2.5 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-700 transition-colors shadow-lg"
         >
           עצור משחק
         </button>

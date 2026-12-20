@@ -20,7 +20,7 @@ export default function PongGame() {
       hud={phase === 'playing' && (
         <CanvasScoreBar
           stats={[
-            { value: aiScore,     label: "מחשב 🤖", valueClass: "text-3xl font-black text-red-400",   labelClass: "text-xs text-red-600" },
+            { value: aiScore,     label: "מחשב 🤖", valueClass: "text-3xl font-black text-red-400",   labelClass: "text-xs text-red-500" },
             { value: playerScore, label: "אתה 🎮",  valueClass: "text-3xl font-black text-green-400", labelClass: "text-xs text-green-600" },
           ]}
           gap="gap-8"

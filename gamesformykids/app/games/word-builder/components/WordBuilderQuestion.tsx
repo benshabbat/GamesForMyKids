@@ -23,7 +23,7 @@ export default function WordBuilderQuestion() {
         <div className="bg-white rounded-3xl shadow-xl p-6 mb-5 text-center">
           <div className="text-7xl mb-2">{current.emoji}</div>
           <p className="text-gray-600 text-lg">{current.hint}</p>
-          <p className="text-gray-400 text-sm mt-1">קטגוריה: {current.category} | {current.word.length} אותיות</p>
+          <p className="text-gray-600 text-sm mt-1">קטגוריה: {current.category} | {current.word.length} אותיות</p>
         </div>
         <div className="flex gap-2 justify-center mb-5 flex-wrap">
           {Array.from({ length: current.word.length }).map((_, i) => (

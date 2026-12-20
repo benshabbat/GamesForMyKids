@@ -39,7 +39,7 @@ function DuoResult({ players, onRestart, onMenu }: {
           <div className="flex gap-3 justify-center flex-wrap">
             <button
               onClick={onRestart}
-              className="bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 hover:scale-105 shadow-lg"
+              className="bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-full text-lg transition duration-300 hover:scale-105 shadow-lg"
             >
               🎮 שחק שוב
             </button>
@@ -113,7 +113,7 @@ export default function GameWinMessage() {
           <div className="flex gap-4 justify-center flex-wrap">
             <button
               onClick={() => initializeGame(difficulty)}
-              className="bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-full text-xl transition duration-300 transform hover:scale-105 shadow-lg"
+              className="bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-8 rounded-full text-xl transition duration-300 transform hover:scale-105 shadow-lg"
             >
               🎮 שחק שוב
             </button>

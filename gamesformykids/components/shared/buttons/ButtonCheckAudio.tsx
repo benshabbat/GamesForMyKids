@@ -16,7 +16,7 @@ export default function ButtonCheckAudio({ hintClassName = "text-gray-600" }: { 
     <div className="mb-8">
       <button
         onClick={handleTestSpeech}
-        className="block w-full max-w-sm mx-auto px-8 py-4 cursor-pointer bg-blue-500 text-white rounded-full text-xl font-bold hover:bg-blue-600 transition-colors duration-300 shadow-lg"
+        className="block w-full max-w-xs mx-auto min-h-11 px-6 py-2.5 cursor-pointer bg-white text-blue-700 border-2 border-blue-600 rounded-full text-lg font-bold hover:bg-blue-50 transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:outline-none"
       >
         🎤 בדיקת שמע
       </button>

@@ -56,10 +56,10 @@ export default function ChampionshipOverlay() {
       <div className="flex items-center gap-2 min-w-0">
         <span className="text-2xl">🏆</span>
         <div className="min-w-0">
-          <p className="text-amber-900 font-black text-sm leading-tight truncate">
+          <p className="text-amber-950 font-black text-sm leading-tight truncate">
             אליפות {categoryTitle}
           </p>
-          <p className="text-amber-800 text-xs truncate">
+          <p className="text-amber-950 text-xs truncate">
             {ROUND_EMOJIS[roundIdx]} סיבוב {round}/3 &middot; סה&quot;כ: {totalSoFar} נקודות
           </p>
         </div>

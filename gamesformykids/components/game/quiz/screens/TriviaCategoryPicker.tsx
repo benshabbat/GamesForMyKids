@@ -24,7 +24,7 @@ export default function TriviaCategoryPicker({ onStart }: Props) {
         look={{ ...MENU_LOOKS.picker, card: 'bg-white rounded-3xl shadow-xl p-8 max-w-lg w-full text-center', emoji: 'text-6xl mb-4', title: 'text-3xl font-bold mb-2' }}
         gradientClass="from-amber-50 to-yellow-100"
         titleColor="text-amber-800"
-        descriptionColor="text-amber-600"
+        descriptionColor="text-amber-700"
         emoji="🧠"
         title="טריוויה מדורגת"
         description="בחר נושא להתחלה!"

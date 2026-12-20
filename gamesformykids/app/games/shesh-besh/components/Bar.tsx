@@ -35,7 +35,7 @@ export function Bar({ playerBar, compBar, isSelected, onClickPlayer, playerRef, 
       {/* Center label */}
       <div className="relative z-10 flex flex-col items-center gap-0.5 py-1">
         <div className="w-px h-3 bg-amber-400/50 rounded-full" />
-        <span className="text-amber-400/80 text-[clamp(7px,1.6vw,10px)] font-bold">בר</span>
+        <span className="text-amber-300 text-[clamp(7px,1.6vw,10px)] font-bold">בר</span>
         <div className="w-px h-3 bg-amber-400/50 rounded-full" />
       </div>
 
@@ -46,14 +46,14 @@ export function Bar({ playerBar, compBar, isSelected, onClickPlayer, playerRef, 
         aria-label={`בר — ${playerBar} כלים שלך מחכים לחזור ללוח`}
         aria-pressed={isSelected}
         className={[
-          'relative z-10 flex flex-col-reverse items-center gap-[10%] pb-2 flex-1 justify-start w-full rounded transition',
+          'relative z-10 flex flex-col-reverse items-center gap-[10%] pb-2 flex-1 justify-start w-full min-w-6 rounded transition',
           isSelected ? 'ring-2 ring-yellow-400 ring-inset bg-yellow-400/10' : '',
         ].join(' ')}
       >
         {Array.from({ length: Math.min(playerBar, 5) }).map((_, i) => (
           <div key={i} className={['w-[72%] aspect-[26/15] rounded-full border-2 shadow-[0_2px_5px_rgba(0,0,0,.7)]', disc(true)].join(' ')} />
         ))}
-        {playerBar > 5 && <span className="text-[clamp(7px,1.6vw,10px)] text-rose-300 font-bold mt-0.5">×{playerBar}</span>}
+        {playerBar > 5 && <span className="text-[clamp(7px,1.6vw,10px)] text-rose-200 font-bold mt-0.5">×{playerBar}</span>}
       </button>
     </div>
   );

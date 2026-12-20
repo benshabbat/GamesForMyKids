@@ -40,7 +40,7 @@ export default function HangmanClient() {
               <button
                 key={cat}
                 onClick={() => startGame(cat)}
-                className="w-full bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+                className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
               >
                 <span className="text-3xl">{CATEGORY_EMOJIS[cat] ?? '📝'}</span>
                 <span>{cat}</span>
@@ -63,7 +63,7 @@ export default function HangmanClient() {
         emoji="🎉"
         title={`כל הכבוד! המילה היא "${entry.word}"`}
         gradientClass="from-violet-50 to-purple-100"
-        buttonClass="from-violet-500 to-purple-600"
+        buttonClass="from-violet-600 to-purple-600"
         onRestart={resetGame}
         restartLabel="קטגוריה חדשה"
         score={score}
@@ -75,7 +75,7 @@ export default function HangmanClient() {
           {streak > 1 && <p className="text-violet-600 font-bold">רצף: {streak} מילים! 🔥</p>}
           <button
             onClick={nextWord}
-            className="mt-2 px-8 py-3 bg-gradient-to-r from-green-400 to-emerald-500 text-white font-bold rounded-2xl shadow-lg hover:from-green-500 hover:to-emerald-600 active:scale-95 transition"
+            className="mt-2 px-8 py-3 bg-gradient-to-r from-green-700 to-emerald-700 text-white font-bold rounded-2xl shadow-lg hover:from-green-800 hover:to-emerald-800 active:scale-95 transition"
           >
             מילה נוספת מ{categoryName}
           </button>
@@ -90,7 +90,7 @@ export default function HangmanClient() {
         emoji="💔"
         title={`המילה הייתה: ${entry.word}`}
         gradientClass="from-red-50 to-orange-100"
-        buttonClass="from-red-400 to-orange-500"
+        buttonClass="from-red-600 to-orange-600"
         onRestart={resetGame}
         restartLabel="נסה שוב"
         score={score}

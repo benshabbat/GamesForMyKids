@@ -35,7 +35,7 @@ export default function NikudDragQuestion({ current, choices, wrongFlash, onSele
 
         {/* Consonant display */}
         <div className="bg-white rounded-3xl p-6 shadow-lg mb-5 text-center">
-          <p className="text-violet-400 text-sm mb-1">האות:</p>
+          <p className="text-violet-600 text-sm mb-1">האות:</p>
           <div
             className={`text-9xl font-black leading-none transition-all ${
               feedback === 'correct' ? 'text-green-500' : 'text-violet-700'
@@ -53,7 +53,7 @@ export default function NikudDragQuestion({ current, choices, wrongFlash, onSele
           )}
 
           {!feedback && (
-            <p className="text-violet-500 text-sm mt-3">
+            <p className="text-violet-600 text-sm mt-3">
               🔊 בחר את הניקוד שנאמר
             </p>
           )}
@@ -87,7 +87,7 @@ export default function NikudDragQuestion({ current, choices, wrongFlash, onSele
               `}
             >
               <span className="text-2xl leading-none">{opt.syllableWith('ב')}</span>
-              <span className="text-xs mt-1 text-violet-500 font-normal">{opt.name}</span>
+              <span className="text-xs mt-1 text-violet-600 font-normal">{opt.name}</span>
             </button>
           ))}
         </div>

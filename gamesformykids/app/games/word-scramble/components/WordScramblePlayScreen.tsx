@@ -17,7 +17,7 @@ export default function WordScramblePlayScreen() {
       </div>
       <div className={`bg-white rounded-3xl p-4 sm:p-6 shadow-2xl max-w-sm w-full text-center transition duration-200 ${shake ? 'animate-shake' : ''}`}>
         <div className="text-7xl mb-2">{entry.emoji}</div>
-        <p className="text-gray-400 text-sm mb-4">{entry.hint}</p>
+        <p className="text-gray-600 text-sm mb-4">{entry.hint}</p>
         <div className="flex justify-center gap-2 mb-6 flex-wrap">
           {Array.from({ length: target.length }).map((_, i) => (
             <button

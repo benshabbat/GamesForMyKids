@@ -22,7 +22,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     name: 'ספינת נייר',
     nameNikud: 'סְפִינַת נְיָיר',
     emoji: '⛵',
-    color: 'from-blue-400 to-cyan-600',
+    color: 'from-blue-600 to-cyan-700',
     materials: ['דף נייר A4'],
     materialsNikud: ['דף נייר A4'],
     steps: [
@@ -42,7 +42,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     name: 'כרטיס ברכה',
     nameNikud: 'כַּרְטִיס בְּרָכָה',
     emoji: '💌',
-    color: 'from-pink-400 to-rose-600',
+    color: 'from-pink-600 to-rose-700',
     materials: ['נייר צבעוני', 'עפרונות צבעוניים', 'מדבקות'],
     materialsNikud: ['נְיָיר צִבְעוֹנִי', 'עֲפָרוֹנוֹת צִבְעוֹנִיִּים', 'מַדְבֵּקוֹת'],
     steps: [
@@ -58,7 +58,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     name: 'בובת גרב',
     nameNikud: 'בֻּבַּת גֶּרֶב',
     emoji: '🧦',
-    color: 'from-orange-400 to-amber-600',
+    color: 'from-orange-700 to-amber-700',
     materials: ['גרב ישנה', 'עיניים מלאכותיות או כפתורים', 'נייר אדום', 'חוטי צמר', 'דבק', 'מספריים'],
     materialsNikud: ['גֶּרֶב יְשָׁנָה', 'עֵינַיִם מְלָאכוּתִיּוֹת אוֹ כַּפְתּוֹרִים', 'נְיָיר אָדֹם', 'חוּטֵי צֶמֶר', 'דֶּבֶק', 'מִסְפָּרַיִם'],
     steps: [
@@ -75,7 +75,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     name: 'קישוט חלון',
     nameNikud: 'קִשּׁוּט חַלּוֹן',
     emoji: '🌈',
-    color: 'from-violet-400 to-purple-600',
+    color: 'from-violet-600 to-purple-700',
     materials: ['נייר אורז שקוף', 'צבעי מים', 'נייר דבק שקוף', 'מספריים'],
     materialsNikud: ['נְיַיר אֹרֶז שָׁקוּף', 'צִבְעֵי מַיִם', 'נְיַיר דֶּבֶק שָׁקוּף', 'מִסְפָּרַיִם'],
     steps: [
@@ -91,7 +91,7 @@ export const CRAFT_PROJECTS: CraftProject[] = [
     name: 'סימנייה',
     nameNikud: 'סִימָנִיָּה',
     emoji: '📚',
-    color: 'from-emerald-400 to-green-600',
+    color: 'from-emerald-700 to-green-700',
     materials: ['קרטון', 'עפרונות צבעוניים', 'מספריים'],
     materialsNikud: ['קַרְטוֹן', 'עֲפָרוֹנוֹת צִבְעוֹנִיִּים', 'מִסְפָּרַיִם'],
     steps: [

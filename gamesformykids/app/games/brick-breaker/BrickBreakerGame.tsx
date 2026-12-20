@@ -46,7 +46,7 @@ export default function BrickBreakerGame() {
             score={score}
             scoreBgClass="bg-purple-50"
             scoreTextClass="text-purple-600"
-            scoreLabelClass="text-purple-400"
+            scoreLabelClass="text-purple-700"
             best={best}
             buttonClass="bg-gradient-to-l from-purple-500 to-indigo-600"
             onRestart={() => startGame(1)}

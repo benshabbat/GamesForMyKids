@@ -15,7 +15,7 @@ export default function TakiResultScreen() {
       emoji={phase === 'won' ? '🎉' : '😢'}
       title={phase === 'won' ? 'ניצחת!' : 'המחשב ניצח!'}
       gradientClass="from-green-50 to-teal-100"
-      buttonClass="from-teal-500 to-emerald-600"
+      buttonClass="from-teal-600 to-emerald-600"
       onRestart={startGame}
       restartLabel="🔄 שחק שוב"
       shareText={`🃏 קיבלתי ${playerScore} נקודות בטאקי!`}

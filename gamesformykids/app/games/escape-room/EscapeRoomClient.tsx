@@ -29,14 +29,14 @@ export default function EscapeRoomClient() {
               <button
                 key={r.id}
                 onClick={() => handleStart(r.id)}
-                className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
               >
                 <span className="text-3xl">{r.emoji}</span>
                 <span>{r.title}</span>
               </button>
             ))}
           </div>
-          <div className="text-xs text-gray-400 text-center" dir="rtl">
+          <div className="text-xs text-gray-600 text-center" dir="rtl">
             💡 לחץ על חפצים עם נקודה צהובה כדי לחשוף חידות
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function EscapeRoomClient() {
         emoji="🔓"
         title={`פרצת את ${room.title}!`}
         gradientClass="from-green-50 to-emerald-100"
-        buttonClass="from-purple-500 to-indigo-600"
+        buttonClass="from-purple-600 to-indigo-600"
         onRestart={resetGame}
         restartLabel="חדר נוסף"
         score={score}

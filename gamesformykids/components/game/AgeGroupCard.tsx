@@ -36,7 +36,7 @@ export default function AgeGroupCard({ ageKey }: { ageKey: string }) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-semibold text-gray-800 dark:text-gray-100 text-base">{game.title}</h4>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 sm:hidden md:block">{game.description}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 sm:hidden md:block">{game.description}</p>
                 </div>
               </div>
             </Link>

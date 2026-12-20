@@ -9,7 +9,7 @@ export default createScoreBestResultScreen(
     buttonClass: 'from-pink-500 to-fuchsia-600',
     scoreBgClass: 'bg-pink-50',
     scoreTextClass: 'text-pink-600',
-    scoreLabelClass: 'text-pink-400',
+    scoreLabelClass: 'text-pink-700',
     restartLabel: '🔄 עוד סיבוב!',
     shareTextFn: (score) => `🍬 קיבלתי ${score} נקודות במשחק התאמת הממתקים!`,
   },

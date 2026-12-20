@@ -39,7 +39,7 @@ export default function ShapeCreator() {
         <button
           onClick={() => handleToolSelect('normal')}
           className={`flex-1 py-2 px-1 md:px-2 rounded-lg text-xs font-bold transition-colors touch-manipulation ${
-            selectedTool === 'normal' ? 'bg-blue-500 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
+            selectedTool === 'normal' ? 'bg-blue-600 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
           }`}
         >
           רגיל
@@ -47,7 +47,7 @@ export default function ShapeCreator() {
         <button
           onClick={() => handleToolSelect('magic')}
           className={`flex-1 py-2 px-1 md:px-2 rounded-lg text-xs font-bold transition-colors touch-manipulation ${
-            selectedTool === 'magic' ? 'bg-purple-500 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
+            selectedTool === 'magic' ? 'bg-purple-600 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
           }`}
         >
           קסם ✨
@@ -55,7 +55,7 @@ export default function ShapeCreator() {
         <button
           onClick={() => handleToolSelect('rainbow')}
           className={`flex-1 py-2 px-1 md:px-2 rounded-lg text-xs font-bold transition-colors touch-manipulation ${
-            selectedTool === 'rainbow' ? 'bg-pink-500 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
+            selectedTool === 'rainbow' ? 'bg-pink-700 text-white' : 'bg-white/50 text-gray-700 hover:bg-white/70'
           }`}
         >
           קשת 🌈

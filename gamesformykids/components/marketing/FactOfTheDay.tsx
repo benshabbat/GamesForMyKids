@@ -23,9 +23,9 @@ export default function FactOfTheDay() {
 
   return (
     <div dir="rtl" className="max-w-6xl mx-auto px-4 mt-3">
-      <div className="rounded-2xl bg-linear-to-l from-sky-400 to-indigo-500 text-white shadow-lg overflow-hidden">
+      <div className="rounded-2xl bg-linear-to-l from-sky-700 to-indigo-600 text-white shadow-lg overflow-hidden">
         <div className="px-4 py-3">
-          <p className="text-xs opacity-80 font-bold mb-2">💡 ידעת?</p>
+          <p className="text-xs font-bold mb-2">💡 ידעת?</p>
           <div className="flex items-start gap-3">
             <span className="text-4xl shrink-0 leading-none mt-0.5">{fact.emoji}</span>
             <div className="flex-1 min-w-0">

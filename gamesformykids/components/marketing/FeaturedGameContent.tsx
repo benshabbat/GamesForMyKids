@@ -14,9 +14,9 @@ const FeaturedGameContent = () => {
 
   return (
     <FeaturedGameSection>
-      <div className="absolute inset-0 bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 rounded-3xl blur-lg opacity-30 animate-pulse"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-orange-700 via-red-600 to-red-700 rounded-3xl blur-lg opacity-30 animate-pulse"></div>
 
-      <div className="relative bg-gradient-to-br from-yellow-400 via-orange-400 to-red-400 rounded-3xl p-8 shadow-2xl">
+      <div className="relative bg-gradient-to-br from-orange-700 via-red-600 to-red-700 rounded-3xl p-6 md:p-8 shadow-2xl">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="relative bg-white/20 rounded-2xl p-6 backdrop-blur-sm">
             <Link href={featuredGame.href} className="block" aria-label={featuredGame.title}>
@@ -31,10 +31,10 @@ const FeaturedGameContent = () => {
           </div>
 
           <div className="flex-1 text-center md:text-start">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 drop-shadow-sm">
               {featuredGame.title}
             </h3>
-            <p className="text-lg text-white opacity-90 mb-6">
+            <p className="text-lg text-white mb-6 drop-shadow-sm">
               {featuredGame.description}
             </p>
 

@@ -15,7 +15,7 @@ function CityPanorama() {
     <div dir="rtl" className="mb-4">
       {/* Sky + city strip */}
       <div className="rounded-xl bg-gradient-to-b from-sky-300 to-sky-100 p-3 relative overflow-hidden">
-        <p className="text-xs font-bold text-sky-700 mb-2 text-center">
+        <p className="text-xs font-bold text-sky-900 mb-2 text-center">
           🏙️ העיר שלי — {score} / {total} בניינים
         </p>
         <div className="flex gap-1 justify-center items-end min-h-[3rem]">
@@ -65,7 +65,7 @@ export default function CityBuilderStage({ current, choices, onSelect }: Props) 
       {/* Question */}
       <div className="flex items-center justify-center gap-2 mb-2">
         <span className="text-3xl">{current.emoji}</span>
-        <span className="text-xs font-semibold text-sky-500 bg-sky-100 rounded-full px-2 py-0.5">
+        <span className="text-xs font-semibold text-sky-700 bg-sky-100 rounded-full px-2 py-0.5">
           {current.category}
         </span>
       </div>

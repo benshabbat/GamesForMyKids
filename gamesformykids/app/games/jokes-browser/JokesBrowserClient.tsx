@@ -81,7 +81,7 @@ export default function JokesBrowserClient() {
           ←
         </button>
         <button onClick={nextJoke}
-          className="flex-1 bg-linear-to-br from-green-400 to-emerald-500 text-white font-bold py-3 rounded-2xl text-xl shadow-lg active:scale-95 transition-transform">
+          className="flex-1 bg-linear-to-br from-green-600 to-emerald-600 text-white font-bold py-3 rounded-2xl text-xl shadow-lg active:scale-95 transition-transform">
           → הבאה
         </button>
       </div>

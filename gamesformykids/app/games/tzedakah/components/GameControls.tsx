@@ -14,7 +14,7 @@ export default function GameControls() {
       {!gameStarted && gameTime > 0 && (
         <button
           onClick={startGame}
-          className={`bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition duration-300 border-2 border-green-300 ${
+          className={`bg-gradient-to-r from-green-700 to-emerald-700 hover:from-green-800 hover:to-emerald-800 text-white font-bold rounded-2xl shadow-2xl transform hover:scale-105 transition duration-300 border-2 border-green-300 ${
             isMobile ? 'py-3 px-6 text-lg' : 'py-4 px-8 text-2xl'
           }`}
         >

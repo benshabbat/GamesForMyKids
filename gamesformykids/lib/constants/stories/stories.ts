@@ -29,7 +29,7 @@ export const STORIES: Story[] = [
     title: 'יוסי והחתול',
     description: 'מה יקרה כשיוסי מוצא חתול קטן בגינה?',
     emoji: '🐱',
-    color: 'from-orange-400 to-yellow-500',
+    color: 'from-orange-700 to-yellow-700',
     startId: 'start',
     nodes: [
       {
@@ -102,7 +102,7 @@ export const STORIES: Story[] = [
     title: 'הטיול ביער',
     description: 'עדי מוצאת ילד אבוד ביער — מה היא תעשה?',
     emoji: '🌲',
-    color: 'from-green-400 to-teal-500',
+    color: 'from-green-700 to-teal-700',
     startId: 'start',
     nodes: [
       {

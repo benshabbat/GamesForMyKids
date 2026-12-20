@@ -22,7 +22,7 @@ function LearningPathCard({ path }: { path: LearningPath }) {
           style={{ width: `${percent}%` }}
         />
       </div>
-      <p className="text-xs text-gray-400">{completedCount}/{totalCount} הושלמו</p>
+      <p className="text-xs text-gray-600">{completedCount}/{totalCount} הושלמו</p>
     </Link>
   );
 }

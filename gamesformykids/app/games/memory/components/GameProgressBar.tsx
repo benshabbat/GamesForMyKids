@@ -14,7 +14,7 @@ export default function GameProgressBar() {
         <TimerProgressBar
           pct={progressPercentage}
           trackClass="h-3 bg-purple-200"
-          barClass="bg-gradient-to-r from-purple-500 to-pink-500"
+          barClass="bg-gradient-to-r from-purple-600 to-pink-600"
         />
       </div>
     </div>

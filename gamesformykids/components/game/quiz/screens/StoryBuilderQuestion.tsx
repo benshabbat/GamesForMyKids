@@ -27,7 +27,7 @@ export default function StoryBuilderQuestion({ story, currentBlank, currentBlank
         </div>
 
         {/* Story preview with blanks */}
-        <div className="bg-amber-50 rounded-2xl p-4 w-full text-base leading-loose text-start" dir="rtl">
+        <div className="bg-amber-50 rounded-2xl p-4 w-full text-base leading-loose text-start text-gray-800" dir="rtl">
           {story.segments.map((seg, i) => (
             <span key={i}>
               <span>{seg}</span>
@@ -37,7 +37,7 @@ export default function StoryBuilderQuestion({ story, currentBlank, currentBlank
                     i < currentBlankIdx
                       ? 'bg-green-100 text-green-800 border-green-300'
                       : i === currentBlankIdx
-                        ? 'bg-yellow-200 text-yellow-800 border-yellow-400 animate-pulse'
+                        ? 'bg-yellow-200 text-yellow-800 border-yellow-400 animate-glow-gold'
                         : 'bg-gray-100 text-gray-400 border-gray-200'
                   }`}
                 >

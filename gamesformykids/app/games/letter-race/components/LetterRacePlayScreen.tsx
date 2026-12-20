@@ -37,7 +37,7 @@ export default function LetterRacePlayScreen() {
           {q.emoji}
         </button>
         <p className="text-2xl font-black text-gray-700 mb-1">{q.word}</p>
-        <p className="text-base text-violet-500 font-semibold">באיזו אות מתחיל?</p>
+        <p className="text-base text-violet-600 font-semibold">באיזו אות מתחיל?</p>
         {feedback && (
           <p className={`text-2xl mt-3 font-bold ${feedback === 'correct' ? 'text-green-500' : 'text-red-600'}`}>
             {feedback === 'correct' ? `✅ ${streak >= 3 ? 'בום! +20' : 'נכון! +10'}` : `❌ האות: ${q.answer}`}

@@ -24,7 +24,7 @@ export default function FlappyBirdGame() {
             best={best} onStart={handleInput}
             backdropClass="rounded-3xl bg-black/35"
             emojiSize="text-6xl" titleSize="text-3xl" titleColor="text-sky-600"
-            buttonClass="bg-gradient-to-l from-sky-500 to-blue-600 shadow-lg hover:opacity-90"
+            buttonClass="bg-gradient-to-l from-sky-600 to-blue-700 shadow-lg hover:opacity-90"
           />
         )}
         {phase === 'dead' && (
@@ -34,9 +34,9 @@ export default function FlappyBirdGame() {
             score={score}
             scoreBgClass="bg-sky-50"
             scoreTextClass="text-sky-600"
-            scoreLabelClass="text-sky-400"
+            scoreLabelClass="text-sky-700"
             best={best}
-            buttonClass="bg-gradient-to-l from-sky-500 to-blue-600"
+            buttonClass="bg-gradient-to-l from-sky-600 to-blue-700"
             onRestart={handleInput}
             backdropClass="bg-black/40"
           />

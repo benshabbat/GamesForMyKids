@@ -39,9 +39,9 @@ export default function ChessTitleCard() {
         >
           שחמט
         </h1>
-        <p className="text-amber-800/70 text-sm leading-relaxed">
+        <p className="text-amber-200 text-sm leading-relaxed">
           שחמט קלאסי נגד המחשב<br />
-          <span className="text-amber-700/50 text-xs">אתה משחק לבן (♙) מהצד התחתון</span>
+          <span className="text-amber-400 text-xs">אתה משחק לבן (♙) מהצד התחתון</span>
         </p>
       </div>
 

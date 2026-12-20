@@ -34,7 +34,7 @@ export default function DinoRunnerGame() {
             best={best} onStart={handleTap}
             backdropClass="rounded-3xl bg-black/35" cardWidth="w-64"
             titleColor="text-amber-700"
-            buttonClass="bg-gradient-to-l from-amber-500 to-orange-500 shadow-lg hover:opacity-90"
+            buttonClass="bg-gradient-to-l from-amber-600 to-orange-600 shadow-lg hover:opacity-90"
           />
         )}
         {phase === 'dead' && (
@@ -44,9 +44,9 @@ export default function DinoRunnerGame() {
             score={score}
             scoreBgClass="bg-amber-50"
             scoreTextClass="text-amber-600"
-            scoreLabelClass="text-amber-400"
+            scoreLabelClass="text-amber-700"
             best={best}
-            buttonClass="bg-gradient-to-l from-amber-500 to-orange-500"
+            buttonClass="bg-gradient-to-l from-amber-600 to-orange-600"
             onRestart={handleTap}
             backdropClass="bg-black/40"
             cardClass="p-6 w-64"

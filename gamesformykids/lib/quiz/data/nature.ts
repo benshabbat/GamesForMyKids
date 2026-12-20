@@ -31,10 +31,10 @@ export const NATURE_CATEGORIES = ['הכל', 'בעלי חיים', 'צמחים', '
 export type NatureCategory = (typeof NATURE_CATEGORIES)[number];
 
 export const NATURE_CATEGORY_COLORS: Record<NatureCategory, string> = {
-  'הכל':       'bg-green-600 text-white',
-  'בעלי חיים': 'bg-amber-500 text-white',
-  'צמחים':     'bg-emerald-500 text-white',
-  'מזג אוויר': 'bg-blue-500 text-white',
+  'הכל':       'bg-green-700 text-white',
+  'בעלי חיים': 'bg-amber-700 text-white',
+  'צמחים':     'bg-emerald-700 text-white',
+  'מזג אוויר': 'bg-blue-600 text-white',
   'חלל':       'bg-indigo-600 text-white',
-  'מים':       'bg-cyan-500 text-white',
+  'מים':       'bg-cyan-700 text-white',
 };

@@ -39,7 +39,7 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
     return (
       <span>
         {body}
-        <span className="text-amber-400 font-black underline">{last}</span>
+        <span className="text-amber-800 font-black underline">{last}</span>
       </span>
     );
   };
@@ -77,13 +77,13 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
         <div className="text-center mb-4">
           <p className="text-gray-600 text-base font-medium">
             המילה מסתיימת ב-
-            <span className="text-amber-500 font-black text-xl mx-1">{lastLetter}</span>
+            <span className="text-amber-800 font-black text-xl mx-1">{lastLetter}</span>
             — בחר מילה שמתחילה ב-
             <span className="text-indigo-600 font-black text-xl mx-1">{lastLetter}</span>
           </p>
           <button
             onClick={() => speak(currentWord, { interrupt: true })}
-            className="mt-2 text-xs text-indigo-400 underline"
+            className="mt-2 text-xs text-indigo-600 underline"
             aria-label="שמע שוב"
           >
             🔊 שמע שוב
@@ -101,7 +101,7 @@ export default function WordChainQuestion({ chain, currentWord, lastLetter, choi
               className="py-4 px-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-bold text-lg hover:bg-indigo-100 hover:border-indigo-400 active:scale-95 transition-[transform,background-color,border-color] text-center"
               aria-label={word}
             >
-              <span className="text-amber-500 font-black">{first}</span>
+              <span className="text-amber-800 font-black">{first}</span>
               {rest}
             </button>
             );

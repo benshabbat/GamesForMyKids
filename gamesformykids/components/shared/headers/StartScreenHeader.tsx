@@ -22,11 +22,11 @@ export default function StartScreenHeader({
   children,
 }: StartScreenHeaderProps) {
   return (
-    <div className={`text-center mb-8 ${className}`}>
-      <h1 className={`text-4xl md:text-5xl font-bold mb-4 ${textColorHeader}`}>
+    <div className={`text-center mb-6 md:mb-8 ${className}`}>
+      <h1 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-3 md:mb-4 text-balance ${textColorHeader}`}>
         {title}
       </h1>
-      <p className={`text-xl md:text-2xl font-medium ${textColorSubHeader}`}>
+      <p className={`text-lg sm:text-xl md:text-2xl font-medium text-balance ${textColorSubHeader}`}>
         {subTitle}
       </p>
       {children}

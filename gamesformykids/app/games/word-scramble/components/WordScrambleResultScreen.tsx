@@ -11,7 +11,7 @@ export default function WordScrambleResultScreen() {
       emoji={emoji}
       title={title}
       gradientClass="from-green-100 to-emerald-200"
-      buttonClass="from-green-500 to-emerald-600"
+      buttonClass="from-green-600 to-emerald-700"
       onRestart={onRestart}
       restartLabel="🔄 שחק שוב"
       shareText={`📝 קיבלתי ${score} נקודות במילים מבולבלות!`}

@@ -42,10 +42,10 @@ export default function StoryAgentScreen({
       style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%)' }}
       dir="rtl"
     >
-      <div className="bg-gradient-to-l from-indigo-500 to-purple-500 text-white px-4 py-3 flex items-center gap-3 shadow-md">
+      <div className="bg-gradient-to-l from-indigo-600 to-purple-600 text-white px-4 py-3 flex items-center gap-3 shadow-md">
         <button
           onClick={() => { cancelSpeech(); onMenu(); }}
-          className="text-white/80 hover:text-white text-sm font-semibold px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 transition-colors"
+          className="text-white text-sm font-semibold px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
         >
           ← תפריט
         </button>
@@ -74,7 +74,7 @@ export default function StoryAgentScreen({
           {phase === 'error' && (
             <div className="flex flex-col items-center gap-4 py-4">
               <div className="text-5xl">😕</div>
-              <p className="text-red-500 font-medium text-center">{error ?? 'משהו השתבש'}</p>
+              <p className="text-red-700 font-medium text-center">{error ?? 'משהו השתבש'}</p>
               <button
                 onClick={onRetry}
                 className="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 rounded-2xl transition-colors"
@@ -123,7 +123,7 @@ export default function StoryAgentScreen({
                     <button
                       key={i}
                       onClick={() => onChoice(choice)}
-                      className="w-full bg-gradient-to-l from-indigo-500 to-purple-500 text-white font-bold py-4 px-5 rounded-2xl text-lg text-right flex items-center gap-3 shadow hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                      className="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white font-bold py-4 px-5 rounded-2xl text-lg text-right flex items-center gap-3 shadow hover:scale-[1.02] active:scale-[0.98] transition-transform"
                     >
                       <span className="flex-1">{choice}</span>
                       <span className="opacity-70">←</span>

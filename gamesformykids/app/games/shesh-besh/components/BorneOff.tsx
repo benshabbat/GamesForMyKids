@@ -23,7 +23,7 @@ export function BorneOff({ playerCount, compCount, onBearOff, isBearOffTarget, p
 
       {/* Computer borne off */}
       <div ref={computerRef} className="relative z-10 flex flex-col items-center gap-1.5 w-full">
-        <span className="text-[clamp(7px,1.6vw,10px)] text-gray-400 font-bold">מחשב</span>
+        <span className="text-[clamp(7px,1.6vw,10px)] text-gray-300 font-bold">מחשב</span>
         <div className="flex flex-wrap gap-[3px] justify-center w-full">
           {Array.from({ length: TOTAL }).map((_, i) => (
             <div
@@ -63,8 +63,8 @@ export function BorneOff({ playerCount, compCount, onBearOff, isBearOffTarget, p
             />
           ))}
         </div>
-        <span className="text-rose-300 text-[clamp(9px,2.2vw,13px)] font-extrabold leading-none">{playerCount}/15</span>
-        <span className="text-[clamp(7px,1.6vw,10px)] text-rose-400/70 font-bold">
+        <span className="text-rose-200 text-[clamp(9px,2.2vw,13px)] font-extrabold leading-none">{playerCount}/15</span>
+        <span className="text-[clamp(7px,1.6vw,10px)] text-rose-200 font-bold">
           {isBearOffTarget ? '✓ צא' : 'שלך'}
         </span>
       </button>

@@ -8,14 +8,14 @@ import { shuffle } from '@/lib/utils';
 // ── Color data ──────────────────────────────────────────────────────────────
 
 const COLORS = [
-  { name: 'אדום',  bg: 'bg-red-500',    hex: '#ef4444', emoji: '🔴' },
-  { name: 'כחול',  bg: 'bg-blue-500',   hex: '#3b82f6', emoji: '🔵' },
-  { name: 'ירוק',  bg: 'bg-green-500',  hex: '#22c55e', emoji: '🟢' },
-  { name: 'צהוב',  bg: 'bg-yellow-400', hex: '#facc15', emoji: '🟡' },
-  { name: 'סגול',  bg: 'bg-purple-500', hex: '#a855f7', emoji: '🟣' },
-  { name: 'כתום',  bg: 'bg-orange-500', hex: '#f97316', emoji: '🟠' },
-  { name: 'ורוד',  bg: 'bg-pink-400',   hex: '#f472b6', emoji: '💗' },
-  { name: 'תכלת',  bg: 'bg-cyan-400',   hex: '#22d3ee', emoji: '💠' },
+  { name: 'אדום',  bg: 'bg-red-600',    text: 'text-white',    hex: '#ef4444', emoji: '🔴' },
+  { name: 'כחול',  bg: 'bg-blue-600',   text: 'text-white',    hex: '#3b82f6', emoji: '🔵' },
+  { name: 'ירוק',  bg: 'bg-green-500',  text: 'text-gray-900', hex: '#22c55e', emoji: '🟢' },
+  { name: 'צהוב',  bg: 'bg-yellow-400', text: 'text-gray-900', hex: '#facc15', emoji: '🟡' },
+  { name: 'סגול',  bg: 'bg-purple-600', text: 'text-white',    hex: '#a855f7', emoji: '🟣' },
+  { name: 'כתום',  bg: 'bg-orange-500', text: 'text-gray-900', hex: '#f97316', emoji: '🟠' },
+  { name: 'ורוד',  bg: 'bg-pink-400',   text: 'text-gray-900', hex: '#f472b6', emoji: '💗' },
+  { name: 'תכלת',  bg: 'bg-cyan-400',   text: 'text-gray-900', hex: '#22d3ee', emoji: '💠' },
 ];
 
 type ColorItem = typeof COLORS[number];

@@ -36,7 +36,7 @@ export default function AvatarMakerClient() {
               onClick={() => setActiveArea(area)}
               className={`flex-1 min-w-0 py-3 min-h-11 text-xs sm:text-sm font-bold transition-colors ${
                 activeArea === area
-                  ? 'bg-amber-400 text-white'
+                  ? 'bg-amber-700 text-white'
                   : 'text-gray-600 hover:bg-amber-50'
               }`}
             >
@@ -58,13 +58,13 @@ export default function AvatarMakerClient() {
         <div className="flex gap-3">
           <button
             onClick={exportPNG}
-            className="flex-1 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold py-3 rounded-2xl text-sm shadow-md hover:opacity-90 active:scale-95 transition-all"
+            className="flex-1 bg-gradient-to-r from-green-700 to-emerald-700 text-white font-bold py-3 rounded-2xl text-sm shadow-md hover:opacity-90 active:scale-95 transition-all"
           >
             📥 שמור כתמונה
           </button>
           <button
             onClick={shareWhatsApp}
-            className="flex-1 bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold py-3 rounded-2xl text-sm shadow-md hover:opacity-90 active:scale-95 transition-all"
+            className="flex-1 bg-gradient-to-r from-green-800 to-teal-800 text-white font-bold py-3 rounded-2xl text-sm shadow-md hover:opacity-90 active:scale-95 transition-all"
           >
             📲 שתף בוואטסאפ
           </button>

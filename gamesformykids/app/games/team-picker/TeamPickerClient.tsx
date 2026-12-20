@@ -42,7 +42,7 @@ export default function TeamPickerClient() {
               className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm text-right focus:outline-none focus:border-teal-400 resize-none font-medium"
               dir="rtl"
             />
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-gray-600 mt-1">
               {namesInput.split('\n').filter((n) => n.trim()).length} שמות
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function TeamPickerClient() {
                   onClick={() => setNumTeams(n)}
                   className={`w-12 h-12 rounded-xl font-bold text-lg transition-all
                     ${numTeams === n
-                      ? 'bg-teal-500 text-white shadow-md scale-110'
+                      ? 'bg-teal-700 text-white shadow-md scale-110'
                       : 'bg-gray-100 text-gray-600 hover:bg-teal-100'
                     }`}
                 >
@@ -71,7 +71,7 @@ export default function TeamPickerClient() {
           <button
             onClick={divide}
             disabled={!namesInput.trim()}
-            className="w-full py-3 bg-linear-to-l from-teal-500 to-cyan-500 text-white font-extrabold rounded-2xl text-lg shadow-lg hover:shadow-xl disabled:opacity-40 transition-all active:scale-95"
+            className="w-full py-3 bg-linear-to-l from-teal-700 to-cyan-700 text-white font-extrabold rounded-2xl text-lg shadow-lg hover:shadow-xl disabled:grayscale transition-all active:scale-95"
           >
             🎲 חלק לקבוצות!
           </button>
@@ -109,7 +109,7 @@ export default function TeamPickerClient() {
           <div className="flex gap-3 mt-2">
             <button
               onClick={reshuffle}
-              className="flex-1 py-3 bg-linear-to-l from-purple-500 to-pink-500 text-white font-extrabold rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95"
+              className="flex-1 py-3 bg-linear-to-l from-purple-600 to-pink-600 text-white font-extrabold rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95"
             >
               🔀 ערבב שוב
             </button>

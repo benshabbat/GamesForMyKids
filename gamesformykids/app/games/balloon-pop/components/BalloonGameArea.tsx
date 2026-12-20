@@ -45,6 +45,7 @@ export default function BalloonGameArea() {
           <button
             key={b.id}
               onClick={() => pop(b.id)}
+            aria-label={b.isBomb ? 'פצצה' : 'בלון'}
             className="absolute rounded-full flex items-center justify-center font-black text-white cursor-pointer active:scale-90 transition-transform shadow-lg"
             style={{
               left: b.x - b.r,

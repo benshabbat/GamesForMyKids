@@ -54,7 +54,7 @@ export const capitalsConfig = defineConfig({
   getCorrectLabel: (q) => q.capital,
   renderQuestion: (q) => (
     <><div className="text-7xl mb-3">{q.flag}</div>
-      <p className="text-gray-500 text-sm mb-1">מה הבירה של</p>
+      <p className="text-gray-600 text-sm mb-1">מה הבירה של</p>
       <p className="text-2xl font-bold text-red-800">{q.country}?</p></>
   ),
   speakText: (q) => `מה הבירה של ${q.country}?`,
@@ -66,7 +66,7 @@ export const instrumentsConfig = defineConfig({
   preview: (
     <div className="grid grid-cols-2 gap-2">
       {[['🎸 מיתרים', 'bg-amber-50'], ['🎺 נשיפה', 'bg-blue-50'], ['🥁 הקשה', 'bg-red-50'], ['🎹 מקלדת', 'bg-purple-50']].map(([l, b]) => (
-        <div key={l} className={`${b} rounded-xl p-2 text-center text-sm font-semibold`}>{l}</div>
+        <div key={l} className={`${b} rounded-xl p-2 text-center text-sm font-semibold text-gray-800`}>{l}</div>
       ))}
     </div>
   ),
@@ -130,7 +130,7 @@ export const visualLogicConfig = defineConfig({
   wrongMsg: (q) => `💡 רמז: ${q.explanation}`,
   renderQuestion: (q) => (
     <div className="w-full flex flex-col items-center">
-      <p className="text-center text-gray-500 text-sm font-medium mb-3" dir="rtl">מה הפריט החסר?</p>
+      <p className="text-center text-gray-600 text-sm font-medium mb-3" dir="rtl">מה הפריט החסר?</p>
       <div className="grid grid-cols-3 gap-2" style={{ maxWidth: 220 }}>
         {([...q.grid, '?'] as string[]).map((cell, i) => (
           <div
@@ -158,7 +158,7 @@ export const proverbsConfig = defineConfig({
     <div className="text-right" dir="rtl">
       <p className="text-amber-800 font-semibold text-sm mb-1">דוגמה:</p>
       <p className="text-gray-700 text-sm">ידיים רבות —</p>
-      <p className="text-amber-600 font-bold text-sm">עבודה קלה 🙌</p>
+      <p className="text-amber-700 font-bold text-sm">עבודה קלה 🙌</p>
     </div>
   ),
   questions: PROVERB_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
@@ -198,7 +198,7 @@ export const blessingsConfig = defineConfig({
   renderQuestion: (q) => (
     <div className="w-full flex flex-col items-center gap-2">
       <div className="text-5xl">{q.emoji}</div>
-      <p className="text-center text-gray-500 text-sm font-medium" dir="rtl">מה הברכה המתאימה?</p>
+      <p className="text-center text-gray-600 text-sm font-medium" dir="rtl">מה הברכה המתאימה?</p>
       <p className="text-center text-lg font-bold text-violet-800 leading-relaxed" dir="rtl">
         {q.situation}
       </p>

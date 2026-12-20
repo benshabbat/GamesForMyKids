@@ -38,7 +38,7 @@ export default function DressUpQuestion({ current, choices, dressed, wrongFlash,
           <div className="flex flex-col gap-2 items-center">
             {ZONE_ORDER.map(zone => (
               <div key={zone} className="flex items-center gap-2">
-                <span className="text-xs text-gray-400 w-12 text-start">{ZONE_LABEL[zone]}</span>
+                <span className="text-xs text-gray-600 w-12 text-start">{ZONE_LABEL[zone]}</span>
                 <div className={`w-14 h-12 flex items-center justify-center rounded-xl border-2 transition-colors ${
                   dressed[zone]
                     ? 'border-purple-300 bg-purple-50'
