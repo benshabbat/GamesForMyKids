@@ -37,6 +37,9 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { gameType } = await params;
   const actualGameType = resolveGameType(gameType);
+  // An unknown slug renders the 404 page, but with Cache Components it streams with a 200.
+  // Its metadata must not say "index, follow" with a canonical URL next to the 404's noindex.
+  if (!isSupportedGame(actualGameType)) return { title: '404 - דף לא נמצא | משחקים לילדים', robots: { index: false, follow: false } };
   return generateGameMetadata(actualGameType, gameType);
 }
 

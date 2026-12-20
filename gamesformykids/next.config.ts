@@ -113,6 +113,13 @@ const nextConfig: NextConfig = {
         destination: '/games/:path*',
         permanent: true,
       },
+      // There is no games index page: the home page lists every game. Without this a
+      // trimmed URL (/games/animals -> /games) was a 404.
+      {
+        source: '/games',
+        destination: '/',
+        permanent: false,
+      },
     ];
   },
 };

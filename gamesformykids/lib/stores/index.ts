@@ -14,10 +14,7 @@
 export { useGameStore } from './gameStore';
 
 // UI / Notifications
-export {
-  useUIStore,
-  useNotifications,
-} from './uiStore';
+export { useUIStore } from './uiStore';
 export type { Notification, NotificationType } from './uiStore';
 
 // Game Type
