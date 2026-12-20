@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
-import { WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
+import { WAVE_DATA } from './letterDefenderConfig';
+import { useLetterDefenderStore } from './letterDefenderStore';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 const TICK_MS     = 900;   // ms between each step along the path

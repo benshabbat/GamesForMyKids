@@ -1,7 +1,7 @@
 'use client';
 
-import { PATH, GRID_ROWS, GRID_COLS, isOnPath } from '../letterDefenderStore';
-import type { Enemy, EnemyOutcome } from '../letterDefenderStore';
+import { PATH, GRID_ROWS, GRID_COLS, isOnPath } from '../letterDefenderConfig';
+import type { Enemy, EnemyOutcome } from '../letterDefenderConfig';
 
 interface Props {
   enemies: Enemy[];

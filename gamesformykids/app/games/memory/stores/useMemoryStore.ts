@@ -1,13 +1,7 @@
 'use client';
 
 import { makeStore } from '@/lib/stores/createStore';
-import { shuffle } from '@/lib/utils';
-import {
-  createShuffledMemoryCards,
-} from '@/lib/utils/game/gameUtils';
-import { MEMORY_GAME_ANIMALS } from '@/lib/constants/gameData/natureData/animals';
 import { MEMORY_GAME_CONSTANTS } from '@/lib/constants/gameData/special';
-import { MemoryCard } from '../types/memory';
 import { getDifficultyOptions, getPerformanceLevel } from './memoryDisplayHelpers';
 import {
   MemoryStoreState,
@@ -20,6 +14,7 @@ import {
 } from './memoryStoreTypes';
 import { formatTime, getTimeColor, getGridCols, getAnimationDelay } from './memoryPureHelpers';
 import { resolveCardMatch } from './memoryMatchLogic';
+import { buildMemoryDeck } from './memoryDeck';
 
 // ─── Store ────────────────────────────────────────────────────────────────────
 
@@ -117,16 +112,7 @@ export const useMemoryStore = makeStore<MemoryStoreState & MemoryStoreActions>(
       const currentDifficulty = targetDifficulty ?? state.difficulty;
       const config = MEMORY_GAME_CONSTANTS.DIFFICULTY_LEVELS[currentDifficulty];
 
-      const shuffled = shuffle(MEMORY_GAME_ANIMALS);
-      const animals = shuffled.slice(0, config.pairs);
-      const genericCards = createShuffledMemoryCards(animals);
-      const cards: MemoryCard[] = genericCards.map((card) => ({
-        id: card.id,
-        animal: card.item,
-        isFlipped: card.isFlipped,
-        isMatched: card.isMatched,
-        timesFlipped: 0,
-      }));
+      const { animals, cards } = buildMemoryDeck(config.pairs);
 
       const { players } = get();
       set(

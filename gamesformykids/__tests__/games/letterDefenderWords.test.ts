@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { WAVE_DATA } from '@/app/games/letter-defender/letterDefenderStore';
+import { WAVE_DATA } from '@/app/games/letter-defender/letterDefenderConfig';
 
 const FINAL_FORMS: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' };
 

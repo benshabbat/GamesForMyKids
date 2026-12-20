@@ -21,7 +21,7 @@ import { logError, logWarning } from '@/lib/utils/errorUtils';
 
 const TABLE = 'api_rate_limit_events';
 
-interface RateLimitRule {
+export interface RateLimitRule {
   /** Namespace for the limit, e.g. 'story-agent'. Limits are counted per bucket. */
   bucket: string;
   /** Maximum number of requests allowed inside the window. */

@@ -92,24 +92,3 @@ export function getLetterProgress(letterName: string): number {
   }
   return 0;
 }
-
-export function getCanvasPosition(
-  event: MouseEvent | TouchEvent,
-  canvas: HTMLCanvasElement,
-): { x: number; y: number } {
-  const rect = canvas.getBoundingClientRect();
-  // canvas.width is the physical pixel buffer; divide out DPR so we return logical coords.
-  // ctx.scale(dpr, dpr) is already applied — passing physical coords would double-scale.
-  const dpr = (typeof window !== 'undefined' ? window.devicePixelRatio : 1) || 1;
-  const scaleX = (canvas.width / rect.width) / dpr;
-  const scaleY = (canvas.height / rect.height) / dpr;
-  let clientX: number, clientY: number;
-  if (event instanceof MouseEvent) {
-    clientX = event.clientX;
-    clientY = event.clientY;
-  } else {
-    clientX = event.touches[0]?.clientX ?? 0;
-    clientY = event.touches[0]?.clientY ?? 0;
-  }
-  return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
-}

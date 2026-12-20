@@ -10,14 +10,17 @@ import { useSessionStats } from "../progress/useSessionStats";
 import { useGameCompletion } from "../progress/useGameCompletion";
 import {
   delay,
-  speakItemName as speakItemNameUtil,
   handleWrongGameAnswer,
   handleCorrectGameAnswer,
   speakStartMessage,
-  getRandomItem,
-  generateOptions,
-  generateVisuallyDistinctOptions,
 } from "@/lib/utils/game/gameUtils";
+import { makeItemNameSpeaker } from "./itemNameSpeaker";
+import {
+  getStreakBonus,
+  getSessionDurationSeconds,
+  collectMistakeItems,
+  buildMistakeReviewRound,
+} from "./baseGameHelpers";
 import { GAME_CONSTANTS } from "@/lib/constants";
 import { useGameProgressStore, useGameStore } from "@/lib/stores";
 import { useGameSessionStore } from "@/lib/stores/gameSessionStore";
@@ -85,7 +88,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     return () => {
       const { score: s, level: l, isGameActive } = useGameProgressStore.getState();
       if (isGameActive && (s > 0 || l > 1)) {
-        const durationSeconds = Math.round((Date.now() - sessionStartRef.current) / 1000);
+        const durationSeconds = getSessionDurationSeconds(sessionStartRef.current);
         // eslint-disable-next-line react-hooks/exhaustive-deps
         saveGameResultRef.current({ score: s, level: l, durationSeconds });
       }
@@ -104,34 +107,14 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   });
 
   // פונקציות דיבור
-  const speakItemNameFunc = async (itemName: string): Promise<void> => {
-    if (customAudio) {
-      try {
-        await customAudio(itemName);
-      } catch (error) {
-        console.error("Error playing custom audio:", error);
-      }
-      return;
-    }
-
-    if (!speechEnabled) return;
-    
-    try {
-      await speakItemNameUtil(itemName, (name: string) => {
-        const pronunciation = pronunciations[name];
-        return pronunciation || name;
-      });
-    } catch (error) {
-      console.error("Error playing item name:", error);
-    }
-  };
+  const speakItemNameFunc = makeItemNameSpeaker({ customAudio, speechEnabled, pronunciations });
 
   // Helper shared by startGame and startMistakeReview
   const _beginSession = async (firstChallenge: T, firstOptions: T[]) => {
     const progressStore = useGameProgressStore.getState();
     const { score: prevScore, level: prevLevel, isGameActive } = progressStore;
     if (isGameActive && (prevScore > 0 || prevLevel > 1)) {
-      const durationSeconds = Math.round((Date.now() - sessionStartRef.current) / 1000);
+      const durationSeconds = getSessionDurationSeconds(sessionStartRef.current);
       saveGameResultRef.current({ score: prevScore, level: prevLevel, durationSeconds });
     }
     progressStore.resetProgress();
@@ -161,11 +144,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     if (lastMistakeItems.length < 2) return;
     setReviewItems(lastMistakeItems);
     // Pick first challenge directly from lastMistakeItems (reviewItems update is async)
-    const challenge = getRandomItem(lastMistakeItems) as T;
-    const pool = lastMistakeItems as T[];
-    const newOptions = (distinctVisuals
-      ? generateVisuallyDistinctOptions(challenge, pool, GAME_CONSTANTS.OPTIONS_COUNT, 'name')
-      : generateOptions(challenge, pool, GAME_CONSTANTS.OPTIONS_COUNT, 'name')) as T[];
+    const { challenge, options: newOptions } = buildMistakeReviewRound(lastMistakeItems, distinctVisuals);
     await _beginSession(challenge, newOptions);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMistakeItems]);
@@ -188,8 +167,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
         bestStreak: Math.max(newStreak, bestStreak),
       });
       // Milestone bonuses: 5→+5pts, 10→+10pts, 20→+20pts
-      const STREAK_BONUS: Record<number, number> = { 5: 5, 10: 10, 20: 20 };
-      const bonus = STREAK_BONUS[newStreak];
+      const bonus = getStreakBonus(newStreak);
       if (bonus) useGameProgressStore.getState().incrementScore(bonus);
 
       // Read current store values for progress tracking
@@ -241,7 +219,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
 
     // Preserve mistake items so the start screen can offer a review round
     const mistakeNames = progressHooks.currentSession?.mistakes?.map((m) => m.item) ?? [];
-    const capturedMistakes = (items as T[]).filter((item) => mistakeNames.includes(item.name));
+    const capturedMistakes = collectMistakeItems(items as T[], mistakeNames);
     setLastMistakeItems(capturedMistakes);
     setReviewItems(null);
 
@@ -255,7 +233,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
 
     // Persist progress to Supabase — single atomic upsert
     if (finalScore > 0 || finalLevel > 1) {
-      const durationSeconds = Math.round((Date.now() - sessionStartRef.current) / 1000);
+      const durationSeconds = getSessionDurationSeconds(sessionStartRef.current);
       saveGameResultRef.current({ score: finalScore, level: finalLevel, durationSeconds });
     }
   };

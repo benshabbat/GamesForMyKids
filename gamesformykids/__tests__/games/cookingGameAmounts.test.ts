@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { amountPhrase, countWord, ingredientLabel, INGREDIENTS, RECIPES } from '@/app/games/cooking-game/useCookingGame';
+import { INGREDIENTS, RECIPES } from '@/app/games/cooking-game/cookingData';
+import { amountPhrase, countWord, ingredientLabel } from '@/app/games/cooking-game/cookingPhrases';
 
 vi.mock('@/lib/utils/speech/speaker', () => ({ speakHebrew: vi.fn(async () => true), cancelSpeech: vi.fn() }));
 

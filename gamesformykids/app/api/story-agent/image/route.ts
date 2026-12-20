@@ -1,15 +1,8 @@
 import { NextResponse } from 'next/server';
-import { ApiError, GoogleGenAI, SafetyFilterLevel, PersonGeneration } from '@google/genai';
-import { createClient } from '@/lib/supabase/server';
-import { checkRateLimit, AI_RATE_LIMITS } from '@/lib/server/rateLimit';
+import { generateSafeImage, guardAiRequest, isGeminiQuotaError } from '@/lib/server/gemini';
+import { AI_RATE_LIMITS } from '@/lib/server/rateLimit';
 import { sanitisePrompt } from '@/lib/server/promptSafety';
 import { logError } from '@/lib/utils/errorUtils';
-
-const ai = new GoogleGenAI(
-  process.env.GEMINI_API_KEY ? { apiKey: process.env.GEMINI_API_KEY } : {}
-);
-
-const IMAGE_MODEL = 'imagen-4.0-fast-generate-001';
 
 /**
  * The prompt arrives from the browser (it's the `imagePrompt` the story model
@@ -45,21 +38,11 @@ function fallbackImageDataUrl(): string {
 
 export async function POST(request: Request): Promise<NextResponse<StoryImageResponse>> {
   try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-
-    const { allowed, retryAfterSeconds } = await checkRateLimit(
-      request,
-      user?.id ?? null,
-      AI_RATE_LIMITS.storyImage,
-    );
-
-    if (!allowed) {
-      return NextResponse.json(
-        { success: false, error: 'יותר מדי איורים בזמן קצר, נסו שוב בעוד כמה דקות' },
-        { status: 429, headers: { 'Retry-After': String(retryAfterSeconds) } },
-      );
-    }
+    const guard = await guardAiRequest(request, {
+      rule: AI_RATE_LIMITS.storyImage,
+      rateLimitMessage: 'יותר מדי איורים בזמן קצר, נסו שוב בעוד כמה דקות',
+    });
+    if (!guard.ok) return guard.response;
 
     const body: unknown = await request.json();
     const prompt = sanitisePrompt((body as Partial<StoryImageRequest> | null)?.prompt, MAX_PROMPT_LENGTH);
@@ -69,20 +52,9 @@ export async function POST(request: Request): Promise<NextResponse<StoryImageRes
     }
 
     try {
-      const response = await ai.models.generateImages({
-        model: IMAGE_MODEL,
-        prompt,
-        config: {
-          numberOfImages: 1,
-          aspectRatio: '1:1',
-          outputMimeType: 'image/png',
-          // Same guarantees the coloring route asks for: this image is shown to
-          // a 5-10 year old, so filter aggressively and never render people.
-          safetyFilterLevel: SafetyFilterLevel.BLOCK_LOW_AND_ABOVE,
-          personGeneration: PersonGeneration.DONT_ALLOW,
-          includeRaiReason: true,
-        },
-      });
+      // Same guarantees the coloring route asks for: this image is shown to
+      // a 5-10 year old, so filter aggressively and never render people.
+      const response = await generateSafeImage(prompt);
       const generated = response.generatedImages?.[0];
       const base64 = generated?.image?.imageBytes;
       if (!base64) {
@@ -98,7 +70,7 @@ export async function POST(request: Request): Promise<NextResponse<StoryImageRes
       // expected until billing is turned on for this key — degrade to a
       // placeholder instead of breaking the story flow. Anything else (a real
       // bug, a malformed request) should surface normally via the outer catch.
-      if (genError instanceof ApiError && (genError.status === 429 || genError.status === 404)) {
+      if (isGeminiQuotaError(genError)) {
         logError('[Story Agent Image] Falling back to placeholder:', genError);
         return NextResponse.json({ success: true, imageDataUrl: fallbackImageDataUrl(), isFallback: true });
       }

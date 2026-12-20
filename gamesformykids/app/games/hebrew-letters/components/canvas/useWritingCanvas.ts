@@ -2,10 +2,8 @@
 
 import { useRef, useEffect } from 'react';
 import type React from 'react';
-import {
-  useHebrewLettersStore,
-  getCanvasPosition,
-} from '../../store/hebrewLettersStore';
+import { useHebrewLettersStore } from '../../store/hebrewLettersStore';
+import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { STROKE_COLORS, STROKE_WIDTHS } from '../../constants/hebrewLettersConstants';
 
 interface UseWritingCanvasParams {
@@ -85,16 +83,25 @@ export function useWritingCanvas({ width, height, backgroundColor }: UseWritingC
     ctx.lineWidth = drawingState.currentStrokeWidth;
   }, [drawingState.currentStrokeColor, drawingState.currentStrokeWidth]);
 
+  // pointerToCanvas returns bitmap (physical) pixels; the context is pre-scaled by the DPR, so
+  // the stroke coordinates are logical (CSS-sized) pixels: divide the DPR back out.
+  const toLogical = (canvas: HTMLCanvasElement, clientX: number, clientY: number) => {
+    const dpr = window.devicePixelRatio || 1;
+    const { x, y } = pointerToCanvas(canvas, clientX, clientY);
+    return { x: x / dpr, y: y / dpr };
+  };
+
   const getMousePos = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
-    return getCanvasPosition(e.nativeEvent, canvas);
+    return toLogical(canvas, e.clientX, e.clientY);
   };
 
   const getTouchPos = (e: React.TouchEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
-    if (!canvas || e.touches.length === 0) return { x: 0, y: 0 };
-    return getCanvasPosition(e.nativeEvent, canvas);
+    const touch = e.touches[0];
+    if (!canvas || !touch) return { x: 0, y: 0 };
+    return toLogical(canvas, touch.clientX, touch.clientY);
   };
 
   const startDrawing = (x: number, y: number) => {
