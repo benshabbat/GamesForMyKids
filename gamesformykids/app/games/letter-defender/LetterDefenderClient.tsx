@@ -2,7 +2,8 @@
 
 import { useLetterDefender } from './useLetterDefender';
 import DefenderGrid from './components/DefenderGrid';
-import { START_LIVES, WAVE_DATA, useLetterDefenderStore } from './letterDefenderStore';
+import { START_LIVES, WAVE_DATA } from './letterDefenderConfig';
+import { useLetterDefenderStore } from './letterDefenderStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';

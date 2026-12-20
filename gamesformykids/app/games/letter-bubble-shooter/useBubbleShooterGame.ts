@@ -7,10 +7,11 @@ import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasAttach } from '@/hooks/canvas/useCanvasAttach';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
-import { GRID_ROWS, R, DIA, BOARD_W, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
+import { GRID_ROWS, R, BOARD_W, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
 import type { Phase, FlyBubble, PopAnim } from './bubbleShooterConstants';
 import { bx, by, colsInRow, mkGrid, flood, snapToGrid, isGridClear, gridTooLow } from './bubbleShooterGrid';
 import { drawBubble } from './bubbleShooterRenderer';
+import { aimAngle, stepFlyBubble } from './bubbleShooterPhysics';
 import { getRandomItem } from '@/lib/utils';
 
 export function useBubbleShooterGame() {
@@ -86,10 +87,7 @@ export function useBubbleShooterGame() {
     const px = ((e.clientX - rect.left) / rect.width) * W_ref.current;
     const py = ((e.clientY - rect.top) / rect.height) * H_ref.current;
     const SY = SHOOTER_Y.current || H_ref.current * 0.85;
-    let angle = Math.atan2(py - SY, px - W_ref.current / 2);
-    if (angle > -0.15) angle = -0.15;
-    if (angle < -Math.PI + 0.15) angle = -Math.PI + 0.15;
-    aimRef.current = angle;
+    aimRef.current = aimAngle(px, py, W_ref.current, SY);
   }, []);
 
   // Touch: aim where the finger lands (down), follow it (move), shoot on release (up).
@@ -181,19 +179,7 @@ export function useBubbleShooterGame() {
 
     const fly = flyRef.current;
     if (fly) {
-      fly.x += fly.vx * dt;
-      fly.y += fly.vy * dt;
-      if (fly.x - R < 0) { fly.x = R; fly.vx = Math.abs(fly.vx); }
-      if (fly.x + R > W) { fly.x = W - R; fly.vx = -Math.abs(fly.vx); }
-      if (fly.y - R <= 0) { fly.y = R; placeBubble(fly, W); flyRef.current = null; return; }
-      for (let row = 0; row < GRID_ROWS; row++) {
-        for (let col = 0; col < colsInRow(row); col++) {
-          if (!grid[row]?.[col]) continue;
-          const dx = fly.x - bx(col, row, W);
-          const dy = fly.y - by(row);
-          if (Math.hypot(dx, dy) < DIA - 4) { placeBubble(fly, W); flyRef.current = null; return; }
-        }
-      }
+      if (stepFlyBubble(fly, dt, W, grid)) { placeBubble(fly, W); flyRef.current = null; return; }
       drawBubble(ctx, fly.x, fly.y, fly.letter);
     }
 

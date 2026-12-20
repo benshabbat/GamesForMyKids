@@ -4,6 +4,7 @@ import { useRefState } from '@/hooks/shared/useRefState';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
+import { useTimedFeedback } from '@/hooks/canvas/useTimedFeedback';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { CANNON_QUESTIONS, type CannonQuestion } from './cannonQuestions';
 import { shuffle } from '@/lib/utils/game/cardUtils';
@@ -20,7 +21,7 @@ export function useCannonGame() {
   const [shots, setShots] = useState(0);
   const [lives, setLives] = useState(MAX_LIVES);
   const [displayQuestion, setDisplayQuestion] = useState('');
-  const [feedback, setFeedback] = useState<{ text: string; ok: boolean } | null>(null);
+  const { feedback, showFeedback, tickFeedback, resetFeedback } = useTimedFeedback();
 
   const bubblesRef = useRef<Bubble[]>([]);
   const bulletRef = useRef<Bullet | null>(null);
@@ -32,7 +33,6 @@ export function useCannonGame() {
   const aimingRef = useRef(false);
   const nextBubbleIdRef = useRef(0);
   const spawnTimerRef = useRef(0);
-  const feedbackTimerRef = useRef(0);
   const canvasSize = useRef({ w: 0, h: 0 });
 
   const startGame = useCallback(() => {
@@ -44,14 +44,13 @@ export function useCannonGame() {
     bubblesRef.current = [];
     bulletRef.current = null;
     spawnTimerRef.current = 0;
-    feedbackTimerRef.current = 0;
     setScore(0);
     setLives(MAX_LIVES);
     setDisplayQuestion(q[0]?.question ?? '');
     setShots(0);
-    setFeedback(null);
+    resetFeedback();
     setPhase('playing');
-  }, [setPhase]);
+  }, [setPhase, resetFeedback]);
 
   const spawnBubbles = useCallback((q: CannonQuestion, canvasW: number, canvasH: number) => {
     const opts = shuffle([q.correct, ...q.wrong]);
@@ -111,8 +110,7 @@ export function useCannonGame() {
     // (otherwise the question would simply re-spawn with no life lost — a free retry).
     if (wasAny && bubblesRef.current.length === 0) {
       bulletRef.current = null;
-      setFeedback({ text: '❌ פספסת!', ok: false });
-      feedbackTimerRef.current = 1200;
+      showFeedback('❌ פספסת!', false, 1200);
       advanceQuestion(false);
     }
 
@@ -128,8 +126,7 @@ export function useCannonGame() {
           const dy = bull.y - b.y;
           if (Math.sqrt(dx * dx + dy * dy) < BUBBLE_RADIUS + 8) {
             const ok = b.isCorrect;
-            setFeedback({ text: ok ? `✅ ${b.label}!` : `❌ ${b.label}`, ok });
-            feedbackTimerRef.current = 1000;
+            showFeedback(ok ? `✅ ${b.label}!` : `❌ ${b.label}`, ok, 1000);
             bulletRef.current = null;
             bubblesRef.current = [];
             advanceQuestion(ok);
@@ -139,10 +136,7 @@ export function useCannonGame() {
       }
     }
 
-    if (feedbackTimerRef.current > 0) {
-      feedbackTimerRef.current -= dt;
-      if (feedbackTimerRef.current <= 0) setFeedback(null);
-    }
+    tickFeedback(dt);
 
     drawCannonScene(ctx, {
       W, H, cannonX, cannonY,
@@ -150,7 +144,7 @@ export function useCannonGame() {
       bubbles: bubblesRef.current,
       bullet: bulletRef.current,
     });
-  }, [advanceQuestion, spawnBubbles, phaseRef]));
+  }, [advanceQuestion, spawnBubbles, phaseRef, showFeedback, tickFeedback]));
 
   const computeAimAngle = (e: React.PointerEvent<HTMLCanvasElement>, rect: DOMRect) => {
     const cannonX = rect.width * CANNON_X_RATIO;

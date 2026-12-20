@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
-  PATH, POINTS, START_LIVES, TARGET_COPIES, WAVE_DATA, buildWaveWords, useLetterDefenderStore,
-} from '@/app/games/letter-defender/letterDefenderStore';
+  PATH, POINTS, START_LIVES, TARGET_COPIES, WAVE_DATA, buildWaveWords,
+} from '@/app/games/letter-defender/letterDefenderConfig';
+import { useLetterDefenderStore } from '@/app/games/letter-defender/letterDefenderStore';
 
 const store = () => useLetterDefenderStore.getState();
 const target = WAVE_DATA[0]!.targetWord;

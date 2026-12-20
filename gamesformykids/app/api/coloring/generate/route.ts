@@ -1,14 +1,9 @@
 import { NextResponse } from 'next/server';
-import { GoogleGenAI, ApiError, SafetyFilterLevel, PersonGeneration } from '@google/genai';
 import sharp from 'sharp';
-import { createClient } from '@/lib/supabase/server';
-import { checkRateLimit, AI_RATE_LIMITS } from '@/lib/server/rateLimit';
+import { generateSafeImage, guardAiRequest, isGeminiQuotaError } from '@/lib/server/gemini';
+import { AI_RATE_LIMITS } from '@/lib/server/rateLimit';
 import { sanitisePrompt } from '@/lib/server/promptSafety';
 import { logError } from '@/lib/utils/errorUtils';
-
-const ai = new GoogleGenAI(
-  process.env.GEMINI_API_KEY ? { apiKey: process.env.GEMINI_API_KEY } : {}
-);
 
 const MAX_PROMPT_LENGTH = 200;
 const DAILY_GENERATION_LIMIT = 5;
@@ -21,31 +16,17 @@ export interface GenerateColoringPageResponse {
 
 export async function POST(request: Request): Promise<NextResponse<GenerateColoringPageResponse>> {
   try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      return NextResponse.json(
-        { success: false, error: 'יש להתחבר כדי ליצור דפי צביעה חדשים' },
-        { status: 401 },
-      );
-    }
-
     // Burst guard on top of the daily cap below: the daily count is a single
     // read-then-write, so a flood of parallel requests can slip past it before
     // any of them have inserted a row.
-    const { allowed, retryAfterSeconds } = await checkRateLimit(
-      request,
-      user.id,
-      AI_RATE_LIMITS.coloringGenerate,
-    );
-
-    if (!allowed) {
-      return NextResponse.json(
-        { success: false, error: 'יותר מדי בקשות בזמן קצר, נסו שוב בעוד כמה דקות' },
-        { status: 429, headers: { 'Retry-After': String(retryAfterSeconds) } },
-      );
-    }
+    const guard = await guardAiRequest(request, {
+      rule: AI_RATE_LIMITS.coloringGenerate,
+      rateLimitMessage: 'יותר מדי בקשות בזמן קצר, נסו שוב בעוד כמה דקות',
+      unauthorizedMessage: 'יש להתחבר כדי ליצור דפי צביעה חדשים',
+    });
+    if (!guard.ok) return guard.response;
+    const { supabase } = guard;
+    const userId = guard.userId as string;
 
     const body = await request.json();
     const rawPrompt = sanitisePrompt(body?.prompt, MAX_PROMPT_LENGTH);
@@ -61,7 +42,7 @@ export async function POST(request: Request): Promise<NextResponse<GenerateColor
     const { count } = await supabase
       .from('generated_coloring_pages')
       .select('id', { count: 'exact', head: true })
-      .eq('user_id', user.id)
+      .eq('user_id', userId)
       .gte('created_at', since);
 
     if ((count ?? 0) >= DAILY_GENERATION_LIMIT) {
@@ -79,18 +60,7 @@ export async function POST(request: Request): Promise<NextResponse<GenerateColor
       '. No text or letters anywhere in the image. No violence, no scary or ' +
       'frightening imagery, no realistic human faces, no brand logos.';
 
-    const response = await ai.models.generateImages({
-      model: 'imagen-4.0-fast-generate-001',
-      prompt: fullPrompt,
-      config: {
-        numberOfImages: 1,
-        aspectRatio: '1:1',
-        outputMimeType: 'image/png',
-        safetyFilterLevel: SafetyFilterLevel.BLOCK_LOW_AND_ABOVE,
-        personGeneration: PersonGeneration.DONT_ALLOW,
-        includeRaiReason: true,
-      },
-    });
+    const response = await generateSafeImage(fullPrompt);
 
     const generated = response.generatedImages?.[0];
     const imageBytes = generated?.image?.imageBytes;
@@ -108,7 +78,7 @@ export async function POST(request: Request): Promise<NextResponse<GenerateColor
     const width = metadata.width ?? 1024;
     const height = metadata.height ?? 1024;
 
-    const path = `${user.id}/${crypto.randomUUID()}.png`;
+    const path = `${userId}/${crypto.randomUUID()}.png`;
     const { error: uploadError } = await supabase.storage
       .from('coloring-pages')
       .upload(path, buffer, { contentType: 'image/png', upsert: false });
@@ -119,7 +89,7 @@ export async function POST(request: Request): Promise<NextResponse<GenerateColor
 
     const { data: row, error: insertError } = await supabase
       .from('generated_coloring_pages')
-      .insert({ user_id: user.id, prompt: rawPrompt, image_url: publicUrl, width, height })
+      .insert({ user_id: userId, prompt: rawPrompt, image_url: publicUrl, width, height })
       .select()
       .single();
 
@@ -130,7 +100,7 @@ export async function POST(request: Request): Promise<NextResponse<GenerateColor
       page: { id: row.id, src: publicUrl, width, height },
     });
   } catch (error) {
-    if (error instanceof ApiError && (error.status === 429 || error.status === 404)) {
+    if (isGeminiQuotaError(error)) {
       logError('[Coloring Generate] Gemini API unavailable', error);
       return NextResponse.json(
         { success: false, error: 'שירות היצירה עמוס כרגע, נסו שוב בעוד כמה דקות' },
