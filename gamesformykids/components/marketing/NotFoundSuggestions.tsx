@@ -24,10 +24,11 @@ export default function NotFoundSuggestions() {
           <Link
             key={game.id}
             href={game.href}
-            className={`flex flex-col items-center justify-center p-4 rounded-2xl text-white font-bold text-sm text-center shadow-lg
-              hover:scale-105 transition-transform duration-200 ${game.color}`}
+            className="flex flex-col items-center justify-center gap-2 p-3 rounded-2xl bg-white text-gray-800 font-bold text-sm text-center shadow-lg ring-1 ring-black/5
+              hover:scale-105 transition-transform duration-200"
           >
-            <span className="text-3xl mb-1">{game.emoji}</span>
+            {/* The game's colour stays on the icon; the title is dark on white so it's readable. */}
+            <span className={`flex h-14 w-14 items-center justify-center rounded-full text-3xl ${game.color}`} aria-hidden="true">{game.emoji}</span>
             <span className="leading-tight">{game.title}</span>
           </Link>
         ))}

@@ -26,6 +26,7 @@ export const emotionsConfig = defineConfig({
       <p className="text-gray-700 text-base leading-relaxed font-medium">{q.scenario}</p>
       <p className="text-orange-600 font-bold mt-3 text-sm">מה הרגש המתואר?</p></>
   ),
+  speakText: (q) => `${q.scenario} מה הרגש המתואר?`,
 });
 
 export const familyConfig = defineConfig({
@@ -72,6 +73,7 @@ export const singularPluralConfig = defineConfig({
     <><div className="text-6xl mb-3">{q.emoji}</div>
       <p className="text-gray-700 text-lg font-medium">מה הרבים של: <strong>{q.singular}</strong></p></>
   ),
+  speakText: (q) => `מה הרבים של ${q.singular}?`,
 });
 
 export const morningRoutineConfig = defineConfig({

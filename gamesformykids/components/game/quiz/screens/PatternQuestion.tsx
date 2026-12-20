@@ -20,7 +20,7 @@ export default function PatternQuestion({ current, onSelect }: Props) {
       correctMsg={`✅ נכון! הדפוס ממשיך עם ${question.answer}`}
       wrongMsg={`💙 הדפוס ממשיך עם ${question.answer}`}
     >
-      <p className="text-sm font-semibold text-gray-400 mb-4">מה בא הלאה בדפוס?</p>
+      <p className="text-lg font-medium text-gray-700 mb-4">מה בא הלאה בדפוס?</p>
       <div className="flex items-center justify-center gap-2 flex-wrap mb-2">
         {question.sequence.map((item, i) => (
           <span

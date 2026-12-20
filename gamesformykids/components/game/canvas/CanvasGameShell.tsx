@@ -11,7 +11,7 @@ interface Props {
   className?: string;
   /** Extra classes on the <canvas> element (border, rounded, shadow) */
   canvasClassName?: string;
-  /** Extra inline styles merged after touchAction + opacity */
+  /** Extra inline styles merged after touchAction, maxWidth and opacity */
   canvasStyle?: React.CSSProperties;
   /** Any canvas event handlers (onMouseMove, onTouchStart, onClick, …) */
   canvasProps?: CanvasHTMLAttributes<HTMLCanvasElement>;
@@ -39,7 +39,9 @@ export default function CanvasGameShell({
     <div className={className} dir="rtl">
       {hud}
 
-      <div className="relative">
+      {/* max-w-full + maxWidth 100%: a 360px canvas with a border is wider than a
+          phone's content box, which scrolled the whole game sideways. */}
+      <div className="relative max-w-full">
         <canvas
           ref={canvasRef}
           width={width}
@@ -47,6 +49,7 @@ export default function CanvasGameShell({
           className={canvasClassName}
           style={{
             touchAction: 'none',
+            maxWidth: '100%',
             opacity: ready ? 1 : 0,
             transition: 'opacity 0.2s',
             ...canvasStyle,

@@ -35,7 +35,7 @@ export default function ContentTypePage({
           <h1 className={`text-3xl md:text-4xl font-bold ${titleColorClass} mb-2`}>{title}</h1>
           <p className={`${descriptionColorClass} text-base md:text-lg mb-4`}>{description}</p>
           <Link href="/" className={`text-sm ${linkColorClass} underline underline-offset-2 transition-colors`}>
-            ← חזרה לדף הבית
+            → חזרה לדף הבית
           </Link>
         </div>
       </div>

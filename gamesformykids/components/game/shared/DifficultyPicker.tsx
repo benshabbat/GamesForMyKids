@@ -33,14 +33,15 @@ export function DifficultyPicker({ labelClassName = 'text-gray-500' }: { labelCl
   return (
     <div className="flex flex-col items-center gap-2 my-3" role="group" aria-label="רמת קושי">
       <p className={`text-sm font-medium ${labelClassName}`}>רמת קושי</p>
-      <div className="flex gap-2">
+      {/* Wraps instead of pushing a narrow card (e.g. checkers on a 360px phone) past the screen edge. */}
+      <div className="flex flex-wrap justify-center gap-2">
         {LEVELS.map(({ value, label, ariaLabel, active, inactive }) => (
           <button
             key={value}
             onClick={() => setDifficulty(value)}
             aria-pressed={difficulty === value}
             aria-label={ariaLabel}
-            className={`px-5 py-3 rounded-full border-2 text-base font-bold transition-colors ${
+            className={`px-4 sm:px-5 py-3 rounded-full border-2 text-base font-bold transition-colors ${
               difficulty === value ? active : inactive
             }`}
           >

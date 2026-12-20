@@ -104,7 +104,7 @@ export default function HebrewLetterProgress({
             {letter.pronunciation}
           </div>
           {letter.finalForm && (
-            <div className="text-xs text-gray-400">
+            <div className="text-xs text-gray-600">
               סופית: {letter.finalForm}
             </div>
           )}

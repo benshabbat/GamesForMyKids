@@ -7,7 +7,7 @@ export function ProfilePageHeader() {
         href="/"
         className="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 mb-6 transition-colors"
       >
-        ← חזור לדף הבית
+        → חזור לדף הבית
       </Link>
       <div className="text-5xl mb-3">👤</div>
       <h1 className="text-3xl font-bold text-purple-800">האזור האישי שלי</h1>

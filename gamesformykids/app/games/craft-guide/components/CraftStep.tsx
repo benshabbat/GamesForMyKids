@@ -41,7 +41,7 @@ export default function CraftStep({
       <div className="w-full max-w-md space-y-4">
         {/* Header */}
         <div className="flex items-center gap-3">
-          <button onClick={onBack} className="text-gray-500 hover:text-gray-700 text-lg px-3 py-2 min-h-11 shrink-0">← חזרה</button>
+          <button onClick={onBack} className="text-gray-500 hover:text-gray-700 text-lg px-3 py-2 min-h-11 shrink-0">→ חזרה</button>
           <span className="font-bold text-gray-700 text-lg">{projectName}</span>
         </div>
 

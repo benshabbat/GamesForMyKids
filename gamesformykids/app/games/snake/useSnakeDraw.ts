@@ -73,6 +73,21 @@ export function useSnakeDraw(st: MutableRefObject<SnakeRefs>) {
           ctx.beginPath(); ctx.arc(p.x * CELL + CELL * 0.65 + eyeOff[0] * 2 + 1, p.y * CELL + CELL * 0.3 + eyeOff[1] * 2 + 1, 1.5, 0, Math.PI * 2); ctx.fill();
         }
       }
+
+      if (s.phase === 'playing' && s.waiting) {
+        // "Ready" hint until the first swipe/arrow starts the snake.
+        const w = COLS * CELL;
+        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+        ctx.beginPath();
+        ctx.roundRect(w * 0.1, ROWS * CELL * 0.68, w * 0.8, 48, 12);
+        ctx.fill();
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.direction = 'rtl';
+        ctx.fillText('החליקו או לחצו על חץ כדי להתחיל', w / 2, ROWS * CELL * 0.68 + 24);
+      }
     }
   });
 

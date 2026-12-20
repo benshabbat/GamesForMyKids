@@ -19,7 +19,7 @@ export function ScreenTimeSection() {
     <SectionContainer title="זמן משחק" emoji="⏱️">
       <div className="space-y-3">
         <p className="text-sm text-gray-500">
-          כשהזמן נגמר, מוצגת הודעה ידידותית. ניתן להאריך ב-5 דקות פעם אחת.
+          כשהזמן נגמר, המשחקים ננעלים עד מחר (ניתן להאריך ב-5 דקות פעם אחת). כדי לשחרר מוקדם יותר, הגדילו או בטלו את ההגבלה כאן.
         </p>
         <div className="flex flex-wrap gap-2">
           {OPTIONS.map(({ label, value }) => (

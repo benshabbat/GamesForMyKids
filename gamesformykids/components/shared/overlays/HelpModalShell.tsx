@@ -34,8 +34,13 @@ export default function HelpModalShell({ isOpen, onClose, title, cardClassName =
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-bold text-gray-800">{title}</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700 transition-colors">
+          <h2 className="text-xl font-bold text-gray-800">{title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="סגור"
+            className="-m-2 flex min-h-11 min-w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+          >
             <X className="w-6 h-6" />
           </button>
         </div>

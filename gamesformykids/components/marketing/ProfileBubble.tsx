@@ -26,16 +26,23 @@ export default function ProfileBubble({ profile, isActive, isManaging, onClick, 
       >
         {emoji}
       </button>
-      <span className={`text-xs font-medium truncate max-w-14 text-center ${isActive ? 'text-purple-600 dark:text-purple-400' : 'text-gray-500 dark:text-gray-400'}`}>
+      <span className={`text-xs font-medium truncate max-w-14 text-center ${isActive ? 'text-purple-700 dark:text-purple-400' : 'text-gray-600 dark:text-gray-400'}`}>
         {name}
       </span>
       {isManaging && onDelete && (
+        // 28px badge inside a 44px hit area; deleting asks first, since a stray tap
+        // used to wipe a child's profile with no way back.
         <button
-          onClick={onDelete}
-          className="absolute -top-1 -left-1 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center shadow hover:bg-red-600 active:scale-90"
+          type="button"
+          onClick={() => {
+            if (window.confirm(`למחוק את הפרופיל של ${name}?`)) onDelete();
+          }}
+          className="absolute -top-3 -left-3 w-11 h-11 flex items-center justify-center group"
           aria-label={`מחק פרופיל ${name}`}
         >
-          ×
+          <span className="w-7 h-7 bg-red-600 text-white rounded-full text-base leading-none flex items-center justify-center shadow group-hover:bg-red-700 group-active:scale-90" aria-hidden="true">
+            ×
+          </span>
         </button>
       )}
     </div>

@@ -19,6 +19,9 @@ export type Dir = 'U' | 'D' | 'L' | 'R';
 
 export interface SnakeRefs {
   phase: string;
+  /** Started but not moving yet: the snake waits for the first swipe/arrow, so a
+   *  child who just tapped "start" isn't dead at the wall 2 seconds later. */
+  waiting: boolean;
   snake: Pt[];
   dir: Dir;
   nextDir: Dir;

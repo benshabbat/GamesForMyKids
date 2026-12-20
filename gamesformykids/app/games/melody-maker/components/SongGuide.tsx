@@ -44,7 +44,7 @@ export default function SongGuide({
           onClick={onExitLearning}
           className="text-sm text-gray-500 underline mt-1 hover:text-gray-700"
         >
-          ← חזור לנגינה חופשית
+          → חזור לנגינה חופשית
         </button>
       </div>
     );

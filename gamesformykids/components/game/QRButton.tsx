@@ -27,9 +27,11 @@ export default function QRButton({ gameType }: Props) {
 
   return (
     <>
+      {/* Lifts above the offline banner / championship bar while they show (OfflineBanner and
+          ChampionshipOverlay publish their heights as these variables). */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 inset-s-4 z-40 bg-white/90 backdrop-blur-sm rounded-full p-2.5 shadow-lg border border-gray-200 hover:bg-indigo-50 hover:border-indigo-300 transition-[background-color,border-color]"
+        className="fixed bottom-[calc(1rem_+_var(--gfk-offline-bar-h,0px)_+_var(--gfk-champ-bar-h,0px))] inset-s-4 z-40 flex min-h-11 min-w-11 items-center justify-center bg-white/90 backdrop-blur-sm rounded-full p-2.5 shadow-lg border border-gray-200 hover:bg-indigo-50 hover:border-indigo-300 transition-[background-color,border-color]"
         aria-label="הצג קוד QR"
         title="קוד QR לשיתוף"
       >
@@ -44,8 +46,13 @@ export default function QRButton({ gameType }: Props) {
           <div className="bg-white rounded-3xl p-6 max-w-xs w-full shadow-2xl text-center" dir="rtl" role="dialog" aria-modal="true" aria-label="שתף את המשחק">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-bold text-indigo-900">שתף את המשחק</h2>
-              <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-600">
-                <X className="w-5 h-5" />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="סגור"
+                className="-m-2 flex min-h-11 min-w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-800"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -58,7 +65,7 @@ export default function QRButton({ gameType }: Props) {
               />
             </div>
 
-            <p className="text-xs text-gray-500 mb-4 break-all">{gameUrl}</p>
+            <p className="text-xs text-gray-600 mb-4 break-all">{gameUrl}</p>
 
             <div className="flex gap-2">
               <button

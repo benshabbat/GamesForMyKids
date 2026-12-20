@@ -4,9 +4,11 @@ import { useSoundToggle } from '@/hooks/shared/audio/useSoundToggle';
 
 const VARIANT_CLASSES = {
   // Hidden while a game's top navigation is on screen (it carries the inline
-  // toggle), so the floating button never covers part of the play area.
+  // toggle), so the floating button never covers part of the play area. Lifts above
+  // the offline banner / championship bar while they show (their heights are
+  // published as these variables by OfflineBanner and ChampionshipOverlay).
   floating:
-    'fixed bottom-4 inset-s-4 z-50 min-h-11 min-w-11 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 backdrop-blur-sm [body[data-game-nav]_&]:hidden',
+    'fixed bottom-[calc(1rem_+_var(--gfk-offline-bar-h,0px)_+_var(--gfk-champ-bar-h,0px))] inset-s-4 z-50 min-h-11 min-w-11 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 backdrop-blur-sm [body[data-game-nav]_&]:hidden',
   // Sized like the other buttons in UniversalGameNavigation.
   inline:
     'py-2 px-3 md:py-3 md:px-4 rounded-xl bg-white/90 dark:bg-gray-800/90 shadow-lg border-2 border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 backdrop-blur-sm',

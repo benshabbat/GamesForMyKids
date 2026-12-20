@@ -21,9 +21,10 @@ export const FRACTION_QUESTIONS: FractionQuestion[] = [
   { id: 9,  numerator: 1, denominator: 6,  display: '1/6',  description: 'שישית (1/6)',     wrongOptions: ['חמישית','רבע','שמינית'], wrongDisplays: ['1/5','1/4','1/8'] },
   { id: 10, numerator: 1, denominator: 8,  display: '1/8',  description: 'שמינית (1/8)',    wrongOptions: ['שישית','רבע','עשירית'], wrongDisplays: ['1/6','1/4','1/10'] },
   { id: 11, numerator: 4, denominator: 5,  display: '4/5',  description: 'ארבע חמישיות',    wrongOptions: ['שלוש חמישיות','שלושה רבעים','שני שלישים'], wrongDisplays: ['3/5','3/4','2/3'] },
-  { id: 12, numerator: 5, denominator: 6,  display: '5/6',  description: 'חמישה שישיות',    wrongOptions: ['שלושה רבעים','שני שלישים','שלוש חמישיות'], wrongDisplays: ['3/4','2/3','3/5'] },
+  { id: 12, numerator: 5, denominator: 6,  display: '5/6',  description: 'חמש שישיות',      wrongOptions: ['שלושה רבעים','שני שלישים','שלוש חמישיות'], wrongDisplays: ['3/4','2/3','3/5'] },
   { id: 13, numerator: 1, denominator: 10, display: '1/10', description: 'עשירית (1/10)',   wrongOptions: ['שמינית','שישית','חמישית'], wrongDisplays: ['1/8','1/6','1/5'] },
   { id: 14, numerator: 3, denominator: 8,  display: '3/8',  description: 'שלוש שמיניות',   wrongOptions: ['שליש','חצי','רבע'], wrongDisplays: ['1/3','1/2','1/4'] },
-  { id: 15, numerator: 7, denominator: 8,  display: '7/8',  description: 'שבע שמיניות',    wrongOptions: ['שלושה רבעים','חמישה שישיות','שני שלישים'], wrongDisplays: ['3/4','5/6','2/3'] },
+  { id: 15, numerator: 7, denominator: 8,  display: '7/8',  description: 'שבע שמיניות',    wrongOptions: ['שלושה רבעים','חמש שישיות','שני שלישים'], wrongDisplays: ['3/4','5/6','2/3'] },
 ];
-
+
+

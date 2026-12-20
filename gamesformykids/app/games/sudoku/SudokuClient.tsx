@@ -108,7 +108,7 @@ export default function SudokuClient() {
           </button>
 
           <Link href="/" className="mt-4 block text-sm text-sky-400 hover:text-sky-600" dir="rtl">
-            ← חזרה לבית
+            → חזרה לבית
           </Link>
         </div>
       )}

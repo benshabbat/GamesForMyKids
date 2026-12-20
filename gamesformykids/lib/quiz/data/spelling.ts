@@ -16,7 +16,7 @@ export const SPELLING_WORDS: SpellingWord[] = [
   { id: 6,  word: 'ספר',       emoji: '📚', hint: 'קוראים אותו',             wrong: ['ספור', 'ספרר', 'סיפר'] },
   { id: 7,  word: 'בית',       emoji: '🏠', hint: 'גרים בו',                 wrong: ['ביית', 'בייט', 'בייאת'] },
   { id: 8,  word: 'אריה',      emoji: '🦁', hint: 'מלך החיות',              wrong: ['אריא', 'ארייה', 'אריאה'] },
-  { id: 9,  word: 'ילד',       emoji: '👦', hint: 'ילד קטן',                 wrong: ['יילד', 'ילוד', 'יוולד'] },
+  { id: 9,  word: 'ילד',       emoji: '👦', hint: 'לא מבוגר',                wrong: ['יילד', 'ילוד', 'יוולד'] },
   { id: 10, word: 'ירוק',      emoji: '🟢', hint: 'צבע הדשא',               wrong: ['ירואק', 'יארוק', 'ירוקק'] },
   { id: 11, word: 'עץ',        emoji: '🌳', hint: 'גדל באדמה',              wrong: ['אץ', 'עצ', 'עיץ'] },
   { id: 12, word: 'פרח',       emoji: '🌸', hint: 'ריחני וצבעוני',          wrong: ['פרחח', 'פרוח', 'פיירח'] },

@@ -28,9 +28,11 @@ export function formatPlayTime(startMs: number | null): string {
 }
 
 /**
- * Parental screen-time limit: records when the session started, checks once a
- * minute whether the limit has been reached, and offers a one-time 5-minute
- * extension or finishing (which resets the session and goes home).
+ * Parental screen-time limit: records when the day's session started, checks
+ * once a minute whether the limit has been reached, and offers a one-time
+ * 5-minute extension or going home. Going home does NOT restart the clock —
+ * that let a child tap "finish" and get the full limit again. Games stay
+ * locked until midnight, or until a parent raises/removes the limit in settings.
  */
 export function useScreenTimeLimit() {
   const router = useRouter();
@@ -40,7 +42,6 @@ export function useScreenTimeLimit() {
     extended,
     ensureSessionStart,
     extend5Minutes,
-    resetSession,
   } = useScreenTimeStore();
 
   const [expired, setExpired] = useState(false);
@@ -70,7 +71,6 @@ export function useScreenTimeLimit() {
   };
 
   const finish = () => {
-    resetSession();
     setDismissed(true);
     router.push('/');
   };

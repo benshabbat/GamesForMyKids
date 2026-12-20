@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               href="/"
               className="rounded-xl px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
             >
-              ← חזרה לאתר
+              → חזרה לאתר
             </Link>
           </nav>
         </header>

@@ -7,8 +7,10 @@ export default function PWAInstallBanner() {
   if (!visible) return null;
 
   return (
+    // Starts above the floating sound toggle (bottom-4 + 44px, same corner) so neither covers
+    // the other, and above the offline banner while it shows.
     <div
-      className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-4 md:left-auto md:w-80 z-50 bg-white rounded-2xl shadow-2xl border border-purple-100 p-4 flex items-center gap-3"
+      className="fixed bottom-[calc(4.5rem_+_var(--gfk-offline-bar-h,0px))] inset-x-4 md:inset-x-auto md:right-4 md:left-auto md:w-80 z-50 bg-white rounded-2xl shadow-2xl border border-purple-100 p-4 flex items-center gap-3"
       dir="rtl"
       role="banner"
     >

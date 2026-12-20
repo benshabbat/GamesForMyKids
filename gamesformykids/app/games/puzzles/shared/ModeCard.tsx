@@ -10,7 +10,7 @@ export default function ModeCard({ onClick, icon, iconBgClass, title, descriptio
         <div className={`w-20 h-20 ${iconBgClass} rounded-full flex items-center justify-center mx-auto mb-4`}>
           {icon}
         </div>
-        <h3 className="text-2xl font-bold text-gray-800 mb-3">{title}</h3>
+        <h2 className="text-2xl font-bold text-gray-800 mb-3">{title}</h2>
         <p className="text-gray-600 mb-4">{description}</p>
         <div className="flex justify-center gap-2 text-2xl mb-4">
           {emojis.map((e, i) => <span key={i}>{e}</span>)}

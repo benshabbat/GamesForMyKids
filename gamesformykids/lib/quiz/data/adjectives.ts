@@ -25,6 +25,6 @@ export const ADJECTIVE_QUESTIONS: AdjectiveQuestion[] = [
   { id: 16, question: "📱 הטלפון שקנינו היום הוא...",      answer: "חדש",    emoji: "📱", wrongOptions: ["ישן",   "גדול",  "כבד"]    },
   { id: 17, question: "📚 הספר של סבא מלפני 50 שנה הוא...",        answer: "ישן",    emoji: "📚", wrongOptions: ["חדש",   "קטן",   "כבד"]    },
   { id: 18, question: "👕 הבגד שיצא מהכביסה הוא...",       answer: "נקי",    emoji: "👕", wrongOptions: ["מלוכלך","ישן",   "רטוב"]   },
-  { id: 19, question: "😴 הילד עייף — הוא...",     answer: "עייף",   emoji: "😴", wrongOptions: ["שמח",   "ערני",  "רעב"]    },
+  { id: 19, question: "😴 הילד פיהק ורוצה לישון — הוא...", answer: "עייף",   emoji: "😴", wrongOptions: ["שמח",   "ערני",  "רעב"]    },
   { id: 20, question: "😡 מה זה 'כועס'?",           answer: "לא שמח ורוצה לצעוק", emoji: "😡", wrongOptions: ["עייף ורוצה לישון", "שמח ורוצה לקפץ", "עצוב ורוצה לבכות"] },
 ];

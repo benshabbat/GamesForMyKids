@@ -9,7 +9,7 @@ export default function GuestButton({ onContinueAsGuest }: GuestButtonProps) {
     <>
       <button
         onClick={onContinueAsGuest}
-        className="w-full flex items-center justify-center px-4 py-4 rounded-lg shadow-sm bg-green-600 text-white hover:bg-green-700 transition-colors text-lg font-semibold"
+        className="w-full flex items-center justify-center px-4 py-4 rounded-lg shadow-sm bg-green-700 text-white hover:bg-green-800 transition-colors text-lg font-semibold"
       >
         <span className="text-2xl me-3">{LOGIN_LABELS.guestEmoji}</span>
         {LOGIN_LABELS.guestPlay}

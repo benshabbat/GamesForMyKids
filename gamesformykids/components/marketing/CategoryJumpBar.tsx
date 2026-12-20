@@ -1,25 +1,46 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { GAME_CATEGORIES } from '@/lib/constants/gameCategories';
 import { useHomePageStore } from '@/lib/stores';
 
-export default function CategoryJumpBar() {
+/** How long to wait for a category section to mount (tab switch + deferred grid render). */
+const SCROLL_WAIT_MS = 2000;
+
+interface CategoryJumpBarProps {
+  /** Called before jumping, to bring the games grid on screen (the home page switches to the games tab). */
+  onJump?: () => void;
+}
+
+export default function CategoryJumpBar({ onJump }: CategoryJumpBarProps) {
   const showCategoriesView = useHomePageStore((s) => s.showCategoriesView);
+  const frameRef = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
   const handleClick = useCallback((key: string) => {
+    onJump?.();
     showCategoriesView();
-    // Let the view render before scrolling
-    setTimeout(() => {
+    // The section may not exist yet: switching tabs mounts the grid, and the home page
+    // renders it in a deferred pass. Scroll as soon as it appears.
+    cancelAnimationFrame(frameRef.current);
+    const deadline = performance.now() + SCROLL_WAIT_MS;
+    const scrollWhenReady = () => {
       const el = document.getElementById(`category-${key}`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 50);
-  }, [showCategoriesView]);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (performance.now() < deadline) {
+        frameRef.current = requestAnimationFrame(scrollWhenReady);
+      }
+    };
+    frameRef.current = requestAnimationFrame(scrollWhenReady);
+  }, [onJump, showCategoriesView]);
 
   return (
+    // top-0: the home header above isn't sticky, so the bar pins to the top of the screen.
     <div
       dir="rtl"
-      className="sticky top-16 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700 shadow-sm"
+      className="sticky top-0 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700 shadow-sm"
     >
       <div className="overflow-x-auto scrollbar-none">
         <div className="flex gap-1 px-3 py-2 min-w-max">

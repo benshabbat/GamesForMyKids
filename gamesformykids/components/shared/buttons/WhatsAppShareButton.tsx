@@ -18,9 +18,9 @@ export default function WhatsAppShareButton({ text, url, className }: Props) {
   return (
     <button
       onClick={handleClick}
-      className={className ?? 'mt-3 w-full py-2.5 rounded-2xl bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1ebe5d] active:scale-95 transition-[transform,background-color] flex items-center justify-center gap-2'}
+      className={className ?? 'mt-3 w-full py-2.5 rounded-2xl bg-[#0E7A3E] text-white font-semibold text-sm hover:bg-[#0B6633] active:scale-95 transition-[transform,background-color] flex items-center justify-center gap-2'}
     >
-      <span>📲</span>
+      <span aria-hidden="true">📲</span>
       <span>שתף בוואצאפ</span>
     </button>
   );

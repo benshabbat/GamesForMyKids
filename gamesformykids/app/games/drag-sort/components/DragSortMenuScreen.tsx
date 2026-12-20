@@ -14,7 +14,7 @@ export function DragSortMenuScreen({ onStart }: { onStart: (i: number) => void }
       description="גרור כל פריט לקטגוריה הנכונה!"
       footer={
         <Link href="/" className="mt-5 inline-block text-sm text-gray-400 hover:text-gray-600">
-          ← חזרה לבית
+          → חזרה לבית
         </Link>
       }
     >

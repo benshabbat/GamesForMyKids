@@ -40,7 +40,7 @@ export default function FroggerGame() {
         )}
         {phase === 'dead' && (
           <CanvasGameOverOverlay
-            emoji="💀"
+            emoji="😵"
             title="נגמרו החיים!"
             score={score}
             scoreBgClass="bg-green-50"

@@ -66,7 +66,7 @@ export default function EncyclopediaCard() {
           onClick={closeCard}
           className="mb-4 bg-white rounded-xl px-4 py-2 shadow text-blue-700 font-bold"
         >
-          ← חזרה
+          → חזרה
         </button>
 
         <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">

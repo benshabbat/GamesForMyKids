@@ -28,13 +28,13 @@ export const BLESSING_QUESTIONS: BlessingQuestion[] = [
   },
   {
     id: 4, emoji: '🧃', category: 'food',
-    situation: 'לפני שותים מיץ תפוזים',
+    situation: 'לפני ששותים מיץ תפוזים',
     answer: 'שהכל נהיה בדברו',
     wrongOptions: ['בורא פרי הגפן', 'בורא פרי העץ', 'המוציא לחם מן הארץ'],
   },
   {
     id: 5, emoji: '🍇', category: 'food',
-    situation: 'לפני שותים יין',
+    situation: 'לפני ששותים יין',
     answer: 'בורא פרי הגפן',
     wrongOptions: ['שהכל נהיה בדברו', 'בורא פרי העץ', 'בורא פרי האדמה'],
   },
@@ -142,7 +142,7 @@ export const BLESSING_QUESTIONS: BlessingQuestion[] = [
   },
   {
     id: 23, emoji: '💧', category: 'food',
-    situation: 'לפני שותים מים',
+    situation: 'לפני ששותים מים',
     answer: 'שהכל נהיה בדברו',
     wrongOptions: ['בורא פרי הגפן', 'בורא פרי האדמה', 'בורא פרי העץ'],
   },
