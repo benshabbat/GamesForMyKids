@@ -107,7 +107,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
   "bugs-insects": {
     title: "🦋 חרקים ופרפרים 🐛",
     subTitle: "עולם זעיר ומרתק!",
-    itemsTitle: "החרקים שנלמד:",
+    itemsTitle: "החרקים והחיות הקטנות שנלמד:",
     itemsDescription: "לחץ על חרק כדי לגלות עליו!",
     steps: [
       { icon: "🦋", title: "1. תראה", description: "איזה חרק אני מציג" },

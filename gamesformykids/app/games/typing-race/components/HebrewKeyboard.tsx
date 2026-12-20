@@ -13,9 +13,10 @@ interface Props {
 
 export default function HebrewKeyboard({ onKey, targetLetter }: Props) {
   return (
-    <div dir="rtl" className="mt-4 flex flex-col gap-1.5 items-center select-none">
+    // Left-to-right like the physical keyboard, so ק sits where the child's own ק key is.
+    <div dir="ltr" className="mt-4 flex flex-col gap-1 sm:gap-1.5 items-center select-none w-full">
       {HEBREW_KEYBOARD_ROWS.map((row, rowIdx) => (
-        <div key={rowIdx} className="flex gap-1.5 justify-center flex-wrap">
+        <div key={rowIdx} className="flex gap-1 sm:gap-1.5 justify-center w-full">
           {row.map((letter) => {
             const isTarget = letter === targetLetter;
             return (
@@ -23,7 +24,7 @@ export default function HebrewKeyboard({ onKey, targetLetter }: Props) {
                 key={letter}
                 onClick={() => onKey(letter)}
                 className={`
-                  w-9 h-10 sm:w-10 sm:h-11 rounded-lg text-base font-bold
+                  flex-1 min-w-0 max-w-10 h-11 rounded-lg text-base font-bold
                   border-2 transition-all duration-100 active:scale-90
                   ${isTarget
                     ? 'bg-blue-500 border-blue-600 text-white shadow-md shadow-blue-300'

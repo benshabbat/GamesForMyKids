@@ -17,7 +17,7 @@ export const TIME_CLOCK_CONSTANTS: Record<string, BaseGameItem> = {
   TUESDAY: { ...weekday("tuesday"), color: "bg-green-400", sound: [523, 523, 523] },
   WEDNESDAY: { ...weekday("wednesday"), color: "bg-purple-400", sound: [554, 554, 554] },
   THURSDAY: { ...weekday("thursday"), color: "bg-orange-400", sound: [587, 587, 587] },
-  FRIDAY_SHABBAT: { name: "friday_shabbat", hebrew: "יום שישי - שבת", hebrewNikud: "יוֹם שִׁישִׁי - שַׁבָּת", english: "Friday Shabbat", emoji: "🕯️", color: "bg-yellow-600", sound: [587, 659, 698] },
+  FRIDAY_SHABBAT: { name: "friday_shabbat", hebrew: "יום שישי - ערב שבת", hebrewNikud: "יוֹם שִׁישִׁי - עֶרֶב שַׁבָּת", english: "Friday - Shabbat Eve", emoji: "🕯️", color: "bg-yellow-600", sound: [587, 659, 698] },
   SATURDAY_FAMILY: { name: "saturday_family", hebrew: "יום שבת - משפחה", hebrewNikud: "יוֹם שַׁבָּת - מִשְׁפָּחָה", english: "Saturday Family", emoji: "👨‍👩‍👧‍👦", color: "bg-green-400", sound: [523, 587, 622] },
 
   // חודשים ועונות

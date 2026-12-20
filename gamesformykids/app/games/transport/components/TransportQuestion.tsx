@@ -1,5 +1,7 @@
 'use client';
 
+import { useMemo } from 'react';
+import { shuffle } from '@/lib/utils';
 import type { TransportQuestion as TQ } from '../data/transport';
 import { answerButtonClass } from '@/lib/quiz/answerButtonClass';
 
@@ -19,6 +21,8 @@ export default function TransportQuestion({
   currentQuestion, onSelect, index, total, score, selected, isCorrect, phase, onNext,
 }: Props) {
   const answered = phase === 'answered' || selected !== null;
+  // Answers in a random order, drawn once per question — the data keeps the right one in the middle.
+  const order = useMemo(() => shuffle(currentQuestion.answers.map((_, i) => i)), [currentQuestion]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 to-blue-100 flex flex-col p-4">
@@ -38,7 +42,7 @@ export default function TransportQuestion({
           )}
         </div>
         <div className="grid grid-cols-2 gap-3 w-full max-w-md">
-          {currentQuestion.answers.map((ans, idx) => (
+          {order.map((idx) => (
             <button key={idx} onClick={() => onSelect(idx)} disabled={answered}
               className={`py-3 px-4 rounded-xl font-bold text-center shadow active:scale-95 transition ${answerButtonClass(
                 idx === currentQuestion.correctIndex,
@@ -46,7 +50,7 @@ export default function TransportQuestion({
                 answered,
                 'bg-white text-gray-800 border-2 border-blue-200 hover:border-blue-400',
               )}`}>
-              {ans}
+              {currentQuestion.answers[idx]}
             </button>
           ))}
         </div>

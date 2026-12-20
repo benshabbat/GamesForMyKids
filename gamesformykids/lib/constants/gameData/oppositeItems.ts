@@ -17,7 +17,7 @@ export const OPPOSITES_ITEMS: BaseGameItem[] = [
   { name: "down",   hebrew: "למטה", hebrewNikud: "לְמַטָּה",    english: "Down",   emoji: "⬇️",  color: "bg-gradient-to-br from-slate-400 to-slate-600" },
   { name: "open",   hebrew: "פתוח", hebrewNikud: "פָּתוּחַ",    english: "Open",   emoji: "🚪",  color: "bg-gradient-to-br from-emerald-400 to-emerald-600" },
   { name: "closed", hebrew: "סגור", hebrewNikud: "סָגוּר",    english: "Closed", emoji: "🔒",  color: "bg-gradient-to-br from-rose-400 to-rose-600" },
-  { name: "clean",  hebrew: "נקי", hebrewNikud: "נָקִי",     english: "Clean",  emoji: "✅",  color: "bg-gradient-to-br from-lime-400 to-lime-600" },
+  { name: "clean",  hebrew: "נקי", hebrewNikud: "נָקִי",     english: "Clean",  emoji: "🧼",  color: "bg-gradient-to-br from-lime-400 to-lime-600" },
   { name: "dirty",  hebrew: "מלוכלך", hebrewNikud: "מְלֻכְלָךְ",  english: "Dirty",  emoji: "🐷",  color: "bg-gradient-to-br from-amber-600 to-stone-600" },
   { name: "heavy",  hebrew: "כבד", hebrewNikud: "כָּבֵד",     english: "Heavy",  emoji: "🏋️", color: "bg-gradient-to-br from-gray-500 to-gray-700" },
   { name: "light",  hebrew: "קל", hebrewNikud: "קַל",      english: "Light",  emoji: "🪶",  color: "bg-gradient-to-br from-pink-300 to-pink-500" },

@@ -78,19 +78,19 @@ export const WORD_WHEEL_QUESTIONS: WordWheelQuestion[] = [
     id: 11, letter: 'ר', category: 'פעלים', categoryEmoji: '⚡',
     prompt: 'מְצָא פְּעֻלָּה שֶׁמַּתְחִילָה בְּ-ר!',
     answer: 'רץ', answerEmoji: '🏃',
-    wrongOptions: ['קופץ', 'ישן', 'שר'], wrongEmojis: ['🏃‍♂️', '😴', '🎤'],
+    wrongOptions: ['קופץ', 'ישן', 'שר'], wrongEmojis: ['🤸', '😴', '🎤'],
   },
   {
     id: 12, letter: 'ש', category: 'פעלים', categoryEmoji: '⚡',
     prompt: 'מְצָא פְּעֻלָּה שֶׁמַּתְחִילָה בְּ-ש!',
     answer: 'שר', answerEmoji: '🎤',
-    wrongOptions: ['רץ', 'קופץ', 'ישן'], wrongEmojis: ['🏃', '🏃‍♂️', '😴'],
+    wrongOptions: ['רץ', 'קופץ', 'ישן'], wrongEmojis: ['🏃', '🤸', '😴'],
   },
   {
     id: 13, letter: 'י', category: 'פעלים', categoryEmoji: '⚡',
     prompt: 'מְצָא פְּעֻלָּה שֶׁמַּתְחִילָה בְּ-י!',
     answer: 'ישן', answerEmoji: '😴',
-    wrongOptions: ['רץ', 'שר', 'קופץ'], wrongEmojis: ['🏃', '🎤', '🏃‍♂️'],
+    wrongOptions: ['רץ', 'שר', 'קופץ'], wrongEmojis: ['🏃', '🎤', '🤸'],
   },
   {
     id: 14, letter: 'ק', category: 'פעלים', categoryEmoji: '⚡',

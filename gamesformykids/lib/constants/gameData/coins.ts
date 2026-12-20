@@ -8,8 +8,8 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '10 Agorot',
     emoji: '🪙',
     digit: '10',
-    color: 'bg-gradient-to-br from-gray-300 to-gray-500 text-gray-900',
-    funFact: 'המטבע הקטן ביותר בישראל',
+    color: 'bg-gradient-to-br from-yellow-300 to-amber-500 text-amber-950',
+    funFact: 'המטבע עם הערך הנמוך ביותר בישראל',
   },
   {
     name: 'coin-50ag',
@@ -18,7 +18,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '50 Agorot',
     emoji: '🪙',
     digit: '50',
-    color: 'bg-gradient-to-br from-gray-500 to-gray-700',
+    color: 'bg-gradient-to-br from-yellow-400 to-amber-600 text-amber-950',
     funFact: 'חצי שקל — בדיוק',
   },
   {
@@ -28,7 +28,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '1 Shekel',
     emoji: '🪙',
     digit: '₪1',
-    color: 'bg-gradient-to-br from-yellow-300 to-yellow-500 text-amber-950',
+    color: 'bg-gradient-to-br from-gray-200 to-gray-400 text-gray-900',
     funFact: 'המטבע הבסיסי של ישראל',
   },
   {
@@ -38,8 +38,8 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '2 Shekels',
     emoji: '🪙',
     digit: '₪2',
-    color: 'bg-gradient-to-br from-yellow-400 to-amber-500 text-amber-950',
-    funFact: 'מטבע כספי עם לב זהב במרכז',
+    color: 'bg-gradient-to-br from-gray-300 to-gray-500 text-gray-900',
+    funFact: 'מטבע כסוף עם שתי קרני שפע',
   },
   {
     name: 'coin-5nis',
@@ -48,8 +48,8 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '5 Shekels',
     emoji: '🪙',
     digit: '₪5',
-    color: 'bg-gradient-to-br from-amber-400 to-orange-500 text-amber-950',
-    funFact: 'מטבע גדול עם ציון לרבית',
+    color: 'bg-gradient-to-br from-slate-300 to-slate-500 text-gray-900',
+    funFact: 'מטבע כסוף עם 12 צלעות',
   },
   {
     name: 'coin-10nis',
@@ -58,7 +58,7 @@ export const ISRAELI_COINS: BaseGameItem[] = [
     english: '10 Shekels',
     emoji: '🪙',
     digit: '₪10',
-    color: 'bg-gradient-to-br from-amber-500 to-yellow-700 text-gray-950',
-    funFact: 'המטבע הגדול ביותר בישראל',
+    color: 'bg-gradient-to-br from-gray-300 via-yellow-400 to-gray-300 text-gray-950',
+    funFact: 'המטבע עם הערך הגבוה ביותר בישראל',
   },
 ];

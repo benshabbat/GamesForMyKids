@@ -10,10 +10,12 @@ test.describe('Animals game', () => {
 
   test('shows start screen with difficulty and start buttons', async ({ page }) => {
     await page.goto('/games/animals');
-    const buttons = page.getByRole('button');
-    // Wait for at least 2 buttons (DifficultyPicker + start button) to be rendered
-    await expect(buttons.nth(1)).toBeVisible({ timeout: 10_000 });
-    expect(await buttons.count()).toBeGreaterThanOrEqual(2);
+    // Look for the start screen's own buttons, not a count of any buttons: a count taken
+    // while the loading screen hands over to the start screen can see either one.
+    await expect(page.getByRole('button', { name: /בואו נתחיל לשחק/ })).toBeVisible({ timeout: 10_000 });
+    for (const level of ['קל', 'בינוני', 'קשה']) {
+      await expect(page.getByRole('button', { name: level, exact: true })).toBeVisible();
+    }
   });
 
   test('clicking start begins the game and hides the start screen', async ({ page }) => {

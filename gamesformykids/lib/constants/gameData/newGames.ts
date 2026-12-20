@@ -53,8 +53,8 @@ export const RECYCLING_PRONUNCIATIONS = createPronunciationDictionary(RECYCLING_
 export const WORLD_FOOD_CONFIG = {
   ...DEFAULT_GAME_CONFIG,
   title: "משחק מזון מסביב לעולם",
-  subTitle: "הכר מתאכלים מתרבויות שונות!",
-  description: "גלה מתאכלים מדהימים מרחבי העולם ולמד על תרבויות שונות!",
+  subTitle: "הכר מאכלים מתרבויות שונות!",
+  description: "גלה מאכלים מדהימים מרחבי העולם ולמד על תרבויות שונות!",
   instructions: "לחץ על המאכל הנכון כשאתה שומע את השם שלו",
 };
 

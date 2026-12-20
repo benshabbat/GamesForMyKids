@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import type { SNLQuestion } from '../data/questions';
 import { LADDERS, SNAKES } from '../snakesLaddersStore';
 import { shuffle } from '@/lib/utils';
+import { MathText } from '@/components/game/shared/MathText';
 
 interface Props {
   question: SNLQuestion;
@@ -33,7 +34,7 @@ export default function QuizPopup({ question, square, specialType, playerName, p
 
         <div className="bg-gray-50 rounded-xl p-4 w-full text-center">
           <div className="text-3xl mb-2">{question.emoji}</div>
-          <p className="text-lg font-bold text-gray-800" dir="rtl">{question.question}</p>
+          <p className="text-lg font-bold text-gray-800" dir="rtl"><MathText text={question.question} /></p>
         </div>
 
         {isAI ? (

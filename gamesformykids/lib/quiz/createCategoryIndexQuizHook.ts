@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { shuffle } from '@/lib/utils';
 
@@ -23,7 +23,12 @@ export function createCategoryIndexQuizHook<
     const { phase, current, begin, answer, reset } = useQuizSession<Q>(config.gameType);
     const [category, setCategory] = useState<Category>(config.allCategory);
 
-    const choices      = current ? current.answers.map((_, i) => String(i)) : [];
+    // Answer indices in a random order, drawn once per question: the data lists the right
+    // answer at a fixed position (often the same one), so unshuffled it is guessable.
+    const choices = useMemo(
+      () => (current ? shuffle(current.answers.map((_, i) => String(i))) : []),
+      [current],
+    );
     const correctLabel = current ? String(current.correctIndex) : '';
 
     const startGame = useCallback((cat: Category = config.allCategory) => {

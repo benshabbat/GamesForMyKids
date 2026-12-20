@@ -23,7 +23,7 @@ export const CAPITAL_QUESTIONS: CapitalQuestion[] = [
   { id: 13, country: 'מקסיקו',     flag: '🇲🇽', capital: 'מקסיקו סיטי',  wrongOptions: ['גדלחרה', 'מונטריי', 'קנקון'] },
   { id: 14, country: 'ארגנטינה',   flag: '🇦🇷', capital: 'בואנוס איירס',  wrongOptions: ['קורדובה', 'רוסאריו', 'מנדוסה'] },
   { id: 15, country: 'מצרים',      flag: '🇪🇬', capital: 'קהיר',          wrongOptions: ['אלכסנדריה', 'לוקסור', 'אסואן'] },
-  { id: 16, country: 'דרום אפריקה', flag: '🇿🇦', capital: 'פרטוריה',      wrongOptions: ['יוהנסבורג', 'קייפ טאון', 'דרבן'] },
+  { id: 16, country: 'דרום אפריקה', flag: '🇿🇦', capital: 'פרטוריה',      wrongOptions: ['יוהנסבורג', 'קימברלי', 'דרבן'] },
   { id: 17, country: 'טורקיה',     flag: '🇹🇷', capital: 'אנקרה',         wrongOptions: ['איסטנבול', 'איזמיר', 'בורסה'] },
   { id: 18, country: 'פולין',      flag: '🇵🇱', capital: 'ורשה',          wrongOptions: ['קרקוב', 'גדנסק', 'פוזנן'] },
   { id: 19, country: 'הולנד',      flag: '🇳🇱', capital: 'אמסטרדם',       wrongOptions: ['רוטרדם', 'האג', 'אוטרכט'] },

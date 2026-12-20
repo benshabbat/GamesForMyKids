@@ -1,6 +1,8 @@
 'use client';
 
+import { useMemo } from 'react';
 import { answerButtonClass } from '@/lib/quiz/answerButtonClass';
+import { shuffle } from '@/lib/utils';
 
 interface Props {
   question: string;
@@ -30,6 +32,9 @@ export default function QuizQuestionCard({
   idleButtonClass = 'bg-white border-2 border-gray-200 text-gray-700 hover:border-blue-400 hover:bg-blue-50',
 }: Props) {
   const answered = selected !== null;
+  // Display order, drawn once per question (`answers` is the question's own array); indices stay
+  // the original ones, so `correctIndex` / `selected` / `onSelect` are unaffected.
+  const order = useMemo(() => shuffle(answers.map((_, i) => i)), [answers]);
 
   return (
     <>
@@ -38,7 +43,7 @@ export default function QuizQuestionCard({
       </div>
 
       <div className="space-y-3 mb-4">
-        {answers.map((answer, idx) => (
+        {order.map((idx) => (
           <button
             key={idx}
             onClick={() => onSelect(idx)}
@@ -51,7 +56,7 @@ export default function QuizQuestionCard({
             )}`}
           >
             {answered && idx === correctIndex ? '✅ ' : answered && idx === selected && !isCorrect ? '❌ ' : ''}
-            {answer}
+            {answers[idx]}
           </button>
         ))}
       </div>

@@ -6,7 +6,7 @@ export const NATURE_SOUNDS_CONSTANTS: Record<string, BaseGameItem> = {
   RAIN: { name: "rain", hebrew: "גשם", hebrewNikud: "גֶּשֶׁם", english: "Rain", emoji: "🌧️", color: "bg-blue-400", sound: [220, 277, 330] },
   WIND: { name: "wind", hebrew: "רוח", hebrewNikud: "רוּחַ", english: "Wind", emoji: "💨", color: "bg-gray-300", sound: [196, 247, 294] },
   OCEAN_WAVES: { name: "ocean-waves", hebrew: "גלי ים", hebrewNikud: "גַּלֵּי יָם", english: "Ocean Waves", emoji: "🌊", color: "bg-blue-500", sound: [123, 155, 185] },
-  THUNDER: { name: "thunder", hebrew: "רעם", hebrewNikud: "רַעַם", english: "Thunder", emoji: "⛈️", color: "bg-gray-700", sound: [98, 123, 147] },
+  THUNDER: { name: "thunder", hebrew: "רעם", hebrewNikud: "רַעַם", english: "Thunder", emoji: "🌩️", color: "bg-gray-700", sound: [98, 123, 147] },
   CRICKET: { name: "cricket", hebrew: "צרצר", hebrewNikud: "צְרָצַר", english: "Cricket", emoji: "🦗", color: "bg-green-400", sound: [880, 1108, 1319] },
   FROG: { name: "frog", hebrew: "צפרדע", hebrewNikud: "צְפַרְדֵּעַ", english: "Frog", emoji: "🐸", color: "bg-green-500", sound: [165, 208, 247] },
   OWL: { name: "owl", hebrew: "ינשוף", hebrewNikud: "יַנְשׁוּף", english: "Owl", emoji: "🦉", color: "bg-amber-700", sound: [131, 165, 196] },

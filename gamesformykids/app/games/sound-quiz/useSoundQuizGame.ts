@@ -15,6 +15,10 @@ export interface SoundRound {
   choices: SoundClip[];
 }
 
+function poolFor(cat: SoundCategory | 'all'): SoundClip[] {
+  return cat === 'all' ? SOUND_CLIPS : SOUND_CLIPS.filter((c) => c.category === cat);
+}
+
 function buildRounds(pool: SoundClip[]): SoundRound[] {
   return shuffle(pool).slice(0, ROUNDS).map((clip) => {
     const others = shuffle(pool.filter((c) => c.id !== clip.id)).slice(0, 3);
@@ -28,6 +32,8 @@ export function useSoundQuizGame() {
   // question in the next session.
   const advanceTimer = useTimeout();
   const [choicesRevealed, setChoicesRevealed] = useState(false);
+  // "Play again" replays the category the child picked, not every sound.
+  const [category, setCategory] = useState<SoundCategory | 'all'>('all');
 
   // Hide the choice grid again as soon as a new round loads
   useEffect(() => {
@@ -36,8 +42,8 @@ export function useSoundQuizGame() {
 
   const startGame = useCallback((cat: SoundCategory | 'all') => {
     advanceTimer.clear();
-    const pool = cat === 'all' ? SOUND_CLIPS : SOUND_CLIPS.filter((c) => c.category === cat);
-    begin(buildRounds(pool));
+    setCategory(cat);
+    begin(buildRounds(poolFor(cat)));
   }, [begin, advanceTimer]);
 
   const playSound = useCallback(() => {
@@ -62,8 +68,8 @@ export function useSoundQuizGame() {
 
   const restart = useCallback(() => {
     advanceTimer.clear();
-    reset(buildRounds(SOUND_CLIPS));
-  }, [reset, advanceTimer]);
+    reset(buildRounds(poolFor(category)));
+  }, [reset, advanceTimer, category]);
 
   return { phase, current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart };
 }

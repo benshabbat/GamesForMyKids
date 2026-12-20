@@ -8,6 +8,7 @@ import { SKIP_COUNTING_QUESTIONS } from '@/lib/quiz/data/skip-counting';
 import { VISUAL_ADDITION_QUESTIONS } from '@/lib/quiz/data/visual-addition';
 import { MATH_STORY_QUESTIONS } from '@/lib/quiz/data/math-stories';
 import FractionBar from '@/components/game/quiz/FractionBar';
+import { Equation } from '@/components/game/shared/Equation';
 import { defineConfig } from './types';
 
 /** "2, 4, ___, 8" → "מה המספר החסר בין 4 לבין 8?"; a gap at the end → "2, 4, 6, מה המספר הבא?". */
@@ -59,7 +60,7 @@ export const visualAdditionConfig = defineConfig({
   preview: (
     <div className="grid grid-cols-2 gap-2">
       {['🐸 + 🐸🐸 = 3', '⭐⭐ + ⭐⭐ = 4', '🍎🍎🍎 + 🍎 = 4', '🎈🎈🎈 + 🎈🎈🎈 = 6'].map(s => (
-        <div key={s} className="bg-green-50 rounded-xl px-2 py-1.5 text-xs font-medium text-green-700 text-center">{s}</div>
+        <div key={s} className="bg-green-50 rounded-xl px-2 py-1.5 text-xs font-medium text-green-700 text-center"><Equation>{s}</Equation></div>
       ))}
     </div>
   ),
@@ -71,7 +72,7 @@ export const visualAdditionConfig = defineConfig({
   renderQuestion: (q) => (
     <><div className="text-4xl mb-3">{q.emoji}</div>
       <p className="text-gray-600 text-sm mb-2">{'כמה סה"כ?'}</p>
-      <p className="text-3xl font-black text-green-700">{q.question}</p></>
+      <p className="text-3xl font-black text-green-700"><Equation>{q.question}</Equation></p></>
   ),
   // The sum itself is drawn in emoji, which the speaker can't read: say only what to do.
   speakText: () => 'כמה יש בסך הכול?',
@@ -121,7 +122,7 @@ export const shapes3dConfig = defineConfig({
   questions: QUIZ_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
   getChoices: (q) => {
     const shape = SHAPES_3D.find(s => s.id === q.shapeId)!;
-    return shuffle([q.answer, ...shape.wrongOptions]);
+    return shuffle([q.answer, ...(q.wrongOptions ?? shape.wrongOptions)]);
   },
   isCorrect: (c, q) => c === q.answer,
   getCorrectLabel: (q) => q.answer,
@@ -141,7 +142,7 @@ export const misparBondsConfig = defineConfig({
   preview: (
     <div className="grid grid-cols-2 gap-2">
       {['1 + __ = 3', '__ + 3 = 7', '2 + __ = 5', '__ + 4 = 6'].map(s => (
-        <div key={s} className="bg-green-50 rounded-xl px-2 py-1.5 text-sm font-bold text-green-700 text-center">{s}</div>
+        <div key={s} className="bg-green-50 rounded-xl px-2 py-1.5 text-sm font-bold text-green-700 text-center"><Equation>{s}</Equation></div>
       ))}
     </div>
   ),

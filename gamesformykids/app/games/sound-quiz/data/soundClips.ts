@@ -33,7 +33,7 @@ export const SOUND_CLIPS: SoundClip[] = [
   { id: 'i6',  name: 'סקסופון', nameNikud: 'סַקְסוֹפוֹן', emoji: '🎷', soundText: 'דוּ דוּ דוּ',        category: 'instruments' },
   { id: 'i7',  name: 'בנג\'ו',   emoji: '🪕', soundText: 'טְוַנְג טְוַנְג',     category: 'instruments' },
   { id: 'i9',  name: 'פעמון', nameNikud: 'פַּעֲמוֹן',   emoji: '🔔', soundText: 'דִּינְג דּוֹנְג',      category: 'instruments' },
-  { id: 'i10', name: 'אקורדיון', nameNikud: 'אַקּוֹרְדְּיוֹן', emoji: '🪗', soundText: 'לָה לָה לָלָה',     category: 'instruments' },
+  { id: 'i10', name: 'אקורדיון', nameNikud: 'אַקּוֹרְדְּיוֹן', emoji: '🪗', soundText: 'אוּמְפָּה אוּמְפָּה',     category: 'instruments' },
 
   // ── טבע ────────────────────────────────────────────────────────────────────
   { id: 'n1',  name: 'גשם', nameNikud: 'גֶּשֶׁם',     emoji: '🌧️', soundText: 'טִיף טִיף טִיף',   category: 'nature' },
@@ -43,7 +43,6 @@ export const SOUND_CLIPS: SoundClip[] = [
   { id: 'n5',  name: 'צרצר', nameNikud: 'צְרָצַר',    emoji: '🦗', soundText: 'צְרְ צְרְ צְרְ',     category: 'nature' },
   { id: 'n6',  name: 'מפל', nameNikud: 'מַפָּל',     emoji: '🏞️', soundText: 'שַׁשׁשׁ שַׁשׁשׁ',     category: 'nature' },
   { id: 'n7',  name: 'אש', nameNikud: 'אֵשׁ',      emoji: '🔥', soundText: 'טַרַק טַרַק פִצ',    category: 'nature' },
-  { id: 'n8',  name: 'סופה', nameNikud: 'סוּפָה',    emoji: '🌪️', soundText: 'וּוּוּוּוּ',           category: 'nature' },
   { id: 'n9',  name: 'קרח', nameNikud: 'קֶרַח',     emoji: '🧊', soundText: 'טְרִיק טְרִיק',       category: 'nature' },
   { id: 'n10', name: 'עץ', nameNikud: 'עֵץ',      emoji: '🌲', soundText: 'שְׁרִיקַת עָלִים',      category: 'nature' },
 
@@ -51,12 +50,12 @@ export const SOUND_CLIPS: SoundClip[] = [
   { id: 'h1',  name: 'שעון', nameNikud: 'שָׁעוֹן',    emoji: '⏰', soundText: 'טִיק טָק טִיק טָק',  category: 'household' },
   { id: 'h2',  name: 'טלפון', nameNikud: 'טֶלֶפוֹן',   emoji: '📱', soundText: 'טְרִינג טְרִינג',     category: 'household' },
   { id: 'h3',  name: 'דלת', nameNikud: 'דֶּלֶת',     emoji: '🚪', soundText: 'דַּנְג קְלִיק',          category: 'household' },
-  { id: 'h4',  name: 'מטאטא', nameNikud: 'מַטְאֲטֵא',   emoji: '🧹', soundText: 'שְׁשְׁ שְׁשְׁ',          category: 'household' },
-  { id: 'h5',  name: 'מקלדת', nameNikud: 'מִקְלֶדֶת',   emoji: '⌨️', soundText: 'טַק טַק טַק',         category: 'household' },
-  { id: 'h6',  name: 'כיריים', nameNikud: 'כִּירַיִם',  emoji: '🍳', soundText: 'שִׁישׁ שִׁישׁ שִׁישׁ',    category: 'household' },
-  { id: 'h7',  name: 'חשמלית', nameNikud: 'חַשְׁמַלִּית',  emoji: '🚋', soundText: 'דִינג דוֹנג',           category: 'household' },
+  { id: 'h4',  name: 'מטאטא', nameNikud: 'מַטְאֲטֵא',   emoji: '🧹', soundText: 'סְוִישׁ סְוִישׁ',          category: 'household' },
+  { id: 'h5',  name: 'פופקורן', nameNikud: 'פּוֹפְּקוֹרְן', emoji: '🍿', soundText: 'פּוֹפּ פּוֹפּ פּוֹפּ',  category: 'household' },
+  { id: 'h6',  name: 'מחבת', nameNikud: 'מַחֲבַת',  emoji: '🍳', soundText: 'שִׁישׁ שִׁישׁ שִׁישׁ',    category: 'household' },
+  { id: 'h7',  name: 'קומקום', nameNikud: 'קֻמְקוּם',  emoji: '🫖', soundText: 'פִּיוּוּוּוּ',           category: 'household' },
   { id: 'h8',  name: 'מצלמה', nameNikud: 'מַצְלֵמָה',   emoji: '📷', soundText: 'קְלִיק קְלִיק',          category: 'household' },
-  { id: 'h9',  name: 'מקלחת', nameNikud: 'מִקְלַחַת',   emoji: '🚿', soundText: 'שׁ שׁ שׁ שׁ',           category: 'household' },
+  { id: 'h9',  name: 'מקלחת', nameNikud: 'מִקְלַחַת',   emoji: '🚿', soundText: 'שְׁפְּרִיץ שְׁפְּרִיץ',           category: 'household' },
   { id: 'h10', name: 'מכונת כביסה', nameNikud: 'מְכוֹנַת כְּבִיסָה', emoji: '🧺', soundText: 'גּוּרגּוּר שְׁ שְׁ', category: 'household' },
 ];
 

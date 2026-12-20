@@ -8,8 +8,8 @@ export const VEGETABLES: Record<string, BaseGameItem> = {
   PEPPER: { name: "pepper", hebrew: "פלפל", hebrewNikud: "פִּלְפֵּל", english: "Pepper", emoji: "🫑", color: "bg-green-600", sound: [330, 415, 494], funFact: "פלפל אדום מכיל יותר ויטמין C מתפוז!" },
   ONION: { name: "onion", hebrew: "בצל", hebrewNikud: "בָּצָל", english: "Onion", emoji: "🧅", color: "bg-yellow-600", sound: [294, 370, 440], funFact: "בצל גורם לדמעות כי הוא משחרר גז שמגרה את העיניים!" },
   LETTUCE: { name: "lettuce", hebrew: "חסה", hebrewNikud: "חַסָּה", english: "Lettuce", emoji: "🥬", color: "bg-green-400", sound: [262, 330, 392], funFact: "חסה גדלה בתוך 45 ימים בלבד!" },
-  POTATO: { name: "potato", hebrew: "תפוח אדמה", hebrewNikud: "תַּפּוּחַ אֲדָמָה", english: "Potato", emoji: "🥔", color: "bg-amber-600", sound: [220, 277, 330], funFact: "תפוח אדמה גדל מתחת לאדמה — הוא שורש המצטבר!" },
-  CORN: { name: "corn", hebrew: "תירס", hebrewNikud: "תִּירָס", english: "Corn", emoji: "🌽", color: "bg-yellow-500", sound: [494, 587, 698], funFact: "כל קלח תירס מכיל בדיוק 800 גרגרים בממוצע!" },
+  POTATO: { name: "potato", hebrew: "תפוח אדמה", hebrewNikud: "תַּפּוּחַ אֲדָמָה", english: "Potato", emoji: "🥔", color: "bg-amber-600", sound: [220, 277, 330], funFact: "תפוח אדמה גדל מתחת לאדמה — אבל הוא לא שורש, הוא פקעת שאוגרת מזון!" },
+  CORN: { name: "corn", hebrew: "תירס", hebrewNikud: "תִּירָס", english: "Corn", emoji: "🌽", color: "bg-yellow-500", sound: [494, 587, 698], funFact: "בקלח תירס יש בערך 800 גרגרים!" },
 };
 
 export const ALL_VEGETABLES = createItemsList(VEGETABLES);

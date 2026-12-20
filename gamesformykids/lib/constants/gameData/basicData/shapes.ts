@@ -8,7 +8,7 @@ export const SHAPE_CONSTANTS: Record<string, BaseGameItem> = {
   RECTANGLE: { name: "rectangle", hebrew: "מלבן", hebrewNikud: "מַלְבֵּן", english: "Rectangle", emoji: "▬", color: "bg-purple-500", sound: [294, 370, 440], svg: "rectangle" },
   STAR: { name: "star", hebrew: "כוכב", hebrewNikud: "כּוֹכָב", english: "Star", emoji: "⭐", color: "bg-yellow-500", sound: [392, 494, 587], svg: "star" },
   HEART: { name: "heart", hebrew: "לב", hebrewNikud: "לֵב", english: "Heart", emoji: "❤️", color: "bg-pink-500", sound: [587, 698, 784], svg: "heart" },
-  DIAMOND: { name: "diamond", hebrew: "מעויין", hebrewNikud: "מְעֻיָּן", english: "Diamond", emoji: "🔶", color: "bg-indigo-500", sound: [277, 349, 415], svg: "diamond" },
+  DIAMOND: { name: "diamond", hebrew: "מעוין", hebrewNikud: "מְעֻיָּן", english: "Diamond", emoji: "🔶", color: "bg-indigo-500", sound: [277, 349, 415], svg: "diamond" },
   OVAL: { name: "oval", hebrew: "אליפסה", hebrewNikud: "אֶלִיפְּסָה", english: "Oval", emoji: "🥚", color: "bg-teal-500", sound: [220, 277, 330], svg: "oval" }
 };
 

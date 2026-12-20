@@ -58,6 +58,15 @@ describe('useRiddlesProGame', () => {
     expect(speakMock).toHaveBeenCalledWith(result.current.current!.riddle, { interrupt: true });
   });
 
+  it('shows every answer button without nikud, so the right one does not stand out', () => {
+    const { result } = renderHook(() => useRiddlesProGame());
+    act(() => result.current.startGame());
+
+    expect(result.current.choices.some(c => /[\u0591-\u05C7]/.test(c))).toBe(false);
+    act(() => result.current.selectAnswer(result.current.choices.find(c => !result.current.current!.wrongOptions.includes(c))!));
+    expect(result.current.lastCorrect).toBe(true);
+  });
+
   it('gives 3, 2 or 1 points depending on how many clues were used, and records the answer', () => {
     const { result } = renderHook(() => useRiddlesProGame());
     act(() => result.current.startGame());

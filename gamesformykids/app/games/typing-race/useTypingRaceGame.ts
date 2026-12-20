@@ -6,6 +6,7 @@ import { percentOf } from '@/lib/utils/arcadeMedal';
 import { useTypingRaceStore } from './typingRaceStore';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { TYPING_WORD_PRONUNCIATIONS } from './typingWordBank';
+import { hebrewLetterFromKey } from './hebrewKeyMap';
 
 const LEVEL_NUMBER = { easy: 1, medium: 2, hard: 3 } as const;
 
@@ -39,6 +40,20 @@ export function useTypingRaceGame() {
       speakHebrew(TYPING_WORD_PRONUNCIATIONS[currentWord] ?? currentWord, { interrupt: true });
     }
   }, [phase, currentWord, currentIndex]);
+
+  // A real keyboard types too, not only the on-screen one.
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const letter = hebrewLetterFromKey(e);
+      if (!letter) return;
+      e.preventDefault();
+      typeKey(letter);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, typeKey]);
 
   useEffect(() => {
     if (!hasError) return;

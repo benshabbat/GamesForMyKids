@@ -21,14 +21,14 @@ export const NIKUD_OPTIONS: NikudOption[] = [
 ];
 
 export const NIKUD_QUESTIONS: NikudQuestion[] = [
-  { id: 1,  consonant: 'ב', targetNikudId: 'kamatz',  syllable: 'בָ', ttsText: 'בָּ'  },
+  { id: 1,  consonant: 'בּ', targetNikudId: 'kamatz',  syllable: 'בָּ', ttsText: 'בָּ'  },
   { id: 2,  consonant: 'מ', targetNikudId: 'chirik',  syllable: 'מִ', ttsText: 'מִ'   },
-  { id: 3,  consonant: 'כ', targetNikudId: 'tsere',   syllable: 'כֵ', ttsText: 'כֵּ'  },
+  { id: 3,  consonant: 'כּ', targetNikudId: 'tsere',   syllable: 'כֵּ', ttsText: 'כֵּ'  },
   { id: 4,  consonant: 'ד', targetNikudId: 'segol',   syllable: 'דֶ', ttsText: 'דֶּ'  },
   { id: 5,  consonant: 'ל', targetNikudId: 'holam',   syllable: 'לוֹ', ttsText: 'לוֹ' },
   { id: 6,  consonant: 'ש', targetNikudId: 'kamatz',  syllable: 'שָׁ', ttsText: 'שָׁ'  },
   { id: 7,  consonant: 'ת', targetNikudId: 'chirik',  syllable: 'תִ', ttsText: 'תִּ'  },
-  { id: 8,  consonant: 'פ', targetNikudId: 'tsere',   syllable: 'פֵ', ttsText: 'פֵּ'  },
+  { id: 8,  consonant: 'פּ', targetNikudId: 'tsere',   syllable: 'פֵּ', ttsText: 'פֵּ'  },
   { id: 9,  consonant: 'ר', targetNikudId: 'holam',   syllable: 'רוֹ', ttsText: 'רוֹ' },
   { id: 10, consonant: 'נ', targetNikudId: 'segol',   syllable: 'נֶ', ttsText: 'נֶ'   },
   { id: 11, consonant: 'ג', targetNikudId: 'kamatz',  syllable: 'גָ', ttsText: 'גָּ'  },

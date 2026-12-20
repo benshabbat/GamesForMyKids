@@ -3,6 +3,7 @@ import { useState, useMemo } from 'react';
 import { useTimeout } from '@/hooks/shared/useTimeout';
 import { spokenChoice, type Hotspot, type Puzzle } from './puzzleData';
 import { shuffle } from '@/lib/utils';
+import { MathText } from '@/components/game/shared/MathText';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 type Props = {
@@ -58,7 +59,7 @@ export default function PuzzleOverlay({ hotspot, puzzle, hintsUsed, onAnswer, on
           <button onClick={onDismiss} className="text-gray-400 hover:text-gray-600 text-xl">✕</button>
         </div>
 
-        <p className="text-center font-bold text-gray-800 text-lg leading-relaxed">{puzzle.question}</p>
+        <p className="text-center font-bold text-gray-800 text-lg leading-relaxed"><MathText text={puzzle.question} /></p>
 
         {!answered && (
           <button

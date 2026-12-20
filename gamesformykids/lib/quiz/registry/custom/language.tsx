@@ -23,7 +23,8 @@ const NikudDragQuestion    = dynamic(() => import('@/app/games/nikud-drag/compon
 export const LANGUAGE_QUIZ_GAMES: Record<string, ComponentType> = {
   'riddles-pro': makeStandardQuizGame(useRiddlesProGame, {
     menu:   { emoji: '🧩', title: 'חידות מדורגות', description: 'השב מוקדם יותר — קבל יותר נקודות! עד 3 נקודות לחידה!', theme: 'violet', buttonLabel: '🧩 בואו ניגש!' },
-    result: { theme: 'violet' },
+    // Show the 1–3 points per riddle the child earned, not the generic correct-answers × 10.
+    result: ({ score }) => ({ theme: 'violet', points: score }),
     current: (s) => s.current,
     question: (current, { choices, cluesRevealed, answersShown, questionNumber, total, score, lastPoints, lastCorrect, revealClue, showAnswers, selectAnswer }) =>
       <RiddleProQuestion current={current} choices={choices as string[]} cluesRevealed={cluesRevealed as number} answersShown={answersShown as boolean} questionNumber={questionNumber as number} total={total as number} score={score} lastPoints={lastPoints as number | null} lastCorrect={lastCorrect as boolean | null} onRevealClue={revealClue as () => void} onShowAnswers={showAnswers as () => void} onSelect={selectAnswer} />,

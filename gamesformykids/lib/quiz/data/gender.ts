@@ -12,7 +12,7 @@ export const GENDER_QUESTIONS: GenderQuestion[] = [
   { id: 3,  question: "כלב — זכר או נקבה?",        answer: "זכר",   emoji: "🐕", wrongOptions: ["נקבה",  "שניהם", "אין מין"] },
   { id: 4,  question: "חתולה — זכר או נקבה?",      answer: "נקבה",  emoji: "🐱", wrongOptions: ["זכר",   "שניהם", "אין מין"] },
   { id: 5,  question: "ספר — זכר או נקבה?",        answer: "זכר",   emoji: "📚", wrongOptions: ["נקבה",  "שניהם", "אין מין"] },
-  { id: 6,  question: "שמש — זכר או נקבה?",        answer: "נקבה",  emoji: "☀️", wrongOptions: ["זכר",   "שניהם", "אין מין"] },
+  { id: 6,  question: "שמלה — זכר או נקבה?",       answer: "נקבה",  emoji: "👗", wrongOptions: ["זכר",   "שניהם", "אין מין"] },
   { id: 7,  question: "כסא — זכר או נקבה?",        answer: "זכר",   emoji: "🪑", wrongOptions: ["נקבה",  "שניהם", "אין מין"] },
   { id: 8,  question: "מנורה — זכר או נקבה?",      answer: "נקבה",  emoji: "💡", wrongOptions: ["זכר",   "שניהם", "אין מין"] },
   { id: 9,  question: "בית — זכר או נקבה?",        answer: "זכר",   emoji: "🏠", wrongOptions: ["נקבה",  "שניהם", "אין מין"] },

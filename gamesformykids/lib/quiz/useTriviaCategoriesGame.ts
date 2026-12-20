@@ -1,5 +1,5 @@
 'use client';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { shuffle } from '@/lib/utils';
@@ -19,7 +19,11 @@ export function useTriviaCategoriesGame() {
   const [maxStreak, setMaxStreak] = useState(0);
   const spokenIdRef = useRef<string | null>(null);
 
-  const choices = current ? current.answers.map((_, i) => String(i)) : [];
+  // Every question lists its right answer first, so the buttons are shuffled — once per question.
+  const choices = useMemo(
+    () => (current ? shuffle(current.answers.map((_, i) => String(i))) : []),
+    [current],
+  );
   const correctLabel = current ? String(current.correctIndex) : '';
 
   const startGame = useCallback((cat: TriviaCatCategory, diff: TriviaCatDifficulty) => {

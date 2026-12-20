@@ -31,7 +31,8 @@ export default function RiddleOfTheDay() {
         <div className="px-4 py-3">
           <p className="text-xs font-bold mb-2">🤔 חידה של היום</p>
           <div className="flex items-start gap-3">
-            <span className="text-4xl shrink-0 leading-none mt-0.5">{riddle.emoji}</span>
+            {/* The emoji pictures the answer, so it waits for the reveal. */}
+            <span className="text-4xl shrink-0 leading-none mt-0.5" aria-hidden="true">{revealed ? riddle.emoji : '❓'}</span>
             <div className="flex-1 min-w-0">
               <p className="font-bold text-sm leading-snug">{riddle.riddle}</p>
 

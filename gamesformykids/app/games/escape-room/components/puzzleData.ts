@@ -163,7 +163,7 @@ export const ROOMS: Room[] = [
           answer: '5',
           wrongOptions: ['4', '6', '3'],
           digit: '8',
-          successMessage: 'כל הכבוד! במגירה הוסתר — ספרה שנייה: 8',
+          successMessage: 'כל הכבוד! במגירה הוסתרה — ספרה שנייה: 8',
         },
         funMessage: null,
       },
