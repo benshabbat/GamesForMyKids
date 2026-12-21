@@ -21,8 +21,17 @@ describe('formatPlayTime', () => {
     vi.setSystemTime(NOW);
     expect(formatPlayTime(null)).toBe('0 דקות');
     expect(formatPlayTime(minutesAgo(35))).toBe('35 דקות');
-    expect(formatPlayTime(minutesAgo(120))).toBe('2 שעות');
-    expect(formatPlayTime(minutesAgo(125))).toBe('2 שעות ו-5 דקות');
+    expect(formatPlayTime(minutesAgo(120))).toBe('שעתיים');
+    expect(formatPlayTime(minutesAgo(125))).toBe('שעתיים ו-5 דקות');
+    expect(formatPlayTime(minutesAgo(185))).toBe('3 שעות ו-5 דקות');
+  });
+
+  it('never writes "1 דקות" or "1 שעות"', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    expect(formatPlayTime(minutesAgo(1))).toBe('דקה אחת');
+    expect(formatPlayTime(minutesAgo(60))).toBe('שעה');
+    expect(formatPlayTime(minutesAgo(61))).toBe('שעה ודקה אחת');
   });
 });
 

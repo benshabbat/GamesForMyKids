@@ -27,7 +27,7 @@ export function Scoreboard() {
             ? 'bg-amber-400/20 border-amber-400/50 text-amber-300'
             : 'bg-gray-800/60 border-gray-700/50 text-gray-400',
         ].join(' ')}>
-          {currentTurn === 'player' ? <><span>תורך</span><span>←</span></> : <><span>⏳</span><span>מחשב...</span></>}
+          {currentTurn === 'player' ? <><span>→</span><span>תורך</span></> : <><span>⏳</span><span>מחשב...</span></>}
         </div>
 
         <div className="flex items-center gap-2 bg-slate-800/60 border border-slate-700/50 rounded-xl px-3 py-1.5">

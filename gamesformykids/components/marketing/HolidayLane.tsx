@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 import { getActiveHoliday, daysUntilHoliday } from '@/lib/constants/holidayLanes';
+import { countLabel } from '@/lib/utils/hebrewText';
 
 export default function HolidayLane() {
   const holiday = useMemo(() => getActiveHoliday(), []);
@@ -18,7 +19,9 @@ export default function HolidayLane() {
   if (!holiday || games.length === 0) return null;
 
   const daysLeft = daysUntilHoliday(holiday);
-  const countdown = daysLeft > 0 ? `${daysLeft} ימים` : 'היום!';
+  const countdown = daysLeft === 0 ? 'היום!'
+    : daysLeft === 1 ? 'מחר!'
+    : countLabel(daysLeft, { one: 'יום אחד', two: 'יומיים', many: 'ימים' });
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-4" dir="rtl">

@@ -24,7 +24,7 @@ export default function SoundQuizQuestion({ current, choicesRevealed, onPlaySoun
       {/* HUD */}
       <div className="flex items-center justify-between w-full max-w-sm mb-4">
         <span className="text-sm font-bold text-teal-700 bg-white rounded-xl px-3 py-1 shadow">
-          שאלה {index + 1} / {total}
+          שאלה {index + 1}/{total}
         </span>
         <span className="text-sm font-bold text-teal-700 bg-white rounded-xl px-3 py-1 shadow">
           ✅ {score}

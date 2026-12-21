@@ -8,15 +8,13 @@ import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
 import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { getRandomItem } from '@/lib/utils';
-import { HEBREW_WORD_NIKUD } from '@/lib/constants/hebrewWords';
+import { HEBREW_WORD_NIKUD, type HebrewWord } from '@/lib/constants/hebrewWords';
 
-/** Words in WORDS that HEBREW_WORD_NIKUD does not cover. */
-const EXTRA_NIKUD: Record<string, string> = { 'אוטו': 'אוֹטוֹ', 'ציפור': 'צִפּוֹר', 'עוגה': 'עוּגָה' };
 /** The pointed form of a bubble word, for TTS only. */
-const spoken = (word: string): string =>
-  (HEBREW_WORD_NIKUD as Record<string, string>)[word] ?? EXTRA_NIKUD[word] ?? word;
+const spoken = (word: string): string => (HEBREW_WORD_NIKUD as Record<string, string>)[word] ?? word;
 
-const WORDS = [
+// Typed as dictionary words, so a word without nikud for TTS is a compile error.
+const WORDS: { word: HebrewWord; color: string }[] = [
   { word: 'כלב',    color: '#3b82f6' }, { word: 'חתול',   color: '#ef4444' },
   { word: 'דג',     color: '#22c55e' }, { word: 'ציפור',  color: '#f97316' },
   { word: 'פרח',    color: '#a855f7' }, { word: 'תפוח',   color: '#14b8a6' },

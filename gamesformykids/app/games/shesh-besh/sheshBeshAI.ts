@@ -73,7 +73,7 @@ export function runComputerTurn(
 
           setState({
             points: pts, barPlayer: barP, barComputer: barC, animatingMove: null,
-            message: `המחשב: ${move.from < 0 ? 'בר' : move.from}→${move.to >= 25 ? 'סיים' : move.to}`,
+            message: `המחשב: ${move.from < 0 ? 'בר' : move.from}←${move.to >= 25 ? 'סיים' : move.to}`,
           });
 
           if (remaining.length > 0) schedule(step, MOVE_STEP_GAP_MS);

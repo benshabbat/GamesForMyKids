@@ -1,5 +1,6 @@
 'use client';
 
+import { countLabel } from '@/lib/utils/hebrewText';
 import { DifficultyPicker } from '@/components/game/shared/DifficultyPicker';
 import { useMemorySyncDifficulty } from '../useMemorySyncDifficulty';
 import { useMemoryStore } from '../stores/useMemoryStore';
@@ -23,7 +24,7 @@ function DuoPlayerIndicator() {
         >
           {currentPlayer === i && <span>🎮</span>}
           <span>{p.name}</span>
-          <span className="text-xs opacity-80">{p.score} זוגות</span>
+          <span className="text-xs opacity-80">{countLabel(p.score, { one: 'זוג אחד', many: 'זוגות' })}</span>
         </div>
       ))}
     </div>

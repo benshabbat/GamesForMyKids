@@ -22,7 +22,7 @@ export default function HolidaysResultScreen({ current, score, maxScore, holiday
       gradient={current.bg}
       emoji={current.emoji}
       title={`סיימת — ${current.name}!`}
-      scoreLine={`⭐ ${score} / ${maxScore} נקודות`}
+      scoreLine={`⭐ ${score}/${maxScore} נקודות`}
       buttonGradient={current.color}
       nextLabel={nextLabel}
       onNext={onNext}

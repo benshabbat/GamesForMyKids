@@ -113,7 +113,7 @@ export const CROSSWORD_PUZZLES: CrosswordPuzzle[] = [
     clues: [
       { number: 1, direction: 'across', row: 0, col: 0, answer: 'פסח', clue: 'חג היציאה ממצרים', emoji: '🌊' },
       { number: 2, direction: 'down',  row: 0, col: 2, answer: 'חלה', clue: 'לחם קלוע של שבת', emoji: '🍞' },
-      { number: 3, direction: 'down',  row: 0, col: 5, answer: 'סביבון', clue: 'מסובבים אותו בחנוכה', emoji: '🎲' },
+      { number: 3, direction: 'down',  row: 0, col: 5, answer: 'סביבון', clue: 'מסובבים אותו בחנוכה', emoji: '🕎' },
       { number: 4, direction: 'across', row: 1, col: 2, answer: 'לולב', clue: 'מנענעים אותו בסוכות', emoji: '🌿' },
       { number: 5, direction: 'across', row: 2, col: 0, answer: 'מצה', clue: 'אוכלים אותה בפסח', emoji: '🫓' },
       { number: 6, direction: 'down',  row: 4, col: 2, answer: 'נר', clue: 'מדליקים אותו בשבת ובחנוכה', emoji: '🕯️' },

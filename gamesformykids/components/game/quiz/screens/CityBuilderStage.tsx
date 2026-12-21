@@ -17,7 +17,7 @@ function CityPanorama() {
       {/* Sky + city strip */}
       <div className="rounded-xl bg-gradient-to-b from-sky-300 to-sky-100 p-3 relative overflow-hidden">
         <p className="text-xs font-bold text-sky-900 mb-2 text-center">
-          🏙️ העיר שלי — {score} / {total} בניינים
+          🏙️ העיר שלי — {score}/{total} בניינים
         </p>
         <div className="flex gap-1 justify-center items-end min-h-[3rem]">
           {BUILDINGS.map((building, i) => {

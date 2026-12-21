@@ -1,4 +1,5 @@
 'use client';
+import { countLabel } from '@/lib/utils/hebrewText';
 import { useMemo } from 'react';
 import { useProgressTrackingStore } from '@/lib/stores/progressTrackingStore';
 import { getGameLabel } from './gameLabels';
@@ -84,7 +85,7 @@ export function ScoreHistoryCard() {
                 </div>
                 <Sparkline scores={last10} trend={trend} />
                 <div className="flex justify-between mt-1">
-                  <span className="text-xs text-gray-400">{sessions} משחקים</span>
+                  <span className="text-xs text-gray-400">{countLabel(sessions, { one: 'משחק אחד', many: 'משחקים' })}</span>
                   <span className="text-xs font-medium text-gray-600">ניקוד: {last10[last10.length - 1] ?? 0}</span>
                 </div>
               </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useScreenTimeStore } from '@/lib/stores/screenTimeStore';
+import { countLabel, joinWithAnd } from '@/lib/utils/hebrewText';
 
 const CHECK_INTERVAL_MS = 60_000; // check every minute
 const EXTENSION_MS = 5 * 60_000;
@@ -17,14 +18,17 @@ function getCountedMinutes(startMs: number | null, extended: boolean): number {
   return minutesSince(startMs - (extended ? EXTENSION_MS : 0));
 }
 
-/** "35 דקות" / "2 שעות ו-5 דקות" label for the real time played (extension not counted). */
+const MINUTES = { one: 'דקה אחת', many: 'דקות' };
+const HOURS = { one: 'שעה', two: 'שעתיים', many: 'שעות' };
+
+/** "35 דקות" / "שעתיים ו-5 דקות" label for the real time played (extension not counted). */
 export function formatPlayTime(startMs: number | null): string {
   if (!startMs) return '0 דקות';
   const mins = minutesSince(startMs);
-  if (mins < 60) return `${mins} דקות`;
-  const h = Math.floor(mins / 60);
+  if (mins < 60) return countLabel(mins, MINUTES);
+  const h = countLabel(Math.floor(mins / 60), HOURS);
   const m = mins % 60;
-  return m > 0 ? `${h} שעות ו-${m} דקות` : `${h} שעות`;
+  return m > 0 ? joinWithAnd(h, countLabel(m, MINUTES)) : h;
 }
 
 /**

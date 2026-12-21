@@ -9,7 +9,7 @@ export function ActionButtons() {
       {/* Status message */}
       <div className="min-h-8 tablet:min-h-9 flex items-center justify-center w-full">
         {message && (
-          <p className="text-amber-200/80 text-xs tablet:text-sm font-medium bg-black/50 border border-amber-900/40 rounded-full py-1.5 px-5 text-center max-w-sm truncate">
+          <p className="text-amber-200/80 text-xs tablet:text-sm font-medium bg-black/50 border border-amber-900/40 rounded-2xl py-1.5 px-5 text-center max-w-sm leading-snug">
             {message}
           </p>
         )}

@@ -1,4 +1,5 @@
 'use client';
+import { countLabel } from '@/lib/utils/hebrewText';
 import { useWordMaze } from './useWordMaze';
 import WordMazeCanvas from './components/WordMazeCanvas';
 import { MAZE_WORD_LENGTH, type MazeDifficulty } from '@/lib/constants/wordMazeWords';
@@ -36,7 +37,7 @@ export default function WordMazeClient() {
             ))}
           </div>
           {wordsCompleted > 0 && (
-            <div className="text-gray-500">✅ השלמת {wordsCompleted} מילים עד כה!</div>
+            <div className="text-gray-500">✅ השלמת {countLabel(wordsCompleted, { one: 'מילה אחת', many: 'מילים' })} עד כה!</div>
           )}
         </div>
       </div>
@@ -62,7 +63,7 @@ export default function WordMazeClient() {
             </button>
             <button onClick={nextLevel}
               className="bg-linear-to-br from-amber-700 to-orange-700 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-              הבא! →
+              הבא! ←
             </button>
           </div>
           <button onClick={backToMenu} className="text-gray-500 underline text-sm">חזרה לתפריט</button>

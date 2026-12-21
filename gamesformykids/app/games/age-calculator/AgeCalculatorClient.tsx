@@ -1,19 +1,11 @@
 'use client';
 import { useAgeCalculator } from './useAgeCalculator';
 import { getLocalDateKey } from '@/lib/utils/engagement/localDate';
-
-interface CountWords { one: string; two: string; many: string }
+import { countLabel, joinWithAnd, type CountWords } from '@/lib/utils/hebrewText';
 
 const YEARS:  CountWords = { one: 'שנה אחת', two: 'שנתיים', many: 'שנים' };
 const MONTHS: CountWords = { one: 'חודש אחד', two: 'חודשיים', many: 'חודשים' };
 const DAYS:   CountWords = { one: 'יום אחד', two: 'יומיים', many: 'ימים' };
-
-/** "יום אחד", "יומיים", "3 ימים" — Hebrew says "יומיים", not "2 ימים", and never "1 ימים". */
-function plural(n: number, words: CountWords) {
-  if (n === 1) return words.one;
-  if (n === 2) return words.two;
-  return `${n} ${words.many}`;
-}
 
 function formatBig(n: number) {
   return n.toLocaleString('he-IL');
@@ -25,7 +17,7 @@ export default function AgeCalculatorClient() {
   const today = getLocalDateKey();
 
   const shareText = result
-    ? `אני בן/בת ${plural(result.years, YEARS)}, ${plural(result.months, MONTHS)} ו-${plural(result.days, DAYS)}! 🎂 זה ${formatBig(result.totalDays)} ימים! עוד ${plural(result.daysUntilBirthday, DAYS)} ליום ההולדת הבא!`
+    ? `אני בן/בת ${countLabel(result.years, YEARS)}, ${joinWithAnd(countLabel(result.months, MONTHS), countLabel(result.days, DAYS))}! 🎂 זה ${formatBig(result.totalDays)} ימים! עוד ${countLabel(result.daysUntilBirthday, DAYS)} ליום ההולדת הבא!`
     : '';
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + window.location.href)}`;
@@ -77,10 +69,10 @@ export default function AgeCalculatorClient() {
 
             <div className="bg-white rounded-3xl shadow-xl p-6 text-center space-y-4">
               <div className="text-5xl font-extrabold text-purple-700">
-                {plural(result.years, YEARS)}
+                {countLabel(result.years, YEARS)}
               </div>
               <div className="text-2xl text-gray-600">
-                {plural(result.months, MONTHS)} ו-{plural(result.days, DAYS)}
+                {joinWithAnd(countLabel(result.months, MONTHS), countLabel(result.days, DAYS))}
               </div>
 
               <hr className="border-purple-100" />
@@ -107,7 +99,7 @@ export default function AgeCalculatorClient() {
               {/* Birthday countdown */}
               {!result.isBirthdayToday && (
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3">
-                  <div className="text-2xl font-bold text-amber-700">🎈 עוד {plural(result.daysUntilBirthday, DAYS)}</div>
+                  <div className="text-2xl font-bold text-amber-700">🎈 עוד {countLabel(result.daysUntilBirthday, DAYS)}</div>
                   <div className="text-sm text-amber-600">ליום ההולדת הבא!</div>
                 </div>
               )}

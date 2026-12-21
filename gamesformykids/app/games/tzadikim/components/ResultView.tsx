@@ -22,7 +22,7 @@ export default function ResultView({ story, storyIndex, totalStories, score, max
       emojiCircleClass={story.color}
       title="סיימת את הסיפור!"
       subtitle={story.name}
-      scoreLine={`סה"כ: ${score} / ${maxScore} נקודות`}
+      scoreLine={`סה"כ: ${score}/${maxScore} נקודות`}
       buttonGradient={story.color}
       nextLabel={isLastStory ? '🎉 לסיכום הסופי!' : `הסיפור הבא: סיפור ${storyIndex + 2} ←`}
       onNext={onNextStory}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useGameProgress } from '@/hooks';
 import { GAMES_REGISTRY } from '@/lib/registry/gamesRegistryData';
+import { countLabel } from '@/lib/utils/hebrewText';
 
 const GAME_INFO = Object.fromEntries(
   GAMES_REGISTRY.map((g) => [g.id, { title: g.title, emoji: g.emoji }])
@@ -11,9 +12,9 @@ function formatLastPlayed(iso: string): string {
   const days = Math.floor(diff / 86_400_000);
   if (days === 0) return 'היום';
   if (days === 1) return 'אתמול';
-  if (days < 7) return `לפני ${days} ימים`;
-  if (days < 30) return `לפני ${Math.floor(days / 7)} שבועות`;
-  return `לפני ${Math.floor(days / 30)} חודשים`;
+  if (days < 7) return `לפני ${countLabel(days, { one: 'יום', two: 'יומיים', many: 'ימים' })}`;
+  if (days < 30) return `לפני ${countLabel(Math.floor(days / 7), { one: 'שבוע', two: 'שבועיים', many: 'שבועות' })}`;
+  return `לפני ${countLabel(Math.floor(days / 30), { one: 'חודש', two: 'חודשיים', many: 'חודשים' })}`;
 }
 
 export function GameProgressList() {

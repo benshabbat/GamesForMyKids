@@ -24,7 +24,7 @@ function LetterMergeMenu({ onStart }: { onStart: () => void }) {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-2xl">🔤</span>
-            <span className="text-gray-700">שתי זהות מתמזגות: א+א→ב</span>
+            <span className="text-gray-700">שתי זהות מתמזגות: א+א←ב</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-2xl">🏆</span>

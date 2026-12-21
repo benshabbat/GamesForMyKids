@@ -62,7 +62,7 @@ export default function RiddleProQuestion({
       {waiting && (
         <div className={`rounded-2xl p-3 mb-3 text-center text-xl font-bold ${lastCorrect ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
           {lastCorrect
-            ? `✅ נכון! +${lastPoints} ${lastPoints === 3 ? '🌟🌟🌟' : lastPoints === 2 ? '🌟🌟' : '🌟'}`
+            ? `✅ נכון! \u2066+${lastPoints}\u2069 ${lastPoints === 3 ? '🌟🌟🌟' : lastPoints === 2 ? '🌟🌟' : '🌟'}`
             : `💙 כמעט! הנכון: ${current.answer}`}
         </div>
       )}

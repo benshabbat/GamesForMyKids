@@ -1,5 +1,6 @@
 'use client';
 
+import { countLabel } from '@/lib/utils/hebrewText';
 import Link from 'next/link';
 import { useWeeklyInsight } from '@/hooks/shared/progress/useWeeklyInsight';
 import { getGameLabel } from './gameLabels';
@@ -23,7 +24,7 @@ export function WeeklyInsightCard() {
   return (
     <div className="bg-gradient-to-br from-indigo-100 to-blue-100 rounded-2xl shadow-md p-6 col-span-2">
       <h2 className="text-lg font-bold text-gray-800 mb-1">🗓️ השבוע שהיה</h2>
-      <p className="text-xs text-gray-500 mb-4">{gamesPlayedThisWeek} משחקים השבוע</p>
+      <p className="text-xs text-gray-500 mb-4">{countLabel(gamesPlayedThisWeek, { one: 'משחק אחד', many: 'משחקים' })} השבוע</p>
 
       {sameCategory ? (
         <div className="bg-white/70 rounded-xl p-4">

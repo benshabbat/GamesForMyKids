@@ -1,5 +1,6 @@
 'use client';
 
+import { countLabel } from '@/lib/utils/hebrewText';
 import { COLOR_BG, useTakiStore } from '../takiGameStore';
 import TakiCardView, { FaceDownCard } from './TakiCardView';
 
@@ -19,7 +20,7 @@ export default function TakiTable() {
     <div className="flex justify-center items-center gap-8 flex-1">
       {/* Deck */}
       <div className="flex flex-col items-center gap-1">
-        <p className="text-gray-400 text-xs">{deck.length} קלפים</p>
+        <p className="text-gray-400 text-xs">{countLabel(deck.length, { one: 'קלף אחד', many: 'קלפים' })}</p>
         <button
           onClick={drawCard}
           disabled={currentTurn !== 'player' || inTakiSequence || needsColorChoice}

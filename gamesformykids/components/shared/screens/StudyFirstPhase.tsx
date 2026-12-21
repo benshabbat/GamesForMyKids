@@ -17,7 +17,7 @@ export function StudyFirstPhase({ items, onSpeak, onComplete }: Props) {
     <div className="min-h-screen flex flex-col items-center justify-center p-6 gap-6 text-center" dir="rtl">
       {/* Progress */}
       <div className="text-white/80 text-sm font-semibold">
-        {position} / {total}
+        {position}/{total}
       </div>
 
       {/* Progress bar */}
@@ -52,7 +52,7 @@ export function StudyFirstPhase({ items, onSpeak, onComplete }: Props) {
           onClick={onComplete}
           className="px-4 py-3 text-white/60 hover:text-white text-sm transition-colors"
         >
-          דלג →
+          דלג ←
         </button>
       </div>
     </div>

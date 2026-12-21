@@ -25,7 +25,7 @@ export default function DressUpQuestion({ current, choices, dressed, wrongFlash,
     <div className="min-h-screen bg-linear-to-br from-pink-100 via-purple-50 to-purple-200 flex flex-col items-center p-2 md:p-4" dir="rtl">
       <div className="w-full max-w-md flex justify-between items-center mb-2 md:mb-4 pt-1 md:pt-2">
         <span className="bg-white rounded-full px-4 py-1 text-purple-700 font-bold text-lg shadow">
-          {index + 1} / {QUESTIONS_PER_GAME}
+          {index + 1}/{QUESTIONS_PER_GAME}
         </span>
         <span className="text-purple-600 text-sm font-medium">{CATEGORY_LABELS[current.category]}</span>
         <span className="bg-white rounded-full px-4 py-1 text-purple-700 font-bold text-lg shadow">

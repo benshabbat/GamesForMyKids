@@ -7,10 +7,13 @@ export function getColorName(color: CardColor): string {
   return names[color];
 }
 
+/** "+2" in an LTR isolate: inside Hebrew text (and on an RTL card) a bare "+2" is drawn as "2+". */
+const PLUS_TWO = '\u2066+2\u2069';
+
 export function getValueLabel(value: CardValue): string {
   if (typeof value === 'number') return String(value);
   const labels: Record<string, string> = {
-    taki: 'טאקי', stop: 'עצור', plus: '+2',
+    taki: 'טאקי', stop: 'עצור', plus: PLUS_TWO,
     colorChange: 'שנה צבע', superTaki: 'סופר טאקי', king: 'מלך',
   };
   return labels[value] ?? String(value);
@@ -19,7 +22,7 @@ export function getValueLabel(value: CardValue): string {
 export function getValueEmoji(value: CardValue): string {
   if (typeof value === 'number') return String(value);
   const emojis: Record<string, string> = {
-    taki: '🃏', stop: '✋', plus: '+2', colorChange: '🌈', superTaki: '⭐', king: '👑',
+    taki: '🃏', stop: '✋', plus: PLUS_TWO, colorChange: '🌈', superTaki: '⭐', king: '👑',
   };
   return emojis[value] ?? '?';
 }
