@@ -7,7 +7,7 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   CAT_MEOW: { name: "cat_meow", hebrew: "מיאו של חתול", hebrewNikud: "מִיַּאו שֶׁל חָתוּל", english: "Cat Meow", emoji: "🐱", color: "bg-orange-400", sound: [523, 622, 740] },
   COW_MOO: { name: "cow_moo", hebrew: "געיית פרה", hebrewNikud: "גְּעִיַּת פָּרָה", english: "Cow Moo", emoji: "🐄", color: "bg-white", sound: [131, 165, 196] },
   ROOSTER_CROW: { name: "rooster_crow", hebrew: "קריאת תרנגול", hebrewNikud: "קְרִיאַת תַּרְנְגוֹל", english: "Rooster Crow", emoji: "🐓", color: "bg-red-500", sound: [440, 554, 659] },
-  SHEEP_BAA: { name: "sheep_baa", hebrew: "בעיית כבשה", hebrewNikud: "בְּעִיַּת כַּבְשָׂה", english: "Sheep Baa", emoji: "🐑", color: "bg-gray-200", sound: [294, 370, 440] },
+  SHEEP_BAA: { name: "sheep_baa", hebrew: "פעיית כבשה", hebrewNikud: "פְּעִיַּת כַּבְשָׂה", english: "Sheep Baa", emoji: "🐑", color: "bg-gray-200", sound: [294, 370, 440] },
   HORSE_NEIGH: { name: "horse_neigh", hebrew: "צהלת סוס", hebrewNikud: "צַהֲלַת סוּס", english: "Horse Neigh", emoji: "🐴", color: "bg-amber-600", sound: [247, 311, 392] },
 
   // רעשי מכונות ותחבורה

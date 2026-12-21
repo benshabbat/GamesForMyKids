@@ -14,7 +14,7 @@ export const SOCCER_LOGOS_ITEMS: BaseGameItem[] = [
   { name: "arsenal",       hebrew: "ארסנל", hebrewNikud: "אַרְסְנָל",           english: "Arsenal",          emoji: "🔴🏹", color: "bg-red-500" },
   { name: "manchester-city", hebrew: "מנצ'סטר סיטי", hebrewNikud: "מַנְצֶ'סְטֶר סִיטִי", english: "Man City",         emoji: "🔵🌙", color: "bg-sky-500" },
   { name: "juventus",      hebrew: "יובנטוס", hebrewNikud: "יוּבֶנְטוּס",         english: "Juventus",         emoji: "⚫⚪", color: "bg-gray-900" },
-  { name: "ac-milan",      hebrew: "אינטר מילאן", hebrewNikud: "אִינְטֶר מִילָאן",     english: "Inter Milan",       emoji: "⚫🔵", color: "bg-blue-900" },
+  { name: "ac-milan",      hebrew: "מילאן", hebrewNikud: "מִילָאן",     english: "AC Milan",       emoji: "🔴⚫", color: "bg-blue-900" },
   { name: "psg",           hebrew: "פריז סן-ז'רמן", hebrewNikud: "פָּרִיז סֶן־זֶ'רְמֶן",  english: "PSG",              emoji: "🔵🗼", color: "bg-blue-800" },
   { name: "bayern",        hebrew: "באיירן מינכן", hebrewNikud: "בָּאיֶרְן מִינְכֶן",   english: "Bayern Munich",    emoji: "🔴⚽", color: "bg-red-700" },
   { name: "dortmund",      hebrew: "בורוסיה דורטמונד", hebrewNikud: "בּוֹרוּסְיָה דוֹרְטְמוּנְד", english: "Dortmund",       emoji: "🟡⚫", color: "bg-yellow-500" },

@@ -36,7 +36,7 @@ export const FISHING_WAVES: FishingWave[] = [
     distractors: [{ label: 'כלב', emoji: '🐶' }, { label: 'ארנב', emoji: '🐰' }, { label: 'פיל', emoji: '🐘' }, { label: 'אריה', emoji: '🦁' }],
   },
   {
-    question: 'תפוס את החיה הגדולה ביותר!',
+    question: 'תפוס את החיה הגדולה ביותר ביבשה!',
     target: { label: 'פיל', emoji: '🐘' },
     distractors: [{ label: 'עכבר', emoji: '🐭' }, { label: 'ארנב', emoji: '🐰' }, { label: 'חתול', emoji: '🐱' }, { label: 'כלב', emoji: '🐶' }],
   },

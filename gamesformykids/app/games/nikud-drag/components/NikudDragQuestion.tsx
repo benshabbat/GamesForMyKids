@@ -86,7 +86,7 @@ export default function NikudDragQuestion({ current, choices, wrongFlash, onSele
                 disabled:opacity-60
               `}
             >
-              <span className="text-2xl leading-none">{opt.syllableWith('ב')}</span>
+              <span className="text-2xl leading-none">{opt.syllableWith('בּ')}</span>
               <span className="text-xs mt-1 text-violet-600 font-normal">{opt.name}</span>
             </button>
           ))}

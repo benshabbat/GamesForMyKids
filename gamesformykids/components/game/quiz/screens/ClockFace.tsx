@@ -10,6 +10,7 @@ export default function ClockFace({ hour, minute, size = 160 }: Props) {
   const cx = 100, cy = 100;
   const hourAngle = ((hour % 12) + minute / 60) * 30;
   const minuteAngle = minute * 6;
+  // Clock degrees (0 = 12 o'clock, clockwise) to SVG radians (0 = 3 o'clock).
   const toRad = (deg: number) => (deg - 90) * Math.PI / 180;
   const hourRad = toRad(hourAngle);
   const minuteRad = toRad(minuteAngle);
@@ -17,7 +18,7 @@ export default function ClockFace({ hour, minute, size = 160 }: Props) {
     <svg viewBox="0 0 200 200" width={size} height={size}>
       <circle cx={cx} cy={cy} r={88} fill="white" stroke="#4f46e5" strokeWidth="5" />
       {[...Array(12)].map((_, i) => {
-        const a = toRad(i * 30 + 90);
+        const a = toRad(i * 30);
         const r1 = i % 3 === 0 ? 73 : 78;
         return (
           <line key={i}
@@ -27,7 +28,7 @@ export default function ClockFace({ hour, minute, size = 160 }: Props) {
         );
       })}
       {['12', '3', '6', '9'].map((n, i) => {
-        const a = toRad(i * 90 + 90);
+        const a = toRad(i * 90);
         return <text key={n} x={cx + 62 * Math.cos(a)} y={cy + 62 * Math.sin(a)}
           textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="bold" fill="#4f46e5">{n}</text>;
       })}

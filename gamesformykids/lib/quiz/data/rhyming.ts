@@ -7,7 +7,7 @@ type RhymingQuestion = {
 };
 
 export const RHYMING_QUESTIONS: RhymingQuestion[] = [
-  { id: 1,  word: "כלב",  answer: "גנב",   emoji: "🐕", wrongOptions: ["שולחן", "עוגה",  "חתול"]  },
+  { id: 1,  word: "כלב",  answer: "לב",    emoji: "🐕", wrongOptions: ["שולחן", "עוגה",  "חתול"]  },
   { id: 2,  word: "בית",  answer: "שיט",   emoji: "🏠", wrongOptions: ["ירח",   "כדור",  "עץ"]    },
   { id: 3,  word: "שמש",  answer: "חמש",   emoji: "☀️", wrongOptions: ["ילד",   "דג",    "כלב"]   },
   { id: 4,  word: "ילד",  answer: "שלד",   emoji: "👦", wrongOptions: ["בית",   "אור",   "שמש"]   },
@@ -21,10 +21,10 @@ export const RHYMING_QUESTIONS: RhymingQuestion[] = [
   { id: 12, word: "פרח",  answer: "ברח",   emoji: "🌸", wrongOptions: ["עץ",    "ילד",   "בית"]   },
   { id: 13, word: "ים",   answer: "שם",    emoji: "🌊", wrongOptions: ["ילד",   "ספר",   "כלב"]   },
   { id: 14, word: "דג",   answer: "חג",    emoji: "🐟", wrongOptions: ["בית",   "חלון",  "כיסא"]  },
-  { id: 15, word: "חתול", answer: "גדול",  emoji: "🐱", wrongOptions: ["כלב",   "שמש",   "ירוק"]  },
+  { id: 15, word: "חתול", answer: "שבלול", emoji: "🐱", wrongOptions: ["כלב",   "שמש",   "ירוק"]  },
   { id: 16, word: "ספינה",answer: "מכינה", emoji: "🚢", wrongOptions: ["מטוס",  "אוטו",  "אופניים"]},
   { id: 17, word: "גשר",  answer: "כשר",   emoji: "🌉", wrongOptions: ["ילד",   "בית",   "שמש"]   },
-  { id: 18, word: "בן",   answer: "גן",    emoji: "👦", wrongOptions: ["בית",   "ספר",   "כלב"]   },
-  { id: 19, word: "ביצה", answer: "מיצה",  emoji: "🥚", wrongOptions: ["חלב",   "גבינה", "יוגורט"] },
+  { id: 18, word: "בן",   answer: "שן",    emoji: "👦", wrongOptions: ["בית",   "ספר",   "כלב"]   },
+  { id: 19, word: "ביצה", answer: "ריצה",  emoji: "🥚", wrongOptions: ["חלב",   "גבינה", "יוגורט"] },
   { id: 20, word: "צב",   answer: "ארנב",  emoji: "🐢", wrongOptions: ["דג",    "ציפור", "חתול"]   },
 ];

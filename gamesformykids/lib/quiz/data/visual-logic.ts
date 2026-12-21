@@ -194,7 +194,7 @@ export const VISUAL_LOGIC_QUESTIONS: VisualLogicQuestion[] = [
     grid: ['🌞','🌚','🌞','🌚','🌞','🌚','🌞','🌚'],
     answer: '🌞',
     wrongOptions: ['🌚','🌝','🌛'],
-    explanation: 'לסירוגין: שמש, ירח, שמש, ירח … השורה ה-9 היא שמש!',
+    explanation: 'לסירוגין: שמש, ירח, שמש, ירח … המשבצת התשיעית היא שמש!',
   },
   {
     id: 26, difficulty: 'easy',
@@ -245,7 +245,7 @@ export const VISUAL_LOGIC_QUESTIONS: VisualLogicQuestion[] = [
     grid: ['🐟','🐟','🐟','🐦','🐦','🐦','🦋','🦋'],
     answer: '🦋',
     wrongOptions: ['🐟','🐦','🐠'],
-    explanation: 'כל שורה מכילה אותו חיה שלוש פעמים! השורה השלישית = 🦋🦋🦋',
+    explanation: 'כל שורה מכילה אותה חיה שלוש פעמים! השורה השלישית = 🦋🦋🦋',
   },
   {
     id: 33, difficulty: 'easy',

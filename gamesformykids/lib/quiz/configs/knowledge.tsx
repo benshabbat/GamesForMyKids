@@ -1,4 +1,5 @@
 import { shuffle } from '@/lib/utils';
+import { stripNikud } from '@/lib/utils/hebrewText';
 import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { RIDDLES } from '@/lib/quiz/data/riddles';
 import { CAPITAL_QUESTIONS as CAPITALS } from '@/lib/quiz/data/capitals';
@@ -23,16 +24,19 @@ export const riddlesConfig = defineConfig({
   preview: (
     <div className="text-right">
       <p className="text-purple-800 font-semibold text-sm mb-2">דוגמה:</p>
-      <p className="text-gray-700 text-sm italic">&quot;יש לי ידיים אבל לא יכול לאחוז — מי אני?&quot;</p>
+      <p className="text-gray-700 text-sm italic">&quot;יש לי מחוגים שמסתובבים, ובבוקר אני מצלצל להעיר אותך — מי אני?&quot;</p>
       <p className="text-purple-600 font-bold text-sm mt-1">שעון ⏰</p>
     </div>
   ),
   questions: RIDDLES, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => shuffle([q.answer, ...q.wrongOptions]),
-  isCorrect: (c, q) => c === q.answer,
-  getCorrectLabel: (q) => q.answer,
+  // Answers carry nikud for speech; the wrong options don't. Show all of them plain, or the
+  // one pointed word would give the answer away.
+  getChoices: (q) => shuffle([stripNikud(q.answer), ...q.wrongOptions]),
+  isCorrect: (c, q) => stripNikud(c) === stripNikud(q.answer),
+  getCorrectLabel: (q) => stripNikud(q.answer),
+  // Each riddle's emoji is a picture of its answer, so it stays off the question card.
   renderQuestion: (q) => (
-    <><div className="text-5xl mb-3">{q.emoji}</div>
+    <><div className="text-5xl mb-3" aria-hidden="true">🤔</div>
       <p className="text-gray-700 text-lg font-medium leading-relaxed">{q.riddle}</p></>
   ),
   speakText: (q) => q.riddle,
@@ -97,7 +101,7 @@ export const sportsQuizConfig = defineConfig({
     </div>
   ),
   questions: SPORTS_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => [...q.answers],
+  getChoices: (q) => shuffle([...q.answers]),
   isCorrect: (c, q) => c === q.answers[q.correctIndex]!,
   getCorrectLabel: (q) => q.answers[q.correctIndex]!,
   renderQuestion: (q) => (
@@ -211,7 +215,7 @@ export const continentsConfig = defineConfig({
   gameType: 'continents', emoji: '🌍', title: 'יבשות העולם',
   description: 'ענה על שאלות על יבשות כדור הארץ!', theme: 'teal',
   questions: CONTINENT_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => [...q.answers],
+  getChoices: (q) => shuffle([...q.answers]),
   isCorrect: (c, q) => c === q.answers[q.correctIndex]!,
   getCorrectLabel: (q) => q.answers[q.correctIndex]!,
   renderQuestion: (q) => (

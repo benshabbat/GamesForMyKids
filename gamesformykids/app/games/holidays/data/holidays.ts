@@ -93,7 +93,7 @@ export const HOLIDAYS: Holiday[] = [
     description: 'פסח הוא חג החירות! זוכרים את יציאת מצרים ואוכלים מצה במקום לחם.',
     questions: [
       { question: 'מה אוכלים במקום לחם בפסח?', answers: ['עוגה', 'לחמניות', 'מצה', 'פיתה'], correctIndex: 2 },
-      { question: 'בפסח יצאנו מאיזה ארץ?', answers: ['בבל', 'מצרים', 'יון', 'פרס'], correctIndex: 1 },
+      { question: 'בפסח יצאנו מאיזו ארץ?', answers: ['בבל', 'מצרים', 'יון', 'פרס'], correctIndex: 1 },
       { question: 'מה שם ה"ספר" שקוראים בליל הסדר?', answers: ['הגדה של פסח', 'מגילה', 'סידור', 'חומש'], correctIndex: 0 },
     ],
   },

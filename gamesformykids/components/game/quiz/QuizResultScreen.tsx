@@ -20,9 +20,11 @@ interface Props {
   /** Override store values for games that don't use quizGameStore */
   correctCount?: number;
   total?: number;
+  /** Points earned, for games with their own scoring (riddles-pro: 1–3 per riddle). Default: correctCount × 10. */
+  points?: number;
 }
 
-export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!', headerContent, subtitle, correctCount: correctCountProp, total: totalProp }: Props) {
+export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!', headerContent, subtitle, correctCount: correctCountProp, total: totalProp, points }: Props) {
   const storeScore = useQuizGameStore(s => s.score);
   const storeTotal = useQuizGameStore(s => s.total);
   const storeGameType = useQuizGameStore(s => s.gameType);
@@ -30,7 +32,7 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
   const total        = totalProp ?? storeTotal;
   const t = QUIZ_THEMES[theme];
   const nextGame = storeGameType ? getNextGameInCategory(storeGameType) : null;
-  const score = correctCount * 10;
+  const score = points ?? correctCount * 10;
   const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
   const emoji = pct >= 90 ? '🏆' : pct >= 70 ? '🌟' : pct >= 50 ? '👍' : '💪';
 

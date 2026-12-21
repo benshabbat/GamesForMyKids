@@ -20,7 +20,6 @@ export const COLOR_MIXES: ColorMix[] = [
   { id: 'blue-red2',    color1: '#1a5276', color2: '#e74c3c', label1: 'כחול כהה', label2: 'אדום',  result: '#6c3483', resultLabel: 'סגול כהה',   wrongOptions: ['כחול', 'ורוד', 'חום'] },
   { id: 'orange-blue',  color1: '#e67e22', color2: '#3498db', label1: 'כתום',    label2: 'כחול',   result: '#5d6d7e', resultLabel: 'אפור חום',   wrongOptions: ['ירוק', 'סגול', 'כחול כהה'] },
   { id: 'green-blue',   color1: '#27ae60', color2: '#3498db', label1: 'ירוק',    label2: 'כחול',   result: '#1abc9c', resultLabel: 'ירוק-כחול',  wrongOptions: ['כחול כהה', 'אפור', 'צהוב'] },
-  { id: 'yellow-blue2', color1: '#f39c12', color2: '#2980b9', label1: 'צהוב-כתום', label2: 'כחול', result: '#5d6d7e', resultLabel: 'אפור',       wrongOptions: ['ירוק', 'חום', 'סגול'] },
   { id: 'red-green',    color1: '#e74c3c', color2: '#27ae60', label1: 'אדום',    label2: 'ירוק',   result: '#6e4e1e', resultLabel: 'חום',        wrongOptions: ['כתום', 'סגול', 'אפור'] },
 ];
 

@@ -8,7 +8,7 @@ import { BaseGameItem } from "@/lib/types/core/base";
 export const NBA_TEAMS_ITEMS: BaseGameItem[] = [
   { name: "lakers",    hebrew: "לוס אנג'לס לייקרס", hebrewNikud: "לוֹס אַנְג'לֶס לֵייקֶרְס",  english: "LA Lakers",          emoji: "🏀", color: "bg-yellow-500" },
   { name: "bulls",     hebrew: "שיקגו בולס", hebrewNikud: "שִׁיקָגוֹ בּוּלְס",          english: "Chicago Bulls",      emoji: "🏀", color: "bg-red-700" },
-  { name: "warriors",  hebrew: "גולדן סטייט וורירס", hebrewNikud: "גּוֹלְדֶן סְטֵייט וָורִיוֹרְס",  english: "Golden State Warriors",emoji: "🏀", color: "bg-yellow-400" },
+  { name: "warriors",  hebrew: "גולדן סטייט ווריורס", hebrewNikud: "גּוֹלְדֶן סְטֵייט וָורִיוֹרְס",  english: "Golden State Warriors",emoji: "🏀", color: "bg-yellow-400" },
   { name: "celtics",   hebrew: "בוסטון סלטיקס", hebrewNikud: "בּוֹסְטוֹן סֶלְטִיקְס",       english: "Boston Celtics",     emoji: "🏀", color: "bg-green-700" },
   { name: "heat",      hebrew: "מיאמי היט", hebrewNikud: "מַיָאמִי הִיט",           english: "Miami Heat",         emoji: "🏀", color: "bg-red-600" },
   { name: "nets",      hebrew: "ברוקלין נטס", hebrewNikud: "בְּרוּקְלִין נֶטְס",         english: "Brooklyn Nets",      emoji: "🏀", color: "bg-black" },

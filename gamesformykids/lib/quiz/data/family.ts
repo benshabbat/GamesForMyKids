@@ -20,7 +20,7 @@ export const FAMILY_QUESTIONS: FamilyQuestion[] = [
   { id: 9,  emoji: '🧔', relation: 'דוד',   question: 'מי האח של אמא שלך?',                                answers: ['דוד', 'סבא', 'אבא', 'עמית'],         correctIndex: 0 },
   { id: 10, emoji: '👶', relation: 'תינוק',     question: 'מה קוראים לילד שנולד לאחרונה במשפחה?',             answers: ['נין', 'תינוק', 'פעוט', 'נינה'],      correctIndex: 1 },
   { id: 11, emoji: '👨‍👩‍👧‍👦', relation: 'משפחה גרעינית', question: 'מה כולל ה"תא המשפחתי" הבסיסי?',  answers: ['רק ילדים', 'הורים בלבד', 'הורים וילדים', 'סבים ונכדים'], correctIndex: 2 },
-  { id: 12, emoji: '🫂', relation: 'נכד',       question: 'מי הקרוי ה"נכד" של הסבים?',                       answers: ['בן הדוד', 'ילד הילדים', 'האח', 'הבן'], correctIndex: 1 },
+  { id: 12, emoji: '🫂', relation: 'נכד',       question: 'מי הוא הנכד של סבא וסבתא?',                       answers: ['בן הדוד', 'הילד של הילדים שלהם', 'האח', 'הבן'], correctIndex: 1 },
   { id: 13, emoji: '👫', relation: 'הורים',     question: 'מה השם הכולל לאבא ולאמא יחד?',                     answers: ['אחים', 'קרובים', 'הורים', 'שומרים'], correctIndex: 2 },
   { id: 14, emoji: '👨‍👩‍👧', relation: 'משפחה', question: 'איך קוראים לאנשים הקרובים ביותר אלינו וגרים יחד?', answers: ['חברים', 'שכנים', 'עמיתים', 'משפחה'], correctIndex: 3 },
   { id: 15, emoji: '🧓', relation: 'דור',       question: 'כמה שנים בין דור אחד למשנהו בממוצע?',              answers: ['5', '15', '25-30', '50'],             correctIndex: 2 },

@@ -207,7 +207,7 @@ export const STORY_TEMPLATES: StoryTemplate[] = [
       },
       {
         question: 'למה הבית הראשון נפל?',
-        options: ['לא עבדו יחד', 'חסרו חומרים', 'הבית היה קטן', 'הגשם היה חזק'],
+        options: ['לא עבדו יחד', 'חסרו חומרים', 'הבית היה קטן', 'נגמר להם הזמן'],
         correctIndex: 0,
       },
       {

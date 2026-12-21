@@ -10,7 +10,7 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
 
   // יבשות
   AFRICA_CONTINENT: { name: "africa_continent", hebrew: "יבשת אפריקה", hebrewNikud: "יַבֶּשֶׁת אַפְרִיקָה", english: "Africa Continent", emoji: "🌍", color: "bg-orange-500", sound: [440, 523, 622] },
-  ASIA_CONTINENT: { name: "asia_continent", hebrew: "יבשת אסיה", hebrewNikud: "יַבֶּשֶׁת אַסְיָה", english: "Asia Continent", emoji: "🌏", color: "bg-red-500", sound: [494, 587, 698] },
+  ASIA_CONTINENT: { name: "asia_continent", hebrew: "יבשת אסיה", hebrewNikud: "יַבֶּשֶׁת אַסְיָה", english: "Asia Continent", emoji: "🐼", color: "bg-red-500", sound: [494, 587, 698] },
   EUROPE_CONTINENT: { name: "europe_continent", hebrew: "יבשת אירופה", hebrewNikud: "יַבֶּשֶׁת אֵירוֹפָּה", english: "Europe Continent", emoji: "🏰", color: "bg-blue-500", sound: [370, 440, 523] },
   AMERICA_CONTINENT: { name: "america_continent", hebrew: "יבשת אמריקה", hebrewNikud: "יַבֶּשֶׁת אַמֶרִיקָה", english: "America Continent", emoji: "🗽", color: "bg-purple-500", sound: [415, 494, 587] },
 
@@ -20,7 +20,7 @@ export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
 
   // סביבה ואקולוגיה
   CLEAN_AIR: { name: "clean_air", hebrew: "אוויר נקי", hebrewNikud: "אֲוִיר נָקִי", english: "Clean Air", emoji: "💨", color: "bg-cyan-300", sound: [523, 622, 740] },
-  RECYCLING_EARTH: { name: "recycling_earth", hebrew: "מחזור לכדור הארץ", hebrewNikud: "מַחְזוֹר לִכְדוּר הָאָרֶץ", english: "Recycling Earth", emoji: "♻️", color: "bg-green-500", sound: [440, 523, 587] },
+  RECYCLING_EARTH: { name: "recycling_earth", hebrew: "מחזור לכדור הארץ", hebrewNikud: "מִחְזוּר לְכַדּוּר הָאָרֶץ", english: "Recycling Earth", emoji: "♻️", color: "bg-green-500", sound: [440, 523, 587] },
 };
 
 export const CLIMATE_PLANET_ITEMS = createItemsList(CLIMATE_PLANET_CONSTANTS);

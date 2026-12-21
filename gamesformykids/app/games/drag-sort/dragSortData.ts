@@ -111,7 +111,7 @@ export const DRAG_LEVELS: DragLevel[] = [
       { id: 'speedboat', label: 'סִירַת מָנוֹעַ', emoji: '🚤', categoryId: 'sea2' },
       { id: 'plane',   label: 'מָטוֹס',    emoji: '✈️', categoryId: 'air'  },
       { id: 'heli',    label: 'מַסּוֹק',    emoji: '🚁', categoryId: 'air'  },
-      { id: 'balloon', label: 'בָּלוֹן',    emoji: '🎈', categoryId: 'air'  },
+      { id: 'parachute', label: 'מִצְנָח',    emoji: '🪂', categoryId: 'air'  },
       { id: 'rocket',  label: 'רָקֶטָה',    emoji: '🚀', categoryId: 'air'  },
     ],
   },

@@ -22,6 +22,8 @@ export default function TriviaCategoriesQuestion({ current, choices, correctLabe
       renderChoice={(v) => current.answers[Number(v)]}
       funFact={current.funFact}
       correctMsg="🌟 מעולה!"
+      // correctLabel is an answer index; the message must name the answer itself.
+      wrongMsg={`כמעט! 💙 הנכון: ${current.answers[current.correctIndex]}`}
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-bold text-amber-700">

@@ -17,7 +17,7 @@ const WORD_LIST: WordEntry[] = [
   { word: 'סוס',   emoji: '🐴', hint: 'חיה שרוכבים עליה' },
   { word: 'פרה',   emoji: '🐄', hint: 'נותנת חלב' },
   { word: 'כבשה',  emoji: '🐑', hint: 'צמר לבן חם' },
-  { word: 'דג',    emoji: '🐟', hint: 'שוחה וצוללת' },
+  { word: 'דג',    emoji: '🐟', hint: 'שוחה וצולל' },
   { word: 'ציפור', emoji: '🐦', hint: 'עפה בשמיים' },
   { word: 'תפוח',  emoji: '🍎', hint: 'פרי אדום וטעים' },
   { word: 'בננה',  emoji: '🍌', hint: 'קוף אוהב' },

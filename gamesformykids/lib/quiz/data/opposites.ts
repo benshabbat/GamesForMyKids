@@ -20,7 +20,7 @@ export const OPPOSITE_WORDS: OppositeWord[] = [
   { id: 10, word: 'יפה',    opposite: 'מכוער',  emoji: '💎🪨', wrongOptions: ['פשוט', 'זקן', 'ישן'] },
   { id: 11, word: 'חדש',    opposite: 'ישן',    emoji: '🆕📦️', wrongOptions: ['שבור', 'קטן', 'ריק'] },
   { id: 12, word: 'מלא',    opposite: 'ריק',    emoji: '🥛', wrongOptions: ['קטן', 'פחות', 'אפס'] },
-  { id: 13, word: 'עליה',   opposite: 'ירידה',  emoji: '⬆️⬇️', wrongOptions: ['שמאל', 'ימין', 'קדימה'] },
+  { id: 13, word: 'עלייה',  opposite: 'ירידה',  emoji: '⬆️⬇️', wrongOptions: ['שמאל', 'ימין', 'קדימה'] },
   { id: 14, word: 'לבן',    opposite: 'שחור',   emoji: '⬜⬛', wrongOptions: ['כחול', 'אדום', 'אפור'] },
   { id: 15, word: 'קלה',    opposite: 'כבדה',   emoji: '🪶🏋️', wrongOptions: ['מהירה', 'חמה', 'קטנה'] },
   { id: 16, word: 'רחוק',   opposite: 'קרוב',   emoji: '🔭🔬', wrongOptions: ['גבוה', 'ישר', 'נסתר'] },

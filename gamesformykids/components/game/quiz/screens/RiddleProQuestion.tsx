@@ -96,7 +96,8 @@ export default function RiddleProQuestion({
           {cluesRevealed < 3 && !answersShown && (
             <button onClick={onRevealClue}
               className="w-full bg-linear-to-br from-purple-600 to-violet-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-              🔍 הצג רמז {cluesRevealed + 1} ({2 - cluesRevealed} נק׳)
+              {/* A correct answer is always worth at least 1 point, however many clues were used */}
+              🔍 הצג רמז {cluesRevealed + 1} ({Math.max(1, 2 - cluesRevealed)} נק׳)
             </button>
           )}
           {!answersShown && (

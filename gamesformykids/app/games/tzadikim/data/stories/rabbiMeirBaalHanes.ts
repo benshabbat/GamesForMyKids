@@ -46,8 +46,8 @@ export const RABBI_MEIR_BAAL_HANES_STORY: TzaddikStory = {
       answers: [
         '"אנחנו עניים"',
         '"ה׳ נתן וה׳ לקח – יהי שם ה׳ מבורך"',
-        '"הייתה תאונה"',
-        '"הם היו חולים"',
+        '"שבוע טוב"',
+        '"מחר נדבר"',
       ],
       correctIndex: 1,
     },

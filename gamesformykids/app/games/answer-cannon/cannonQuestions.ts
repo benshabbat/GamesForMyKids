@@ -28,7 +28,7 @@ export const CANNON_QUESTIONS: CannonQuestion[] = [
   // General
   { question: 'כמה חודשים בשנה?', correct: '12', wrong: ['10', '11', '13'] },
   { question: 'איזו צורה יש לגלגל?', correct: 'עיגול', wrong: ['ריבוע', 'משולש', 'מלבן'] },
-  { question: 'איזו חיה גדולה מכולן?', correct: 'פיל', wrong: ['כלב', 'חתול', 'עכבר'] },
+  { question: 'איזו חיה הכי גדולה ביבשה?', correct: 'פיל', wrong: ['כלב', 'חתול', 'עכבר'] },
   { question: 'כמה אצבעות ביד?', correct: '5', wrong: ['4', '6', '3'] },
   { question: 'כמה רגליים לפרה?', correct: '4', wrong: ['2', '3', '6'] },
   { question: 'מה עושים כשעייפים?', correct: 'ישנים', wrong: ['שוחים', 'קופצים', 'רצים'] },

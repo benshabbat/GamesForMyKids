@@ -16,7 +16,7 @@ export const BODY_QUESTIONS: BodyQuestion[] = [
   { id: 5,  part: 'עיניים',   emoji: '👁️', category: 'ראש',            function: 'קולטות אור ומאפשרות ראייה',           wrongOptions: ['אוזניים', 'אף', 'פה'] },
   { id: 6,  part: 'אוזניים',  emoji: '👂', category: 'ראש',            function: 'קולטות קולות ומאפשרות שמיעה',         wrongOptions: ['עיניים', 'אף', 'לשון'] },
   { id: 7,  part: 'אף',       emoji: '👃', category: 'ראש',            function: 'מריח ומסנן אוויר',                    wrongOptions: ['אוזן', 'עין', 'פה'] },
-  { id: 8,  part: 'ידיים',    emoji: '🙌', category: 'גפיים',          function: 'אוחזות, מרגישות ועושות פעולות',       wrongOptions: ['רגליים', 'כתפיים', 'אצבעות'] },
+  { id: 8,  part: 'ידיים',    emoji: '🙌', category: 'גפיים',          function: 'אוחזות, מרגישות ועושות פעולות',       wrongOptions: ['רגליים', 'כתפיים', 'אוזניים'] },
   { id: 9,  part: 'רגליים',   emoji: '🦵', category: 'גפיים',          function: 'תומכות בגוף ומאפשרות הליכה',          wrongOptions: ['ידיים', 'גב', 'ירכיים'] },
   { id: 10, part: 'עצמות',    emoji: '🦴', category: 'גוף',            function: 'מסגרת הגוף ותמיכה באיברים',           wrongOptions: ['שרירים', 'עור', 'דם'] },
   { id: 11, part: 'שרירים',   emoji: '💪', category: 'גוף',            function: 'מאפשרים תנועה ומחזיקים את הגוף',      wrongOptions: ['עצמות', 'עור', 'כלי דם'] },
@@ -25,7 +25,7 @@ export const BODY_QUESTIONS: BodyQuestion[] = [
   { id: 14, part: 'כליות',    emoji: '💧', category: 'איברים פנימיים', function: 'מסננות נוזלים ומייצרות שתן',          wrongOptions: ['ריאות', 'כבד', 'לב'] },
   { id: 15, part: 'לשון',     emoji: '👅', category: 'ראש',            function: 'מסייעת בדיבור ומרגישה טעמים',         wrongOptions: ['אף', 'שיניים', 'שפתיים'] },
   { id: 16, part: 'שיניים',   emoji: '🦷', category: 'ראש',            function: 'לועסות אוכל ועוזרות בדיבור',          wrongOptions: ['לשון', 'שפתיים', 'חניכיים'] },
-  { id: 17, part: 'אצבעות',   emoji: '🖐️', category: 'גפיים',          function: 'מאפשרות אחיזה עדינה ומגע',            wrongOptions: ['כפות ידיים', 'פרקים', 'ציפורניים'] },
+  { id: 17, part: 'ציפורניים', emoji: '💅', category: 'גפיים',          function: 'מגינות על קצות האצבעות',              wrongOptions: ['שיניים', 'עצמות', 'לב'] },
   { id: 18, part: 'לב',       emoji: '❤️', category: 'איברים פנימיים', function: 'פועם בממוצע 100,000 פעמים ביום',       wrongOptions: ['ריאות', 'מוח', 'קיבה'] },
 ];
 

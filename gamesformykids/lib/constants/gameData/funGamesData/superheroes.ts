@@ -5,7 +5,7 @@ export const SUPERHEROES_CONSTANTS: Record<string, BaseGameItem> = {
   FLYING: { name: "flying", hebrew: "טיסה", hebrewNikud: "טִיסָה", english: "Flying", emoji: "🦸", color: "bg-blue-600", sound: [523, 659, 784] },
   STRENGTH: { name: "strength", hebrew: "כוח", hebrewNikud: "כֹּחַ", english: "Strength", emoji: "💪", color: "bg-red-600", sound: [294, 370, 440] },
   SPEED: { name: "speed", hebrew: "מהירות", hebrewNikud: "מְהִירוּת", english: "Speed", emoji: "⚡", color: "bg-yellow-400", sound: [698, 880, 1047] },
-  INVISIBILITY: { name: "invisibility", hebrew: "אי-ראות", hebrewNikud: "אִי-רְאוּת", english: "Invisibility", emoji: "👻", color: "bg-gray-300", sound: [175, 220, 262] },
+  INVISIBILITY: { name: "invisibility", hebrew: "היעלמות", hebrewNikud: "הֵיעָלְמוּת", english: "Invisibility", emoji: "👻", color: "bg-gray-300", sound: [175, 220, 262] },
   LASER_EYES: { name: "laser-eyes", hebrew: "עיני לייזר", hebrewNikud: "עֵינֵי לֵייזֶר", english: "Laser Eyes", emoji: "👁️", color: "bg-red-500", sound: [880, 988, 1109] },
   SHIELD: { name: "shield", hebrew: "מגן", hebrewNikud: "מָגֵן", english: "Shield", emoji: "🛡️", color: "bg-indigo-600", sound: [330, 415, 494] },
   WEB: { name: "web", hebrew: "רשת עכביש", hebrewNikud: "רֶשֶׁת עַכָּבִישׁ", english: "Spider Web", emoji: "🕸️", color: "bg-slate-600", sound: [392, 494, 587] },

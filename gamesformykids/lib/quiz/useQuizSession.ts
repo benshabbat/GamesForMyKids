@@ -5,6 +5,7 @@ import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import { useGameStore } from '@/lib/stores/gameStore';
 import { useGameProgressStore } from '@/lib/stores/gameProgressStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { useLatestRef } from '@/hooks/shared/utils/useLatestRef';
 import type { GameType } from '@/lib/types';
 
 /**
@@ -21,8 +22,18 @@ export function useQuizStoreReset(gameType: string) {
   }, [gameType]);
 }
 
-export function useQuizSession<Q>(gameType: string) {
+interface QuizSessionOptions {
+  /**
+   * Points the game awards in its own way (riddles-pro: 1–3 per riddle). Default: correct
+   * answers × 10 — the "נקודות" QuizResultScreen shows. Recorded as the menu's best score.
+   */
+  points?: number;
+}
+
+export function useQuizSession<Q>(gameType: string, options: QuizSessionOptions = {}) {
   useQuizStoreReset(gameType);
+  // Declared before the save effect below, so it is up to date when that effect runs.
+  const pointsRef = useLatestRef(options.points);
   const phase    = useQuizGameStore(s => s.phase);
   const index    = useQuizGameStore(s => s.index);
   const selected = useQuizGameStore(s => s.selected);
@@ -65,10 +76,13 @@ export function useQuizSession<Q>(gameType: string) {
       if (startTimeRef.current === 0 || useQuizGameStore.getState().gameType !== gameType) return;
       const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
       saveGameResultRef.current({ score, level: 1, durationSeconds });
+      // endGame() records highScores from the game store's score, which nothing else sets for
+      // a quiz — without this every quiz recorded 0 and the menu's best-score line never showed.
+      useGameStore.getState().updateProgress(pointsRef.current ?? score * 10, 1);
       useGameStore.getState().endGame();
       useGameProgressStore.getState().setGameActive(false);
     }
-  }, [phase, score, saveGameResultRef, gameType]);
+  }, [phase, score, saveGameResultRef, gameType, pointsRef]);
 
   return { phase, current, begin, answer, reset };
 }

@@ -48,7 +48,7 @@ export const MATH_STORY_QUESTIONS: MathStoryQuestion[] = [
   },
   {
     id: 7, emoji: '⚽', difficulty: 'easy', operation: 'addition',
-    question: 'קבוצת ילד כבשה 3 שערים בחצי הראשון ו-2 שערים בחצי השני. כמה שערים בסך הכל?',
+    question: 'הקבוצה של יואב כבשה 3 שערים במחצית הראשונה ו-2 שערים במחצית השנייה. כמה שערים כבשה בסך הכל?',
     answer: '5',
     wrongOptions: ['4', '6', '7'],
   },
@@ -103,19 +103,19 @@ export const MATH_STORY_QUESTIONS: MathStoryQuestion[] = [
   },
   {
     id: 16, emoji: '🏀', difficulty: 'medium', operation: 'mixed',
-    question: 'בשחקן כדורסל היה 45 נקודות. בחצי שני הוא קבל 12 נקודות נוספות וקיבל קנס של 4. כמה נקודות יש לו?',
+    question: 'לשחקן כדורסל היו 45 נקודות. במחצית השנייה הוא קלע עוד 12 נקודות, אבל 4 נקודות נפסלו לו. כמה נקודות יש לו?',
     answer: '53',
     wrongOptions: ['57', '49', '61'],
   },
   {
     id: 17, emoji: '🐑', difficulty: 'medium', operation: 'division',
-    question: 'יש 35 כבשים. הרועה מחלק אותן ל-5 עדרים שווים. כמה כבשים בכל עדר?',
+    question: 'יש 35 כבשים. הרועה מחלק אותם ל-5 עדרים שווים. כמה כבשים בכל עדר?',
     answer: '7',
     wrongOptions: ['5', '6', '8'],
   },
   {
     id: 18, emoji: '🎂', difficulty: 'medium', operation: 'mixed',
-    question: 'עוגת יום הולדת חתוכה ל-12 חתיכות. אכלנו 5 חתיכות ונשארו. כמה אחוז נשאר?',
+    question: 'עוגת יום הולדת חתוכה ל-12 חתיכות. אכלנו 5 חתיכות. כמה חתיכות נשארו?',
     answer: '7 חתיכות',
     wrongOptions: ['5 חתיכות', '8 חתיכות', '6 חתיכות'],
   },
@@ -134,15 +134,15 @@ export const MATH_STORY_QUESTIONS: MathStoryQuestion[] = [
   },
   {
     id: 21, emoji: '💼', difficulty: 'hard', operation: 'mixed',
-    question: 'קיוסק מרוויח 120 שקלים ביום. בשבוע עובד 6 ימים. כמה שקלים ירוויח בחודש של 4 שבועות?',
+    question: 'קיוסק מרוויח 120 שקלים ביום. הוא עובד 6 ימים בשבוע. כמה שקלים ירוויח בחודש של 4 שבועות?',
     answer: '2880',
     wrongOptions: ['2400', '720', '3600'],
   },
   {
     id: 22, emoji: '🚌', difficulty: 'hard', operation: 'mixed',
     question: 'אוטובוס יצא עם 48 נוסעים. ב-3 תחנות עלו 6 נוסעים בכל תחנה, וב-2 תחנות ירדו 8 נוסעים בכל תחנה. כמה נוסעים יש באוטובוס?',
-    answer: '46',
-    wrongOptions: ['50', '42', '54'],
+    answer: '50',
+    wrongOptions: ['46', '42', '54'],
   },
   {
     id: 23, emoji: '🏊', difficulty: 'hard', operation: 'division',

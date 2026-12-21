@@ -33,7 +33,7 @@ export const familyConfig = defineConfig({
   gameType: 'family', emoji: '👨‍👩‍👧‍👦', title: 'המשפחה',
   description: 'ענה על שאלות על קשרי משפחה!', theme: 'rose',
   questions: FAMILY_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => [...q.answers],
+  getChoices: (q) => shuffle([...q.answers]),
   isCorrect: (c, q) => c === q.answers[q.correctIndex]!,
   getCorrectLabel: (q) => q.answers[q.correctIndex]!,
   renderQuestion: (q) => (
@@ -46,7 +46,7 @@ export const healthyFoodConfig = defineConfig({
   gameType: 'healthy-food', emoji: '🥗', title: 'אוכל בריא',
   description: 'למד על תזונה בריאה!', theme: 'green',
   questions: NUTRITION_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
-  getChoices: (q) => [...q.answers],
+  getChoices: (q) => shuffle([...q.answers]),
   isCorrect: (c, q) => c === q.answers[q.correctIndex]!,
   getCorrectLabel: (q) => q.answers[q.correctIndex]!,
   renderQuestion: (q) => (
