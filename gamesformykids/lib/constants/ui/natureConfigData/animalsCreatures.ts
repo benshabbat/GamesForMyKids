@@ -110,7 +110,7 @@ export const animalsCreaturesConfigs: Partial<Record<string, GameUIConfig>> = {
     itemsTitle: "החרקים והחיות הקטנות שנלמד:",
     itemsDescription: "לחץ על חרק כדי לגלות עליו!",
     steps: [
-      { icon: "🦋", title: "1. תראה", description: "איזה חרק אני מציג" },
+      { icon: "🦋", title: "1. תראה", description: "איזה יצור אני מציג" },
       { icon: "👂", title: "2. תשמע", description: "שמע את שם החרק" },
       { icon: "👆", title: "3. תבחר", description: "לחץ על החרק הנכון" },
     ],

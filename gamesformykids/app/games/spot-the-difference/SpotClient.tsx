@@ -66,7 +66,7 @@ export default function SpotClient() {
               }}
               className="bg-purple-500 text-white font-bold px-5 py-3 rounded-xl hover:bg-purple-600 transition"
             >
-              סצנה הבאה →
+              סצנה הבאה ←
             </button>
             <button
               onClick={() => { stopTimer(); setPhase('menu'); }}
@@ -91,11 +91,11 @@ export default function SpotClient() {
 
   const renderPanel = (items: string[], panel: 'A' | 'B') => (
     <div
-      className={`bg-white/80 rounded-2xl p-2 shadow-md flex-1 transition-colors ${shakePanel ? 'motion-safe:animate-pulse' : ''}`}
+      className={`bg-white/80 rounded-2xl p-2 shadow-md sm:flex-1 transition-colors ${shakePanel ? 'motion-safe:animate-pulse' : ''}`}
     >
-      <p className="text-center text-xs text-gray-500 mb-1 font-bold">תמונה {panel === 'A' ? 'א' : 'ב'}</p>
+      <p className="text-center text-xs text-gray-500 font-bold sm:mb-1">תמונה {panel === 'A' ? 'א' : 'ב'}</p>
       <div
-        className="grid gap-0.5"
+        className="grid gap-0.5 content-start"
         style={{ gridTemplateColumns: `repeat(${scene.cols}, 1fr)` }}
       >
         {items.map((emoji, i) => {
@@ -106,7 +106,7 @@ export default function SpotClient() {
               key={i}
               onClick={() => handleTap(i)}
               className={`
-                relative aspect-square text-xl sm:text-2xl flex items-center justify-center rounded-lg transition-all
+                relative aspect-square text-3xl sm:text-2xl md:text-3xl flex items-center justify-center rounded-lg transition-all
                 ${isFound ? 'bg-green-300 ring-2 ring-green-500 scale-105' : ''}
                 ${isWrong ? 'bg-red-200 scale-95' : ''}
                 ${!isFound && !isWrong ? 'hover:bg-purple-100 active:scale-95' : ''}
@@ -122,7 +122,7 @@ export default function SpotClient() {
   );
 
   return (
-    <div className={`min-h-screen flex flex-col bg-linear-to-br ${scene.bg} p-3`}>
+    <div className={`min-h-screen flex flex-col bg-linear-to-br ${scene.bg} p-2 sm:p-3`}>
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <span className="text-2xl">{scene.emoji}</span>
@@ -145,7 +145,7 @@ export default function SpotClient() {
         <span className="text-sm text-purple-700 me-1">{found.size}/{diffCount}</span>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2 flex-1">
+      <div className="flex flex-col sm:flex-row gap-2 sm:flex-1">
         {renderPanel(itemsA, 'A')}
         {renderPanel(itemsB, 'B')}
       </div>

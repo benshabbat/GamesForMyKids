@@ -18,12 +18,10 @@ interface PhotoGameCardProps extends GameItemCardProps {
 
 function PhotoGameCard({ item, onClick, config }: PhotoGameCardProps) {
   const [imageError, setImageError] = useState(false);
-  const showNikud = useAudioSettingsStore((s) => s.showNikud);
   const showEnglish = useAudioSettingsStore((s) => s.showEnglish);
 
   const imageUrl = config.imageUrls[item.name];
   const cardBg = config.cardBgMap?.[item.name] ?? config.cardBg;
-  const resolvedHebrew = showNikud && item.hebrewNikud ? item.hebrewNikud : item.hebrew;
 
   return (
     <AnswerCardFrame
@@ -50,22 +48,18 @@ function PhotoGameCard({ item, onClick, config }: PhotoGameCardProps) {
         )}
       </div>
 
-      {/* Label */}
-      <div className={`w-full ${config.labelBg} py-1 px-2`}>
-        <span
-          className={`text-xs md:text-sm font-bold ${config.labelText} text-center block leading-tight`}
-        >
-          {resolvedHebrew}
-        </span>
-        {showEnglish && item.english && (
+      {/* No Hebrew name under the picture: the challenge names the item, so a label would turn
+          "find the poodle" into matching words. The name stays the button's accessible name. */}
+      {showEnglish && item.english && (
+        <div className={`w-full ${config.labelBg} py-1 px-2`}>
           <span
             className={`text-xs ${config.labelText} text-center block leading-tight opacity-80`}
             dir="ltr"
           >
             {item.english}
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </AnswerCardFrame>
   );
 }

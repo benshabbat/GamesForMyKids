@@ -15,8 +15,8 @@ export default function ReferenceImage({ compact = false }: { compact?: boolean 
 
   if (compact) {
     return (
-      <div className="flex items-center justify-center gap-3 mb-3">
-        <div className="relative w-20 h-20 rounded-xl overflow-hidden shadow-md border-2 border-white shrink-0">
+      <div className="flex items-center justify-center gap-3 mb-1 sm:mb-3">
+        <div className="relative w-12 h-12 sm:w-20 sm:h-20 rounded-xl overflow-hidden shadow-md border-2 border-white shrink-0">
           <Image src={src} alt="תמונת עזר לפאזל" fill className="object-cover" sizes="80px" />
         </div>
         <p className="text-sm font-bold text-purple-700">🖼️ ככה זה צריך להיראות</p>

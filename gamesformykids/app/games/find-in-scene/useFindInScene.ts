@@ -2,12 +2,13 @@
 import { useEffect } from 'react';
 import { useFindInSceneStore } from './findInSceneStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { numberWord } from '@/lib/utils/speech/hebrewCount';
 import { SCENES } from './components/sceneData';
 
 // All prompt categories are masculine plurals (פֵּירוֹת, יְרָקוֹת, מִשְׂחָקִים...), so the spoken count is masculine.
-const COUNT_WORDS: Record<string, string> = {
-  '3': 'שְׁלוֹשָׁה', '4': 'אַרְבָּעָה', '5': 'חֲמִשָּׁה', '6': 'שִׁשָּׁה', '7': 'שִׁבְעָה', '8': 'שְׁמוֹנָה',
-};
+// From 3 up the number before a noun is the plain number word (1 and 2 change form; no prompt asks for them).
+const spokenPrompt = (text: string): string =>
+  text.replace(/\d+/, (n) => (Number(n) >= 3 && numberWord(Number(n), false)) || n);
 
 export function useFindInScene() {
   const phase     = useFindInSceneStore(s => s.phase);
@@ -36,7 +37,7 @@ export function useFindInScene() {
 
   // Speak the prompt only when a round starts (not after every correct tap — that would cut off the object's label)
   useEffect(() => {
-    if (phase === 'playing') speakHebrew(prompt.text.replace(/\d+/, (n) => COUNT_WORDS[n] ?? n), { interrupt: true });
+    if (phase === 'playing') speakHebrew(spokenPrompt(prompt.text), { interrupt: true });
   }, [phase, prompt.text]);
 
   // Announce the outcome once, when the round ends. No taps happen after that, so the counts are fixed.

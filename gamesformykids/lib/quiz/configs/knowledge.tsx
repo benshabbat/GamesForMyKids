@@ -11,13 +11,6 @@ import { PROVERB_QUESTIONS } from '@/lib/quiz/data/proverbs';
 import { BLESSING_QUESTIONS } from '@/lib/quiz/data/blessings';
 import { defineConfig } from './types';
 
-const FAMILY_BADGE: Record<string, string> = {
-  'מיתרים': 'bg-amber-100 text-amber-800 border-amber-300',
-  'נשיפה':  'bg-blue-100 text-blue-800 border-blue-300',
-  'הקשה':   'bg-red-100 text-red-800 border-red-300',
-  'מקלדת':  'bg-purple-100 text-purple-800 border-purple-300',
-};
-
 export const riddlesConfig = defineConfig({
   gameType: 'riddles', emoji: '🧩', title: 'חידות לילדים',
   description: 'פתור 10 חידות מסקרנות!', theme: 'purple',
@@ -80,10 +73,7 @@ export const instrumentsConfig = defineConfig({
   getCorrectLabel: (q) => q.instrument,
   renderQuestion: (q) => (
     <><div className="text-6xl mb-3">{q.emoji}</div>
-      <span className={`inline-block text-xs font-bold px-3 py-1 rounded-full border ${FAMILY_BADGE[q.family] ?? 'bg-gray-100 text-gray-700'}`}>
-        משפחה: {q.family}
-      </span>
-      <p className="text-gray-700 text-base mt-3 leading-relaxed">{q.description}</p>
+      <p className="text-gray-700 text-base leading-relaxed">{q.description}</p>
       <p className="text-amber-700 font-bold mt-2">שם כלי הנגינה הוא?</p></>
   ),
   speakText: (q) => `${q.description}. מה שם כלי הנגינה?`,

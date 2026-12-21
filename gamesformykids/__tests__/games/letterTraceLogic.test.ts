@@ -85,12 +85,53 @@ describe('tracing every letter stroke by stroke', () => {
   );
 
   it('could not pass if the attempt ended at the first finger-lift (the old behaviour)', () => {
-    for (const char of ['א', 'ה', 'צ']) {
-      const letter = HEBREW_LETTER_PATHS.find((l) => l.char === char)!;
+    // Every multi-stroke letter, so a letter missing a stroke (ש without its middle arm) never passes.
+    for (const letter of multiStroke) {
       const all = letter.strokes.flat();
       let next = 0;
       for (const pos of traceStroke(letter.strokes[0]!)) next = advanceWaypoints(all, next, pos, CANVAS_SIZE, RADIUS);
       expect(next / all.length).toBeLessThan(SUCCESS_THRESHOLD);
     }
+  });
+});
+
+describe('letter guides face the way the letters are printed', () => {
+  const strokesOf = (char: string) => HEBREW_LETTER_PATHS.find(l => l.char === char)!.strokes;
+  /** x of the longest near-vertical segment in a letter's guide. */
+  const mainVerticalX = (char: string) => {
+    let best = { len: 0, x: 0 };
+    for (const stroke of strokesOf(char)) {
+      for (let i = 1; i < stroke.length; i++) {
+        const [x1, y1] = stroke[i - 1]!; const [x2, y2] = stroke[i]!;
+        const len = Math.abs(y2 - y1);
+        if (Math.abs(x2 - x1) < 15 && len > best.len) best = { len, x: (x1 + x2) / 2 };
+      }
+    }
+    return best.x;
+  };
+
+  it.each(['ב', 'כ', 'פ', 'ד', 'ר'])('%s has its upright stroke on the right, opening to the left', (char) => {
+    expect(mainVerticalX(char)).toBeGreaterThan(55);
+  });
+
+  it.each(['ג', 'נ'])('the foot of %s points left', (char) => {
+    const last = strokesOf(char).at(-1)!;
+    expect(last.at(-1)![0]).toBeLessThan(mainVerticalX(char));
+  });
+
+  it('מ is open at the bottom left, unlike ם', () => {
+    const points = strokesOf('מ').flat();
+    const bottomLeft = points.filter(([x, y]) => y > 75 && x < 35);
+    const bottomRun = points.filter(([, y]) => y > 75).map(([x]) => x);
+    // The base stops short of the left leg, leaving the gap that tells מ from ם.
+    expect(Math.min(...bottomRun.filter(x => x > 35))).toBeGreaterThan(35);
+    expect(bottomLeft.length).toBeLessThanOrEqual(1);
+  });
+
+  it('ש has three arms and ק a long left leg', () => {
+    expect(strokesOf('ש').flat().filter(([, y]) => y < 25)).toHaveLength(3);
+    const leftLeg = strokesOf('ק').flat().filter(([x]) => x < 40).map(([, y]) => y);
+    const rightLeg = strokesOf('ק').flat().filter(([x]) => x > 60).map(([, y]) => y);
+    expect(Math.max(...leftLeg)).toBeGreaterThan(Math.max(...rightLeg));
   });
 });

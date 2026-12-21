@@ -12,7 +12,7 @@ const CharityCoinGame = () => {
   const { gameWidth, gameHeight, handleMouseMove, handleTouchMove, coins } = useCharityCoinGame();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-blue-100 to-indigo-200 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-blue-100 to-indigo-200 p-2 md:p-4">
       <div className="max-w-6xl mx-auto">
 
         <CharityGameHeader />

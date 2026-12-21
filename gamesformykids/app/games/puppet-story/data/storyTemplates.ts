@@ -69,7 +69,7 @@ export const STORY_TEMPLATES: StoryTemplate[] = [
     panelEmojis: ['🌳', '😢', '❓', '🏠', '🤝', '🔍', '🏡', '🌟'],
     questions: [
       {
-        question: 'מי היה עצוב בהתחלה?',
+        question: 'למי הייתה בעיה בהתחלה?',
         options: ['{c2}', '{c1}', 'שניהם', 'אף אחד'],
         correctIndex: 0,
       },

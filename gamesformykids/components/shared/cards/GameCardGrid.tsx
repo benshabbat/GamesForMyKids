@@ -36,7 +36,6 @@ export function GameCardGrid<T extends GameItemType>({
         const itemObj = item as unknown as Record<string, unknown>;
         const hasEnglish = typeof item === 'object' && item !== null && 'english' in item;
         const englishLabel = hasEnglish ? String(itemObj.english) : null;
-        const funFact = hasEnglish && 'funFact' in item ? String(itemObj.funFact) : null;
 
         return (
           <div
@@ -49,7 +48,9 @@ export function GameCardGrid<T extends GameItemType>({
             onClickCapture={currentChallenge && !isCorrect ? () => shake(itemKey) : undefined}
             {...(englishLabel ? getTooltipHandlers(itemKey) : {})}
           >
-            {tooltipKey === itemKey && englishLabel && <CardTooltip label={englishLabel} funFact={funFact} />}
+            {/* English name only: the Hebrew fun fact names the item ("סוסים יכולים…"), so hovering the
+                cards gave the answer away. It is shown after a correct answer, in the celebration. */}
+            {tooltipKey === itemKey && englishLabel && <CardTooltip label={englishLabel} />}
             {renderCustomCard(item, isCorrect)}
           </div>
         );

@@ -26,7 +26,7 @@ export default function LetterSlicerClient() {
           { emoji: '👂', label: 'הקשיבו למילה' },
           { emoji: '🎯', label: 'לחץ על הבועה הנכונה' },
           { emoji: '❌', label: '3 טעויות = סוף המשחק' },
-          { emoji: '💫', label: '+10 נקודות לכל פגיעה' },
+          { emoji: '💫', label: '\u2066+10\u2069 נקודות לכל פגיעה' },
         ]}
         startLabel="התחל! ✂️"
         onStart={() => startGame(diff)}
@@ -66,7 +66,7 @@ export default function LetterSlicerClient() {
   // Playing
   return (
     <div
-      className="relative w-full min-h-screen bg-slate-900 overflow-hidden"
+      className="relative w-full h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] bg-slate-900 overflow-hidden"
       onPointerDown={handlePointer}
       style={{ touchAction: 'none' }}
     >

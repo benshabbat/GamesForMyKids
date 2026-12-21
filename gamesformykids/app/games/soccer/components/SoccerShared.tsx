@@ -4,10 +4,10 @@ import React from 'react';
 
 export function GoalAnimation() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
+    <div className="fixed inset-x-0 top-2 z-50 flex items-start justify-center pointer-events-none">
       <div className="flex flex-col items-center animate-bounce">
-        <div className="text-9xl drop-shadow-2xl">⚽</div>
-        <div className="text-5xl font-black text-white mt-2 drop-shadow-2xl"
+        <div className="text-6xl drop-shadow-2xl">⚽</div>
+        <div className="text-3xl font-black text-white mt-1 drop-shadow-2xl" dir="ltr"
           style={{ textShadow: '0 0 20px #22c55e, 0 0 40px #22c55e' }}>
           GOOOAL!
         </div>

@@ -5,6 +5,13 @@ import { shuffle } from '@/lib/utils';
 
 type Phase = 'menu' | 'playing' | 'result';
 
+/** What the child picked wrong, and the word(s) that would have been right. */
+export interface WordChainMistake {
+  picked: string;
+  correct: string[];
+  letter: string;
+}
+
 const CHAIN_GOAL = 10;
 // New words replace the old ones under the child's finger right after a correct pick:
 // a tap this soon after is the second half of a double tap, not a choice.
@@ -32,6 +39,7 @@ export function useWordChainGame() {
   const [currentWord, setCurrentWord] = useState('');
   const [choices, setChoices]     = useState<string[]>([]);
   const [score, setScore]         = useState(0);
+  const [mistake, setMistake]     = useState<WordChainMistake | null>(null);
   const lockedUntilRef = useRef(0);
 
   const lastLetter = currentWord ? getLastLetter(currentWord) : '';
@@ -50,6 +58,7 @@ export function useWordChainGame() {
     setCurrentWord(starting);
     setChoices(initialChoices);
     setScore(0);
+    setMistake(null);
     setPhase('playing');
   }, []);
 
@@ -59,6 +68,7 @@ export function useWordChainGame() {
     const isCorrect = firstLetter(choice) === last;
 
     if (!isCorrect) {
+      setMistake({ picked: choice, correct: choices.filter(c => firstLetter(c) === last), letter: last });
       setPhase('result');
       return;
     }
@@ -82,7 +92,7 @@ export function useWordChainGame() {
     lockedUntilRef.current = Date.now() + TAP_GUARD_MS;
     setCurrentWord(choice);
     setChoices(nextChoices);
-  }, [phase, currentWord, chain, score]);
+  }, [phase, currentWord, chain, choices, score]);
 
   const restart = useCallback(() => {
     setPhase('menu');
@@ -90,7 +100,8 @@ export function useWordChainGame() {
     setCurrentWord('');
     setChoices([]);
     setScore(0);
+    setMistake(null);
   }, []);
 
-  return { phase, chain, currentWord, lastLetter, choices, score, startGame, selectAnswer, restart };
+  return { phase, chain, currentWord, lastLetter, choices, score, mistake, startGame, selectAnswer, restart };
 }

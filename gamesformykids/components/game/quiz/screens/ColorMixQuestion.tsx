@@ -15,7 +15,7 @@ function ResultCircle({ mix }: { mix: ColorMix }) {
   return (
     <div className="text-center">
       <div
-        className="w-20 h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200 flex items-center justify-center"
+        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200 flex items-center justify-center"
         style={{ backgroundColor: selected ? mix.result : '#f3f4f6' }}
       >
         {!selected && <span className="text-3xl">❓</span>}
@@ -38,12 +38,12 @@ export default function ColorMixQuestion({ mix, choices, onSelect }: Props) {
       <p className="text-xl font-bold text-gray-700 text-center mb-5">מה מקבלים?</p>
       <div className="flex items-center justify-center gap-4">
         <div className="text-center">
-          <div className="w-20 h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200" style={{ backgroundColor: mix.color1 }} />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200" style={{ backgroundColor: mix.color1 }} />
           <span className="text-base font-bold text-gray-600">{mix.label1}</span>
         </div>
         <div className="text-4xl font-black text-gray-400">+</div>
         <div className="text-center">
-          <div className="w-20 h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200" style={{ backgroundColor: mix.color2 }} />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-lg mx-auto mb-2 border-4 border-white ring-2 ring-gray-200" style={{ backgroundColor: mix.color2 }} />
           <span className="text-base font-bold text-gray-600">{mix.label2}</span>
         </div>
         <div className="text-4xl font-black text-gray-400">=</div>

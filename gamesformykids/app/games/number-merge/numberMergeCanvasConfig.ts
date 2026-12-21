@@ -1,3 +1,5 @@
+import { numberWord } from '@/lib/utils/speech/hebrewCount';
+
 export const CANVAS_W = 320;
 export const CANVAS_H = 480;
 export const FLOOR_Y = CANVAS_H - 20;
@@ -31,8 +33,7 @@ export const NUMBER_COLORS: Record<number, string> = {
   40: '#6D4C41',
 };
 
-export const HEBREW_NUMBERS: Record<number, string> = {
-  1:'אַחַת',2:'שְׁתַּיִם',3:'שָׁלוֹשׁ',4:'אַרְבַּע',5:'חָמֵשׁ',
-  6:'שֵׁשׁ',7:'שֶׁבַע',8:'שְׁמוֹנֶה',9:'תֵּשַׁע',10:'עֶשֶׂר',
-  12:'שְׁתֵּים עֶשְׂרֵה',16:'שֵׁשׁ עֶשְׂרֵה',20:'עֶשְׂרִים',24:'עֶשְׂרִים וְאַרְבַּע',32:'שְׁלוֹשִׁים וּשְׁתַּיִם',40:'אַרְבָּעִים',
-};
+/** Spoken name (counting-style, feminine) of every ball value that has a colour above. */
+export const HEBREW_NUMBERS: Record<number, string> = Object.fromEntries(
+  Object.keys(NUMBER_COLORS).map((value) => [value, numberWord(Number(value), true)!]),
+);

@@ -1,6 +1,6 @@
 ---
 name: hebrew-content-conventions
-description: This skill should be used whenever writing or editing Hebrew game content in GamesForMyKids — new `BaseGameItem` entries in `lib/constants/gameData/`, quiz question data in `lib/quiz/data/`, `_PRONUNCIATIONS` maps, or any text a child will hear read aloud via TTS. Triggers on tasks like "add game data", "add items for the X game", "write questions for the quiz", or "fix pronunciation". Covers the `hebrewNikud` field, the `createPronunciationDictionary` helper, and content-quality rules for a K-2 audience.
+description: This skill should be used whenever writing or editing Hebrew game content in GamesForMyKids — new `BaseGameItem` entries in `lib/constants/gameData/`, quiz question data in `lib/quiz/data/`, word-to-nikud maps, or any text a child will hear read aloud via TTS. Triggers on tasks like "add game data", "add items for the X game", "write questions for the quiz", or "fix pronunciation". Covers the `hebrewNikud` field, the shared `HEBREW_WORD_NIKUD` dictionary, and content-quality rules for a K-2 audience.
 ---
 
 # Hebrew Content Conventions — GamesForMyKids
@@ -25,19 +25,11 @@ Defined in `lib/types/core/base.ts`. Core fields for any new item:
 
 `hebrewNikud` exists specifically so `hebrew` can stay clean for display while TTS gets an unambiguous pronunciation. Add `hebrewNikud` whenever the plain `hebrew` word is a homograph, a loanword, or anything a TTS engine is likely to stress incorrectly (rule of thumb: words over ~4 characters or with irregular vowel patterns).
 
-## Building the pronunciation map — prefer the helper, don't hand-write it
+## Where the spoken form comes from — no pronunciation map to write
 
-Do not hand-write a `_PRONUNCIATIONS: Record<string, string>` literal that duplicates `name` → `hebrew` pairs. Use the existing helper instead:
+Card games need no `_PRONUNCIATIONS` map: `useGenericGame` speaks each item's `hebrewNikud` (falling back to `hebrew`), keyed by `name`. So the only thing to author is `hebrewNikud` on the items that need it. Don't add a `_PRONUNCIATIONS` export to a `gameData` file — nothing reads it.
 
-```typescript
-import { createPronunciationDictionary } from "@/lib/constants/core";
-
-export const MY_GAME_PRONUNCIATIONS = createPronunciationDictionary(MY_GAME_CONSTANTS);
-```
-
-`createPronunciationDictionary` (in `lib/constants/core/index.ts`) builds `{ [item.name]: item.hebrewNikud || item.hebrew }` automatically from the items object — so the only thing to actually author is `hebrewNikud` on individual items that need it. This is the pattern used by `animals.ts`, `colors.ts`, and most other `gameData` files; a hand-rolled map is a duplicate of this factory and will drift out of sync as items are added.
-
-Only write a manual `_PRONUNCIATIONS` map when an entry needs a phonetic respelling that isn't just nikud on the same word (rare — e.g. an acronym or foreign name).
+For a word a custom game speaks outside a `BaseGameItem` (crossword answers, shelf items, recipe words), add it once to `HEBREW_WORD_NIKUD` in `lib/constants/hebrewWords.ts` and build the game's map with `wordNikudMap(words)`. For spoken numbers use `numberWord` / `countNoun` from `lib/utils/speech/hebrewCount.ts`.
 
 ## Content-quality rules
 

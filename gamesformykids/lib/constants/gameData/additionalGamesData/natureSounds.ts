@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const NATURE_SOUNDS_CONSTANTS: Record<string, BaseGameItem> = {
   BIRD_SONG: { name: "bird-song", hebrew: "ציוץ ציפור", hebrewNikud: "צִיּוּץ צִפּוֹר", english: "Bird Song", emoji: "🐦", color: "bg-yellow-400", sound: [659, 831, 988] },
@@ -14,11 +14,3 @@ export const NATURE_SOUNDS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const NATURE_SOUNDS_ITEMS = createItemsList(NATURE_SOUNDS_CONSTANTS);
-export const NATURE_SOUNDS_PRONUNCIATIONS = createPronunciationDictionary(NATURE_SOUNDS_CONSTANTS);
-export const NATURE_SOUNDS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק צלילי הטבע",
-  subTitle: "הקשב לקולות הטבע ובעלי החיים!",
-  description: "גלה את הקולות המדהימים של הטבע!",
-  instructions: "לחץ על המקור הנכון של הצליל שאתה שומע",
-};

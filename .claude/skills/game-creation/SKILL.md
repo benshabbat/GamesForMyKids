@@ -57,8 +57,8 @@ Every style ends with these three common steps — don't skip them:
 
 | File | Action |
 |---|---|
-| `lib/constants/gameData/<category>.ts` | New file — array of `BaseGameItem` (min ~8 items) + optional `_PRONUNCIATIONS` map (see [[hebrew-content-conventions]]) |
-| `lib/constants/gameItemsMap.ts` | Add `'<game-id>': { items, pronunciations }` entry |
+| `lib/constants/gameData/<category>.ts` | New file — array of `BaseGameItem` (min ~8 items); pronunciation comes from each item's `hebrewNikud`, no map needed (see [[hebrew-content-conventions]]) |
+| `lib/constants/gameItemsMap.ts` | Add `'<game-id>': <ITEMS>` entry |
 | `lib/constants/ui/gameConfigs.<group>.ts` | Add full UI config block (title, colors, steps, metadata) — pick closest group: educational / nature / home-life / activities / advanced / photo-quiz |
 
 **Total new files: 0-1.**

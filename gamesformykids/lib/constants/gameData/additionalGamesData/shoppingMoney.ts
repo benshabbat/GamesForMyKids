@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const SHOPPING_MONEY_CONSTANTS: Record<string, BaseGameItem> = {
   COIN_10: { name: "coin-10", hebrew: "עשר אגורות", hebrewNikud: "עֶשֶׂר אֲגוֹרוֹת", english: "10 Agorot", emoji: "🪙", digit: "10", color: "bg-amber-400 text-amber-950", sound: [349, 440, 523] },
@@ -14,11 +14,3 @@ export const SHOPPING_MONEY_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const SHOPPING_MONEY_ITEMS = createItemsList(SHOPPING_MONEY_CONSTANTS);
-export const SHOPPING_MONEY_PRONUNCIATIONS = createPronunciationDictionary(SHOPPING_MONEY_CONSTANTS);
-export const SHOPPING_MONEY_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק קניות וכסף",
-  subTitle: "למד על כסף, מחירים וקניות!",
-  description: "הכן לעולם הכלכלי היומיומי!",
-  instructions: "לחץ על המטבע או הפריט הנכון",
-};

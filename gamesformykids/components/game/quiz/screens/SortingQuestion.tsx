@@ -20,8 +20,9 @@ export default function SortingQuestion({ current, onSelect }: Props) {
       correctLabel={correctLabel}
       onSelect={onSelect}
       cols={2}
-      correctMsg={`✅ נכון! ${item.emoji} ${item.name} שייך ל${correctLabel}`}
-      wrongMsg={`💙 ${item.emoji} ${item.name} שייך ל${correctLabel}`}
+      // "←" instead of "שייך ל…", which was masculine for every item (כוס, מיטה, עגבנייה…).
+      correctMsg={`✅ נכון! ${item.emoji} ${item.name} ← ${correctLabel}`}
+      wrongMsg={`💙 ${item.emoji} ${item.name} ← ${correctLabel}`}
       renderChoice={(choice) => {
         const cat = choice === categoryA.name ? categoryA : categoryB;
         return (

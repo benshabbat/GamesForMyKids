@@ -22,7 +22,7 @@ export const emotionsConfig = defineConfig({
   isCorrect: (c, q) => c === q.emotion,
   getCorrectLabel: (q) => q.emotion,
   renderQuestion: (q) => (
-    <><div className="text-6xl mb-3">{q.emoji}</div>
+    <><div className="text-6xl mb-3">🤔</div>
       <p className="text-gray-700 text-base leading-relaxed font-medium">{q.scenario}</p>
       <p className="text-orange-700 font-bold mt-3 text-sm">מה הרגש המתואר?</p></>
   ),

@@ -37,8 +37,10 @@ const NAME_TO_CODE: Record<string, string> = {
   ukraine: "ua",
 };
 
-/** White card: the flag image (children) above the Hebrew country name. */
-function FlagCard({ item, onClick, children }: GameItemCardProps & { children: ReactNode }) {
+/** White card: the flag image (children), with the Hebrew country name under it when `showName`. */
+function FlagCard({
+  item, onClick, children, showName = true,
+}: GameItemCardProps & { children: ReactNode; showName?: boolean }) {
   return (
     <AnswerCardFrame
       item={item}
@@ -46,10 +48,11 @@ function FlagCard({ item, onClick, children }: GameItemCardProps & { children: R
       className="bg-white flex flex-col items-center justify-center p-3 gap-2 border-8 border-white"
     >
       {children}
-      {/* Country name in Hebrew */}
-      <span className="text-sm md:text-base font-bold text-gray-800 text-center leading-tight">
-        {item.hebrew}
-      </span>
+      {showName && (
+        <span className="text-sm md:text-base font-bold text-gray-800 text-center leading-tight">
+          {item.hebrew}
+        </span>
+      )}
     </AnswerCardFrame>
   );
 }
@@ -60,7 +63,8 @@ export function FlagsGameCard({ item, onClick }: GameItemCardProps) {
   const flagUrl = `https://flagcdn.com/w160/${code}.png`;
 
   return (
-    <FlagCard item={item} onClick={onClick}>
+    // The challenge names the country, so the card shows only the flag — with the name it was word matching.
+    <FlagCard item={item} onClick={onClick} showName={false}>
       {/* Flag image */}
       <div className="relative flex-1 w-full flex items-center justify-center overflow-hidden rounded-xl">
         <Image

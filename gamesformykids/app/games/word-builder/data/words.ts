@@ -38,12 +38,29 @@ export const WORD_PUZZLES: WordPuzzle[] = [
   { id: 'three',      word: 'שלושה',       hint: '3',                emoji: '3️⃣', category: 'מספרים' },
 ];
 
+const MAX_SHUFFLE_TRIES = 50;
+
+/** Letters that stayed in their original position. */
+function fixedPoints(original: string[], shuffled: string[]): number {
+  return original.reduce((n, l, i) => n + (l === shuffled[i] ? 1 : 0), 0);
+}
+
+/**
+ * Shuffles a word's letters (Fisher-Yates) and re-shuffles until the result is clearly
+ * out of order: never the original order, and fewer than a third of the letters in place.
+ * Words whose letters are all the same cannot differ, so the retries are capped.
+ */
 export function shuffleLetters(word: string): string[] {
   const letters = word.split('');
-  // ensure shuffled order differs from original
-  let shuffled = letters;
-  do {
-    shuffled = shuffle(letters);
-  } while (shuffled.join('') === word && word.length > 1);
-  return shuffled;
+  if (letters.length < 2) return letters;
+  const maxFixed = Math.max(1, Math.ceil(letters.length / 3));
+  let fallback: string[] | null = null;
+  for (let i = 0; i < MAX_SHUFFLE_TRIES; i++) {
+    const shuffled = shuffle(letters);
+    if (shuffled.join('') === word) continue;
+    if (fixedPoints(letters, shuffled) < maxFixed) return shuffled;
+    fallback ??= shuffled;
+  }
+  // Too few distinct orders to be strict (e.g. a 3-letter palindrome): any different order will do.
+  return fallback ?? letters;
 }

@@ -57,7 +57,7 @@ export function BoardPoint({ idx, pt, isTop, isSelected, isTarget, onClick, regi
 
       {/* Point number */}
       <span className={[
-        'absolute text-[clamp(7px,1.6vw,11px)] text-white/25 font-mono z-10 leading-none select-none',
+        'absolute text-[clamp(10px,2.4vw,12px)] text-white/70 font-mono z-10 leading-none select-none',
         isTop ? 'bottom-[2px]' : 'top-[2px]',
       ].join(' ')}>{idx}</span>
 

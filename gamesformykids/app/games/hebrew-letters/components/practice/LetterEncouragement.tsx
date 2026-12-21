@@ -18,7 +18,7 @@ export default function LetterEncouragement() {
   const practiceState = useHebrewLettersStore((s) => s.practiceState);
   const stepIndex = practiceState.currentStep;
   const isCompleted = practiceState.completedSteps.has(stepIndex);
-  const letterName = currentLetter?.name ?? '';
+  const letterName = currentLetter?.pronunciation ?? currentLetter?.letter ?? '';
 
   const { showCompletion, encouragementState, getStepMessage } = useLetterEncouragement({ isCompleted });
 

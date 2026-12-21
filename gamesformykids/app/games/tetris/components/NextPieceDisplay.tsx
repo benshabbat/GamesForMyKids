@@ -2,11 +2,11 @@ import { NextPieceDisplayProps } from '../types';
 
 const NextPieceDisplay = ({ nextPiece, isMobile = false }: NextPieceDisplayProps) => {
   return (
-    <div className={`bg-gradient-to-br from-white/20 to-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 ${isMobile ? 'p-4 flex-1 max-w-[180px]' : 'p-6'}`}>
-      <h3 className={`font-black text-center text-white drop-shadow-lg ${isMobile ? 'text-xl mb-2' : 'text-2xl mb-4'}`}>
+    <div className={`bg-gradient-to-br from-white/20 to-white/10 backdrop-blur-lg rounded-2xl shadow-2xl border border-white/20 ${isMobile ? 'p-2 flex-1 max-w-[180px]' : 'p-6'}`}>
+      <h3 className={`font-black text-center text-white drop-shadow-lg ${isMobile ? 'text-sm mb-1' : 'text-2xl mb-4'}`}>
         ⏭️ הבא
       </h3>
-      <div className={`grid grid-cols-4 justify-center mx-auto ${isMobile ? 'gap-1' : 'gap-2'}`} style={{width: 'fit-content'}}>
+      <div className={`grid grid-cols-4 justify-center mx-auto ${isMobile ? 'gap-0.5' : 'gap-2'}`} style={{width: 'fit-content'}}>
         {[0, 1, 2, 3].map(y => 
           [0, 1, 2, 3].map(x => {
             const hasBlock = nextPiece && 
@@ -19,7 +19,7 @@ const NextPieceDisplay = ({ nextPiece, isMobile = false }: NextPieceDisplayProps
             return (
               <div
                 key={`${y}-${x}`}
-                className={`border-2 border-white/30 rounded-lg shadow-lg ${isMobile ? 'w-4 h-4' : 'w-6 h-6'}`}
+                className={`border-2 border-white/30 rounded-lg shadow-lg ${isMobile ? 'w-3 h-3' : 'w-6 h-6'}`}
                 style={{
                   background: hasBlock && nextPiece?.color
                     ? nextPiece.color 

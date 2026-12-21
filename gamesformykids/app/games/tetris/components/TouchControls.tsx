@@ -105,52 +105,31 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
   }
 
   // פריסה למובייל
+  // Compact on purpose: board + controls must fit a 390x844 phone without scrolling.
   return (
-    <div className="mt-6 w-full max-w-xs">
+    <div className="mt-1 w-full max-w-xs">
       {/* Paused / game-over messages sit right under the board, above the controls,
           so they are on screen on a phone without scrolling */}
-      {/* Paused Message */}
       {isPaused && (
-        <div className="bg-gradient-to-br from-indigo-400/20 to-slate-500/20 backdrop-blur-lg border-2 border-indigo-400/50 rounded-xl p-4 text-center mb-4 shadow-2xl">
-          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">⏸️ המשחק מושהה</h3>
-          <p className="text-white/80 text-sm">לחץ על ▶️ כדי להמשיך</p>
+        <div className="bg-gradient-to-br from-indigo-400/20 to-slate-500/20 backdrop-blur-lg border-2 border-indigo-400/50 rounded-xl px-3 py-1 text-center mb-2 shadow-2xl">
+          <p className="text-white font-black text-sm drop-shadow-lg">⏸️ המשחק מושהה — לחץ על ▶️ כדי להמשיך</p>
         </div>
       )}
 
-      {/* Game Over Message */}
       {gameOver && (
-        <div className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-lg border-2 border-red-400/50 rounded-xl p-4 text-center mb-4 shadow-2xl">
-          <h3 className="text-xl font-black text-white mb-2 drop-shadow-lg">🎯 המשחק הסתיים!</h3>
-          <p className="text-yellow-300 text-lg font-bold drop-shadow-lg">הניקוד שלך: {score.toLocaleString()}</p>
+        <div className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-lg border-2 border-red-400/50 rounded-xl px-3 py-1 text-center mb-2 shadow-2xl">
+          <p className="text-white font-black text-sm drop-shadow-lg">
+            🎯 המשחק הסתיים! הניקוד שלך: <span className="text-yellow-300">{score.toLocaleString()}</span>
+          </p>
         </div>
       )}
 
-      {/* Rotate + Pause */}
-      <div className="flex justify-center items-center gap-3 mb-4">
-        <button
-          onClick={handleRotate}
-          aria-label="סובב חלק"
-          className="bg-gradient-to-br from-green-700 to-emerald-700 text-white px-6 py-3 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-green-300/30 touch-manipulation"
-          disabled={!isGameRunning}
-        >
-          🔄 סיבוב
-        </button>
-        <button
-          onClick={handleTogglePause}
-          aria-label={isPaused ? 'המשך משחק' : 'השהה משחק'}
-          className="bg-gradient-to-br from-slate-500 to-slate-700 text-white px-4 py-3 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-slate-300/30 touch-manipulation"
-          disabled={!isGameRunning && !isPaused}
-        >
-          {isPaused ? '▶️' : '⏸️'}
-        </button>
-      </div>
-
-      {/* Movement Controls — forced LTR so left/right visually match the move direction regardless of page RTL */}
-      <div dir="ltr" style={{ direction: 'ltr' }} className="grid grid-cols-3 gap-3 mb-4">
+      {/* One row of controls — forced LTR so left/right visually match the move direction regardless of page RTL */}
+      <div dir="ltr" style={{ direction: 'ltr' }} className="grid grid-cols-6 gap-2 mb-2">
         <button
           onClick={() => handleMove(-1, 0)}
           aria-label="הזז שמאלה"
-          className="flex items-center justify-center bg-gradient-to-br from-blue-400 to-blue-600 text-white p-3 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-blue-300/30 touch-manipulation"
+          className="flex items-center justify-center bg-gradient-to-br from-blue-400 to-blue-600 text-white p-2 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-blue-300/30 touch-manipulation"
           disabled={!isGameRunning}
         >
           <ArrowIcon className="w-7 h-7 rotate-180" />
@@ -161,7 +140,7 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
           onPointerCancel={stopSoftDropHold}
           onPointerLeave={stopSoftDropHold}
           aria-label="הזז מטה, החזק להורדה רציפה"
-          className="flex items-center justify-center bg-gradient-to-br from-red-400 to-red-600 text-white p-3 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-red-300/30 touch-manipulation"
+          className="flex items-center justify-center bg-gradient-to-br from-red-400 to-red-600 text-white p-2 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-red-300/30 touch-manipulation"
           disabled={!isGameRunning}
         >
           <ArrowIcon className="w-7 h-7 rotate-90" />
@@ -169,27 +148,41 @@ const TouchControls = ({ isDesktop = false }: TouchControlsProps) => {
         <button
           onClick={() => handleMove(1, 0)}
           aria-label="הזז ימינה"
-          className="flex items-center justify-center bg-gradient-to-br from-blue-400 to-blue-600 text-white p-3 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-blue-300/30 touch-manipulation"
+          className="flex items-center justify-center bg-gradient-to-br from-blue-400 to-blue-600 text-white p-2 rounded-xl shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-blue-300/30 touch-manipulation"
           disabled={!isGameRunning}
         >
           <ArrowIcon className="w-7 h-7" />
+        </button>
+        <button
+          onClick={handleRotate}
+          aria-label="סובב חלק"
+          className="col-span-2 bg-gradient-to-br from-green-700 to-emerald-700 text-white px-2 py-2 rounded-xl font-black text-base shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-green-300/30 touch-manipulation"
+          disabled={!isGameRunning}
+        >
+          🔄 סיבוב
+        </button>
+        <button
+          onClick={handleTogglePause}
+          aria-label={isPaused ? 'המשך משחק' : 'השהה משחק'}
+          className="bg-gradient-to-br from-slate-500 to-slate-700 text-white px-2 py-2 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-slate-300/30 touch-manipulation"
+          disabled={!isGameRunning && !isPaused}
+        >
+          {isPaused ? '▶️' : '⏸️'}
         </button>
       </div>
 
       {/* Start Button */}
       <button
         onClick={onStartGame}
-        className="w-full bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-700 text-white px-6 py-4 rounded-xl font-black text-lg shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-white/30 touch-manipulation"
+        className="w-full bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-700 text-white px-6 py-2 rounded-xl font-black text-base shadow-2xl active:scale-95 transition-transform duration-150 border-2 border-white/30 touch-manipulation"
       >
         {gameOver ? '🔄 משחק חדש' : isGameRunning || isPaused ? '🔄 התחל מחדש' : '▶️ התחל לשחק'}
       </button>
 
-      {/* Control Instructions */}
-      <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg rounded-xl p-3 mt-4 text-center border border-white/20">
-        <p className="text-white/80 font-medium text-sm">
-          לחיצה על כפתור מטה מזיזה שורה אחת, החזקה מורידה ברצף 📱⌨️
-        </p>
-      </div>
+      {/* Control Instructions — touch and keyboard */}
+      <p className="text-white/80 font-medium text-xs text-center mt-2">
+        📱 כפתורי החצים מזיזים (מטה: החזקה מורידה ברצף), או החליקו והקישו על הלוח · ⌨️ חיצים ורווח
+      </p>
     </div>
   );
 };

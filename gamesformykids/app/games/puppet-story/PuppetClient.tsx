@@ -3,11 +3,12 @@ import { usePuppetStore } from './puppetStore';
 import { CharacterPicker, SettingPicker } from './components/CharacterPicker';
 import PuppetStage from './components/PuppetStage';
 import PuppetQuestion from './components/PuppetQuestion';
+import { resolveText } from './data/storyTemplates';
 
 export default function PuppetClient() {
   const {
     phase, pickStep, char1, char2, setting, template,
-    panelIndex, questionIndex, correctAnswers,
+    panelIndex, questionIndex, correctAnswers, lastAnswer,
     pickChar1, pickChar2, pickSetting, nextPanel, answerQuestion, restart,
   } = usePuppetStore();
 
@@ -39,6 +40,18 @@ export default function PuppetClient() {
           setting={setting}
           onNext={nextPanel}
         />
+      )}
+
+      {phase !== 'picking' && phase !== 'story' && lastAnswer && char1 && char2 && setting && (
+        <p
+          role="status"
+          dir="rtl"
+          className={`w-full max-w-sm text-center font-bold rounded-xl px-3 py-2 ${lastAnswer.correct ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}
+        >
+          {lastAnswer.correct
+            ? '✅ נכון! כל הכבוד!'
+            : `❌ לא נכון. התשובה הנכונה: ${resolveText(lastAnswer.rightOption, char1, char2, setting)}`}
+        </p>
       )}
 
       {/* ─── Quiz phase ─── */}

@@ -82,12 +82,11 @@ Game type ID: `<kebab-case-id>`
 
 ### Files to create
 - [ ] `gamesformykids/lib/constants/gameData/<category>.ts`
-  - Export `<NAME>_ITEMS: BaseGameItem[]` (min 8 items)
-  - Export `<NAME>_PRONUNCIATIONS: Record<string, string>` (optional overrides)
+  - Export `<NAME>_ITEMS: BaseGameItem[]` (min 8 items; pronunciation comes from each item's `hebrewNikud`)
 
 ### Files to modify
 - [ ] `gamesformykids/lib/constants/gameItemsMap.ts`
-  - Add `'<id>': { items: <NAME>_ITEMS, pronunciations: <NAME>_PRONUNCIATIONS }`
+  - Add `'<id>': <NAME>_ITEMS`
 - [ ] `gamesformykids/lib/constants/ui/gameConfigs.<group>.ts`
   - Add full UI config object (title, subTitle, challengeTitle, colors, steps, metadata)
 - [ ] `gamesformykids/lib/types/core/base.ts`

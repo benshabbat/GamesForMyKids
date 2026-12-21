@@ -61,7 +61,7 @@ export default function CookingClient() {
               }}
               className="bg-orange-400 text-white font-bold px-5 py-3 rounded-xl hover:bg-orange-500 transition"
             >
-              מנה הבאה →
+              מנה הבאה ←
             </button>
             <button
               onClick={() => setPhase('menu')}
@@ -80,7 +80,7 @@ export default function CookingClient() {
   const progress = recipe ? `${stepIdx + 1}/${recipe.steps.length}` : '';
 
   return (
-    <div className={`min-h-screen flex flex-col bg-linear-to-br from-orange-50 to-yellow-50 transition-all ${wrongFlash ? 'bg-red-100' : ''}`}>
+    <div className={`h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] overflow-hidden flex flex-col bg-linear-to-br from-orange-50 to-yellow-50 transition-all ${wrongFlash ? 'bg-red-100' : ''}`}>
       <div className="flex items-center justify-between p-3 bg-white shadow-sm">
         <div className="flex items-center gap-2">
           <span className="text-2xl">{recipe?.emoji}</span>
@@ -101,10 +101,10 @@ export default function CookingClient() {
         ))}
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-4">
-        <div className="relative w-48 h-48 mb-4">
+      <div className="flex-1 min-h-0 flex flex-col items-center justify-center px-4">
+        <div className="relative w-32 h-32 md:w-48 md:h-48 mb-2 md:mb-4 shrink-0">
           <div className="absolute inset-0 rounded-full bg-white border-4 border-gray-200 shadow-inner flex items-center justify-center">
-            <div className="flex flex-wrap gap-1 justify-center p-4 max-w-full">
+            <div className="flex flex-wrap gap-1 justify-center p-2 md:p-4 max-w-full">
               {recipe?.steps.slice(0, stepIdx + (stepDone ? 1 : 0)).map((s, i) => {
                 const ing = INGREDIENTS[s.ingredient];
                 return (
@@ -123,7 +123,7 @@ export default function CookingClient() {
         </div>
 
         {step && (
-          <div className={`bg-white rounded-2xl p-4 text-center shadow-md w-full max-w-xs mb-4 transition-all ${stepDone ? 'border-2 border-green-400' : wrongFlash ? 'border-2 border-red-400' : 'border-2 border-transparent'}`}>
+          <div className={`bg-white rounded-2xl p-4 text-center shadow-md w-full max-w-xs mb-2 md:mb-4 transition-all ${stepDone ? 'border-2 border-green-400' : wrongFlash ? 'border-2 border-red-400' : 'border-2 border-transparent'}`}>
             {stepDone ? (
               <p className="text-green-600 font-bold text-xl">✅ הוספנו {amountPhrase(step.ingredient, step.count)}!</p>
             ) : (

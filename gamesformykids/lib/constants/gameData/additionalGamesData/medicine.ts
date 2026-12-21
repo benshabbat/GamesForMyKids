@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const MEDICINE_CONSTANTS: Record<string, BaseGameItem> = {
   STETHOSCOPE: { name: "stethoscope", hebrew: "סטטוסקופ", hebrewNikud: "סְטֶטוֹסְקוֹפּ", english: "Stethoscope", emoji: "🩺", color: "bg-blue-500", sound: [440, 550, 660] },
@@ -13,11 +13,3 @@ export const MEDICINE_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const MEDICINE_ITEMS = createItemsList(MEDICINE_CONSTANTS);
-export const MEDICINE_PRONUNCIATIONS = createPronunciationDictionary(MEDICINE_CONSTANTS);
-export const MEDICINE_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק מרקחת ותרופות",
-  subTitle: "הכר כלי רפואה ומתן עזרה ראשונה!",
-  description: "למד על כלי רפואה בסיסיים ואיך לתת עזרה ראשונה!",
-  instructions: "לחץ על הכלי הרפואי הנכון כשאתה שומע את השם שלו",
-};

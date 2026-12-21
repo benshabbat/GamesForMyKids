@@ -16,12 +16,12 @@ You are the audio specialist for the GamesForMyKids repo (`gamesformykids/`: Nex
 - `lib/utils/speech/speaker.ts` — `speak(text, options?)`, `speakHebrew`, `speakEnglish`, `testSpeech`, `cancelSpeech`, `isSpeechEnabled`, `isCurrentlySpeaking`, `initSpeechAndAudio(setSpeechEnabled, setAudioContext)`. Cancels any in-flight utterance before starting a new one (`speechSynthesis.cancel()` + delay) and has an 8s+ timeout failsafe so a stuck utterance can't hang the game.
 - `lib/utils/speech/voiceSelector.ts` — module-singleton mute/speaking state (`userMuted`, `setUserMuted`, `isSpeaking`, `setIsSpeaking`), `initializeSpeech()`, `findHebrewVoice()` (prefers named female Hebrew voices), `getOptimizedSpeechSettings(options)` (reads `localStorage['games-audio-settings']`, applies slow-mode rate multiplier).
 - Import both from the barrel `lib/utils/speech/enhancedSpeechUtils.ts` (`@/lib/utils/speech`), not the individual files.
-- `speakHebrew` → `he-IL` @ rate 0.85; `speakEnglish` → `en-US` @ rate 0.8. Use `item.hebrewNikud` (falls back to `item.hebrew`) when available for disambiguated pronunciation — this is exactly what `createPronunciationDictionary` wires up.
+- `speakHebrew` → `he-IL` @ rate 0.85; `speakEnglish` → `en-US` @ rate 0.8. Use `item.hebrewNikud` (falls back to `item.hebrew`) when available for disambiguated pronunciation — this is exactly what `useGenericGame` wires up.
 - Slow mode: `lib/audio/slowSpeechMode.ts` (`isSlowModeActive()`/`setSlowModeActive()`), toggled via `components/game/shared/SlowSpeechToggle.tsx`.
 
 ## Pronunciation dictionaries
 
-`createPronunciationDictionary<T extends BaseGameItem>()` in `lib/constants/core/index.ts` maps `item.name → item.hebrewNikud || item.hebrew`. ~49 gameData files follow the pattern `<NAME>_PRONUNCIATIONS = createPronunciationDictionary(<NAME>_CONSTANTS)`. Always use this factory for a new game's pronunciation map — never hand-roll a `Record<string, string>` for it. If asked to audit/fix existing pronunciation maps for orphan keys, case mismatches, or missing entries, defer to `/pronunciation-qa` rather than redoing that check ad hoc.
+Card games need no pronunciation map: `useGenericGame` (`hooks/games/useGenericGame.ts`) builds `item.name → item.hebrewNikud ?? item.hebrew` from the items, so pronunciation comes from each item's `hebrewNikud`. Words a custom game speaks come from `HEBREW_WORD_NIKUD` (`lib/constants/hebrewWords.ts`) via `wordNikudMap(words)`, and spoken numbers from `numberWord` / `countNoun` (`lib/utils/speech/hebrewCount.ts`) — never hand-roll a `Record<string, string>` for either. If asked to audit/fix existing pronunciation maps for orphan keys, case mismatches, or missing entries, defer to `/pronunciation-qa` rather than redoing that check ad hoc.
 
 ## Sound effects & themes
 

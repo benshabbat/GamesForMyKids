@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const ANIMALS: Record<string, BaseGameItem> = {
   DOG: { name: "dog", hebrew: "כלב", hebrewNikud: "כֶּלֶב", english: "Dog", emoji: "🐶", color: "bg-amber-700", sound: [200, 300, 150], funFact: "לכלבים יש חוש ריח חזק פי 100,000 מהאדם!" },
@@ -15,7 +15,6 @@ export const ANIMALS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_ANIMALS = createItemsList(ANIMALS);
-export const ANIMAL_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(ANIMALS);
 
 export const MEMORY_GAME_ANIMALS = [
   { emoji: "🐱", sound: "meow", name: "חתול" },
@@ -37,25 +36,3 @@ export const MEMORY_GAME_ANIMALS = [
   { emoji: "🐄", sound: "moo", name: "פרה" },
   { emoji: "🐎", sound: "neigh", name: "סוס" },
 ];
-
-export const ANIMAL_SOUND_FREQUENCIES: Record<string, number[]> = {
-  "🐱": [800, 1000, 600],
-  "🐶": [200, 300, 150],
-  "🐰": [400, 500, 600],
-  "🦊": [600, 800, 500],
-  "🐻": [100, 150, 80],
-  "🐼": [300, 400, 350],
-  "🐯": [150, 250, 100],
-  "🦁": [120, 200, 90],
-  "🐸": [500, 700, 400],
-  "🐷": [250, 350, 200],
-  "🐵": [450, 550, 350],
-  "🐨": [180, 280, 120],
-  "🦒": [350, 450, 250],
-  "🐘": [80, 120, 60],
-  "🦓": [220, 320, 180],
-  "🦏": [110, 180, 70],
-  "🐄": [160, 240, 100],
-  "🐎": [200, 300, 150],
-  "default": [440, 550, 330],
-};

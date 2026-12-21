@@ -20,7 +20,8 @@ export default function SequencesQuestion({ level, current, choices, onSelect }:
       renderChoice={(v) => <span className="text-3xl font-black">{v}</span>}
       correctMsg={`✅ נכון! הסדרה: ${[...current.sequence, current.next].join(', ')}`}
       wrongMsg={`💙 הנכון: ${current.next}`}
-      funFact={`כלל: ${current.rule}`}
+      // The rule ("+10", "×2") is isolated left-to-right, or the RTL line shows it as "10+".
+      funFact={`כלל: \u2066${current.rule}\u2069`}
     >
       <p className="text-lg font-medium text-gray-700 text-center mb-4">מה המספר הבא? <span className="text-sm text-indigo-400">{level.label}</span></p>
       <div className="flex flex-wrap justify-center gap-3 items-center">

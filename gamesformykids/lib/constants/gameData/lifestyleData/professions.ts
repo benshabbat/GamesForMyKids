@@ -1,5 +1,4 @@
 import { ProfessionItem } from "@/lib/types/games";
-import { createPronunciationDictionary } from "@/lib/constants/core";
 
 export const PROFESSION_CONSTANTS: Record<string, ProfessionItem> = {
   DOCTOR: { id: "doctor", emoji: "👩‍⚕️", name: "doctor", hebrew: "רופאה", hebrewNikud: "רוֹפְאָה", english: "Doctor", description: "מטפלת בחולים ועוזרת להם להרגיש טוב", sound: [523, 659, 784], color: "bg-gradient-to-br from-blue-200 to-blue-300" },
@@ -17,5 +16,3 @@ export const PROFESSION_CONSTANTS: Record<string, ProfessionItem> = {
 };
 
 export const ALL_PROFESSIONS = Object.values(PROFESSION_CONSTANTS);
-
-export const PROFESSION_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(PROFESSION_CONSTANTS);

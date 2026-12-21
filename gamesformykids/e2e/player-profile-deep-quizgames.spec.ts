@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
  * All 30 games share the exact same QuizAnswerGrid/QuizFeedback/QuizResultScreen components
  * (components/game/quiz/*), so a single generic driver works: click the first rendered choice
  * each round (no need to know the answer key — QuizFeedback reveals bg-green-50 on a correct
- * pick and bg-amber-50 on a wrong one), advance via the fixed '← הבא'/'סיום' button, and after
+ * pick and bg-red-100 on a wrong one), advance via the fixed '← הבא'/'סיום' button, and after
  * the round cap or an empty choice grid, assert a result screen with the fixed 'שחק שוב' restart
  * button is reachable. This exercises the real correct/wrong feedback and progression logic,
  * not just "does the route 200".
@@ -88,7 +88,8 @@ test.describe('Deep correctness — Style B quiz games', () => {
         await status.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
         const cls = (await status.getAttribute('class').catch(() => '')) || '';
         if (cls.includes('bg-green-50')) sawCorrect = true;
-        else if (cls.includes('bg-amber-50')) sawWrong = true;
+        // QuizFeedback marks a wrong answer with bg-red-100 (bg-amber-50 was its old colour).
+        else if (cls.includes('bg-red-100') || cls.includes('bg-amber-50')) sawWrong = true;
 
         const nextBtn = page.getByRole('button', { name: /(← הבא|סיום)/ }).first();
         await nextBtn.click({ timeout: 5_000 }).catch(() => {});
@@ -101,7 +102,7 @@ test.describe('Deep correctness — Style B quiz games', () => {
       expect(reachedResult, `${id}: round loop never reached the result phase within 15 rounds`).toBe(true);
 
       if (!sawCorrect && !sawWrong) {
-        console.warn(`[${id}] neither correct nor wrong feedback styling was observed — check QuizFeedback class names still match bg-green-50/bg-amber-50`);
+        console.warn(`[${id}] neither correct nor wrong feedback styling was observed — check QuizFeedback class names still match bg-green-50/bg-red-100`);
       }
 
       expect(pageErrors, pageErrors.join('\n')).toEqual([]);

@@ -1,4 +1,6 @@
 'use client';
+import { useEffect } from 'react';
+import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { useTrueFalseGame, getTimePerQ } from '../useTrueFalseGame';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import { useKeyboardControls } from '@/hooks/shared/game-controls/useKeyboardControls';
@@ -6,6 +8,11 @@ import { KeyboardHint } from '@/components/game/shared/KeyboardHint';
 
 export default function TrueFalsePlayScreen() {
   const { score, lives, timeLeft, feedback, q, answer } = useTrueFalseGame();
+
+  const fact = q?.fact;
+  useEffect(() => {
+    if (fact) speak(fact, { interrupt: true });
+  }, [fact]);
 
   useKeyboardControls(
     { '1': () => answer(true), '2': () => answer(false) },

@@ -1,6 +1,7 @@
 'use client';
 
 import { QuizQuestionShell } from '@/components/game/quiz';
+import { MathText } from '@/components/game/shared/MathText';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import type { CityBuilderQuestion } from '@/lib/quiz/data/city-builder';
 
@@ -69,7 +70,7 @@ export default function CityBuilderStage({ current, choices, onSelect }: Props) 
           {current.category}
         </span>
       </div>
-      <p className="text-base font-bold text-sky-900 leading-snug">{current.question}</p>
+      <p className="text-base font-bold text-sky-900 leading-snug"><MathText text={current.question} /></p>
     </QuizQuestionShell>
   );
 }

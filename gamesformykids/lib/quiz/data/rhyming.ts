@@ -8,13 +8,13 @@ type RhymingQuestion = {
 
 export const RHYMING_QUESTIONS: RhymingQuestion[] = [
   { id: 1,  word: "כלב",  answer: "לב",    emoji: "🐕", wrongOptions: ["שולחן", "עוגה",  "חתול"]  },
-  { id: 2,  word: "בית",  answer: "שיט",   emoji: "🏠", wrongOptions: ["ירח",   "כדור",  "עץ"]    },
+  { id: 2,  word: "בית",  answer: "זית",   emoji: "🏠", wrongOptions: ["ירח",   "כדור",  "עץ"]    },
   { id: 3,  word: "שמש",  answer: "חמש",   emoji: "☀️", wrongOptions: ["ילד",   "דג",    "כלב"]   },
   { id: 4,  word: "ילד",  answer: "שלד",   emoji: "👦", wrongOptions: ["בית",   "אור",   "שמש"]   },
   { id: 5,  word: "ספר",  answer: "תפר",   emoji: "📚", wrongOptions: ["בית",   "כוכב",  "ירוק"]  },
   { id: 6,  word: "נר",   answer: "זר",    emoji: "🕯️", wrongOptions: ["שמש",   "ילד",   "בית"]   },
   { id: 7,  word: "עץ",   answer: "חץ",    emoji: "🌳", wrongOptions: ["ספר",   "כלב",   "אמא"]   },
-  { id: 8,  word: "אמא",  answer: "שמה",   emoji: "👩", wrongOptions: ["ילד",   "כוכב",  "בית"]   },
+  { id: 8,  word: "פיל",  answer: "גיל",   emoji: "🐘", wrongOptions: ["שמש",   "כוכב",  "בית"]   },
   { id: 9,  word: "אב",   answer: "גב",    emoji: "👨", wrongOptions: ["ספר",   "שמש",   "ילד"]   },
   { id: 10, word: "שן",   answer: "כן",    emoji: "🦷", wrongOptions: ["שמש",   "ילד",   "בית"]   },
   { id: 11, word: "ירח",  answer: "קרח",   emoji: "🌙", wrongOptions: ["שמש",   "כוכב",  "ענן"]   },

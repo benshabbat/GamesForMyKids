@@ -70,12 +70,13 @@ export default function HebrewRacerScreen() {
         {phase === 'crashing' && <p className="text-red-600 font-black text-xl">💥 התשובה: {currentQuestion?.answer}</p>}
       </div>
 
-      {phase === 'question' && currentQuestion && (
+      {(phase === 'question' || phase === 'crashing') && currentQuestion && (
         <RacerQuestionModal
           question={currentQuestion}
           choices={choices}
           onAnswer={answerQuestion}
           onReplay={replayQuestion}
+          revealAnswer={phase === 'crashing'}
         />
       )}
     </div>

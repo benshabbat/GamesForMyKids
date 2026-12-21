@@ -75,7 +75,7 @@ export const LIFE_CYCLE_QUESTIONS: LifeCycleQuestion[] = [
     name: 'דג',
     stages: [
       { emoji: '🥚', label: 'ביצה' },
-      { emoji: '🐡', label: 'דגיג' },
+      { emoji: '🐟', label: 'דגיג' },
       { emoji: '🐠', label: 'דג צעיר' },
       { emoji: '🐟', label: 'דג בוגר' },
     ],

@@ -116,7 +116,7 @@ Check for each of the following issues:
 
 **Expected naming conventions:**
 - Items array: `<SCREAMING_SNAKE>_ITEMS`
-- Pronunciations: `<SCREAMING_SNAKE>_PRONUNCIATIONS`
+- No pronunciations export — TTS reads each item's `hebrewNikud`
 
 **Trigger:** Export names that don't follow this pattern.
 
@@ -128,17 +128,10 @@ grep "<old-name>" gamesformykids/lib/constants/gameItemsMap.ts
 
 ---
 
-## Phase 3 — Pronunciation map checks
+## Phase 3 — Pronunciation checks
 
-For each file that has a `_PRONUNCIATIONS` export:
-
-```bash
-cat <file> | grep -A 100 "PRONUNCIATIONS"
-```
-
-Check:
-- Every key in `PRONUNCIATIONS` must match a `name` in `_ITEMS` — flag orphan keys
-- Every item with a non-trivial `hebrew` value should ideally have a pronunciation entry — list items without one as warnings
+Pronunciation comes from each item's `hebrewNikud` (there are no `_PRONUNCIATIONS` maps). Check:
+- Every item with a non-trivial `hebrew` value should ideally have a `hebrewNikud` — list items without one as warnings
 
 ---
 
@@ -160,7 +153,7 @@ Items scanned: <N>
 
 ### Pronunciation map:
 - Orphan keys (key without matching item): <list>
-- Items without pronunciation: <N> (list first 5)
+- Items without hebrewNikud: <N> (list first 5)
 
 ### Changes applied: <N>
 ### Manual TODOs remaining: <N>

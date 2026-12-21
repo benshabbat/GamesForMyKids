@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
   // קולות חיות
@@ -30,5 +30,3 @@ export const SOUND_IMITATION_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const SOUND_IMITATION_ITEMS = createItemsList(SOUND_IMITATION_CONSTANTS);
-
-export const SOUND_IMITATION_PRONUNCIATIONS = createPronunciationDictionary(SOUND_IMITATION_CONSTANTS);

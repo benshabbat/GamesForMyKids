@@ -57,7 +57,8 @@ export function generateQuestion(level: ArithmeticLevel): ArithmeticQuestion {
   } else if (op === '-') {
     a = rand(1, level.maxNum); b = rand(1, a); answer = a - b;
   } else {
-    a = rand(1, level.maxNum); b = rand(1, level.maxNum); answer = a + b;
+    // The level reads "עד maxNum", so the sum stays within it (not each addend: 20 + 9 isn't "up to 20").
+    a = rand(1, Math.max(1, level.maxNum - 1)); b = rand(1, Math.max(1, level.maxNum - a)); answer = a + b;
   }
   return { a, b, op, answer, choices: unique(answer, 4, answer) };
 }

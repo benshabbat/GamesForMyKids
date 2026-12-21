@@ -55,3 +55,16 @@ describe('arithmetic generateQuestion', () => {
     }
   });
 });
+
+describe('answers stay inside the range the level names', () => {
+  it.each(LEVELS.filter(l => !l.operations.includes('×')).map(l => [l.label, l] as const))(
+    '%s: every sum and difference is at most its maxNum',
+    (_label, level) => {
+      for (let i = 0; i < 500; i++) {
+        const q = generateQuestion(level);
+        expect(q.answer).toBeLessThanOrEqual(level.maxNum);
+        expect(Math.max(q.a, q.b)).toBeLessThanOrEqual(level.maxNum);
+      }
+    },
+  );
+});

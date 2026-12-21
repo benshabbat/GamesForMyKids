@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const ART_CRAFT_CONSTANTS: Record<string, BaseGameItem> = {
   PAINTBRUSH: { name: "paintbrush", hebrew: "מכחול", hebrewNikud: "מִכְחוֹל", english: "Paintbrush", emoji: "🖌️", color: "bg-red-400", sound: [440, 550, 660] },
@@ -16,11 +16,3 @@ export const ART_CRAFT_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ART_CRAFT_ITEMS = createItemsList(ART_CRAFT_CONSTANTS);
-export const ART_CRAFT_PRONUNCIATIONS = createPronunciationDictionary(ART_CRAFT_CONSTANTS);
-export const ART_CRAFT_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק אמנות ויצירה",
-  subTitle: "הכר כלי אמנות ויצירה!",
-  description: "למד על כלי אמנות מגניבים ויצר יצירות מדהימות!",
-  instructions: "לחץ על כלי האמנות הנכון כשאתה שומע את שמו",
-};

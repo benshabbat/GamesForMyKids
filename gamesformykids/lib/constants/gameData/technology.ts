@@ -3,7 +3,7 @@
  */
 
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 /**
  * ===============================================
@@ -86,32 +86,3 @@ export const VIRTUAL_REALITY_ITEMS = createItemsList(VIRTUAL_REALITY_CONSTANTS);
 export const NEW_PROFESSIONS_ITEMS = createItemsList(NEW_PROFESSIONS_CONSTANTS);
 export const JEWISH_HOLIDAYS_ITEMS = createItemsList(JEWISH_HOLIDAYS_CONSTANTS);
 export const LOGIC_GAMES_ITEMS = createItemsList(LOGIC_GAMES_CONSTANTS);
-
-export const VIRTUAL_REALITY_PRONUNCIATIONS = createPronunciationDictionary(VIRTUAL_REALITY_CONSTANTS);
-export const NEW_PROFESSIONS_PRONUNCIATIONS = createPronunciationDictionary(NEW_PROFESSIONS_CONSTANTS);
-export const JEWISH_HOLIDAYS_PRONUNCIATIONS = createPronunciationDictionary(JEWISH_HOLIDAYS_CONSTANTS);
-export const LOGIC_GAMES_PRONUNCIATIONS = createPronunciationDictionary(LOGIC_GAMES_CONSTANTS);
-
-export const VIRTUAL_REALITY_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "מציאות מדומה",
-  description: "גלה עולמות חדשים במציאות מדומה!"
-};
-
-export const NEW_PROFESSIONS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "מקצועות מודרניים",
-  description: "למד על מקצועות חדשים וטכנולוגיים!"
-};
-
-export const JEWISH_HOLIDAYS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "חגים יהודיים",
-  description: "למד על חגי ישראל ומסורותיהם!"
-};
-
-export const LOGIC_GAMES_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחקי לוגיקה",
-  description: "פתח את יכולות החשיבה והלוגיקה!"
-};

@@ -7,7 +7,7 @@ import ReferenceImage from '../shared/ReferenceImage';
 
 export default function SimpleGameArea() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-6">
       {/* On phones the board comes first, right above the pieces, so a dragged piece can reach it */}
       <div className="lg:col-span-1 order-2 lg:order-1">
         <PiecesPool />

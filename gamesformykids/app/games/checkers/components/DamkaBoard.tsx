@@ -13,7 +13,8 @@ export default function DamkaBoard() {
   const captureDests = new Set(validMoves.filter(m => m.captures.length > 0).map(m => `${m.to.row},${m.to.col}`));
 
   return (
-    <div className="border-4 border-amber-700 rounded-xl overflow-hidden shadow-2xl">
+    // Left to right like a real board, so the corner square on each player's right is light.
+    <div dir="ltr" className="border-4 border-amber-700 rounded-xl overflow-hidden shadow-2xl">
       {board.map((row, r) => (
         <div key={r} className="flex">
           {row.map((cell, c) => {

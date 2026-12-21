@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import LivesDisplay from './LivesDisplay';
+import { MathText } from './MathText';
 
 interface HudBarProps {
   lives: number;
@@ -24,11 +25,11 @@ export function QuestionHudBar({ lives, maxLives, scoreEmoji, score, middle }: H
   );
 }
 
-/** The question banner under the HUD bar. */
+/** The question banner under the HUD bar; an exercise in a text question stays left to right. */
 export function QuestionStrip({ children }: { children: ReactNode }) {
   return (
     <div className="bg-white/10 text-white text-center py-3 px-4 text-xl font-bold z-10 min-h-14 flex items-center justify-center">
-      {children}
+      {typeof children === 'string' ? <span><MathText text={children} /></span> : children}
     </div>
   );
 }

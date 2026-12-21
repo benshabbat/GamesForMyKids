@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 import { hebrewLetterName } from "@/lib/constants/hebrewAlphabet";
 
 // Each card shows the glyph; its spoken name comes from the shared alphabet, so every
@@ -40,8 +40,3 @@ export const LETTER_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_LETTERS = createItemsList(LETTER_CONSTANTS);
-
-// Reading out the bare glyph (e.g. "ב") often comes out unclear or silent in Hebrew TTS,
-// since several letters are also one-letter words/prefixes. Speak the full letter name
-// (each letter's hebrewNikud) instead.
-export const LETTER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(LETTER_CONSTANTS);

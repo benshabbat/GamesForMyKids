@@ -10,7 +10,7 @@ export default createScoreBestResultScreen(
     scoreBgClass: 'bg-amber-50',
     scoreTextClass: 'text-amber-600',
     scoreLabelClass: 'text-amber-700',
-    shareTextFn: (score) => `🔨 קיבלתי ${score} נקודות בהכאת עכברוש!`,
+    shareTextFn: (score) => `🔨 קיבלתי ${score} נקודות בחבטות על החפרפרת!`,
   },
   useWhackAMoleGame,
 );

@@ -8,7 +8,7 @@ type NutritionQuestion = {
 };
 
 export const NUTRITION_QUESTIONS: NutritionQuestion[] = [
-  { id: 1,  emoji: '🥗', question: 'כמה מנות של ירקות ופירות מומלץ לאכול כל יום?', answers: ['1', '2-3', '5 ומעלה', '10'],     correctIndex: 2, funFact: 'WHO ממליצה על 5 מנות פירות וירקות ביום!' },
+  { id: 1,  emoji: '🥗', question: 'כמה מנות של ירקות ופירות מומלץ לאכול כל יום?', answers: ['1', '2-3', '5', '10'],     correctIndex: 2, funFact: 'WHO ממליצה על 5 מנות פירות וירקות ביום!' },
   { id: 2,  emoji: '💧', question: 'כמה כוסות מים מומלץ לשתות ביום?',               answers: ['2', '4', '8', '15'],              correctIndex: 2, funFact: 'גוף האדם מורכב מ-60% מים!' },
   { id: 3,  emoji: '🍊', question: 'איזה ויטמין יש בתפוז שמחזק את מערכת החיסון?',  answers: ['ויטמין A', 'ויטמין B', 'ויטמין C', 'ויטמין D'], correctIndex: 2, funFact: 'ויטמין C עוזר לגוף להילחם בהצטננות!' },
   { id: 4,  emoji: '🥩', question: 'איזה מינרל חשוב בבשר אדום לבניית הגוף?',        answers: ['ברזל', 'סידן', 'אשלגן', 'מגנזיום'], correctIndex: 0, funFact: 'ברזל חיוני לייצור כדוריות דם אדומות!' },

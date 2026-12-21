@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { numberWord } from '@/lib/utils/speech/hebrewCount';
 import type { CraftStep as CraftStepType } from '@/lib/constants/craftProjects';
 
 interface Props {
@@ -14,21 +15,16 @@ interface Props {
   onBack: () => void;
 }
 
-// Spoken step numbers (masculine, agreeing with "שָׁלָב"); digits are a TTS gamble.
-const STEP_WORDS: Record<number, string> = {
-  1: 'אֶחָד', 2: 'שְׁנַיִם', 3: 'שְׁלוֹשָׁה', 4: 'אַרְבָּעָה', 5: 'חֲמִשָּׁה',
-  6: 'שִׁשָּׁה', 7: 'שִׁבְעָה', 8: 'שְׁמוֹנָה', 9: 'תִּשְׁעָה', 10: 'עֲשָׂרָה',
-};
-
 export default function CraftStep({
   step, stepNumber, totalSteps, projectName, projectColor, onNext, onPrev, onBack,
 }: Props) {
+  // The step number is spoken as a word (masculine, agreeing with "שָׁלָב"); digits are a TTS gamble.
   const readStep = () => {
-    void speakHebrew(`שָׁלָב ${STEP_WORDS[stepNumber] ?? stepNumber}: ${step.instruction}`, { interrupt: true });
+    void speakHebrew(`שָׁלָב ${numberWord(stepNumber, false) ?? stepNumber}: ${step.instruction}`, { interrupt: true });
   };
 
   useEffect(() => {
-    void speakHebrew(`שָׁלָב ${STEP_WORDS[stepNumber] ?? stepNumber}: ${step.instruction}`, { interrupt: true });
+    void speakHebrew(`שָׁלָב ${numberWord(stepNumber, false) ?? stepNumber}: ${step.instruction}`, { interrupt: true });
     return () => cancelSpeech();
   }, [stepNumber, step.instruction]);
 
@@ -75,13 +71,13 @@ export default function CraftStep({
             disabled={stepNumber === 1}
             className="bg-white border-2 border-gray-300 text-gray-700 font-bold py-3 rounded-2xl disabled:opacity-30 active:scale-95 transition-transform"
           >
-            ← הקודם
+            → הקודם
           </button>
           <button
             onClick={onNext}
             className={`bg-linear-to-br ${projectColor} text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform`}
           >
-            {stepNumber === totalSteps ? 'סיום! 🎉' : 'הבא →'}
+            {stepNumber === totalSteps ? 'סיום! 🎉' : 'הבא ←'}
           </button>
         </div>
       </div>

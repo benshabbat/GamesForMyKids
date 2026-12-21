@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
   // תנועות בסיסיות
@@ -22,5 +22,3 @@ export const BODY_MOVEMENTS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const BODY_MOVEMENTS_ITEMS = createItemsList(BODY_MOVEMENTS_CONSTANTS);
-
-export const BODY_MOVEMENTS_PRONUNCIATIONS = createPronunciationDictionary(BODY_MOVEMENTS_CONSTANTS);

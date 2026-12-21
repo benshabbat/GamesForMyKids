@@ -84,7 +84,7 @@ const PERSONAL_SAFETY_ITEMS: Record<string, BaseGameItem> = {
   },
   CROSSWALK: {
     name: "crosswalk",
-    hebrew: "מעבר חציה",
+    hebrew: "מעבר חצייה",
     hebrewNikud: "מַעֲבַר חֲצִיָּה",
     english: "Crosswalk",
     emoji: "🚸",

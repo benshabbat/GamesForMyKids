@@ -54,7 +54,8 @@ export function MathChallengeBox() {
 
   return (
     <ChallengePanel title="פתור את התרגיל" titleClassName="text-orange-800 mb-6">
-      <div className="flex items-center justify-center gap-6 flex-wrap">
+      {/* LTR: an exercise reads left to right, or "10 − 4 = ?" shows as "? = 4 − 10" in the RTL page. */}
+      <div dir="ltr" className="flex items-center justify-center gap-6 flex-wrap">
         <div className="flex flex-col items-center gap-2">
           <span className="text-4xl font-black text-blue-700">{operand1}</span>
           <EmojiRow count={operand1} emoji={emoji} />
@@ -64,7 +65,8 @@ export function MathChallengeBox() {
 
         <div className="flex flex-col items-center gap-2">
           <span className="text-4xl font-black text-green-700">{operand2}</span>
-          <EmojiRow count={operand2} emoji={emoji} crossed={operator !== '+'} />
+          {/* Only subtraction takes items away; for × and ÷ a crossed-out row would be wrong. */}
+          <EmojiRow count={operand2} emoji={emoji} crossed={operator === '-'} />
         </div>
 
         <span className="text-5xl font-black text-orange-600">= ?</span>

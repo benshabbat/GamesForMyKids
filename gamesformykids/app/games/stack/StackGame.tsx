@@ -20,7 +20,7 @@ export default function StackGame() {
         {phase === 'menu' && (
           <CanvasMenuOverlay
             emoji="🏗️" title="ערם לבנים"
-            description={<>לחץ / הקש בזמן הנכון<br />ועצב מגדל גבוה!</>}
+            description={<>לחץ / הקש בזמן הנכון<br />ובנה מגדל גבוה!</>}
             best={best} onStart={startGame}
             backdropClass="rounded-3xl bg-black/70" cardWidth="w-60"
             titleColor="text-gray-700" startLabel="🏗️ התחל!"

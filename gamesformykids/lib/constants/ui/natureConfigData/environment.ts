@@ -59,6 +59,12 @@ export const environmentConfigs: Partial<Record<string, GameUIConfig>> = {
       className: GRID_CLASS.default,
       showSpeaker: false,
     },
+    challengeTitle: "מה שמעת בחלל?",
+    challengeIcon: "🚀🌟🌙🪐",
+    challengeDescription: "בחר את התשובה הנכונה!",
+    itemLabel: "חפץ חלל",
+    tip: "💡 טיפ: תשמע את שם החפץ!",
+    tipDescription: "לחץ על הסמל למעלה כדי לשמוע שוב, או על חפצי החלל למטה לשמוע את השמות",
     metadata: {
       keywords: "חלל, כוכבים, שמש ירח, פלנטות, גיל 5-10, אסטרונומיה, עולם החלל",
       description: "חקרו את החלל והכוכבים! שמש, ירח, פלנטות ואסטרואידים — אסטרונומיה לגיל 5-10.",

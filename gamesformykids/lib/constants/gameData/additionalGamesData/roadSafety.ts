@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const ROAD_SAFETY_CONSTANTS: Record<string, BaseGameItem> = {
   TRAFFIC_LIGHT_RED: { name: "traffic-light-red", hebrew: "רמזור אדום", hebrewNikud: "רַמְזוֹר אָדֹם", english: "Red Light", emoji: "🔴", color: "bg-red-500", sound: [220, 277, 330] },
@@ -15,11 +15,3 @@ export const ROAD_SAFETY_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ROAD_SAFETY_ITEMS = createItemsList(ROAD_SAFETY_CONSTANTS);
-export const ROAD_SAFETY_PRONUNCIATIONS = createPronunciationDictionary(ROAD_SAFETY_CONSTANTS);
-export const ROAD_SAFETY_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק בטיחות בדרכים",
-  subTitle: "למד כללי בטיחות חשובים בדרכים!",
-  description: "פתח מודעות לבטיחות בדרכים!",
-  instructions: "לחץ על התמרור או הפעולה הנכונה",
-};

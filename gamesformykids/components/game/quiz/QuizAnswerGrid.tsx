@@ -7,6 +7,10 @@ import { answerButtonClass } from '@/lib/quiz/answerButtonClass';
 import { useKeyboardAnswerSelect } from '@/hooks/shared/useKeyboardAnswerSelect';
 import { useWrongAnswerFeedback } from '@/hooks/shared/audio/useWrongAnswerFeedback';
 
+/** A choice made only of emoji ("🔴🔵🔴", "🐱") — shown large, a 16px emoji is hard to tell apart. */
+const EMOJI_ONLY = /^[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f\u20e3\s]+$/u;
+const isEmojiOnly = (choice: string): boolean => EMOJI_ONLY.test(choice) && !/^[\d\s#*]+$/.test(choice);
+
 interface Props {
   choices: string[];
   correctValue: string;
@@ -48,7 +52,7 @@ export function QuizAnswerGrid({
             key={choice}
             onClick={() => onSelect(choice)}
             disabled={!enabled}
-            className={`p-4 rounded-2xl border-2 font-bold text-base transition-colors text-center ${answerButtonClass(
+            className={`p-4 rounded-2xl border-2 font-bold ${!renderChoice && isEmojiOnly(choice) ? 'text-3xl leading-none' : 'text-base'} transition-colors text-center ${answerButtonClass(
               choice === correctValue,
               choice === selected,
               !enabled,

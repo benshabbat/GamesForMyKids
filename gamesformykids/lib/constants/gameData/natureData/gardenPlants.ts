@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const GARDEN_PLANTS_CONSTANTS: Record<string, BaseGameItem> = {
   ROSE: { name: "rose", hebrew: "ורד", hebrewNikud: "וֶרֶד", english: "Rose", emoji: "🌹", color: "bg-red-500", sound: [523, 659, 784] },
@@ -14,9 +14,3 @@ export const GARDEN_PLANTS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const GARDEN_PLANTS_ITEMS = createItemsList(GARDEN_PLANTS_CONSTANTS);
-export const GARDEN_PLANTS_PRONUNCIATIONS = createPronunciationDictionary(GARDEN_PLANTS_CONSTANTS);
-export const GARDEN_PLANTS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "צמחי גן",
-  description: "גלה צמחים ופרחים יפים בגן!",
-};

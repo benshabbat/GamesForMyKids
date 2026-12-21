@@ -10,7 +10,7 @@ export default function GameControls() {
   const startGame      = useTzedakahStore((s) => s.startGame);
 
   return (
-    <div className="flex justify-center mb-6">
+    <div className={`flex justify-center ${isMobile ? 'mb-2' : 'mb-6'}`}>
       {!gameStarted && gameTime > 0 && (
         <button
           onClick={startGame}

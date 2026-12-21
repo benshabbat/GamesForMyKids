@@ -1,3 +1,5 @@
+import { numberWord } from '@/lib/utils/speech/hebrewCount';
+
 interface Diff {
   index: number;
   altEmoji: string;
@@ -138,7 +140,7 @@ export const SPOKEN_SCENE_PHRASES: Record<string, string> = {
   'חיות': 'בַּחַיּוֹת', 'מטבח': 'בַּמִּטְבָּח', 'גן': 'בַּגַּן', 'ים': 'בַּיָּם', 'שמים': 'בַּשָּׁמַיִם',
 };
 
-/** Difference counts as spoken (masculine, "הֶבְדֵּלִים" is masculine plural). */
-export const SPOKEN_COUNTS: Record<number, string> = {
-  1: 'אֶחָד', 2: 'שְׁנַיִם', 3: 'שְׁלוֹשָׁה', 4: 'אַרְבָּעָה', 5: 'חֲמִשָּׁה', 6: 'שִׁשָּׁה', 7: 'שִׁבְעָה', 8: 'שְׁמוֹנָה', 9: 'תִּשְׁעָה', 10: 'עֲשָׂרָה',
-};
+/** Difference counts 1–10 as spoken (masculine, "הֶבְדֵּלִים" is masculine plural). */
+export const SPOKEN_COUNTS: Record<number, string> = Object.fromEntries(
+  Array.from({ length: 10 }, (_, i) => [i + 1, numberWord(i + 1, false)!]),
+);

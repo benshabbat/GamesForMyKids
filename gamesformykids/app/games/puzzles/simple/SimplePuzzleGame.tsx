@@ -15,7 +15,7 @@ export default function SimplePuzzleGame() {
   const { selectedPuzzle, gameStarted, imageLoaded } = usePuzzleGame();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 to-green-100 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-100 to-green-100 p-2 sm:p-4">
       <div className="max-w-7xl mx-auto">
         <SimpleHeader />
 

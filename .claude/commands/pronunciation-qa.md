@@ -2,18 +2,22 @@
 
 You are the **Pronunciation QA Agent** for GamesForMyKids.
 
-Your job: audit all pronunciation mappings against their actual game data, flag orphan keys, missing entries, and suspicious values that might cause wrong or broken TTS output for children.
+Your job: audit the spoken (pointed) forms against their actual game data, flag missing entries and suspicious values that might cause wrong or broken TTS output for children.
+
+Where the spoken form lives:
+- Card items (`lib/constants/gameData/`): each item's `hebrewNikud`. There are no `_PRONUNCIATIONS` maps — `useGenericGame` speaks `hebrewNikud ?? hebrew`, keyed by `name`.
+- Words custom games speak: `HEBREW_WORD_NIKUD` in `lib/constants/hebrewWords.ts`, picked per game with `wordNikudMap(words)`.
 
 ---
 
 ## When invoked
 
 If called with `$ARGUMENTS`, treat them as specific game IDs or file paths to audit.
-Otherwise, scan all game data files that export a `_PRONUNCIATIONS` map:
+Otherwise, scan all game data files and the shared word dictionary:
 
 ```bash
-grep -rl "PRONUNCIATIONS" gamesformykids/lib/constants/gameData/ --include="*.ts"
-grep -rl "PRONUNCIATIONS" gamesformykids/lib/quiz/data/ --include="*.ts"
+grep -rl "hebrew:" gamesformykids/lib/constants/gameData/ --include="*.ts"
+grep -rln "wordNikudMap" gamesformykids/app gamesformykids/lib --include="*.ts"
 ```
 
 ---
@@ -23,11 +27,9 @@ grep -rl "PRONUNCIATIONS" gamesformykids/lib/quiz/data/ --include="*.ts"
 Understand how pronunciations are consumed:
 
 ```bash
-# How does the audio hook use pronunciations?
-cat gamesformykids/hooks/shared/audio/useGameAudio.ts
-
-# How are pronunciations passed into the game?
-grep -n "pronunciations\|PRONUNCIATIONS" gamesformykids/lib/constants/gameItemsMap.ts | head -20
+# How does a card game build its name → spoken-form map?
+cat gamesformykids/hooks/games/useGenericGame.ts
+cat gamesformykids/hooks/shared/game-state/itemNameSpeaker.ts
 
 # Check if there's a shared TTS utility
 grep -rn "speak\|utterance\|speechSynthesis" gamesformykids/hooks/shared/audio/ --include="*.ts" | head -20
@@ -35,7 +37,7 @@ grep -rn "speak\|utterance\|speechSynthesis" gamesformykids/hooks/shared/audio/ 
 
 ---
 
-## Phase 2 — For each file, cross-check map against items
+## Phase 2 — For each file, cross-check the spoken forms against the items
 
 For each target file:
 
@@ -43,30 +45,28 @@ For each target file:
 cat <file>
 ```
 
-Extract:
-1. All `name` values from the `_ITEMS` array
-2. All keys from the `_PRONUNCIATIONS` map
+Extract each item's `name`, `hebrew` and `hebrewNikud` (for a word game: each word of its `wordNikudMap` list and its `HEBREW_WORD_NIKUD` value).
 
 Then check:
 
-### Check A — Orphan pronunciation keys
+### Check A — Pointed form spells a different word
 
-Keys present in `_PRONUNCIATIONS` that have **no matching `name`** in `_ITEMS`.
+A `hebrewNikud` (or `HEBREW_WORD_NIKUD` value) whose letters, ignoring nikud and the vowel letters א/ו/י, differ from the plain word — TTS then reads something other than what the card shows.
 
 **Violation template:**
 ```
-🔴 ORPHAN KEY
+🔴 WRONG WORD
 File: <path>
-Key: "<key>"
-Issue: This pronunciation key has no matching item name — it will never be used.
-Fix: Remove the key, or rename to match an existing item.
+Item: "<name>" (hebrew: "<hebrew>", hebrewNikud: "<hebrewNikud>")
+Issue: The spoken form is not the displayed word.
+Fix: Correct hebrewNikud to the pointed form of "<hebrew>".
 ```
 
 ---
 
 ### Check B — Missing pronunciations for non-trivial words
 
-For each item where the `hebrew` value contains vowel marks (nikud: ּ ָ ֵ ִ ו etc.), or is more than 4 characters, check if a pronunciation entry exists.
+For each item whose `hebrew` value is more than 4 characters, a homograph or a loanword, check that it has a `hebrewNikud`.
 
 If missing:
 
@@ -75,15 +75,15 @@ If missing:
 🟡 MISSING PRONUNCIATION
 File: <path>
 Item: "<name>" (hebrew: "<hebrew>")
-Issue: Hebrew text with likely non-obvious pronunciation has no entry in _PRONUNCIATIONS.
-Suggested fix: Add "<name>": "<phonetic Hebrew with nikud>" to _PRONUNCIATIONS.
+Issue: Hebrew text with likely non-obvious pronunciation has no hebrewNikud.
+Suggested fix: Add hebrewNikud: "<Hebrew with nikud>" to the item.
 ```
 
 ---
 
 ### Check C — Pronunciation value looks wrong
 
-Check the pronunciation value for:
+Check each `hebrewNikud` value for:
 - Empty string `""`
 - Value identical to `hebrew` (no nikud added — pointless entry)
 - Value that contains English characters (may cause bad TTS)
@@ -93,35 +93,34 @@ Check the pronunciation value for:
 ```
 🟠 SUSPICIOUS PRONUNCIATION
 File: <path>
-Key: "<key>"
+Item: "<name>"
 Value: "<value>"
 Issue: <specific problem>
 ```
 
 ---
 
-### Check D — Item name key mismatch (case sensitivity)
+### Check D — Word a custom game speaks without nikud
 
-Check that each key in `_PRONUNCIATIONS` matches the `name` field **exactly** (case-sensitive).
+A plain word passed to `speakHebrew` (or through a game's nikud map) that is missing from `HEBREW_WORD_NIKUD`.
 
 **Violation template:**
 ```
-🟠 KEY CASE MISMATCH
+🟠 UNPOINTED WORD
 File: <path>
-Key in PRONUNCIATIONS: "<key>"
-Item name in ITEMS: "<name>"
-Issue: Case mismatch — the pronunciation will never be found.
-Fix: Change key to exactly "<name>"
+Word: "<word>"
+Issue: TTS gets the bare word.
+Fix: Add it to HEBREW_WORD_NIKUD and to the game's wordNikudMap list.
 ```
 
 ---
 
 ## Phase 3 — Check pronunciation usage in the audio hook
 
-Verify that the audio hook actually looks up pronunciations by `item.name`:
+Verify that the card-game hook still builds its map from `item.name` → `item.hebrewNikud ?? item.hebrew`:
 
 ```bash
-grep -n "pronunciation\|name" gamesformykids/hooks/shared/audio/useGameAudio.ts | head -30
+grep -n "hebrewNikud\|pronunciations" gamesformykids/hooks/games/useGenericGame.ts
 ```
 
 If the hook uses a different lookup key (e.g., `hebrew` or `english`), flag it as a structural issue.
@@ -139,19 +138,19 @@ Files scanned: <N>
 
 ### Summary
 
-| File | Items | Pronunciations | Orphans | Missing | Suspicious |
-|------|-------|----------------|---------|---------|------------|
-| gameData/animals.ts | 12 | 3 | 0 | 2 | 1 |
+| File | Items | With hebrewNikud | Wrong word | Missing | Suspicious |
+|------|-------|------------------|------------|---------|------------|
+| gameData/animals.ts | 12 | 10 | 0 | 2 | 1 |
 ...
 
 ---
 
 ### Violations (sorted by severity)
 
-🔴 Critical (orphan keys — will never fire):
+🔴 Critical (spoken form is a different word):
 <list>
 
-🟠 Important (suspicious values or case mismatches):
+🟠 Important (suspicious values or unpointed words):
 <list>
 
 🟡 Minor (items without pronunciation — may be fine if Hebrew is simple):
@@ -170,7 +169,7 @@ For each 🟡 item, suggest the pronunciation value:
 
 If no issues found:
 ```
-✅ All pronunciation maps are clean and fully cross-referenced.
+✅ All spoken forms are clean and fully cross-referenced.
 ```
 
 ---
@@ -181,13 +180,13 @@ After the report, ask:
 
 ```
 Found <N> issues. Shall I apply automatic fixes?
-(Orphan key removal and case corrections can be applied safely.
-Missing pronunciations require your Hebrew input — I will leave TODOs.)
+(Suspicious values can be cleared safely.
+Missing or wrong nikud requires your Hebrew input — I will leave TODOs.)
 ```
 
-Only apply after confirmation. For missing pronunciations, insert:
+Only apply after confirmation. For a missing or wrong `hebrewNikud`, add a comment on the item:
 ```typescript
-"<name>": "", // TODO: add phonetic pronunciation
+// TODO: add hebrewNikud
 ```
 
 ---
@@ -195,7 +194,7 @@ Only apply after confirmation. For missing pronunciations, insert:
 ## Rules
 
 - **Never invent Hebrew pronunciation values** — leave TODOs for the user to fill.
-- **Only flag items with complex Hebrew as missing** — simple 2-3 letter words probably don't need pronunciation overrides.
-- **Report orphan keys as 🔴** — they are dead code and confusing.
-- **Never modify the `_ITEMS` array** — only the `_PRONUNCIATIONS` map.
+- **Only flag items with complex Hebrew as missing** — simple 2-3 letter words probably don't need `hebrewNikud`.
+- **Report wrong words as 🔴** — the child hears something other than the card.
+- **Only touch `hebrewNikud` fields and `HEBREW_WORD_NIKUD` entries** — never an item's `name`, `hebrew` or other fields.
 - **Check all files, not just the current diff** — pronunciation drift builds up silently.

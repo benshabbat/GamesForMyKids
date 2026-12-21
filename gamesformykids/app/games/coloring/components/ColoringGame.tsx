@@ -39,12 +39,15 @@ export default function ColoringGame() {
 
   return (
     <div
-      className="min-h-screen bg-gradient-to-br from-pink-100 via-yellow-50 to-blue-100 p-4"
+      className="min-h-screen bg-gradient-to-br from-pink-100 via-yellow-50 to-blue-100 p-2 md:p-4"
     >
-      <div className="max-w-lg mx-auto">
+      <div className="max-w-lg mx-auto flex flex-col">
         <ColoringHeader />
         <ColoringImageSelector />
-        <ColoringGeneratedPanel />
+        {/* On phones the AI-page panel sits below the picture so the canvas stays on screen. */}
+        <div className="order-last md:order-none">
+          <ColoringGeneratedPanel />
+        </div>
         <div
           ref={areaRef}
           className={

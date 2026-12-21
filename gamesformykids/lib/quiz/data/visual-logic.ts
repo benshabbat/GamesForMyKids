@@ -135,7 +135,7 @@ export const VISUAL_LOGIC_QUESTIONS: VisualLogicQuestion[] = [
     id: 17, difficulty: 'easy',
     grid: ['⭐','🌙','☀️','⭐','🌙','☀️','⭐','🌙'],
     answer: '☀️',
-    wrongOptions: ['⭐','🌟','🌈'],
+    wrongOptions: ['⭐','🍀','🌈'],
     explanation: 'התבנית: כוכב, ירח, שמש — חוזרת שוב ושוב!',
   },
   {
@@ -177,7 +177,7 @@ export const VISUAL_LOGIC_QUESTIONS: VisualLogicQuestion[] = [
     id: 23, difficulty: 'medium',
     grid: ['🚀','🌍','🌙','🚀','🌍','🌙','🚀','🌍'],
     answer: '🌙',
-    wrongOptions: ['🚀','🌟','☀️'],
+    wrongOptions: ['🚀','🛸','☀️'],
     explanation: 'התבנית: רקטה, כדור הארץ, ירח — חוזרת שוב ושוב!',
   },
   {
@@ -274,7 +274,7 @@ export const VISUAL_LOGIC_QUESTIONS: VisualLogicQuestion[] = [
     id: 36, difficulty: 'medium',
     grid: ['⭐','🌙','☀️','🌙','☀️','⭐','☀️','⭐'],
     answer: '🌙',
-    wrongOptions: ['⭐','☀️','🌟'],
+    wrongOptions: ['⭐','☀️','🌈'],
     explanation: 'כל שורה מכילה כוכב, ירח ושמש בדיוק פעם אחת!',
   },
   {

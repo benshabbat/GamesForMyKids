@@ -40,6 +40,9 @@ interface Pop { x: number; y: number; color: string; t: number; }
 type Phase = 'menu' | 'playing' | 'result';
 let _nextId = 0;
 
+/** The target bubble only glows (as a hint) after this long without a correct slice. */
+const HINT_AFTER_MS = 4500;
+
 export function useLetterSlicerGame() {
   const [phase, setPhase, phaseRef] = useRefState<Phase>('menu');
   const [score, setScore] = useState(0);
@@ -55,6 +58,8 @@ export function useLetterSlicerGame() {
   const diffRef = useRef<Difficulty>('medium');
   const spawnTimer = useRef(0);
   const targetTimer = useRef(0);
+  /** ms the current target has been on screen — the glow hint only appears after HINT_AFTER_MS. */
+  const targetAge = useRef(0);
   const flashTimer = useRef(0);
   const successTimer = useRef(0);
 
@@ -63,6 +68,7 @@ export function useLetterSlicerGame() {
     if (!pool.length) return;
     const t = getRandomItem(pool)!.word;
     targetRef.current = t;
+    targetAge.current = 0;
     setTarget(t);
     speakHebrew(`חֲתוֹךְ אֶת: ${spoken(t)}`, { interrupt: true });
   }, []);
@@ -130,6 +136,7 @@ export function useLetterSlicerGame() {
 
     const targetOnScreen = bubblesRef.current.some(b => b.word === targetRef.current);
     targetTimer.current -= dt;
+    targetAge.current += dt;
     if (!targetOnScreen || targetTimer.current <= 0) {
       if (bubblesRef.current.length > 0) { pickTarget(); targetTimer.current = 6000 / spd; }
     }
@@ -137,7 +144,7 @@ export function useLetterSlicerGame() {
     bubblesRef.current = bubblesRef.current.filter(b => {
       b.vy += gravity; b.x += b.vx; b.y += b.vy;
       if (b.y > H + R * 2 || b.x < -R * 4 || b.x > W + R * 4) return false;
-      const isTarget = b.word === targetRef.current;
+      const isTarget = b.word === targetRef.current && targetAge.current > HINT_AFTER_MS;
       ctx.save();
       if (isTarget) { ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 24; }
       else { ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 8; }

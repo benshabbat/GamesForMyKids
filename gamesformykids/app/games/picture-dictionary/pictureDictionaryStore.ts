@@ -3,6 +3,7 @@ import { HEBREW_ALPHABET, toRegularLetter } from '@/lib/constants/hebrewAlphabet
 import { makePersistStore } from '@/lib/stores/createStore';
 import { GAME_ITEMS_MAP } from '@/lib/constants/gameItemsMap';
 import type { BaseGameItem } from '@/lib/types/core/base';
+import { RETIRED_GAME_IDS } from '@/lib/registry/gameOverrides';
 
 export interface DictionaryItem extends BaseGameItem {
   category: string;
@@ -41,6 +42,22 @@ const SKIP_TYPES = new Set([
 ]);
 
 
+// Retired decks stay out: their cards are either concepts unsuitable for young kids
+// ("butterflies in the stomach") or duplicates of a deck that is still live.
+const RETIRED: ReadonlySet<string> = new Set(RETIRED_GAME_IDS);
+
+// A word that is in several decks is listed once, under the first deck that has it, so the
+// everyday categories go first: a lion is an animal, not a circus act.
+const PRIMARY_CATEGORIES = [
+  'animals', 'fruits', 'vegetables', 'clothing', 'colors', 'house', 'kitchen', 'body-parts',
+  'family', 'transport', 'tools', 'instruments', 'professions', 'sports', 'weather', 'birds',
+  'bugs-insects', 'ocean-life', 'garden-plants', 'space', 'solar-system', 'dinosaurs',
+];
+const categoryRank = (gameType: string): number => {
+  const i = PRIMARY_CATEGORIES.indexOf(gameType);
+  return i === -1 ? PRIMARY_CATEGORIES.length : i;
+};
+
 export function getFirstHebrewLetter(hebrew: string): string {
   const first = hebrew[0] ?? '';
   return toRegularLetter(first);
@@ -55,8 +72,10 @@ export function buildDictionary(): DictionaryItem[] {
   const items: DictionaryItem[] = [];
   const seen = new Set<string>();
 
-  for (const [gameType, gameItems] of Object.entries(GAME_ITEMS_MAP)) {
-    if (!gameItems || SKIP_TYPES.has(gameType)) continue;
+  // Stable sort: decks outside the primary list keep their map order after it.
+  const decks = Object.entries(GAME_ITEMS_MAP).sort(([a], [b]) => categoryRank(a) - categoryRank(b));
+  for (const [gameType, gameItems] of decks) {
+    if (!gameItems || SKIP_TYPES.has(gameType) || RETIRED.has(gameType)) continue;
     for (const item of gameItems) {
       if (!item.hebrew || !item.emoji) continue;
       const key = item.hebrew;

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
   // מרקמים
@@ -22,5 +22,3 @@ export const TOUCH_SENSES_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const TOUCH_SENSES_ITEMS = createItemsList(TOUCH_SENSES_CONSTANTS);
-
-export const TOUCH_SENSES_PRONUNCIATIONS = createPronunciationDictionary(TOUCH_SENSES_CONSTANTS);

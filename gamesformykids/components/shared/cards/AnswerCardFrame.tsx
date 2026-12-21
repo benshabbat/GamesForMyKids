@@ -12,6 +12,7 @@ export default function AnswerCardFrame({ item, onClick, className, children }: 
   return (
     <button
       onClick={() => onClick(item)}
+      aria-label={item.hebrew || item.name}
       className={`
         w-full aspect-square rounded-3xl cursor-pointer transition-[transform,box-shadow] duration-300
         transform hover:scale-110 shadow-xl hover:shadow-2xl

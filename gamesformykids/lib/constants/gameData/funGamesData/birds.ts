@@ -1,12 +1,12 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const BIRDS_CONSTANTS: Record<string, BaseGameItem> = {
   EAGLE: { name: "eagle", hebrew: "נשר", hebrewNikud: "נֶשֶׁר", english: "Eagle", emoji: "🦅", color: "bg-amber-700", sound: [440, 550, 660] },
   OWL: { name: "owl", hebrew: "ינשוף", hebrewNikud: "יַנְשׁוּף", english: "Owl", emoji: "🦉", color: "bg-amber-800", sound: [294, 370, 440] },
   PARROT: { name: "parrot", hebrew: "תוכי", hebrewNikud: "תֻּכִּי", english: "Parrot", emoji: "🦜", color: "bg-green-500", sound: [523, 659, 784] },
   PENGUIN: { name: "penguin", hebrew: "פינגווין", hebrewNikud: "פִּינְגְּוִין", english: "Penguin", emoji: "🐧", color: "bg-slate-700", sound: [349, 440, 523] },
-  FLAMINGO: { name: "flamingo", hebrew: "פלמינגו", hebrewNikud: "פְלָמִינְגּוֹ", english: "Flamingo", emoji: "🦩", color: "bg-pink-400", sound: [392, 494, 587] },
+  FLAMINGO: { name: "flamingo", hebrew: "פלמינגו", hebrewNikud: "פְּלָמִינְגוֹ", english: "Flamingo", emoji: "🦩", color: "bg-pink-400", sound: [392, 494, 587] },
   PEACOCK: { name: "peacock", hebrew: "טווס", hebrewNikud: "טַוָּס", english: "Peacock", emoji: "🦚", color: "bg-teal-500", sound: [330, 415, 494] },
   DUCK: { name: "duck", hebrew: "ברווז", hebrewNikud: "בַּרְוָז", english: "Duck", emoji: "🦆", color: "bg-yellow-500", sound: [262, 330, 392] },
   ROOSTER: { name: "rooster", hebrew: "תרנגול", hebrewNikud: "תַּרְנְגוֹל", english: "Rooster", emoji: "🐓", color: "bg-red-500", sound: [587, 698, 831] },
@@ -17,11 +17,3 @@ export const BIRDS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const BIRDS_ITEMS = createItemsList(BIRDS_CONSTANTS);
-export const BIRDS_PRONUNCIATIONS = createPronunciationDictionary(BIRDS_CONSTANTS);
-export const BIRDS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק ציפורים",
-  subTitle: "הכר ציפורים מרחבי העולם!",
-  description: "גלה ציפורים מדהימות מכל קצות תבל ולמד את שמותיהן!",
-  instructions: "לחץ על הציפור הנכונה כשאתה שומע את שמה",
-};
