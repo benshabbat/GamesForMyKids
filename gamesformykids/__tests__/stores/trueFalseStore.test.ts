@@ -122,19 +122,19 @@ describe('trueFalseStore', () => {
     it('starts with the easy time and lives', () => {
       useGameDifficulty.setState({ difficulty: 'easy' });
       store.getState().startGame();
-      expect(store.getState().timeLeft).toBe(10);
+      expect(store.getState().timeLeft).toBe(15);
       expect(store.getState().lives).toBe(5);
     });
 
     it('keeps the difficulty time on later questions (not the medium default)', () => {
       useGameDifficulty.setState({ difficulty: 'hard' });
       store.getState().startGame();
-      expect(store.getState().timeLeft).toBe(4);
+      expect(store.getState().timeLeft).toBe(8);
       const { deck, idx } = store.getState();
       store.getState().answer(deck[idx]!.answer);
       vi.advanceTimersByTime(800);
       expect(store.getState().feedback).toBeNull();
-      expect(store.getState().timeLeft).toBe(4);
+      expect(store.getState().timeLeft).toBe(8);
     });
   });
 

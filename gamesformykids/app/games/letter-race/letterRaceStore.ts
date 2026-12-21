@@ -1,5 +1,5 @@
 import { HEBREW_ALPHABET } from '@/lib/constants/hebrewAlphabet';
-import { HEBREW_WORD_NIKUD } from '@/lib/constants/hebrewWords';
+import { wordNikudMap, type HebrewWord } from '@/lib/constants/hebrewWords';
 import { makePersistStore } from '@/lib/stores/createStore';
 import { setupGameTimer } from '@/lib/stores/gameTimerHelpers';
 import { scoreRaceAnswer } from '@/lib/stores/raceScoring';
@@ -13,7 +13,7 @@ export const DIFFICULTY_TIME = { easy: 45, medium: 30, hard: 20 } as const;
 
 // ── Word-letter dataset ─────────────────────────────────────────────────────
 
-const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
+export const LETTER_RACE_WORDS: Array<{ word: HebrewWord; emoji: string; letter: string }> = [
   { word: 'ארנב', emoji: '🐰', letter: 'א' },
   { word: 'בלון', emoji: '🎈', letter: 'ב' },
   { word: 'גמל', emoji: '🐪', letter: 'ג' },
@@ -58,14 +58,8 @@ const WORDS: Array<{ word: string; emoji: string; letter: string }> = [
   { word: 'תרנגול', emoji: '🐓', letter: 'ת' },
 ];
 
-/** Pointed forms of the words HEBREW_WORD_NIKUD does not cover, for TTS only. */
-const EXTRA_NIKUD: Record<string, string> = {
-  'בלון': 'בָּלוֹן', 'דגל': 'דֶּגֶל', 'ורד': 'וֶרֶד', 'זאב': 'זְאֵב', 'טבעת': 'טַבַּעַת',
-  'נחש': 'נָחָשׁ', 'ספל': 'סֵפֶל', 'עוגה': 'עוּגָה', 'צב': 'צָב', 'ראש': 'רֹאשׁ',
-  'אוטובוס': 'אוֹטוֹבּוּס', 'דבורה': 'דְּבוֹרָה', 'הליקופטר': 'הֶלִיקוֹפְּטֶר', 'זברה': 'זֶבְּרָה',
-  'חילזון': 'חִלָּזוֹן', 'לימון': 'לִימוֹן', 'נמלה': 'נְמָלָה', 'עגלה': 'עֶגְלָה',
-  'צפרדע': 'צְפַרְדֵּעַ', 'קשת': 'קֶשֶׁת', 'רכבת': 'רַכֶּבֶת',
-};
+/** Pointed form of each word above, for TTS only. */
+const WORD_NIKUD = wordNikudMap(LETTER_RACE_WORDS.map((w) => w.word));
 
 interface LetterQuestion {
   emoji: string;
@@ -77,7 +71,7 @@ interface LetterQuestion {
 }
 
 function makeLetterQ(): LetterQuestion {
-  const item = getRandomItem(WORDS)!;
+  const item = getRandomItem(LETTER_RACE_WORDS)!;
   const wrong = new Set<string>();
   while (wrong.size < 3) {
     const l = getRandomItem(HEBREW_ALPHABET);
@@ -86,7 +80,7 @@ function makeLetterQ(): LetterQuestion {
   return {
     emoji: item.emoji,
     word: item.word,
-    spoken: (HEBREW_WORD_NIKUD as Record<string, string>)[item.word] ?? EXTRA_NIKUD[item.word] ?? item.word,
+    spoken: WORD_NIKUD[item.word] ?? item.word,
     answer: item.letter,
     choices: shuffle([...wrong, item.letter]),
   };

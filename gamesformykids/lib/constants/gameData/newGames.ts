@@ -3,7 +3,7 @@
  */
 
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 /**
  * ===============================================
@@ -31,7 +31,7 @@ export const WORLD_FOOD_CONSTANTS: Record<string, BaseGameItem> = {
 export const RECYCLING_CONSTANTS: Record<string, BaseGameItem> = {
   PLASTIC_BOTTLE: { name: "plastic-bottle", hebrew: "בקבוק פלסטיק", hebrewNikud: "בַּקְבּוּק פְּלַסְטִיק", english: "Plastic Bottle", emoji: "🧴", color: "bg-blue-400", sound: [440, 550, 660] },
   PAPER: { name: "paper", hebrew: "נייר", hebrewNikud: "נְיָר", english: "Paper", emoji: "📄", color: "bg-white", sound: [392, 494, 587] },
-  GLASS: { name: "glass", hebrew: "זכוכית", hebrewNikud: "זְכוּכִית", english: "Glass", emoji: "🥛", color: "bg-cyan-300", sound: [349, 440, 523] },
+  GLASS: { name: "glass", hebrew: "זכוכית", hebrewNikud: "זְכוּכִית", english: "Glass", emoji: "🍾", color: "bg-cyan-300", sound: [349, 440, 523] },
   ALUMINUM_CAN: { name: "aluminum-can", hebrew: "פחית אלומיניום", hebrewNikud: "פַּחִית אֲלוּמִינְיוּם", english: "Aluminum Can", emoji: "🥫", color: "bg-gray-400", sound: [294, 370, 440] },
   CARDBOARD: { name: "cardboard", hebrew: "קרטון", hebrewNikud: "קַרְטוֹן", english: "Cardboard", emoji: "📦", color: "bg-amber-600", sound: [330, 415, 494] },
   BATTERY: { name: "battery", hebrew: "סוללה", hebrewNikud: "סוֹלְלָה", english: "Battery", emoji: "🔋", color: "bg-green-600", sound: [262, 330, 392] },
@@ -44,24 +44,3 @@ export const RECYCLING_CONSTANTS: Record<string, BaseGameItem> = {
 // רשימות מוכנות לשימוש
 export const WORLD_FOOD_ITEMS = createItemsList(WORLD_FOOD_CONSTANTS);
 export const RECYCLING_ITEMS = createItemsList(RECYCLING_CONSTANTS);
-
-// מילוני ביטוי
-export const WORLD_FOOD_PRONUNCIATIONS = createPronunciationDictionary(WORLD_FOOD_CONSTANTS);
-export const RECYCLING_PRONUNCIATIONS = createPronunciationDictionary(RECYCLING_CONSTANTS);
-
-// קונפיגורציות משחק
-export const WORLD_FOOD_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק מזון מסביב לעולם",
-  subTitle: "הכר מאכלים מתרבויות שונות!",
-  description: "גלה מאכלים מדהימים מרחבי העולם ולמד על תרבויות שונות!",
-  instructions: "לחץ על המאכל הנכון כשאתה שומע את השם שלו",
-};
-
-export const RECYCLING_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק מחזור וקיימות",
-  subTitle: "למד על מחזור וחשיבות שמירה על הסביבה!",
-  description: "גלה איך למחזר נכון ולשמור על הסביבה שלנו!",
-  instructions: "לחץ על הפריט הנכון ולמד איך למחזר אותו",
-};

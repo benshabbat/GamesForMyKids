@@ -19,12 +19,12 @@ export default function DrawingGameClient() {
   }
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-purple-400 via-pink-400 to-orange-400 p-4 ${styles.drawingContainer}`}>
+    <div className={`min-h-screen bg-gradient-to-br from-purple-400 via-pink-400 to-orange-400 p-2 md:p-4 ${styles.drawingContainer}`}>
       <div className="max-w-7xl mx-auto">
         <DrawingHeader />
 
-        <div className="flex flex-col lg:flex-row gap-6">
-          <div className="lg:w-64 space-y-4">
+        <div className="flex flex-col lg:flex-row gap-2 lg:gap-6">
+          <div className="lg:w-64 space-y-2 lg:space-y-4">
             <DrawingColorPalette />
             <DrawingTools />
           </div>

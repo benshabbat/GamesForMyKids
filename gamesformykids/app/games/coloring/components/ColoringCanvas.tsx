@@ -40,7 +40,7 @@ export function ColoringCanvas({ isFullscreen = false }: ColoringCanvasProps) {
   const fullscreenWidth = `calc(min(85vw, 78vh * ${ratio}) * ${zoom})`;
 
   return (
-    <div className={isFullscreen ? 'relative h-full flex flex-col' : 'relative bg-white rounded-3xl shadow-xl p-4 mb-4 border-4 border-purple-200'}>
+    <div className={isFullscreen ? 'relative h-full flex flex-col' : 'relative bg-white rounded-3xl shadow-xl p-2 md:p-4 mb-2 md:mb-4 border-4 border-purple-200'}>
       {showDone && (
         <div className="absolute inset-0 bg-white/90 rounded-3xl flex flex-col items-center justify-center z-10">
           <div className="text-6xl mb-2">🌟</div>
@@ -54,7 +54,7 @@ export function ColoringCanvas({ isFullscreen = false }: ColoringCanvasProps) {
         </div>
       )}
 
-      <div className={isFullscreen ? 'flex items-center justify-center gap-2 py-1 shrink-0' : 'flex items-center justify-center gap-2 mb-3'}>
+      <div className={isFullscreen ? 'flex items-center justify-center gap-2 py-1 shrink-0' : 'flex items-center justify-center gap-2 mb-1 md:mb-3'}>
         <button
           onClick={zoomOut}
           disabled={zoom <= MIN_ZOOM}
@@ -90,8 +90,8 @@ export function ColoringCanvas({ isFullscreen = false }: ColoringCanvasProps) {
       >
         {meta.kind === 'regions' ? (
           <div
-            className="aspect-square shrink-0"
-            style={{ width: isFullscreen ? fullscreenWidth : `${zoom * 320}px` }}
+            className="aspect-square shrink-0 [--cw:280px] md:[--cw:320px]"
+            style={{ width: isFullscreen ? fullscreenWidth : `calc(var(--cw) * ${zoom})` }}
           >
             <meta.Component fills={fills} onFill={(id) => selectRegion(id, meta.regions)} />
           </div>

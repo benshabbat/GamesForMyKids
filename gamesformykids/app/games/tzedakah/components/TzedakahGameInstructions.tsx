@@ -5,7 +5,8 @@ export default function TzedakahGameInstructions() {
   const gameStarted = useTzedakahStore((s) => s.gameStarted);
   const isMobile    = useTzedakahStore((s) => s.isMobile);
 
-  if (!gameStarted) return null;
+  // On phones the instructions live in the header line, so nothing covers the field.
+  if (!gameStarted || isMobile) return null;
 
   return (
     <div className={`absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-purple-200 z-20 ${

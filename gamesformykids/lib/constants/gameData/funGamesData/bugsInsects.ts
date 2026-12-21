@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const BUGS_INSECTS_CONSTANTS: Record<string, BaseGameItem> = {
   BUTTERFLY: { name: "butterfly", hebrew: "פרפר", hebrewNikud: "פַּרְפַּר", english: "Butterfly", emoji: "🦋", color: "bg-purple-400", sound: [523, 659, 784] },
@@ -17,11 +17,3 @@ export const BUGS_INSECTS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const BUGS_INSECTS_ITEMS = createItemsList(BUGS_INSECTS_CONSTANTS);
-export const BUGS_INSECTS_PRONUNCIATIONS = createPronunciationDictionary(BUGS_INSECTS_CONSTANTS);
-export const BUGS_INSECTS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק חרקים ופרפרים",
-  subTitle: "עולם זעיר ומרתק!",
-  description: "הכר חרקים מעניינים ולמד מה מייחד כל אחד מהם!",
-  instructions: "לחץ על החרק הנכון כשאתה שומע את שמו",
-};

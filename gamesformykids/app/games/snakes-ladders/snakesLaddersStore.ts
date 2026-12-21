@@ -129,7 +129,7 @@ export const useSnakesLaddersStore = create<State & Actions>((set, get) => ({
         msg = `🎉 נכון! ${player.emoji} ${player.name} עולה בסולם!`;
       } else {
         finalPos = pendingSquare;
-        msg = `😅 טעות... ${player.name} נשאר במקום!`;
+        msg = `😅 טעות... התשובה הנכונה: ${pendingQuestion.answer}. ${player.name} נשאר במקום!`;
       }
     } else {
       if (correct) {
@@ -137,7 +137,7 @@ export const useSnakesLaddersStore = create<State & Actions>((set, get) => ({
         msg = `🎉 נכון! ${player.emoji} ${player.name} נמלט מהנחש!`;
       } else {
         finalPos = SNAKES[pendingSquare] ?? pendingSquare;
-        msg = `🐍 טעות... ${player.name} יורד עם הנחש!`;
+        msg = `🐍 טעות... התשובה הנכונה: ${pendingQuestion.answer}. ${player.name} יורד עם הנחש!`;
       }
     }
 

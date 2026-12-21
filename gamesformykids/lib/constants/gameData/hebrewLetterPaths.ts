@@ -1,6 +1,7 @@
 import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 
-// Normalized waypoint coordinates: [x, y] where 0,0 = top-left, 100,100 = bottom-right
+// Normalized waypoint coordinates: [x, y] where 0,0 = top-left, 100,100 = bottom-right — as the
+// letter is printed, not mirrored: ב כ פ open to the left, the feet of ג נ point left.
 // Each letter may have 1-2 strokes (arrays of waypoints)
 // The first point of the first stroke is the start point shown to the child
 
@@ -24,10 +25,11 @@ export const HEBREW_LETTER_PATHS: HebrewLetterPath[] = [
     [[15, 32], [50, 50], [80, 68]],
   ]),
   tracedLetter('ב', 'from-orange-400 to-orange-600', [
-    [[70, 18], [28, 18], [28, 82], [70, 82]],
+    [[30, 18], [70, 18], [70, 82]],
+    [[82, 82], [52, 82], [22, 82]],
   ]),
   tracedLetter('ג', 'from-yellow-400 to-yellow-600', [
-    [[52, 12], [52, 78], [70, 92]],
+    [[50, 12], [50, 78], [32, 92]],
   ]),
   tracedLetter('ד', 'from-green-400 to-green-600', [
     [[28, 22], [70, 22], [70, 85]],
@@ -52,16 +54,17 @@ export const HEBREW_LETTER_PATHS: HebrewLetterPath[] = [
     [[50, 20], [52, 42]],
   ]),
   tracedLetter('כ', 'from-pink-400 to-pink-600', [
-    [[70, 18], [28, 18], [28, 82]],
+    [[30, 18], [58, 18], [72, 32], [72, 68], [58, 82], [30, 82]],
   ]),
   tracedLetter('ל', 'from-rose-400 to-rose-600', [
     [[50, 82], [50, 28], [35, 10]],
   ]),
   tracedLetter('מ', 'from-red-400 to-red-600', [
-    [[68, 18], [32, 18], [32, 82], [68, 82], [68, 18]],
+    [[30, 18], [22, 82]],
+    [[30, 18], [70, 18], [72, 82], [42, 82]],
   ]),
   tracedLetter('נ', 'from-orange-400 to-orange-600', [
-    [[50, 18], [50, 72], [65, 85]],
+    [[44, 18], [60, 18], [60, 82], [32, 82]],
   ]),
   tracedLetter('ס', 'from-amber-400 to-amber-600', [
     [[65, 22], [35, 22], [20, 50], [35, 80], [65, 80], [80, 50], [65, 22]],
@@ -70,24 +73,25 @@ export const HEBREW_LETTER_PATHS: HebrewLetterPath[] = [
     [[28, 22], [50, 78], [72, 22]],
   ]),
   tracedLetter('פ', 'from-emerald-400 to-emerald-600', [
-    [[65, 60], [72, 22], [28, 22], [28, 60], [52, 70]],
+    [[32, 46], [32, 18], [60, 18], [72, 30], [72, 70], [60, 82], [28, 82]],
   ]),
   tracedLetter('צ', 'from-sky-400 to-sky-600', [
-    [[28, 22], [50, 58], [72, 22]],
-    [[50, 58], [50, 82], [68, 92]],
+    [[28, 18], [64, 72], [64, 82], [24, 82]],
+    [[72, 18], [60, 32], [48, 46]],
   ]),
   tracedLetter('ק', 'from-blue-400 to-blue-600', [
-    [[28, 75], [28, 22], [70, 22], [70, 90]],
+    [[28, 22], [72, 22], [72, 70]],
+    [[32, 42], [32, 70], [32, 96]],
   ]),
   tracedLetter('ר', 'from-violet-400 to-violet-600', [
     [[28, 22], [70, 22], [70, 85]],
   ]),
   tracedLetter('ש', 'from-fuchsia-400 to-fuchsia-600', [
-    [[25, 14], [50, 32], [50, 85]],
-    [[50, 32], [75, 14]],
+    [[22, 18], [30, 82], [70, 82], [78, 18]],
+    [[50, 20], [54, 44], [58, 68]],
   ]),
   tracedLetter('ת', 'from-pink-400 to-pink-600', [
     [[28, 85], [28, 22], [70, 22], [70, 85]],
-    [[28, 85], [42, 92]],
+    [[28, 85], [35, 88], [42, 92]],
   ]),
 ];

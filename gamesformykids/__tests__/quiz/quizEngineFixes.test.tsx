@@ -173,7 +173,9 @@ describe('wrong-answer message', () => {
     }));
     const wrong = q.answers.find((_, i) => i !== q.correctIndex)!;
     fireEvent.click(screen.getByRole('button', { name: wrong }));
-    expect(screen.getByText(`כמעט! 💙 הנכון: ${q.answers[q.correctIndex]}`)).toBeTruthy();
+    // Whole-paragraph text: an answer like "60-100" sits in its own left-to-right span (MathText).
+    const expected = `כמעט! 💙 הנכון: ${q.answers[q.correctIndex]}`;
+    expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === expected)).toBeTruthy();
     expect(screen.queryByText(/הנכון: \d$/)).toBeNull();
   });
 });

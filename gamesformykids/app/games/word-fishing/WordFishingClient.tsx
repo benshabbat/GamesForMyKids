@@ -46,7 +46,7 @@ export default function WordFishingClient() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-900 flex flex-col" dir="rtl">
+    <div className="h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] overflow-hidden bg-blue-900 flex flex-col" dir="rtl">
       <QuestionHudBar
         lives={lives}
         maxLives={MAX_LIVES}
@@ -60,14 +60,16 @@ export default function WordFishingClient() {
           {feedback.text}
         </div>
       )}
-      <canvas
+      <div className="relative flex-1 min-h-0">
+<canvas
         role="application"
         aria-label="משחק דיג מילים — הקישו על הדג שנושא את המילה הנכונה"
         tabIndex={0}
         ref={canvasRef}
-        className="flex-1 w-full touch-none cursor-pointer"
+        className="absolute inset-0 w-full h-full touch-none cursor-pointer"
         onPointerDown={handlePointerDown}
       />
+</div>
     </div>
   );
 }

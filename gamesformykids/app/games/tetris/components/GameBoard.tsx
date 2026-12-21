@@ -44,17 +44,17 @@ const GameBoard = ({ displayBoard }: GameBoardProps) => {
     <div
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className="relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-lg rounded-3xl p-3 lg:p-4 shadow-2xl border border-white/20 touch-none"
+      className="relative bg-gradient-to-br from-gray-900/50 to-black/50 backdrop-blur-lg rounded-3xl p-2 lg:p-4 shadow-2xl border border-white/20 touch-none"
     >
       {phase === 'paused' && (
-        <div className="absolute inset-3 lg:inset-4 flex items-center justify-center bg-black/70 backdrop-blur-sm rounded-2xl z-10">
+        <div className="absolute inset-2 lg:inset-4 flex items-center justify-center bg-black/70 backdrop-blur-sm rounded-2xl z-10">
           <div className="text-center">
             <p className="text-6xl mb-2">⏸️</p>
             <p className="text-white font-black text-xl drop-shadow-lg">מושהה</p>
           </div>
         </div>
       )}
-      <div dir="ltr" style={{ direction: 'ltr' }} className="grid grid-cols-10 gap-0.5 lg:gap-1 bg-gradient-to-br from-gray-800/80 to-gray-900/80 p-2 lg:p-3 rounded-2xl border border-gray-600/50">
+      <div dir="ltr" style={{ direction: 'ltr' }} className="grid grid-cols-10 gap-0.5 lg:gap-1 bg-gradient-to-br from-gray-800/80 to-gray-900/80 p-1 lg:p-3 rounded-2xl border border-gray-600/50">
         {displayBoard.map((row, y) =>
           row.map((cell, x) => {
             const isEmpty = !cell || cell === 0;
@@ -62,7 +62,7 @@ const GameBoard = ({ displayBoard }: GameBoardProps) => {
             return (
               <div
                 key={`${y}-${x}`}
-                className={`w-5 h-5 min-[360px]:w-6 min-[360px]:h-6 lg:w-7 lg:h-7 rounded-md border border-gray-600/50 ${isEmpty ? '' : 'transform transition duration-150'} ${isClearing ? 'animate-pulse' : ''}`}
+                className={`w-5 h-5 [@media(min-width:360px)_and_(min-height:900px)]:w-6 [@media(min-width:360px)_and_(min-height:900px)]:h-6 lg:w-7 lg:h-7 rounded-md border border-gray-600/50 ${isEmpty ? '' : 'transform transition duration-150'} ${isClearing ? 'animate-pulse' : ''}`}
                 style={{
                   background: isClearing
                     ? '#ffffff'

@@ -46,7 +46,7 @@ export default function CannonClient() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-900 flex flex-col" dir="rtl">
+    <div className="h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] overflow-hidden bg-blue-900 flex flex-col" dir="rtl">
       <QuestionHudBar lives={lives} maxLives={MAX_LIVES} scoreEmoji="🎯" score={score} />
       <QuestionStrip>{displayQuestion}</QuestionStrip>
       {feedback && (
@@ -57,16 +57,18 @@ export default function CannonClient() {
       <div className="text-center text-blue-300 text-xs py-1 z-10">
         לחץ, גרור וכוון — שחרר כדי לירות
       </div>
-      <canvas
+      <div className="relative flex-1 min-h-0">
+<canvas
         role="application"
         aria-label="תותח התשובות — כוונו וירו לעבר התשובה הנכונה"
         tabIndex={0}
         ref={canvasRef}
-        className="flex-1 w-full touch-none cursor-crosshair"
+        className="absolute inset-0 w-full h-full touch-none cursor-crosshair"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
       />
+</div>
     </div>
   );
 }

@@ -153,7 +153,7 @@ export const healthSensesConfigs: Partial<Record<string, GameUIConfig>> = {
     challengeTitle: "מה שמעת?",
     challengeIcon: "🛡️",
     challengeDescription: "בחר את התשובה הנכונה!",
-    itemLabel: "שומר בטיחות",
+    itemLabel: "פריט בטיחות",
     tip: "💡 טיפ: הכר את אנשי הבטיחות!",
     tipDescription: "לחץ על הסמל למעלה כדי לשמוע שוב",
     metadata: {

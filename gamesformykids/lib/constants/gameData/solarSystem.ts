@@ -10,7 +10,7 @@ export const SOLAR_SYSTEM_ITEMS: BaseGameItem[] = [
   { name: "mercury",  hebrew: "כוכב חמה", hebrewNikud: "כּוֹכַב חַמָּה",       english: "Mercury",  emoji: "⚫", color: "bg-stone-500" },
   { name: "venus",    hebrew: "נוגה", hebrewNikud: "נוֹגַהּ",           english: "Venus",    emoji: "🟡", color: "bg-amber-400" },
   { name: "earth",    hebrew: "כדור הארץ", hebrewNikud: "כַּדּוּר הָאָרֶץ",      english: "Earth",    emoji: "🌍", color: "bg-blue-600" },
-  { name: "mars",     hebrew: "מאדים", hebrewNikud: "מַאְדִים",          english: "Mars",     emoji: "🔴", color: "bg-red-600" },
+  { name: "mars",     hebrew: "מאדים", hebrewNikud: "מַאְדִּים",          english: "Mars",     emoji: "🔴", color: "bg-red-600" },
   { name: "jupiter",  hebrew: "צדק", hebrewNikud: "צֶדֶק",            english: "Jupiter",  emoji: "🟠", color: "bg-orange-400" },
   { name: "saturn",   hebrew: "שבתאי", hebrewNikud: "שַׁבְּתַאי",          english: "Saturn",   emoji: "🪐", color: "bg-yellow-700" },
   { name: "uranus",   hebrew: "אורנוס", hebrewNikud: "אוּרָנוּס",         english: "Uranus",   emoji: "🔵", color: "bg-teal-400" },

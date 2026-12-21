@@ -14,7 +14,7 @@ export default function SoccerQuestionCard({ current }: { current: SoccerQuestio
       {isAnswered && (
         <div className={`mt-4 p-3 rounded-xl text-sm leading-relaxed ${isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
           <p className="font-bold">
-            {isCorrect ? '✅ שאל אחד!' : `❌ התשובה: ${currentQuestion.answers[currentQuestion.correctIndex]}`}
+            {isCorrect ? '✅ נכון! שער!' : `❌ התשובה: ${currentQuestion.answers[currentQuestion.correctIndex]}`}
           </p>
           <p className="text-xs mt-1">💡 {currentQuestion.funFact}</p>
         </div>

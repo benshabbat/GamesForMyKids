@@ -53,7 +53,8 @@ import { BaseGameItem } from "@/lib/types/core/base";
 export const MY_GAME_CONSTANTS: Record<string, BaseGameItem> = {
   ITEM1: {
     name: "item1",
-    hebrew: "פריט ראשון", 
+    hebrew: "פריט ראשון",
+    hebrewNikud: "פְּרִיט רִאשׁוֹן", // ההגייה ב-TTS נלקחת מכאן — אין מילון הגייה נפרד
     english: "First Item",
     emoji: "🎈",
     color: "bg-gradient-to-br from-blue-400 to-blue-600",
@@ -62,7 +63,8 @@ export const MY_GAME_CONSTANTS: Record<string, BaseGameItem> = {
   ITEM2: {
     name: "item2",
     hebrew: "פריט שני",
-    english: "Second Item", 
+    hebrewNikud: "פְּרִיט שֵׁנִי",
+    english: "Second Item",
     emoji: "🎁",
     color: "bg-gradient-to-br from-green-400 to-green-600",
     sound: [523, 659, 784]
@@ -72,35 +74,20 @@ export const MY_GAME_CONSTANTS: Record<string, BaseGameItem> = {
 
 // רשימת פריטים למשחק
 export const MY_GAME_ITEMS = Object.values(MY_GAME_CONSTANTS);
-
-// מילון הגייה (אופציונלי)
-export const MY_GAME_PRONUNCIATIONS: Record<string, string> = {
-  "item1": "איטֶם רִאשוֹן",
-  "item2": "איטֶם שֵנִי",
-};
-
-// הגדרות משחק
-export const MY_GAME_CONFIG = {
-  BASE_COUNT: 4,      // מספר פריטים בהתחלה
-  INCREMENT: 2,       // כמה פריטים להוסיף בכל שלב
-  LEVEL_THRESHOLD: 3  // כמה תשובות נכונות לעלייה בשלב
-};
 ```
+
+אין צורך במילון הגייה (`*_PRONUNCIATIONS`) או בקובץ הגדרות (`*_CONFIG`) לכל משחק: ההגייה מגיעה מ-`hebrewNikud`, וקצב השלבים משותף לכל משחקי הקלפים.
 
 #### 1.2 הוספה למיפוי `gameItemsMap`
 
 עדכן את הקובץ `lib/constants/gameItemsMap.ts`:
 
 ```typescript
-// בתוך GAME_ITEMS_MAP
-export const GAME_ITEMS_MAP = {
+// בתוך GAME_ITEMS_MAP — מערך הפריטים בלבד
+export const GAME_ITEMS_MAP: Partial<Record<GameType, BaseGameItem[]>> = {
   // ... משחקים קיימים
-  'my-game': {
-    items: MY_GAME_ITEMS,
-    pronunciations: MY_GAME_PRONUNCIATIONS,
-    config: MY_GAME_CONFIG
-  },
-} as const;
+  'my-game': MY_GAME_ITEMS,
+};
 ```
 
 ### שלב 2: הוספה לרישום המשחקים

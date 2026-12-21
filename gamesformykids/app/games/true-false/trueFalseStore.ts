@@ -39,9 +39,9 @@ type Fact = typeof FACTS[number];
 
 // ── Store ───────────────────────────────────────────────────────────────────
 
-export const TIME_PER_Q = 6;
+export const TIME_PER_Q = 12;
 
-export const DIFFICULTY_TIME_TF = { easy: 10, medium: TIME_PER_Q, hard: 4 } as const;
+export const DIFFICULTY_TIME_TF = { easy: 15, medium: TIME_PER_Q, hard: 8 } as const;
 
 /** Seconds allowed per question at the current difficulty — use as the denominator of the time bar. */
 export const getTimePerQ = () => DIFFICULTY_TIME_TF[useGameDifficulty.getState().difficulty];

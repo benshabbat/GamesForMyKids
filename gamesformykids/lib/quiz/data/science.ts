@@ -18,7 +18,7 @@ export const SCIENCE_QUESTIONS: ScienceQuestion[] = [
   // חלל
   { id: 'c1', topic: 'חלל', emoji: '🌙', question: 'משך כמה זמן הירח מסתובב סביב כדור הארץ?', answers: ['7 ימים', '14 ימים', 'חודש', 'שנה'], correctIndex: 2, explanation: 'פעם בחודש — זאת מקור המילה "חודש"!' },
   { id: 'c2', topic: 'חלל', emoji: '☄️', question: 'מה הוא מטאוריט?', answers: ['כוכב מת', 'אבן שנופלת מהחלל', 'כוכב שלמה', 'ענן'], correctIndex: 1, explanation: 'מטאוריטים הם סלעים מהחלל שמגיעים לכדור הארץ!' },
-  { id: 'c3', topic: 'חלל', emoji: '🌟', question: 'מהו כוכב הלכת הבהיר ביותר בשמיים?', answers: ['מאדים', 'נגה', 'צדק', 'שבתאי'], correctIndex: 1, explanation: 'נגה (ונוס) הוא הכוכב הלכת הבהיר ביותר בשמיים!' },
+  { id: 'c3', topic: 'חלל', emoji: '🌟', question: 'מהו כוכב הלכת הבהיר ביותר בשמיים?', answers: ['מאדים', 'נוגה', 'צדק', 'שבתאי'], correctIndex: 1, explanation: 'נוגה (ונוס) הוא כוכב הלכת הבהיר ביותר בשמיים!' },
   // טבע
   { id: 'n1', topic: 'טבע', emoji: '🌊', question: 'כמה אחוז מהמים בעולם הם מים מתוקים?', answers: ['50%', '3%', '20%', '70%'], correctIndex: 1, explanation: 'רק 3% מהמים בעולם הם מתוקים — ורובם קפואים!' },
   { id: 'n2', topic: 'טבע', emoji: '🌱', question: 'מה הצמחים צריכים כדי לגדול?', answers: ['רק מים', 'אוויר ומים', 'שמש, מים, ומינרלים', 'רק אדמה'], correctIndex: 2, explanation: 'הצמח עושה "בישול שמש" — זה נקרא פוטוסינתזה!' },

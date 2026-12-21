@@ -88,7 +88,7 @@ export const DRAG_LEVELS: DragLevel[] = [
       { id: 'hat',      label: 'כּוֹבַע',     emoji: '🎩', categoryId: 'clothes' },
       { id: 'hammer',   label: 'פַּטִּישׁ',     emoji: '🔨', categoryId: 'tools'   },
       { id: 'wrench',   label: 'מַבְרֵג',     emoji: '🪛', categoryId: 'tools'   },
-      { id: 'key',      label: 'מַפְתֵּחַ',     emoji: '🔑', categoryId: 'tools'   },
+      { id: 'saw',      label: 'מַסּוֹר',      emoji: '🪚', categoryId: 'tools'   },
       { id: 'scissors', label: 'מִסְפָּרַיִם',  emoji: '✂️', categoryId: 'tools'   },
     ],
   },
@@ -135,7 +135,7 @@ export const DRAG_LEVELS: DragLevel[] = [
       { id: 'brush',    label: 'מִבְרֶשֶׁת',   emoji: '🖌️', categoryId: 'art'   },
       { id: 'pencil',   label: 'עִפָּרוֹן',  emoji: '✏️', categoryId: 'art'   },
       { id: 'palette',  label: 'פָּלֶטָה',    emoji: '🎨', categoryId: 'art'   },
-      { id: 'camera',   label: 'מַצְלֵמָה',   emoji: '📷', categoryId: 'art'   },
+      { id: 'crayons',  label: 'צִבְעוֹנִים',  emoji: '🖍️', categoryId: 'art'   },
     ],
   },
   {

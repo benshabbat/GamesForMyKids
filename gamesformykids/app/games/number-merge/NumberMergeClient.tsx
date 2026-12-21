@@ -145,7 +145,7 @@ export default function NumberMergeClient() {
           className="fixed pointer-events-none z-50 text-2xl font-bold text-orange-600 animate-bounce"
           style={{ top: '40%', left: '50%', transform: 'translateX(-50%)' }}
         >
-          +{mergeFlash.value * 10} ✨
+          <bdi dir="ltr">+{mergeFlash.value * 10}</bdi> ✨
         </div>
       )}
 

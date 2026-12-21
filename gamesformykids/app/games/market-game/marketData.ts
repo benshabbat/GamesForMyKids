@@ -1,3 +1,6 @@
+import { wordNikudMap, type HebrewWord } from '@/lib/constants/hebrewWords';
+import { countNoun } from '@/lib/utils/speech/hebrewCount';
+
 export interface MarketItem {
   id: string;
   /** Singular, as shown on the shelf. */
@@ -39,38 +42,18 @@ export const CUSTOMERS: CustomerProfile[] = [
   { emoji: '🧔', name: 'תום',  female: false },
 ];
 
-// Counted-noun forms with nikud, for TTS. 1 follows the noun ("תפוח אחד"); 2 is the
-// construct form before it ("שני תפוחים", "שתי בננות"); the rest precede the plural noun.
-const MASCULINE: Record<number, string> = {
-  1: 'אֶחָד', 2: 'שְׁנֵי', 3: 'שְׁלוֹשָׁה', 4: 'אַרְבָּעָה', 5: 'חֲמִשָּׁה',
-  6: 'שִׁשָּׁה', 7: 'שִׁבְעָה', 8: 'שְׁמוֹנָה', 9: 'תִּשְׁעָה', 10: 'עֲשָׂרָה',
-  11: 'אַחַד עָשָׂר', 12: 'שְׁנֵים עָשָׂר', 13: 'שְׁלוֹשָׁה עָשָׂר', 14: 'אַרְבָּעָה עָשָׂר',
-  15: 'חֲמִשָּׁה עָשָׂר', 16: 'שִׁשָּׁה עָשָׂר', 17: 'שִׁבְעָה עָשָׂר', 18: 'שְׁמוֹנָה עָשָׂר',
-  19: 'תִּשְׁעָה עָשָׂר', 20: 'עֶשְׂרִים',
-};
-
-const FEMININE: Record<number, string> = {
-  1: 'אַחַת', 2: 'שְׁתֵּי', 3: 'שָׁלוֹשׁ', 4: 'אַרְבַּע', 5: 'חָמֵשׁ',
-  6: 'שֵׁשׁ', 7: 'שֶׁבַע', 8: 'שְׁמוֹנֶה', 9: 'תֵּשַׁע', 10: 'עֶשֶׂר',
-  11: 'אַחַת עֶשְׂרֵה', 12: 'שְׁתֵּים עֶשְׂרֵה', 13: 'שְׁלוֹשׁ עֶשְׂרֵה', 14: 'אַרְבַּע עֶשְׂרֵה',
-  15: 'חֲמֵשׁ עֶשְׂרֵה', 16: 'שֵׁשׁ עֶשְׂרֵה', 17: 'שְׁבַע עֶשְׂרֵה', 18: 'שְׁמוֹנֶה עֶשְׂרֵה',
-  19: 'תְּשַׁע עֶשְׂרֵה', 20: 'עֶשְׂרִים',
-};
-
-/** Pointed forms of the item and customer names, for TTS only (the shelf and cards show them plain). */
-const SPEECH_NIKUD: Record<string, string> = {
-  'תפוח': 'תַּפּוּחַ', 'תפוחים': 'תַּפּוּחִים', 'בננה': 'בָּנָנָה', 'בננות': 'בָּנָנוֹת',
-  'תפוז': 'תַּפּוּז', 'תפוזים': 'תַּפּוּזִים', 'ענב': 'עֵנָב', 'ענבים': 'עֲנָבִים',
-  'גזר': 'גֶּזֶר', 'גזרים': 'גְּזָרִים', 'עגבנייה': 'עַגְבָנִיָּה', 'עגבניות': 'עַגְבָנִיּוֹת',
-  'לימון': 'לִימוֹן', 'לימונים': 'לִימוֹנִים', 'אבטיח': 'אֲבַטִּיחַ', 'אבטיחים': 'אֲבַטִּיחִים',
-  'נועם': 'נֹעַם', 'איתי': 'אִיתַי', 'יעל': 'יָעֵל', 'עדן': 'עֵדֶן', 'ארי': 'אֲרִי', 'תום': 'תּוֹם',
-};
+/** Item and customer names whose pointed form TTS gets (the shelf and cards show them plain). */
+const SPEECH_WORDS: HebrewWord[] = [
+  'תפוח', 'תפוחים', 'בננה', 'בננות', 'תפוז', 'תפוזים', 'ענב', 'ענבים',
+  'גזר', 'גזרים', 'עגבנייה', 'עגבניות', 'לימון', 'לימונים', 'אבטיח', 'אבטיחים',
+  'נועם', 'איתי', 'יעל', 'עדן', 'ארי', 'תום',
+];
+const SPEECH_NIKUD = wordNikudMap(SPEECH_WORDS);
 const pointed = (word: string): string => SPEECH_NIKUD[word] ?? word;
 
 /** "תפוח אחד", "שתי בננות", "חמישה תפוזים" — number and noun agreeing in gender and number. */
 export function quantityPhrase(item: MarketItem, count: number): string {
-  const number = (item.feminine ? FEMININE : MASCULINE)[count] ?? String(count);
-  return count === 1 ? `${pointed(item.name)} ${number}` : `${number} ${pointed(item.plural)}`;
+  return countNoun(count, { one: pointed(item.name), many: pointed(item.plural), feminine: item.feminine });
 }
 
 /** What the customer says when they arrive (and when the order card is tapped). */

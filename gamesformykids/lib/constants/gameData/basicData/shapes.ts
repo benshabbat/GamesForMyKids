@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const SHAPE_CONSTANTS: Record<string, BaseGameItem> = {
   CIRCLE: { name: "circle", hebrew: "עיגול", hebrewNikud: "עִגּוּל", english: "Circle", emoji: "⭕", color: "bg-blue-500", sound: [523, 659, 784], svg: "circle" },
@@ -13,7 +13,6 @@ export const SHAPE_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_SHAPES = createItemsList(SHAPE_CONSTANTS);
-export const SHAPE_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(SHAPE_CONSTANTS);
 
 // ─── Colored shapes ────────────────────────────────────────────────────────
 
@@ -42,4 +41,3 @@ export const COLORED_SHAPES_CONSTANTS: Record<string, ColoredShapeGameItem> = {
 };
 
 export const ALL_COLORED_SHAPES = createItemsList(COLORED_SHAPES_CONSTANTS);
-export const COLORED_SHAPES_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(COLORED_SHAPES_CONSTANTS);

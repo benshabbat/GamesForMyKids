@@ -144,7 +144,7 @@ For each ❌ location, output the exact code snippet to add. Do NOT modify files
 
 **GAME_ITEMS_MAP** (`lib/constants/gameItemsMap.ts`):
 ```typescript
-'<id>': { items: <NAME>_ITEMS, pronunciations: <NAME>_PRONUNCIATIONS },
+'<id>': <NAME>_ITEMS,
 ```
 
 **UI config** (`gameConfigs.<group>.ts`):

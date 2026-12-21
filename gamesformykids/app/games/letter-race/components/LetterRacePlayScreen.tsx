@@ -2,6 +2,12 @@
 import { useLetterRaceGame } from '../useLetterRaceGame';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 
+/** The word with its first letter (and its nikud) hidden, so the picture and the rest of the word do not give the answer away. */
+export function maskFirstLetter(word: string): string {
+  const first = /^[\u05D0-\u05EA][\u0591-\u05C7]*/.exec(word)?.[0] ?? word.slice(0, 1);
+  return `_${word.slice(first.length)}`;
+}
+
 export default function LetterRacePlayScreen() {
   const { q, score, timeLeft, duration, feedback, streak, correct, total, tap, accuracy } = useLetterRaceGame();
 
@@ -32,11 +38,11 @@ export default function LetterRacePlayScreen() {
         <button
           onClick={() => speakHebrew(`בְּאֵיזוֹ אוֹת מַתְחִיל ${q.spoken}?`, { interrupt: true })}
           className="text-6xl mb-3 block mx-auto leading-none hover:scale-110 transition-transform"
-          aria-label={`שמע: ${q.word}`}
+          aria-label="שמע את המילה"
         >
           {q.emoji}
         </button>
-        <p className="text-2xl font-black text-gray-700 mb-1">{q.word}</p>
+        <p className="text-2xl font-black text-gray-700 mb-1">{feedback ? q.word : maskFirstLetter(q.word)}</p>
         <p className="text-base text-violet-600 font-semibold">באיזו אות מתחיל?</p>
         {feedback && (
           <p className={`text-2xl mt-3 font-bold ${feedback === 'correct' ? 'text-green-500' : 'text-red-600'}`}>

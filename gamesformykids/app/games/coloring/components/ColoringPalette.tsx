@@ -7,7 +7,7 @@ export function ColoringPalette() {
   const { selectedColor, selectColor, selectedColorName } = useColoringPalette();
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-3 mb-4 border-2 border-purple-100">
+    <div className="bg-white rounded-2xl shadow-lg p-2 md:p-3 mb-2 md:mb-4 border-2 border-purple-100">
       <div className="flex flex-wrap gap-2 justify-center">
         {PALETTE_COLORS.map((color) => (
           <button
@@ -24,7 +24,7 @@ export function ColoringPalette() {
           />
         ))}
       </div>
-      <p className="text-center text-sm mt-2">
+      <p className="text-center text-sm mt-1 md:mt-2">
         <span className="text-gray-500">
           צבע נבחר:{' '}
           <span

@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { createItemsList, itemByName } from "@/lib/constants/core";
 import { JEWISH_HOLIDAYS_CONSTANTS } from "@/lib/constants/gameData/technology";
 
 // Seasons-holidays (retired: its holidays are all in jewish-holidays) reuses those holiday cards,
@@ -20,11 +20,3 @@ export const SEASONS_HOLIDAYS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const SEASONS_HOLIDAYS_ITEMS = createItemsList(SEASONS_HOLIDAYS_CONSTANTS);
-export const SEASONS_HOLIDAYS_PRONUNCIATIONS = createPronunciationDictionary(SEASONS_HOLIDAYS_CONSTANTS);
-export const SEASONS_HOLIDAYS_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק עונות השנה ומועדים",
-  subTitle: "למד על עונות השנה והחגים היהודיים!",
-  description: "גלה את עונות השנה והחגים המיוחדים!",
-  instructions: "לחץ על העונה או החג הנכון",
-};

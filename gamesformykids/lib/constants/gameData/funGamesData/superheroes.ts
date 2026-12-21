@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const SUPERHEROES_CONSTANTS: Record<string, BaseGameItem> = {
   FLYING: { name: "flying", hebrew: "טיסה", hebrewNikud: "טִיסָה", english: "Flying", emoji: "🦸", color: "bg-blue-600", sound: [523, 659, 784] },
@@ -17,11 +17,3 @@ export const SUPERHEROES_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const SUPERHEROES_ITEMS = createItemsList(SUPERHEROES_CONSTANTS);
-export const SUPERHEROES_PRONUNCIATIONS = createPronunciationDictionary(SUPERHEROES_CONSTANTS);
-export const SUPERHEROES_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק גיבורי על",
-  subTitle: "למד על כוחות על מדהימים!",
-  description: "גלה עולם גיבורי העל ולמד על כוחות וסמלים מרתקים!",
-  instructions: "לחץ על הכוח הנכון כשאתה שומע את שמו",
-};

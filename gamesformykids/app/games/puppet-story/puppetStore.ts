@@ -14,6 +14,8 @@ interface State {
   panelIndex: number;
   questionIndex: number;
   correctAnswers: number;
+  /** Outcome of the question just answered (shown above the next question / the result). */
+  lastAnswer: { correct: boolean; rightOption: string } | null;
 }
 
 interface Actions {
@@ -28,7 +30,7 @@ interface Actions {
 const INITIAL: State = {
   phase: 'picking', pickStep: 0,
   char1: null, char2: null, setting: null, template: null,
-  panelIndex: 0, questionIndex: 0, correctAnswers: 0,
+  panelIndex: 0, questionIndex: 0, correctAnswers: 0, lastAnswer: null,
 };
 
 function pickTemplate(): StoryTemplate {
@@ -49,7 +51,7 @@ export const usePuppetStore = create<State & Actions>((set) => ({
     if (!state.template) return state;
     const next = state.panelIndex + 1;
     if (next >= state.template.panels.length) {
-      return { ...state, phase: 'quiz', questionIndex: 0, correctAnswers: 0 };
+      return { ...state, phase: 'quiz', questionIndex: 0, correctAnswers: 0, lastAnswer: null };
     }
     return { ...state, panelIndex: next };
   }),
@@ -58,11 +60,12 @@ export const usePuppetStore = create<State & Actions>((set) => ({
     if (!state.template) return state;
     const q = state.template.questions[state.questionIndex];
     const correct = q?.correctIndex === index ? 1 : 0;
+    const lastAnswer = q ? { correct: correct === 1, rightOption: q.options[q.correctIndex] ?? '' } : null;
     const nextQ = state.questionIndex + 1;
     if (nextQ >= state.template.questions.length) {
-      return { ...state, correctAnswers: state.correctAnswers + correct, phase: 'result' };
+      return { ...state, correctAnswers: state.correctAnswers + correct, lastAnswer, phase: 'result' };
     }
-    return { ...state, correctAnswers: state.correctAnswers + correct, questionIndex: nextQ };
+    return { ...state, correctAnswers: state.correctAnswers + correct, lastAnswer, questionIndex: nextQ };
   }),
 
   restart: () => set(INITIAL),

@@ -52,7 +52,7 @@ export default function SlingshotClient() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-300 flex flex-col" dir="rtl">
+    <div className="h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] overflow-hidden bg-blue-300 flex flex-col" dir="rtl">
       <div className="flex items-center justify-between px-4 py-2 bg-blue-900/80 text-white z-10">
         <div className="text-sm text-blue-200">שלב {levelIdx + 1}/{LEVELS_PER_GAME}</div>
         <div className="flex items-center gap-3">
@@ -65,29 +65,32 @@ export default function SlingshotClient() {
         </div>
         <div className="text-lg font-bold text-yellow-300">{score} 🎯</div>
       </div>
-      {(phase === 'feedback') && (
-        <div className={`absolute top-16 left-1/2 -translate-x-1/2 z-20 px-5 py-2 rounded-full font-bold text-lg shadow-lg whitespace-nowrap
-          ${feedbackOk ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
-          {feedbackText}
-        </div>
-      )}
-      <canvas
+      <div className="relative flex-1 min-h-0">
+<canvas
         role="application"
         aria-label="רוגטקת אותיות — גררו כדי לכוון ולשגר"
         tabIndex={0}
         ref={canvasRef}
-        className="flex-1 w-full touch-none"
+        className="absolute inset-0 w-full h-full touch-none"
         style={{ cursor: phase === 'aiming' ? 'crosshair' : 'default' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
       />
-      {phase === 'aiming' && (
-        <div className="text-center py-2 text-sm text-blue-900 bg-blue-200">
-          גרור את הכדור הסגול אחורה ושחרר 🎯
-        </div>
-      )}
+</div>
+      {/* Hint and feedback share one strip under the field, so the toast never covers the target */}
+      <div className="text-center py-2 min-h-11 flex items-center justify-center text-sm text-blue-900 bg-blue-200" role="status" aria-live="polite">
+        {phase === 'feedback' ? (
+          <span className={`px-5 py-1 rounded-full font-bold text-lg shadow-lg whitespace-nowrap ${feedbackOk ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}>
+            {feedbackText}
+          </span>
+        ) : phase === 'aiming' ? (
+          'גרור את הכדור הסגול אחורה ושחרר 🎯'
+        ) : (
+          '\u00A0'
+        )}
+      </div>
     </div>
   );
 }

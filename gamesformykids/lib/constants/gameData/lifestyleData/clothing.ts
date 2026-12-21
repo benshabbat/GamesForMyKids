@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const CLOTHING_CONSTANTS: Record<string, BaseGameItem> = {
   SHIRT: { name: "shirt", hebrew: "חולצה", hebrewNikud: "חֻלְצָה", english: "Shirt", emoji: "👕", color: "bg-blue-500", sound: [440, 550, 660] },
@@ -11,4 +11,3 @@ export const CLOTHING_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_CLOTHING = createItemsList(CLOTHING_CONSTANTS);
-export const CLOTHING_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(CLOTHING_CONSTANTS);

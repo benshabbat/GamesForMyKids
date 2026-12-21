@@ -41,7 +41,7 @@ const SORTING_SETS: SortingSet[] = [
         { name: 'מיטה', emoji: '🛏️' },
         { name: 'שידה', emoji: '🗄️' },
         { name: 'ספה', emoji: '🛋️' },
-        { name: 'ספרייה', emoji: '📚' },
+        { name: 'ארון ספרים', emoji: '📚' },
       ],
     },
   },

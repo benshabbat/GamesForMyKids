@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const OCEAN_LIFE_CONSTANTS: Record<string, BaseGameItem> = {
   FISH: { name: "fish", hebrew: "דג", hebrewNikud: "דָּג", english: "Fish", emoji: "🐟", color: "bg-blue-400", sound: [440, 554, 659] },
@@ -15,9 +15,3 @@ export const OCEAN_LIFE_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const OCEAN_LIFE_ITEMS = createItemsList(OCEAN_LIFE_CONSTANTS);
-export const OCEAN_LIFE_PRONUNCIATIONS = createPronunciationDictionary(OCEAN_LIFE_CONSTANTS);
-export const OCEAN_LIFE_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "חיי ים",
-  description: "למד על בעלי חיים ימיים מרתקים!",
-};

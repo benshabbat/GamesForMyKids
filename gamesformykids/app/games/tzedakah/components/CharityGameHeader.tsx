@@ -7,22 +7,29 @@ export default function CharityGameHeader() {
   const gameTime       = useTzedakahStore((s) => s.gameTime);
   const collectedCoins = useTzedakahStore((s) => s.collectedCoins);
   const isMobile       = useTzedakahStore((s) => s.isMobile);
+  const gameStarted    = useTzedakahStore((s) => s.gameStarted);
 
   return (
     <>
       {/* כותרת מעוצבת */}
-      <div className="text-center mb-6">
-        <h1 className={`font-black text-orange-500 text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 mb-2 drop-shadow-lg ${
-          isMobile ? 'text-3xl' : 'text-5xl'
+      <div className={`text-center ${isMobile ? 'mb-2' : 'mb-6'}`}>
+        <h1 className={`font-black flex items-center justify-center gap-2 ${
+          isMobile ? 'text-2xl mb-1' : 'text-5xl mb-2'
         }`}>
-          🪙 משחק קופת הצדקה 🪙
+          {/* emoji outside the bg-clip-text span: clipped emoji render invisible */}
+          <span aria-hidden="true">🪙</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 drop-shadow-lg">
+            משחק קופת הצדקה
+          </span>
+          <span aria-hidden="true">🪙</span>
         </h1>
-        <p className={`text-purple-700 font-semibold ${isMobile ? 'text-lg' : 'text-xl'}`}>
-          עזרו לתרום ולעשות מעשים טובים!
+        <p className={`text-purple-700 font-semibold ${isMobile ? 'text-sm' : 'text-xl'}`}>
+          {isMobile && gameStarted ? 'גע והזז את האצבע לתפיסת מטבעות! 🪙 = 10 נקודות' : 'עזרו לתרום ולעשות מעשים טובים!'}
         </p>
       </div>
 
       {/* הסבר על המשחק */}
+      {!isMobile && (
       <div className="mt-6 mb-3 text-center">
         <div className={`bg-white/80 backdrop-blur-sm rounded-2xl mx-auto shadow-xl border-2 border-purple-200 ${
           isMobile ? 'p-4 max-w-sm' : 'p-6 max-w-2xl'
@@ -42,11 +49,12 @@ export default function CharityGameHeader() {
           </div>
         </div>
       </div>
+      )}
 
       {/* לוח תוצאות מעוצב */}
-      <div className="flex justify-center mb-6">
+      <div className={`flex justify-center ${isMobile ? 'mb-2' : 'mb-6'}`}>
         <div className={`bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl border-2 border-yellow-300 ${
-          isMobile ? 'p-4' : 'p-6'
+          isMobile ? 'p-2' : 'p-6'
         }`}>
           <div className={`flex items-center justify-center ${isMobile ? 'gap-4' : 'gap-8'}`}>
             <StatBox

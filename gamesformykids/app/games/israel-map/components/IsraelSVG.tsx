@@ -89,6 +89,14 @@ export default function IsraelSVG({ current, foundIds, allLocations, onTap, last
       <rect width="200" height="385" fill="#bfdbfe" />
       {/* Land */}
       <path d={ISRAEL_PATH} fill="#fef9c3" stroke="#92400e" strokeWidth="1.5" />
+      {/* Inland water, unlabelled: the "nature" level asks for the Kinneret, the Jordan and the
+          Dead Sea, so they have to be on the map (positions match their entries in locations.ts). */}
+      <g data-testid="inland-water" fill="#60a5fa" stroke="#3b82f6" strokeWidth="0.8">
+        <path d="M 153,79 C 158,90 157,100 160,108 C 163,120 158,135 160,150 C 161,156 159,160 158,162"
+          fill="none" strokeWidth="2.2" strokeLinecap="round" />
+        <ellipse cx="152" cy="70" rx="6" ry="9" />
+        <ellipse cx="158" cy="175" rx="4.5" ry="14" />
+      </g>
 
       {/* Found location markers */}
       {foundIds.map((id, i) => {

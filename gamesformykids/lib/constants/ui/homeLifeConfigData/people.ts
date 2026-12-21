@@ -24,6 +24,12 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
       className: GRID_CLASS.default,
       showSpeaker: false,
     },
+    challengeTitle: "איזה מקצוע שמעת?",
+    challengeIcon: "👩‍⚕️👨‍🚒👩‍🏫👮",
+    challengeDescription: "בחר את המקצוע הנכון!",
+    itemLabel: "מקצוע",
+    tip: "💡 טיפ: תשמע את שם המקצוע!",
+    tipDescription: "לחץ על הסמל למעלה כדי לשמוע שוב, או על המקצועות למטה לשמוע את השמות",
     metadata: {
       keywords: "מקצועות, רופא, מורה, כבאי, שוטר, אחות, גיל 4-8, תפקידים, עבודות",
       description: "למדו מקצועות ותפקידים בעברית! רופא, מורה, כבאי ועוד — עולם העבודה לגיל 4-8.",
@@ -117,7 +123,7 @@ export const peopleConfigs: Partial<Record<string, GameUIConfig>> = {
     grid: {
       className: "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto",
     },
-    challengeTitle: "איזו תנועה ביצעת?",
+    challengeTitle: "איזו תנועה שמעת?",
     challengeIcon: "🤸💃🧘‍♀️🕺",
     challengeDescription: "בצע את התנועה ובחר את התשובה הנכונה!",
     itemLabel: "תנועה",

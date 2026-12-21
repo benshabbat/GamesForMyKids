@@ -21,13 +21,14 @@ export default function CommandStrip({ commands, maxCommands, isRunning, animSte
   return (
     <div className="flex flex-col gap-3 w-full items-center" dir="rtl">
       {/* Direction palette */}
-      <div className="flex gap-2">
+      <div dir="ltr" className="flex gap-2">
         {DIRS.map(dir => (
           <button
             key={dir}
             onClick={() => onAdd(dir)}
             disabled={isRunning || commands.length >= maxCommands}
             title={DIR_LABELS[dir]}
+            aria-label={DIR_LABELS[dir]}
             className="w-12 h-12 rounded-xl bg-indigo-100 hover:bg-indigo-200 active:bg-indigo-300 border-2 border-indigo-300 text-indigo-700 text-2xl font-bold transition disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {dir}

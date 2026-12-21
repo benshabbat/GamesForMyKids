@@ -6,7 +6,7 @@ import { BaseGameItem } from "@/lib/types/core/base";
  * ===============================================
  */
 export const EXOTIC_BIRDS_ITEMS: BaseGameItem[] = [
-  { name: "flamingo",        hebrew: "פלמינגו",          hebrewNikud: "פְלָמִינְגוֹ",           english: "Flamingo",           emoji: "🦩", color: "bg-pink-400" },
+  { name: "flamingo",        hebrew: "פלמינגו",          hebrewNikud: "פְּלָמִינְגוֹ",           english: "Flamingo",           emoji: "🦩", color: "bg-pink-400" },
   { name: "toucan",          hebrew: "טוקן",             hebrewNikud: "טוּקָן",                english: "Toucan",             emoji: "🦜", color: "bg-yellow-500" },
   { name: "peacock",         hebrew: "טווס",             hebrewNikud: "טַוָּס",                english: "Peacock",            emoji: "🦚", color: "bg-teal-600" },
   { name: "macaw",           hebrew: "ארה",              hebrewNikud: "אָרָה",                 english: "Macaw",              emoji: "🦜", color: "bg-red-500" },

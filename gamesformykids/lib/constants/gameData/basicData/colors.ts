@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
   RED: { name: "red", hebrew: "אדום", hebrewNikud: "אָדֹם", english: "Red", emoji: "🔴", color: "bg-gradient-to-br from-red-400 to-red-600", sound: [440, 550, 660] },
@@ -15,7 +15,6 @@ export const COLOR_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_COLORS = createItemsList(COLOR_CONSTANTS);
-export const COLOR_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(COLOR_CONSTANTS);
 
 // Advanced colors — gוunים and special colors
 
@@ -35,5 +34,3 @@ export const ADVANCED_COLORS_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ADVANCED_COLORS_ITEMS = createItemsList(ADVANCED_COLORS_CONSTANTS);
-
-export const ADVANCED_COLORS_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_COLORS_CONSTANTS);

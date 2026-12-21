@@ -12,7 +12,7 @@ export default function DrawingCanvas() {
 
   return (
     <div className="flex-1">
-      <div className={`bg-white rounded-2xl shadow-2xl p-6 touch-none ${styles.canvasContainer}`}>
+      <div className={`bg-white rounded-2xl shadow-2xl p-2 md:p-6 touch-none ${styles.canvasContainer}`}>
         <canvas
           role="application"
           aria-label="לוח ציור חופשי"

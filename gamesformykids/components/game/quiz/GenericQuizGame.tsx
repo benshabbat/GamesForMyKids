@@ -25,6 +25,14 @@ function getSpeakText(config: QuizGameConfig, q: unknown): string | undefined {
   return undefined;
 }
 
+/** A question's own `funFact` (continents, israel, nature, healthy-food), shown with the answer. */
+function getFunFact(q: unknown): string | undefined {
+  if (typeof q === 'object' && q !== null && 'funFact' in q && typeof q.funFact === 'string' && q.funFact) {
+    return `💡 ${q.funFact}`;
+  }
+  return undefined;
+}
+
 function GenericQuizGameContent({ config }: { config: QuizGameConfig }) {
   const { current, choices, correctLabel, startGame, selectAnswer, restart } = useGenericQuizGame(config);
   return (
@@ -46,6 +54,7 @@ function GenericQuizGameContent({ config }: { config: QuizGameConfig }) {
           onSelect={selectAnswer}
           correctMsg={config.correctMsg}
           wrongMsg={config.wrongMsg?.(current)}
+          funFact={getFunFact(current)}
           speakText={getSpeakText(config, current)}
         >
           {config.renderQuestion(current)}

@@ -8,12 +8,12 @@ export function ColoringImageSelector() {
   const selectImage = useColoringStore((s) => s.selectImage);
 
   return (
-    <div className="flex gap-2 justify-center mb-4 flex-wrap">
+    <div className="flex gap-2 mb-2 md:mb-4 overflow-x-auto md:overflow-visible md:flex-wrap md:justify-center py-2 px-1 snap-x">
       {IMAGES.map((img) => (
         <button
           key={img.id}
           onClick={() => selectImage(img.id)}
-          className={`flex flex-col items-center px-3 py-2 rounded-xl border-2 transition ${
+          className={`flex flex-col items-center shrink-0 snap-start px-3 py-1 md:py-2 rounded-xl border-2 transition ${
             currentImage === img.id
               ? 'border-purple-500 bg-purple-100 scale-110 shadow-lg'
               : 'border-gray-200 bg-white hover:border-purple-300 hover:scale-105'

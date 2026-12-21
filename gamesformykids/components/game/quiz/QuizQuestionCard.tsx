@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { answerButtonClass } from '@/lib/quiz/answerButtonClass';
 import { shuffle } from '@/lib/utils';
+import { MathText } from '@/components/game/shared/MathText';
 
 interface Props {
   question: string;
@@ -39,7 +40,7 @@ export default function QuizQuestionCard({
   return (
     <>
       <div className="bg-white rounded-2xl shadow p-5 mb-4 text-center">
-        <p className="text-xl font-bold text-gray-800 leading-relaxed">{question}</p>
+        <p className="text-xl font-bold text-gray-800 leading-relaxed"><MathText text={question} /></p>
       </div>
 
       <div className="space-y-3 mb-4">

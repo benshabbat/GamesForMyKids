@@ -56,10 +56,10 @@ export const sportsTechConfigs: Partial<Record<string, GameUIConfig>> = {
     grid: {
       className: GRID_CLASS.wrap,
     },
-    challengeTitle: "איזה אומן קרקס שמעת?",
+    challengeTitle: "מה שמעת בקרקס?",
     challengeIcon: "🎪🤡🐘🦁",
-    challengeDescription: "בחר את האומן הנכון!",
-    itemLabel: "אומן קרקס",
+    challengeDescription: "בחר את התשובה הנכונה!",
+    itemLabel: "פריט קרקס",
     tip: "💡 טיפ: תשמע את השם!",
     tipDescription: "לחץ על הסמל למעלה כדי לשמוע שוב, או על האומנים למטה לשמוע את השמות",
     metadata: {

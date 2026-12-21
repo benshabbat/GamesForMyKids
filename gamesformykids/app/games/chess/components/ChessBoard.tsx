@@ -26,7 +26,8 @@ export default function ChessBoard() {
   const checkedKing = phase === 'check' ? `${turn}K` : null;
 
   return (
-    <div className="flex items-start gap-1">
+    // A chessboard reads left to right (file א on the left, white's king on its right) even on an RTL page.
+    <div dir="ltr" className="flex items-start gap-1">
       {/* Rank labels */}
       <div className="flex flex-col">
         {RANKS.map(rank => (

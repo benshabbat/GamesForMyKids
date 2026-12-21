@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSpinnerStore } from './spinnerStore';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
+import { numberWord } from '@/lib/utils/speech/hebrewCount';
 import { finalRotationFor } from './spinnerMath';
 
 export const WHEEL_COLORS = [
@@ -10,11 +11,9 @@ export const WHEEL_COLORS = [
   '#BB8FCE', '#82E0AA', '#F0B27A', '#85C1E9',
 ];
 
-// Digits are read as words; other preset text is spoken as typed.
-const SPOKEN_NUMBERS: Record<string, string> = {
-  '1': 'אַחַת', '2': 'שְׁתַּיִם', '3': 'שָׁלוֹשׁ', '4': 'אַרְבַּע', '5': 'חָמֵשׁ',
-  '6': 'שֵׁשׁ', '7': 'שֶׁבַע', '8': 'שְׁמוֹנֶה', '9': 'תֵּשַׁע', '10': 'עֶשֶׂר',
-};
+// The numbers preset (1–10) is read as words, counting-style (feminine); other text is spoken as typed.
+const spokenSegment = (text: string): string =>
+  (/^(?:[1-9]|10)$/.test(text) && numberWord(Number(text), true)) || text;
 
 const STORAGE_KEY = 'spinner-segments';
 
@@ -74,7 +73,7 @@ export function useSpinner() {
         setIsSpinning(false);
         const winner = segments[winIndex] ?? '';
         setResult(winner);
-        if (winner) speakHebrew(`הַגַּלְגַּל עָצַר עַל ${SPOKEN_NUMBERS[winner] ?? winner}!`, { interrupt: true });
+        if (winner) speakHebrew(`הַגַּלְגַּל עָצַר עַל ${spokenSegment(winner)}!`, { interrupt: true });
       }
     }
 

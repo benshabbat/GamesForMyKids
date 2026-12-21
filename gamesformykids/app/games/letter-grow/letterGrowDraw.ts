@@ -34,17 +34,14 @@ export function drawLetterGrowScene(
   for (const fl of fallingLetters) {
     const colorIdx = fl.letter.codePointAt(0)! % LETTER_COLORS.length;
     const color = LETTER_COLORS[colorIdx] ?? '#f43f5e';
-    const isT = fl.isTarget;
 
     ctx.save();
     ctx.translate(fl.x, fl.y);
-    if (isT) { ctx.shadowColor = color; ctx.shadowBlur = 18; }
     ctx.beginPath();
     ctx.arc(0, 0, LETTER_RADIUS, 0, Math.PI * 2);
-    ctx.fillStyle = isT ? color : 'rgba(100,100,120,0.7)';
+    ctx.fillStyle = color;
     ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = isT ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.2)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = '#fff';

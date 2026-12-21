@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import { QUIZ_THEMES, type QuizTheme } from './quizTheme';
 import { vibrateCorrect, vibrateWrong } from '@/lib/utils/haptic';
+import { MathText } from '@/components/game/shared/MathText';
 
 interface Props {
   correctLabel: string;
@@ -55,8 +56,9 @@ export function QuizFeedback({
           isCorrect ? 'bg-green-50 text-green-700' : 'bg-red-100 text-red-700'
         }`}
       >
-        <p className="font-bold text-lg">{message}</p>
-        {funFact && <p className="text-sm mt-1 opacity-80">{funFact}</p>}
+        {/* MathText keeps an exercise in the message ("נכון! 50 ÷ 10 = 5") left to right. */}
+        <p className="font-bold text-lg"><MathText text={message} /></p>
+        {funFact && <p className="text-sm mt-1 opacity-80"><MathText text={funFact} /></p>}
       </div>
       <button
         onClick={next}

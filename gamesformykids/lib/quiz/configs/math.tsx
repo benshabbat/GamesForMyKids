@@ -24,7 +24,7 @@ function skipCountingSpeech(sequence: string): string {
 export const gematriaConfig = defineConfig({
   gameType: 'gematria', emoji: 'א', title: 'גמטריה',
   description: 'למד את ערכי האותיות העבריות וחשב גמטריה!', theme: 'violet',
-  buttonLabel: 'א בואו נחשב!',
+  buttonLabel: 'בואו נחשב!',
   preview: (
     <div className="grid grid-cols-2 gap-2">
       {['א = 1', 'י = 10', 'כ = 20', 'ק = 100'].map(s => (
@@ -70,9 +70,13 @@ export const visualAdditionConfig = defineConfig({
   isCorrect: (c, q) => c === q.answer,
   getCorrectLabel: (q) => q.answer,
   renderQuestion: (q) => (
-    <><div className="text-4xl mb-3">{q.emoji}</div>
-      <p className="text-gray-600 text-sm mb-2">{'כמה סה"כ?'}</p>
-      <p className="text-3xl font-black text-green-700"><Equation>{q.question}</Equation></p></>
+    <><p className="text-gray-600 text-sm mb-2">{'כמה סה"כ?'}</p>
+      {/* Each group stays on one line, so a wrap never splits the emoji being counted. */}
+      <p dir="ltr" className="text-3xl font-black text-green-700 flex flex-wrap justify-center gap-x-3 gap-y-1">
+        {q.question.split(/\s*([+=])\s*/).filter(Boolean).map((part, i) => (
+          <span key={i} className="whitespace-nowrap">{part}</span>
+        ))}
+      </p></>
   ),
   // The sum itself is drawn in emoji, which the speaker can't read: say only what to do.
   speakText: () => 'כמה יש בסך הכול?',

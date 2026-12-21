@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const TRANSPORT_CONSTANTS: Record<string, BaseGameItem> = {
   CAR: { name: "car", hebrew: "מכונית", hebrewNikud: "מְכוֹנִית", english: "Car", emoji: "🚗", color: "bg-red-500", sound: [440, 550, 660] },
@@ -15,4 +15,3 @@ export const TRANSPORT_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_TRANSPORTS = createItemsList(TRANSPORT_CONSTANTS);
-export const TRANSPORT_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(TRANSPORT_CONSTANTS);

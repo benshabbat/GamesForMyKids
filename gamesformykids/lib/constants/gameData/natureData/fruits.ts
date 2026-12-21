@@ -1,9 +1,9 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const FRUITS: Record<string, BaseGameItem> = {
   APPLE: { name: "apple", hebrew: "תפוח", hebrewNikud: "תַּפּוּחַ", english: "Apple", emoji: "🍎", color: "bg-red-500", sound: [440, 550, 660], funFact: "יש יותר מ-7,500 זנים של תפוחים בעולם!" },
-  BANANA: { name: "banana", hebrew: "בננה", hebrewNikud: "בַּנָנָה", english: "Banana", emoji: "🍌", color: "bg-yellow-500", sound: [392, 494, 587], funFact: "בננה מכילה אשלגן שעוזר לשרירים שלנו!" },
+  BANANA: { name: "banana", hebrew: "בננה", hebrewNikud: "בָּנָנָה", english: "Banana", emoji: "🍌", color: "bg-yellow-500", sound: [392, 494, 587], funFact: "בננה מכילה אשלגן שעוזר לשרירים שלנו!" },
   ORANGE: { name: "orange", hebrew: "תפוז", hebrewNikud: "תַּפּוּז", english: "Orange", emoji: "🍊", color: "bg-orange-500", sound: [330, 415, 494], funFact: "תפוז אחד מכיל את כל הוויטמין C שאנו צריכים ביום!" },
   GRAPES: { name: "grapes", hebrew: "ענבים", hebrewNikud: "עֲנָבִים", english: "Grapes", emoji: "🍇", color: "bg-purple-500", sound: [294, 370, 440], funFact: "צימוק הוא ענב מיובש — מכל ענב יוצא צימוק אחד!" },
   STRAWBERRY: { name: "strawberry", hebrew: "תות", hebrewNikud: "תּוּת", english: "Strawberry", emoji: "🍓", color: "bg-pink-500", sound: [587, 698, 784], funFact: "לתות יש כ-200 זרעים קטנים — וכולם נמצאים מבחוץ!" },
@@ -15,4 +15,3 @@ export const FRUITS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_FRUITS = createItemsList(FRUITS);
-export const FRUIT_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(FRUITS);

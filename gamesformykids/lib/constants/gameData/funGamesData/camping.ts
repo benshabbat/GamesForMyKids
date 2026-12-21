@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const CAMPING_CONSTANTS: Record<string, BaseGameItem> = {
   TENT: { name: "tent", hebrew: "אוהל", hebrewNikud: "אֹהֶל", english: "Tent", emoji: "⛺", color: "bg-green-600", sound: [262, 330, 392] },
@@ -16,11 +16,3 @@ export const CAMPING_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const CAMPING_ITEMS = createItemsList(CAMPING_CONSTANTS);
-export const CAMPING_PRONUNCIATIONS = createPronunciationDictionary(CAMPING_CONSTANTS);
-export const CAMPING_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "משחק טיול ושטח",
-  subTitle: "הכן את הציוד לטיול!",
-  description: "קח את הציוד הנכון לטיול ולמד מה נחוץ להרפתקאה בטבע!",
-  instructions: "לחץ על פריט הציוד הנכון כשאתה שומע את שמו",
-};

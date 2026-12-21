@@ -29,7 +29,7 @@ export function ActionButtons() {
               'transition duration-150 text-base tablet:text-lg min-h-11',
             ].join(' ')}
           >
-            🎲 הטל קובייות
+            🎲 הטל קוביות
           </button>
         )}
         {phase === 'moving' && currentTurn === 'player' && canUndo && (

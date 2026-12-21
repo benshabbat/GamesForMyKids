@@ -39,7 +39,7 @@ export const SOCCER_QUESTIONS: SoccerQuestion[] = [
     funFact: 'גביע העולם בכדורגל מתקיים כל 4 שנים ומשתתפות בו 48 נבחרות!'
   },
   {
-    id: 5, emoji: '🇧🇷', category: 'קבוצות',
+    id: 5, emoji: '🏆', category: 'קבוצות',
     question: 'איזו נבחרת זכתה הכי הרבה פעמים בגביע העולם?',
     answers: ['גרמניה', 'איטליה', 'ברזיל', 'ארגנטינה'],
     correctIndex: 2,
@@ -102,7 +102,7 @@ export const SOCCER_QUESTIONS: SoccerQuestion[] = [
     funFact: 'מגרש כדורגל סטנדרטי הוא בין 90 ל-120 מטר אורך!'
   },
   {
-    id: 14, emoji: '🇦🇷', category: 'שחקנים',
+    id: 14, emoji: '⚽', category: 'שחקנים',
     question: 'מאיזו מדינה בא ליאונל מסי?',
     answers: ['ברזיל', 'ספרד', 'אורוגוואי', 'ארגנטינה'],
     correctIndex: 3,

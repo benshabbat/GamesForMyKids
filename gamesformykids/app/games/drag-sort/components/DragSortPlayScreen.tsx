@@ -27,16 +27,11 @@ export function DragSortPlayScreen({
     <div dir="rtl" className="min-h-screen flex flex-col select-none" style={{ background: 'linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-white/80 backdrop-blur">
-        <span className="text-lg font-black text-purple-700">🗂️ {currentLevel.title}</span>
-        <span className="text-sm font-semibold text-gray-500">✅ {currentLevel.items.length - unplaced.length} / {currentLevel.items.length}</span>
+        <span className="text-lg font-black text-purple-700 truncate min-w-0">🗂️ {currentLevel.title}</span>
+        <span className="text-sm font-semibold text-gray-500 whitespace-nowrap shrink-0 ms-2">
+          ✅ <bdi dir="ltr">{currentLevel.items.length - unplaced.length} / {currentLevel.items.length}</bdi>
+        </span>
       </div>
-
-      {/* Toast feedback */}
-      {toast && (
-        <div className={`fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2 rounded-full text-white font-bold text-sm shadow-lg transition-all ${toast.ok ? 'bg-green-500' : 'bg-red-400'}`}>
-          {toast.text}
-        </div>
-      )}
 
       {/* Category zones */}
       <div className={`grid ${catCols} gap-3 p-3`}>
@@ -67,7 +62,16 @@ export function DragSortPlayScreen({
 
       {/* Items to sort */}
       <div className="flex-1 p-3">
-        <p className="text-xs text-gray-500 text-center mb-3 font-medium">גרור כל פריט לקטגוריה הנכונה</p>
+        {/* Feedback replaces the hint line in place, so it never covers the title or the zones */}
+        <div className="h-9 mb-2 flex items-center justify-center" role="status" aria-live="polite">
+          {toast ? (
+            <span className={`px-5 py-1.5 rounded-full text-white font-bold text-sm shadow-lg ${toast.ok ? 'bg-green-500' : 'bg-red-400'}`}>
+              {toast.text}
+            </span>
+          ) : (
+            <p className="text-xs text-gray-500 font-medium">גרור כל פריט לקטגוריה הנכונה</p>
+          )}
+        </div>
         <div className="flex flex-wrap gap-3 justify-center">
           {unplaced.map(item => (
             <div

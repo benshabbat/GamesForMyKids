@@ -32,8 +32,8 @@ function TetrisGame(){
           subTitle="המשחק הכי כיפי בעולם!"
           gameSteps={[
             { icon: "⬇️", title: "חלקים נופלים", description: "חלקים נופלים מלמעלה" },
-            { icon: "🔄", title: "סיבוב חלקים", description: "סובב חלקים בחץ למעלה או רווח" },
-            { icon: "➡️", title: "הזזה", description: "הזז ימינה ושמאלה בחיצים" },
+            { icon: "🔄", title: "סיבוב חלקים", description: "סובב חלקים בחץ למעלה או רווח, או בכפתור הסיבוב / הקשה על הלוח" },
+            { icon: "➡️", title: "הזזה", description: "הזז ימינה ושמאלה בחיצי המקלדת, בכפתורי החצים או בהחלקה על הלוח" },
             { icon: "⚡", title: "ניקוי שורות", description: "מלא שורות כדי לנקות אותן" },
             { icon: "🏆", title: "ניקוד גבוה", description: "השג ניקוד גבוה!" }
           ]}
@@ -59,7 +59,7 @@ function TetrisGame(){
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-800 relative overflow-hidden">
       <AnimatedBackground />
 
-      <div className="relative z-10 flex flex-col items-center p-4 pt-20">
+      <div className="relative z-10 flex flex-col items-center p-2 pt-2 lg:p-4 lg:pt-20">
         {/* Desktop Layout */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-8 w-full max-w-6xl">
           {/* Left Info Panel */}
@@ -86,7 +86,7 @@ function TetrisGame(){
           <MobileInfoPanel />
 
           {/* Game Board */}
-          <div className="my-4">
+          <div className="my-2">
             <GameBoard displayBoard={displayBoard} />
           </div>
 

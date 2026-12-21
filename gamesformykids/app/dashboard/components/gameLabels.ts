@@ -1,24 +1,7 @@
-const GAME_LABELS: Record<string, { name: string; emoji: string }> = {
-  arithmetic: { name: 'חשבון', emoji: '➕' },
-  multiplication: { name: 'כפל', emoji: '✖️' },
-  'math-race': { name: 'מרוץ מתמטיקה', emoji: '🏎️' },
-  'true-false': { name: 'נכון / לא נכון', emoji: '✅' },
-  simon: { name: 'סיימון', emoji: '🎮' },
-  'color-tap': { name: 'הקש צבע', emoji: '🎨' },
-  'emoji-math': { name: 'מתמטיקה אימוג׳י', emoji: '😀' },
-  'whack-a-mole': { name: 'הכה חפרפרת', emoji: '🦔' },
-  'word-scramble': { name: 'מילים מעורבות', emoji: '🔤' },
-  'catch-fruit': { name: 'תפוס פירות', emoji: '🍎' },
-  'space-defender': { name: 'מגן החלל', emoji: '🚀' },
-  frogger: { name: 'צפרדע', emoji: '🐸' },
-  building: { name: 'בנייה', emoji: '🏗️' },
-  counting: { name: 'ספירה', emoji: '🔢' },
-  'hebrew-letters': { name: 'אותיות עברית', emoji: 'א' },
-  bubbles: { name: 'בועות', emoji: '🧼' },
-  memory: { name: 'זיכרון', emoji: '🧠' },
-  tetris: { name: 'טטריס', emoji: '🟦' },
-};
+import { GamesRegistry } from '@/lib/registry/gamesRegistry';
 
-export function getGameLabel(gameType: string) {
-  return GAME_LABELS[gameType] ?? { name: gameType, emoji: '🎮' };
+/** A game's title and emoji as the registry lists them; an unregistered id shows as itself. */
+export function getGameLabel(gameType: string): { name: string; emoji: string } {
+  const game = GamesRegistry.getGameById(gameType);
+  return game ? { name: game.title, emoji: game.emoji } : { name: gameType, emoji: '🎮' };
 }

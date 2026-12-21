@@ -3,7 +3,7 @@
  */
 
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
+import { createItemsList, DEFAULT_GAME_CONFIG, itemByName } from "@/lib/constants/core";
 import { FAIRY_TALE_CHARS_CONSTANTS } from "@/lib/constants/gameData/funGamesData/fairyTaleChars";
 
 /**
@@ -102,7 +102,7 @@ export const CIRCUS_SHOW_CONSTANTS: Record<string, BaseGameItem> = {
   BALLOON: { name: "balloon", hebrew: "בלון", hebrewNikud: "בָּלוֹן", english: "Balloon", emoji: "🎈", color: "bg-red-400", sound: [587, 740, 880] },
   POPCORN: { name: "popcorn", hebrew: "פופקורן", hebrewNikud: "פּוֹפְּקוֹרְן", english: "Popcorn", emoji: "🍿", color: "bg-yellow-400", sound: [330, 415, 494] },
   TICKET: { name: "ticket", hebrew: "כרטיס", hebrewNikud: "כַּרְטִיס", english: "Ticket", emoji: "🎫", color: "bg-blue-400", sound: [277, 349, 415] },
-  TENT: { name: "tent", hebrew: "אוהל", hebrewNikud: "אֹהֶל", english: "Tent", emoji: "🎪", color: "bg-orange-500", sound: [220, 277, 330] },
+  TENT: { name: "tent", hebrew: "אוהל קרקס", hebrewNikud: "אֹהֶל קִרְקָס", english: "Tent", emoji: "🎪", color: "bg-orange-500", sound: [220, 277, 330] },
 };
 
 /**
@@ -112,18 +112,3 @@ export const CIRCUS_SHOW_CONSTANTS: Record<string, BaseGameItem> = {
  */
 export const MAGIC_FAIRY_TALES_ITEMS = createItemsList(MAGIC_FAIRY_TALES_CONSTANTS);
 export const CIRCUS_SHOW_ITEMS = createItemsList(CIRCUS_SHOW_CONSTANTS);
-
-export const MAGIC_FAIRY_TALES_PRONUNCIATIONS = createPronunciationDictionary(MAGIC_FAIRY_TALES_CONSTANTS);
-export const CIRCUS_SHOW_PRONUNCIATIONS = createPronunciationDictionary(CIRCUS_SHOW_CONSTANTS);
-
-export const MAGIC_FAIRY_TALES_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "אגדות קסם",
-  description: "הכנס לעולם של נסיכות, קוסמים ודרקונים!"
-};
-
-export const CIRCUS_SHOW_CONFIG = {
-  ...DEFAULT_GAME_CONFIG,
-  title: "מופע קרקס",
-  description: "חווה את הקסם והריגוש של הקרקס!"
-};

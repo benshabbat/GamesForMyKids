@@ -53,7 +53,10 @@ export default function EmojiMathPlayArea() {
         <div className="flex flex-wrap gap-1 justify-center mb-3 min-h-12 p-2 bg-yellow-50 rounded-2xl">
           {renderEmojis(q.b, q.emojiB)}
         </div>
-        <p className="text-center text-4xl font-black text-gray-700">= ?</p>
+        {/* LTR so "= ?" isn't mirrored to "? =" in the RTL page; after a tap the answer replaces the "?". */}
+        <p dir="ltr" className={`text-center text-4xl font-black ${feedback ? 'text-green-600' : 'text-gray-700'}`}>
+          = {feedback ? q.answer : '?'}
+        </p>
         <TimerProgressBar
           pct={(timeLeft / getTimePerQ()) * 100}
           trackClass="mt-3 h-1.5 bg-gray-100"
@@ -67,7 +70,12 @@ export default function EmojiMathPlayArea() {
             key={c}
             onClick={() => tap(c)}
             disabled={!!feedback}
-            className="py-5 rounded-3xl bg-white font-black text-3xl text-gray-700 shadow-xl border-2 border-orange-200 active:scale-90 hover:border-orange-400 transition disabled:opacity-60"
+            className={`py-5 rounded-3xl font-black text-3xl shadow-xl border-2 active:scale-90 transition ${
+              // After a tap (or a time-out) the right answer is marked, so a wrong pick shows what it should have been.
+              feedback && c === q.answer
+                ? 'bg-green-100 border-green-500 text-green-700'
+                : 'bg-white border-orange-200 text-gray-700 hover:border-orange-400 disabled:opacity-60'
+            }`}
           >
             {c}
           </button>

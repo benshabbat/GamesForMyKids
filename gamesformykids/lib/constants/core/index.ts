@@ -83,16 +83,6 @@ export const createItemsList = <T extends BaseGameItem>(constants: Record<string
   return Object.values(constants);
 };
 
-export const createPronunciationDictionary = <T extends BaseGameItem>(
-  constants: Record<string, T> | readonly T[]
-): Record<string, string> => {
-  // hebrewNikud (when present) gives the TTS engine explicit vowel points,
-  // which disambiguates Hebrew words that would otherwise be mispronounced.
-  return Object.fromEntries(
-    Object.values(constants).map(item => [item.name, item.hebrewNikud || item.hebrew])
-  );
-};
-
 /**
  * The item with this `name` in another deck, for a deck that reuses that card (often with its
  * own colour or tone spread on top) instead of copying it. Throws on an unknown name, so a typo

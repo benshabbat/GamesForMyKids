@@ -1,5 +1,5 @@
 import { BaseGameItem } from "@/lib/types/core/base";
-import { createItemsList, createPronunciationDictionary } from "@/lib/constants/core";
+import { createItemsList } from "@/lib/constants/core";
 
 export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   SUNNY: { name: "sunny", hebrew: "שמש", hebrewNikud: "שֶׁמֶשׁ", english: "Sunny", emoji: "☀️", color: "bg-yellow-500", sound: [392, 494, 587] },
@@ -15,7 +15,6 @@ export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ALL_WEATHERS = createItemsList(WEATHER_CONSTANTS);
-export const WEATHER_HEBREW_PRONUNCIATIONS = createPronunciationDictionary(WEATHER_CONSTANTS);
 
 export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
   TORNADO: { name: "tornado", hebrew: "סופת טורנדו", hebrewNikud: "סוּפַת טוֹרְנָדוֹ", english: "Tornado", emoji: "🌪️", color: "bg-gray-600", sound: [220, 330, 440] },
@@ -32,5 +31,3 @@ export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
 };
 
 export const ADVANCED_WEATHER_ITEMS = createItemsList(ADVANCED_WEATHER_CONSTANTS);
-
-export const ADVANCED_WEATHER_PRONUNCIATIONS = createPronunciationDictionary(ADVANCED_WEATHER_CONSTANTS);

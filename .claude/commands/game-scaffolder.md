@@ -75,13 +75,12 @@ export const <GAME_ID_UPPER>_ITEMS: BaseGameItem[] = [
   { name: "item7", hebrew: "פריט ז", english: "Item G", emoji: "🔮", color: "bg-gradient-to-br from-indigo-400 to-indigo-600" },
   { name: "item8", hebrew: "פריט ח", english: "Item H", emoji: "🎯", color: "bg-gradient-to-br from-teal-400 to-teal-600" },
 ];
-
-export const <GAME_ID_UPPER>_PRONUNCIATIONS: Record<string, string> = {};
+// No pronunciation map: TTS reads each item's `hebrewNikud` (add it where the plain word is ambiguous).
 ```
 
 **Additions to existing files (show exact snippet for each):**
 
-- `lib/constants/gameItemsMap.ts`: add `'<game-id>': { items: <GAME_ID_UPPER>_ITEMS, pronunciations: <GAME_ID_UPPER>_PRONUNCIATIONS },`
+- `lib/constants/gameItemsMap.ts`: add `'<game-id>': <GAME_ID_UPPER>_ITEMS,`
 - `lib/constants/ui/gameConfigs.<category>.ts`: add full UI config block (see template below)
 - `lib/types/core/base.ts`: add `| '<game-id>'` to GameType
 - `app/games/[gameType]/gamePageConstants.ts`: add `'<game-id>'` to SUPPORTED_GAMES array

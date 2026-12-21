@@ -63,7 +63,7 @@ export default function LetterGrowClient() {
 
   // Playing
   return (
-    <div className={`min-h-screen flex flex-col transition-colors ${hurtFlash ? 'bg-red-900' : 'bg-indigo-950'}`} dir="rtl">
+    <div className={`h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)] overflow-hidden flex flex-col transition-colors ${hurtFlash ? 'bg-red-900' : 'bg-indigo-950'}`} dir="rtl">
       <div className="flex items-center justify-between px-4 py-2 bg-indigo-950/80 text-white z-10">
         <LivesDisplay lives={lives} max={MAX_LIVES} size="text-lg" />
         <div className="flex flex-col items-center">
@@ -82,15 +82,17 @@ export default function LetterGrowClient() {
           style={{ width: `${(catchCount / CATCHES_TO_EVOLVE) * 100}%` }}
         />
       </div>
+      <div className="relative flex-1 min-h-0">
       <canvas
         role="application"
         aria-label="משחק גידול האות — הזיזו את הסמן כדי לאסוף אותיות"
         tabIndex={0}
         ref={canvasRef}
-        className="flex-1 w-full touch-none cursor-none"
+        className="absolute inset-0 w-full h-full touch-none cursor-none"
         style={{ touchAction: 'none' }}
         onPointerMove={handlePointerMove}
       />
+      </div>
     </div>
   );
 }
