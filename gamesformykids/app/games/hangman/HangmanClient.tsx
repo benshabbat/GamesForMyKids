@@ -138,7 +138,7 @@ export default function HangmanClient() {
             />
           ))}
         </div>
-        <p className="text-white/60 text-xs">{maxWrong - wrongCount} ניסיונות נותרו</p>
+        <p className="text-white/60 text-xs">{maxWrong - wrongCount === 1 ? 'נותר ניסיון אחד' : `${maxWrong - wrongCount} ניסיונות נותרו`}</p>
       </div>
 
       {/* Hint */}

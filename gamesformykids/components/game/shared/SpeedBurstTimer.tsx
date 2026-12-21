@@ -1,6 +1,7 @@
 'use client';
 import { useSpeedBurst } from '@/hooks/shared/game-modes/useSpeedBurst';
 import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
+import { countLabel } from '@/lib/utils/hebrewText';
 
 interface Props {
   gameType: string;
@@ -24,7 +25,7 @@ function SpeedBurstRound({ gameType }: Props) {
         <div className="fixed top-16 md:top-20 inset-x-0 z-40 px-2 sm:px-4 pointer-events-none">
           <div
             role="timer"
-            aria-label={`נותרו ${timeLeft} שניות`}
+            aria-label={timeLeft === 1 ? 'נותרה שנייה אחת' : `נותרו ${timeLeft} שניות`}
             className="max-w-5xl mx-auto flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 text-white text-sm font-bold shadow-md"
           >
             <span>⚡</span>
@@ -56,12 +57,12 @@ function SpeedBurstRound({ gameType }: Props) {
 
             {correct > 0 && (
               <div className="mb-4 px-4 py-2 rounded-2xl bg-linear-to-l from-yellow-400 to-amber-500 text-white font-black text-base shadow-md">
-                {correct === personalBest && correct > 0 ? '🏆 שיא מהירות חדש!' : `שיאך: ${personalBest} שאלות`}
+                {correct === personalBest && correct > 0 ? '🏆 שיא מהירות חדש!' : `שיאך: ${countLabel(personalBest, { one: 'שאלה אחת', many: 'שאלות' })}`}
               </div>
             )}
 
             <p className="text-sm text-gray-400 mb-6">
-              {correct > 0 ? `${correct} תשובות נכונות לדקה` : 'נסה שוב — אתה יכול!'}
+              {correct > 0 ? `${countLabel(correct, { one: 'תשובה נכונה אחת', many: 'תשובות נכונות' })} לדקה` : 'נסה שוב — אתה יכול!'}
             </p>
 
             <button

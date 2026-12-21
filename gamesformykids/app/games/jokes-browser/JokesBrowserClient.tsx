@@ -75,14 +75,14 @@ export default function JokesBrowserClient() {
       </div>
 
       {/* Navigation */}
-      <div dir="ltr" className="flex gap-4 w-full max-w-sm mb-3">
+      <div className="flex gap-4 w-full max-w-sm mb-3">
         <button onClick={prevJoke} aria-label="הבדיחה הקודמת"
           className="flex-1 bg-white border-2 border-gray-200 font-bold py-3 rounded-2xl text-xl active:scale-95 transition-transform shadow">
-          ←
+          →
         </button>
         <button onClick={nextJoke}
           className="flex-1 bg-linear-to-br from-green-600 to-emerald-600 text-white font-bold py-3 rounded-2xl text-xl shadow-lg active:scale-95 transition-transform">
-          → הבאה
+          הבאה ←
         </button>
       </div>
 

@@ -3,7 +3,7 @@ import { useRef, useEffect, useCallback } from 'react';
 import { useNumberMergeStore, type Ball } from '../numberMergeStore';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
-import { CANVAS_W, CANVAS_H, WALL_LEFT, WALL_RIGHT, HEBREW_NUMBERS } from '../numberMergeCanvasConfig';
+import { CANVAS_W, CANVAS_H, WALL_LEFT, WALL_RIGHT, spokenNumber } from '../numberMergeCanvasConfig';
 import { stepPhysics, hasOverflow } from '../numberMergePhysics';
 import { renderFrame } from '../numberMergeRenderer';
 
@@ -20,10 +20,7 @@ export default function MergeCanvas() {
   }, [balls]);
 
   const announceEquation = useCallback((a: number, b: number, result: number) => {
-    const heA = HEBREW_NUMBERS[a] ?? String(a);
-    const heB = HEBREW_NUMBERS[b] ?? String(b);
-    const heR = HEBREW_NUMBERS[result] ?? String(result);
-    speakHebrew(`${heA} וְעוֹד ${heB} שָׁוֶה ${heR}!`, { interrupt: true });
+    speakHebrew(`${spokenNumber(a)} וְעוֹד ${spokenNumber(b)} שָׁוֶה ${spokenNumber(result)}!`, { interrupt: true });
   }, []);
 
   const tick = useCallback((ctx: CanvasRenderingContext2D) => {

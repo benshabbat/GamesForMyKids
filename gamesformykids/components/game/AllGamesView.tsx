@@ -44,7 +44,7 @@ export default function AllGamesView({ games: gamesProp, isFiltered = false }: P
     <div>
       <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-800 dark:text-gray-100 mb-5 md:mb-8">
         {isFiltered
-          ? `נמצאו ${games.length} משחקים`
+          ? (games.length === 1 ? 'נמצא משחק אחד' : `נמצאו ${games.length} משחקים`)
           : `כל המשחקים (${games.length})`}
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">

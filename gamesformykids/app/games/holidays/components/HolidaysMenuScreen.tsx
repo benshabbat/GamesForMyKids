@@ -20,7 +20,7 @@ export default function HolidaysMenuScreen({ holidays, score, maxScore, onStart 
       emoji="🕍"
       title="חגי ישראל"
       description="למד על החגים ומשמעותם"
-      hint={score > 0 && <>⭐ {score} / {maxScore} נקודות</>}
+      hint={score > 0 && <>⭐ {score}/{maxScore} נקודות</>}
     >
       <MenuOptions
         items={holidays}

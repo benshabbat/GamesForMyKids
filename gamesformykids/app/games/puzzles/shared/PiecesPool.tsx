@@ -25,7 +25,7 @@ export default function PiecesPool() {
       </div>
       {availablePieces.length > 0 && (
         <div className="mt-2 sm:mt-4 text-center text-sm text-gray-600">
-          <p>נותרו {availablePieces.length} חלקים להנחה</p>
+          <p>{availablePieces.length === 1 ? 'נותר חלק אחד להנחה' : `נותרו ${availablePieces.length} חלקים להנחה`}</p>
           <p className="hidden sm:block text-xs text-gray-400 mt-1">
             ({placedOnGrid} על הלוח, {availablePieces.length} כאן, מתוך {totalPieces} סה&quot;כ)
           </p>

@@ -25,7 +25,7 @@ export default function HolidaysQuizScreen({ current, currentQuestion, questionI
           <p className="text-white/80 text-sm mt-1">{current.description}</p>
         </div>
         <div className="flex justify-between text-sm text-gray-500 mb-2 px-1">
-          <span>שאלה {questionIndex + 1} / {totalQuestions}</span>
+          <span>שאלה {questionIndex + 1}/{totalQuestions}</span>
           <span>⭐ {score} נקודות</span>
         </div>
         <div className="h-2 bg-gray-200 rounded-full mb-4">

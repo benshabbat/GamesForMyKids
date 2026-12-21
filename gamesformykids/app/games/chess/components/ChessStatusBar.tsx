@@ -21,7 +21,7 @@ export default function ChessStatusBar() {
             ? 'bg-[#f0d9b5] text-[#3d1f0a] shadow-md shadow-amber-900/40'
             : 'bg-slate-700/80 text-slate-400',
         ].join(' ')}>
-          {turn === 'w' ? '← תורך' : 'מחשב...'}
+          {turn === 'w' ? '→ תורך' : 'מחשב...'}
         </div>
         <div className="flex gap-2">
           <button

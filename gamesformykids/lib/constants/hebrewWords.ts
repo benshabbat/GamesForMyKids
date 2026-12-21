@@ -12,7 +12,7 @@
  */
 export const HEBREW_WORD_NIKUD = {
   'אבא': 'אַבָּא', 'אבטיח': 'אֲבַטִּיחַ', 'אבטיחים': 'אֲבַטִּיחִים', 'אבן': 'אֶבֶן',
-  'אגס': 'אַגָּס', 'אדום': 'אָדֹם', 'אוזן': 'אֹזֶן', 'אוטובוס': 'אוֹטוֹבּוּס', 'אוכל': 'אֹכֶל',
+  'אגס': 'אַגָּס', 'אדום': 'אָדֹם', 'אוזן': 'אֹזֶן', 'אוטו': 'אוֹטוֹ', 'אוטובוס': 'אוֹטוֹבּוּס', 'אוכל': 'אֹכֶל',
   'אוניברסיטה': 'אוּנִיבֶרְסִיטָה', 'אח': 'אָח', 'אחות': 'אָחוֹת', 'איתי': 'אִיתַי',
   'אמא': 'אִמָּא', 'אמבטיה': 'אַמְבַּטְיָה', 'אנציקלופדיה': 'אֶנְצִיקְלוֹפֶּדְיָה',
   'אצבע': 'אֶצְבַּע', 'ארון': 'אָרוֹן', 'ארי': 'אֲרִי', 'אריה': 'אַרְיֵה', 'ארנב': 'אַרְנָב',
@@ -95,21 +95,24 @@ export interface LetterPictureWord {
   emoji: string;
 }
 
-/** One picture word for each letter of HEBREW_ALPHABET, in alphabet order. */
+/**
+ * One picture word for each letter of HEBREW_ALPHABET, in alphabet order. The picture must
+ * name only this word: 🐺 reads as "כֶּלֶב", 🐑 as "כֶּבֶשׂ", 🚗 as "אוֹטוֹ", 🌹 as "פֶּרַח".
+ */
 export const LETTER_PICTURE_WORDS: LetterPictureWord[] = [
   { letter: 'א', word: 'אַרְיֵה', emoji: '🦁' },
   { letter: 'ב', word: 'בַּיִת', emoji: '🏠' },
   { letter: 'ג', word: 'גָּמָל', emoji: '🐪' },
   { letter: 'ד', word: 'דָּג', emoji: '🐟' },
   { letter: 'ה', word: 'הַר', emoji: '⛰️' },
-  { letter: 'ו', word: 'וֶרֶד', emoji: '🌹' },
-  { letter: 'ז', word: 'זְאֵב', emoji: '🐺' },
+  { letter: 'ו', word: 'וָפֵל', emoji: '🧇' },
+  { letter: 'ז', word: 'זֶבְּרָה', emoji: '🦓' },
   { letter: 'ח', word: 'חָתוּל', emoji: '🐱' },
-  { letter: 'ט', word: 'טָלֶה', emoji: '🐑' },
+  { letter: 'ט', word: 'טַוָּס', emoji: '🦚' },
   { letter: 'י', word: 'יָרֵחַ', emoji: '🌙' },
   { letter: 'כ', word: 'כֶּלֶב', emoji: '🐶' },
   { letter: 'ל', word: 'לֵב', emoji: '❤️' },
-  { letter: 'מ', word: 'מְכוֹנִית', emoji: '🚗' },
+  { letter: 'מ', word: 'מַפְתֵּחַ', emoji: '🔑' },
   { letter: 'נ', word: 'נָחָשׁ', emoji: '🐍' },
   { letter: 'ס', word: 'סוּס', emoji: '🐴' },
   { letter: 'ע', word: 'עֵץ', emoji: '🌳' },

@@ -7,6 +7,7 @@ import { useLetterDefenderStore } from './letterDefenderStore';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
+import { countLabel } from '@/lib/utils/hebrewText';
 
 export default function LetterDefenderClient() {
   const {
@@ -99,10 +100,10 @@ export default function LetterDefenderClient() {
         ) : (
           <span className="text-sm font-normal text-gray-500">
             {enemiesToSpawn.length > 0
-              ? `עוד ${enemiesToSpawn.length} מילים בדרך`
+              ? `עוד ${countLabel(enemiesToSpawn.length, { one: 'מילה אחת', many: 'מילים' })} בדרך`
               : enemies.some(e => !e.outcome)
                 ? 'עצרו רק את המילים השגויות!'
-                : '⏳ מתחיל גל הבא...'}
+                : '⏳ מתחיל הגל הבא...'}
           </span>
         )}
       </div>

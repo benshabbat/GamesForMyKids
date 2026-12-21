@@ -1,4 +1,5 @@
 'use client';
+import { countLabel } from '@/lib/utils/hebrewText';
 import { ReactNode, useEffect } from 'react';
 import MenuScreen, { MenuOptions } from './MenuScreen';
 import GameResultCard from './GameResultCard';
@@ -120,7 +121,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
           </div>
           <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 mb-6 text-center">
             <p className={`text-4xl sm:text-5xl font-black ${config.accentText700}`}>{config.renderEquation(question)}</p>
-            <p className="text-gray-400 mt-3">⏱️ {timeLeft} שניות</p>
+            <p className="text-gray-400 mt-3">⏱️ {countLabel(timeLeft, { one: 'שנייה אחת', many: 'שניות' })}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {question.choices.map((choice, i) => {

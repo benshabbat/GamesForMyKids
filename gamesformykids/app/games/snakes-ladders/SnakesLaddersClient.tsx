@@ -24,8 +24,8 @@ export default function SnakesLaddersClient() {
           </p>
           <div className="bg-green-50 rounded-2xl p-4 w-full text-sm text-gray-800" dir="rtl">
             <p className="font-bold text-green-800 mb-2">איך משחקים?</p>
-            <p>🪜 נחת על סולם → ענה נכון → עלה!</p>
-            <p>🐍 נחת על נחש → ענה נכון → הישאר!</p>
+            <p>🪜 נחת על סולם ← ענה נכון ← עלה!</p>
+            <p>🐍 נחת על נחש ← ענה נכון ← הישאר!</p>
           </div>
           <div className="flex flex-col gap-3 w-full">
             <button

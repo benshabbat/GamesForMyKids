@@ -10,7 +10,7 @@ function toNotation(move: ChessMove, piece: string): string {
   if (move.castle) return move.castle === 'K' ? '🏰 הצרחה קצרה' : '🏰 הצרחה ארוכה';
   const from = `${FILES_HEB[move.from.col]}${8 - move.from.row}`;
   const to = `${FILES_HEB[move.to.col]}${8 - move.to.row}`;
-  return `${sym} ${from}→${to}`;
+  return `${sym} ${from}←${to}`;
 }
 
 function rateMove(captured: Piece, gaveCheck: boolean, castle: 'K' | 'Q' | null): MoveRating {

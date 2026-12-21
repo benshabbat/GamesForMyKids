@@ -33,7 +33,5 @@ export const NUMBER_COLORS: Record<number, string> = {
   40: '#6D4C41',
 };
 
-/** Spoken name (counting-style, feminine) of every ball value that has a colour above. */
-export const HEBREW_NUMBERS: Record<number, string> = Object.fromEntries(
-  Object.keys(NUMBER_COLORS).map((value) => [value, numberWord(Number(value), true)!]),
-);
+/** A ball value as spoken (counting-style, feminine) — every value up to 99, colour or not (48, 64, 80…). */
+export const spokenNumber = (value: number): string => numberWord(value, true) ?? String(value);

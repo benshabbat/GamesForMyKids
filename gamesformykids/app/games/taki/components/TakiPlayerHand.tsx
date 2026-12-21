@@ -1,5 +1,6 @@
 'use client';
 
+import { countLabel } from '@/lib/utils/hebrewText';
 import { canPlay, useTakiStore } from '../takiGameStore';
 import TakiCardView from './TakiCardView';
 
@@ -23,7 +24,7 @@ export default function TakiPlayerHand() {
 
   return (
     <div className="flex flex-col items-center gap-2 pb-2">
-      <p className="text-gray-400 text-xs">🧑 הקלפים שלך — {playerHand.length} קלפים</p>
+      <p className="text-gray-400 text-xs">🧑 הקלפים שלך — {countLabel(playerHand.length, { one: 'קלף אחד', many: 'קלפים' })}</p>
       <div className="flex flex-wrap justify-center gap-2 max-w-full">
         {playerHand.map(card => (
           <TakiCardView

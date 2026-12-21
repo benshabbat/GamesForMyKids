@@ -8,7 +8,7 @@ export function StreakBadge() {
   if (streak < 3) return null;
 
   const fire = streak >= 20 ? '⚡' : streak >= 10 ? '🔥🔥🔥' : streak >= 5 ? '🔥🔥' : '🔥';
-  const bonus = streak >= 20 ? '+20 נקודות בונוס!' : streak >= 10 ? '+10 נקודות בונוס!' : streak >= 5 ? '+5 נקודות בונוס!' : null;
+  const bonus = streak >= 20 ? 20 : streak >= 10 ? 10 : streak >= 5 ? 5 : null;
 
   return (
     <div
@@ -18,7 +18,8 @@ export function StreakBadge() {
     >
       <span>{fire}</span>
       <span>{streak} ברצף!</span>
-      {bonus && <span className="text-xs font-semibold text-orange-500">({bonus})</span>}
+      {/* <bdi> keeps "+20" from being drawn as "20+" inside the Hebrew line. */}
+      {bonus && <span className="text-xs font-semibold text-orange-500">(<bdi dir="ltr">+{bonus}</bdi> נקודות בונוס!)</span>}
     </div>
   );
 }

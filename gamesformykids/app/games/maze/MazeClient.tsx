@@ -1,4 +1,5 @@
 'use client';
+import { countLabel } from '@/lib/utils/hebrewText';
 import { useMazeGame } from './useMazeGame';
 import { useHoldRepeat } from './useHoldRepeat';
 import { useSwipe } from './useSwipe';
@@ -41,7 +42,7 @@ export default function MazeClient() {
         <div className="text-7xl">🏆</div>
         <h2 className="text-3xl font-black text-white text-center">כל הכבוד!</h2>
         <p className="text-xl text-yellow-300">ניצחת את כל {TOTAL_LEVELS} המבוכים!</p>
-        <p className="text-2xl font-bold text-yellow-200">⭐ {totalStarsCollected} כוכבים</p>
+        <p className="text-2xl font-bold text-yellow-200">⭐ {countLabel(totalStarsCollected, { one: 'כוכב אחד', many: 'כוכבים' })}</p>
         <button
           onClick={reset}
           className="px-8 py-4 bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-black text-xl rounded-2xl shadow-lg transition-transform active:scale-95"
@@ -57,8 +58,8 @@ export default function MazeClient() {
       <div className="min-h-screen bg-linear-to-br from-indigo-900 to-purple-900 flex flex-col items-center justify-center p-6 gap-6">
         <div className="text-7xl">🎉</div>
         <h2 className="text-3xl font-black text-white text-center">רמה {level + 1} הושלמה!</h2>
-        <p className="text-xl text-yellow-300">⭐ {starsCollectedThisLevel} כוכבים ברמה זו</p>
-        <p className="text-lg text-indigo-200">סה&quot;כ: {totalStarsCollected} כוכבים</p>
+        <p className="text-xl text-yellow-300">⭐ {countLabel(starsCollectedThisLevel, { one: 'כוכב אחד', many: 'כוכבים' })} ברמה זו</p>
+        <p className="text-lg text-indigo-200">סה&quot;כ: {countLabel(totalStarsCollected, { one: 'כוכב אחד', many: 'כוכבים' })}</p>
         {level + 1 < TOTAL_LEVELS && (
           <p className="text-sm text-indigo-300">הרמה הבאה: {LEVEL_NAMES[level + 1]}</p>
         )}

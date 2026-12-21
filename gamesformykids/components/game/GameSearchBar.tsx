@@ -90,7 +90,7 @@ export function GameSearchBar({
           hasFilter ? '' : 'sr-only'
         }`}
       >
-        {hasFilter ? `${resultsCount} משחקים נמצאו` : ''}
+        {hasFilter ? (resultsCount === 1 ? 'נמצא משחק אחד' : `${resultsCount} משחקים נמצאו`) : ''}
       </p>
 
       {/* Age filter active badge */}

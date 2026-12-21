@@ -117,7 +117,7 @@ export default function WordSearchClient() {
       </div>
 
       <p className="text-white/70 text-sm">
-        {remaining === 0 ? '🎉 מצאת את כולם!' : `נותרו ${remaining} מילים`}
+        {remaining === 0 ? '🎉 מצאת את כולם!' : remaining === 1 ? 'נותרה מילה אחת' : `נותרו ${remaining} מילים`}
       </p>
     </div>
   );

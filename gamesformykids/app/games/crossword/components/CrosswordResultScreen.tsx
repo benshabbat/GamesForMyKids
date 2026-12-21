@@ -1,4 +1,5 @@
 'use client';
+import { countLabel } from '@/lib/utils/hebrewText';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 
 interface Props {
@@ -32,7 +33,7 @@ export default function CrosswordResultScreen({ score, onNextPuzzle, onRestart }
         className: 'px-8 py-4 bg-white text-green-700 text-xl font-bold rounded-2xl border-2 border-green-400 hover:bg-green-50 active:scale-95 transition-all shadow-lg',
       }}
     >
-      <p className="text-xl text-green-600 mb-8">השלמת {score} מילים</p>
+      <p className="text-xl text-green-600 mb-8">השלמת {countLabel(score, { one: 'מילה אחת', many: 'מילים' })}</p>
     </GameResultCard>
   );
 }

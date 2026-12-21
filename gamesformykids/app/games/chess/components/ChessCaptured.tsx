@@ -46,7 +46,7 @@ export default function ChessCaptured() {
       {/* Material advantage badge */}
       <div className="flex flex-col items-center gap-0.5 shrink-0">
         <span className="text-xs text-slate-600 uppercase tracking-wider">יתרון</span>
-        <span className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
+        <span dir="ltr" className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${
           diff > 0 ? 'text-emerald-400 bg-emerald-400/10' :
           diff < 0 ? 'text-red-400 bg-red-400/10' :
           'text-slate-600 bg-white/5'

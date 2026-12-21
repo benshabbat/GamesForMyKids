@@ -8,7 +8,7 @@ export default function GameProgressBar() {
   return (
     <div className="text-center">
       <div className="text-2xl font-bold text-purple-800">
-        זוגות: {completedPairs} / {totalPairs}
+        זוגות: {completedPairs}/{totalPairs}
       </div>
       <div className="mt-2">
         <TimerProgressBar

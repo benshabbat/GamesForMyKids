@@ -37,7 +37,7 @@ export function executePlayerMove(
         points: np, barPlayer: nbP, barComputer: nbC,
         dice: [], selected: null, validMoves: [], turnHistory: [],
         phase: 'won', playerScore: s.playerScore + 1,
-        message: '🎉 ניצחת! ריקנת את כל האסימונים!',
+        message: '🎉 ניצחת! הוצאת את כל האסימונים!',
       },
     };
   }
@@ -76,7 +76,7 @@ export function executePlayerMove(
     next: {
       points: np, barPlayer: nbP, barComputer: nbC,
       dice: newDice, selected: null, validMoves: [], turnHistory: newHistory, phase: 'moving',
-      message: `נותרו ${newDice.length} קוביות. בחר אסימון להמשך`,
+      message: newDice.length === 1 ? 'נותרה קובייה אחת. בחר אסימון להמשך' : `נותרו ${newDice.length} קוביות. בחר אסימון להמשך`,
     },
   };
 }

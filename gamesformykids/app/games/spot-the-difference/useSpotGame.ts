@@ -4,7 +4,7 @@ import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { useTimeout } from '@/hooks/shared/useTimeout';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
-import { SCENES, TIMER_START, DIFF_POINTS, SPOKEN_HINTS, SPOKEN_SCENE_PHRASES, SPOKEN_COUNTS } from './data';
+import { SCENES, TIMER_START, DIFF_POINTS, SPOKEN_HINTS, SPOKEN_SCENE_PHRASES, spokenDiffCount } from './data';
 
 type Phase = 'menu' | 'playing' | 'result';
 
@@ -49,7 +49,7 @@ export function useSpotGame() {
     setPhase('playing');
     const s = SCENES[idx]!;
     resultTimer.clear();
-    introTimer.set(() => speakHebrew(`מְצָא ${SPOKEN_COUNTS[s.diffs.length] ?? s.diffs.length} הֶבְדֵּלִים ${SPOKEN_SCENE_PHRASES[s.name] ?? s.name}!`, { interrupt: true }), 300);
+    introTimer.set(() => speakHebrew(`מְצָא ${spokenDiffCount(s.diffs.length)} ${SPOKEN_SCENE_PHRASES[s.name] ?? s.name}!`, { interrupt: true }), 300);
   }, [introTimer, resultTimer]);
 
   const startGame = useCallback(() => {
