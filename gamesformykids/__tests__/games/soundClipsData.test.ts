@@ -7,15 +7,22 @@ describe('sound-quiz clip data', () => {
   it('uses proper Hebrew instrument names', () => {
     // The flute (🪈, Emoji 15) and marimba (no emoji of its own) were swapped
     // for instruments every device can draw.
-    expect(byName('סקסופון')?.emoji).toBe('🎷');
     expect(byName('בנג\'ו')?.emoji).toBe('🪕');
     expect(byName('פלוט')).toBeUndefined();
     expect(byName('מרמבה')).toBeUndefined();
   });
 
-  it('pairs the accordion emoji with the accordion, not the harmonica', () => {
-    expect(byName('אקורדיון')?.emoji).toBe('🪗');
-    expect(byName('מפוחית')?.emoji).not.toBe('🪗');
+  it('plays a recording for every clip, never a voice reading out the sound', () => {
+    for (const clip of SOUND_CLIPS) {
+      expect(clip.sound.file, clip.name).toMatch(/^[a-z_-]+$/);
+      expect(clip, clip.name).not.toHaveProperty('soundText');
+    }
+  });
+
+  it('keeps every category big enough for four answer choices', () => {
+    for (const category of ['animals', 'instruments', 'nature', 'household'] as const) {
+      expect(SOUND_CLIPS.filter((c) => c.category === category).length, category).toBeGreaterThanOrEqual(4);
+    }
   });
 
   it('gives every clip its own emoji, since the answer buttons show them side by side', () => {

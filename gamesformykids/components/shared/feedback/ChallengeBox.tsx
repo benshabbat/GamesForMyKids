@@ -42,7 +42,7 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
       >
         {icon}
       </div>
-      {!config.challengePicture && (
+      {!config.challengePicture && !config.challengeIsSound && (
         <p className="text-3xl font-bold text-blue-800 mb-3 md:mb-6">
           &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
         </p>

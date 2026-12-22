@@ -7,7 +7,15 @@ import { isPhotoCardGame } from "@/lib/constants/ui/photoCardGameTypes";
 
 const DIFFICULTY_BASE_COUNT: Record<string, number> = { easy: 3, medium: 4, hard: 6 };
 
-export function useGenericGame(items: BaseGameItem[], gameType: GameType) {
+/**
+ * @param customAudio plays something else in place of saying the item's name (the sound games
+ * play a recording of the item itself).
+ */
+export function useGenericGame(
+  items: BaseGameItem[],
+  gameType: GameType,
+  customAudio?: (itemName: string) => Promise<void>,
+) {
   const { difficulty } = useGameDifficulty();
   // Each card carries its own pointed spelling; TTS reads that, or the plain word.
   const pronunciations = items.reduce<Record<string, string>>((acc, item) => {
@@ -27,5 +35,6 @@ export function useGenericGame(items: BaseGameItem[], gameType: GameType) {
     // Emoji cards hide the Hebrew label, so two cards with the same emoji in one
     // round would be indistinguishable. Photo cards show a picture instead.
     distinctVisuals: !isPhotoCardGame(gameType),
+    ...(customAudio && { customAudio }),
   });
 }

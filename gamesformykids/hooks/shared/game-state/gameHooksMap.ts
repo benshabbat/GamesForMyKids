@@ -8,7 +8,7 @@ import { useGenericGame } from "@/hooks/games/useGenericGame";
 import { useGameTypeStore } from "@/lib/stores/gameTypeStore";
 import { useMathGame } from "@/app/games/math/hooks/useMathGame";
 import { useCountingGame } from "@/app/games/counting/useCountingGame";
-import { useNatureSoundsGame } from "@/app/games/nature-sounds/useNatureSoundsGame";
+import { useRecordedSoundGame } from "@/hooks/games/useRecordedSoundGame";
 import { useGeographyCapitalsGame, useGeographyContinentsGame } from "@/hooks/games/useGeographyGames";
 import { usePhonicsGame } from "@/hooks/games/usePhonicsGame";
 import type { BaseGameItem, GameType } from "@/lib/types/core/base";
@@ -32,6 +32,9 @@ const g = (type: GameType): AnyGameHookFn =>
     const items = useGameTypeStore((s) => s.gameItems) as BaseGameItem[];
     return useGenericGame(items ?? [], type);
   };
+
+// Card games whose question is a recording of the item (a bark, rain) instead of its name.
+const recorded = (type: GameType): AnyGameHookFn => () => useRecordedSoundGame(type);
 
 // Card games driven by AutoGamePage. AutoGameType below is derived from these keys.
 const HOOKS = {
@@ -63,7 +66,7 @@ const HOOKS = {
   'world-food':       g('world-food'),
   recycling:          g('recycling'),
   medicine:           g('medicine'),
-  'nature-sounds':    useNatureSoundsGame,
+  'nature-sounds':    recorded('nature-sounds'),
   'seasons-holidays': g('seasons-holidays'),
   'shopping-money':   g('shopping-money'),
   'road-safety':      g('road-safety'),
@@ -77,7 +80,7 @@ const HOOKS = {
   'advanced-colors':  g('advanced-colors'),
   'jewish-holidays':  g('jewish-holidays'),
   'logic-games':      g('logic-games'),
-  'sound-imitation':  g('sound-imitation'),
+  'sound-imitation':  recorded('sound-imitation'),
   'body-movements':   g('body-movements'),
   'touch-senses':     g('touch-senses'),
   'emotional-social': g('emotional-social'),
