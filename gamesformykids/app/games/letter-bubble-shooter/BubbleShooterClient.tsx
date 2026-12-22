@@ -3,9 +3,10 @@ import { useBubbleShooterGame } from './useBubbleShooterGame';
 import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
 
 const THEME: ArcadeTheme = {
-  bgClass: 'bg-linear-to-br from-slate-900 to-indigo-950',
-  mutedClass: 'text-indigo-300',
-  buttonClass: 'bg-indigo-600 hover:bg-indigo-500 text-white',
+  gradientClass: 'from-indigo-100 to-slate-200',
+  buttonClass: 'from-indigo-600 to-violet-700',
+  accentClass: 'text-indigo-800 dark:text-indigo-300',
+  cellClass: 'bg-indigo-50',
 };
 
 export default function BubbleShooterClient() {
@@ -25,9 +26,9 @@ export default function BubbleShooterClient() {
         startLabel="🎮 התחל!"
         onStart={startGame}
       >
-        <div className="flex gap-6 mb-8 flex-wrap justify-center">
+        <div className="flex gap-2 flex-wrap justify-center">
           {LETTERS.map(l => (
-            <div key={l} className="w-12 h-12 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg"
+            <div key={l} className="w-10 h-10 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg"
               style={{ background: COLORS[l] }}>{l}</div>
           ))}
         </div>

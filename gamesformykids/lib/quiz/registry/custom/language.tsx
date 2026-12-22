@@ -31,7 +31,7 @@ export const LANGUAGE_QUIZ_GAMES: Record<string, ComponentType> = {
   }),
 
   'nikud': makeStandardQuizGame(useNikudGame, {
-    menu:   { emoji: '🔤', title: 'ניקוד עברי', description: 'זהה את הניקוד — פַּתַח, חִירִיק, חוֹלָם ועוד!', theme: 'violet', buttonLabel: '🔤 בואו נלמד!' },
+    menu:   { emoji: 'אָ', title: 'ניקוד עברי', description: 'זהה את הניקוד — פַּתַח, חִירִיק, חוֹלָם ועוד!', theme: 'violet', buttonLabel: '✏️ בואו נלמד!' },
     result: { theme: 'violet' },
     current: (s) => s.current,
     question: (current, { choices, selectAnswer }) => <NikudQuestion current={current} choices={choices as string[]} onSelect={selectAnswer} />,
@@ -54,7 +54,7 @@ export const LANGUAGE_QUIZ_GAMES: Record<string, ComponentType> = {
   }),
 
   'nikud-drag': makeStandardQuizGame(useNikudDragGame, {
-    menu:   { emoji: '🔤', title: 'ניקוד חי', description: 'שמע הברה — בחר את הניקוד הנכון!', theme: 'violet', buttonLabel: 'בואו נתחיל!' },
+    menu:   { emoji: 'אָ', title: 'ניקוד חי', description: 'שמע הברה — בחר את הניקוד הנכון!', theme: 'violet', buttonLabel: 'בואו נתחיל!' },
     result: { theme: 'violet' },
     current: (s) => s.current,
     question: (current, { choices, wrongFlash, selectNikud, replay }) =>

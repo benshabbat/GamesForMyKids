@@ -3,7 +3,7 @@ import { useWordBuilderGame } from '../useWordBuilderGame';
 
 export default createGameMenuScreen(
   {
-    emoji: '🔤',
+    emoji: 'א',
     title: 'בניית מילים',
     description: 'סדר את האותיות ובנה את המילה הנכונה!',
     gradientClass: 'from-orange-50 to-amber-100',

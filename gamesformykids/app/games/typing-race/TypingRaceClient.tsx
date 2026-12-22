@@ -3,14 +3,20 @@
 import { useTypingRaceGame } from './useTypingRaceGame';
 import TypingDisplay from './components/TypingDisplay';
 import HebrewKeyboard from './components/HebrewKeyboard';
-import Link from 'next/link';
 import type { TypingLevel } from './typingWordBank';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-indigo-100 to-violet-200';
+const BUTTON = 'from-indigo-500 to-violet-600';
 
 const LEVEL_LABELS: Record<TypingLevel, string> = {
   easy: 'קל — מילים קצרות',
   medium: 'בינוני — מילים בינוניות',
   hard: 'קשה — מילים ארוכות',
 };
+
+const LEVELS = Object.keys(LEVEL_LABELS) as TypingLevel[];
 
 const MEDAL_DATA = {
   gold:   { emoji: '🥇', label: 'זהב!',  bg: 'from-yellow-300 to-amber-400',  text: 'text-amber-900' },
@@ -28,31 +34,21 @@ export default function TypingRaceClient() {
   // ── Menu ──────────────────────────────────────────────────────────────────
   if (phase === 'menu') {
     return (
-      <div
-        dir="rtl"
-        className="min-h-screen flex flex-col items-center justify-center p-6"
-        style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' }}
+      <MenuScreen
+        emoji="⌨️"
+        title="קלדן מהיר"
+        description="כתוב מילים עבריות כמה שיותר מהר — אות אחרי אות!"
+        titleColor="text-indigo-800 dark:text-indigo-200"
+        gradientClass={GRADIENT}
       >
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
-          <div className="text-6xl mb-4">⌨️</div>
-          <h1 className="text-3xl font-black text-indigo-800 mb-2">קלדן מהיר</h1>
-          <p className="text-gray-600 mb-6 text-sm">כתוב מילים עבריות כמה שיותר מהר — אות אחרי אות!</p>
-          <div className="flex flex-col gap-3">
-            {(Object.keys(LEVEL_LABELS) as TypingLevel[]).map((lv) => (
-              <button
-                key={lv}
-                onClick={() => startGame(lv)}
-                className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-xl transition-all active:scale-95"
-              >
-                {LEVEL_LABELS[lv]}
-              </button>
-            ))}
-          </div>
-          <Link href="/" className="mt-6 inline-block text-sm text-gray-600 hover:text-gray-800">
-            → חזרה לבית
-          </Link>
-        </div>
-      </div>
+        <MenuOptions
+          items={LEVELS}
+          onSelect={(lv) => startGame(lv)}
+          className="flex flex-col gap-3"
+          itemClassName={`bg-linear-to-r ${BUTTON} hover:opacity-90 text-white font-bold py-3 px-6 rounded-xl transition-all active:scale-95`}
+          renderItem={(lv) => LEVEL_LABELS[lv]}
+        />
+      </MenuScreen>
     );
   }
 
@@ -62,47 +58,25 @@ export default function TypingRaceClient() {
     const totalMs = wordTimes.reduce((a, b) => a + b, 0);
     const totalSec = (totalMs / 1000).toFixed(1);
     const avgSec = (avgTimeMs / 1000).toFixed(1);
+    const cell = { bgClass: `bg-linear-to-br ${m.bg}`, textClass: m.text, labelClass: m.text };
 
     return (
-      <div
-        dir="rtl"
-        className="min-h-screen flex flex-col items-center justify-center p-6"
-        style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' }}
-      >
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
-          <div className={`text-6xl mb-2`}>{m.emoji}</div>
-          <h2 className={`text-3xl font-black ${m.text} mb-1`}>מדלייה {m.label}</h2>
-          <div className={`rounded-2xl bg-gradient-to-br ${m.bg} p-4 my-4 grid grid-cols-3 gap-3 text-center`}>
-            <div>
-              <div className="text-2xl font-black text-white">{words.length}</div>
-              <div className="text-xs text-white/80">מילים</div>
-            </div>
-            <div>
-              <div className="text-2xl font-black text-white">{totalSec}ש׳</div>
-              <div className="text-xs text-white/80">{'סה"כ זמן'}</div>
-            </div>
-            <div>
-              <div className="text-2xl font-black text-white">{errorCount}</div>
-              <div className="text-xs text-white/80">שגיאות</div>
-            </div>
-          </div>
-          <p className="text-sm text-gray-500 mb-5">ממוצע {avgSec} שניות למילה · דיוק {accuracy}%</p>
-          <div className="flex flex-col gap-3">
-            <button
-              onClick={restart}
-              className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 rounded-xl transition-all active:scale-95"
-            >
-              🔄 שחק שוב
-            </button>
-            <button
-              onClick={goToMenu}
-              className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl transition-all"
-            >
-              ← תפריט ראשי
-            </button>
-          </div>
-        </div>
-      </div>
+      <GameResultCard
+        emoji={m.emoji}
+        title={`מדלייה ${m.label}`}
+        subtitle={`ממוצע ${avgSec} שניות למילה`}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        stats={[
+          { value: words.length, label: 'מילים', ...cell },
+          { value: `${totalSec}ש׳`, label: 'סה"כ זמן', ...cell },
+          { value: errorCount, label: 'שגיאות', ...cell },
+          { value: `${accuracy}%`, label: 'דיוק', ...cell },
+        ]}
+        onRestart={restart}
+        restartLabel="🔄 שחק שוב"
+        secondaryAction={{ label: '← תפריט ראשי', onClick: goToMenu }}
+      />
     );
   }
 

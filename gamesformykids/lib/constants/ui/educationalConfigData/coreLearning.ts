@@ -38,7 +38,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
   },
 
   letters: {
-    title: "🔤 משחק אותיות 📝",
+    title: "✏️ משחק אותיות 📝",
     subTitle: "למד אותיות דרך שמיעה!",
     itemsTitle: "האותיות שנלמד:",
     itemsDescription: "לחץ על אות כדי לשמוע את השם שלה!",
@@ -61,7 +61,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
     },
     // ✨ הוספות עבור AutoGamePage
     challengeTitle: "איזו אות שמעת?",
-    challengeIcon: "🔤📝✏️📄",
+    challengeIcon: "א📝✏️📄",
     challengeDescription: "בחר את האות הנכונה!",
     itemLabel: "אות",
     tip: "💡 טיפ: תשמע את שם האות!",
@@ -73,7 +73,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
   },
 
   phonics: {
-    title: "🔊 פוניקה עברית 🔤",
+    title: "🔊 פוניקה עברית ✏️",
     subTitle: "שמע מילה — מצא באיזו אות היא מתחילה!",
     itemsTitle: "האותיות והמילים שלהן:",
     itemsDescription: "לחץ על תמונה כדי לשמוע את השאלה!",

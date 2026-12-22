@@ -9,9 +9,9 @@ export interface GameUIConfig {
   colors: {
     background: string;
     /**
-     * Text classes below are not used for the start screen's own text — GenericStartScreen
-     * derives readable text colors from `background` (see startScreenTone.ts). `header`
-     * still tints the challenge icon in ChallengeBox.
+     * The start screen is a white card: GenericStartScreen takes its page, title and button
+     * colours from `button.from`/`button.to` (see startScreenTheme.ts). `background` still
+     * paints the play screen, and `header` tints the challenge icon in ChallengeBox.
      */
     header: string;
     subHeader: string;
@@ -28,6 +28,8 @@ export interface GameUIConfig {
   challengeIcon?: string;
   /** The challenge shows the item's own emoji in place of challengeIcon and hides its name, which would be the answer. */
   challengePicture?: boolean;
+  /** The challenge is a recording of the item (a bark, rain): its name, the answer, is not shown. */
+  challengeIsSound?: boolean;
   challengeDescription?: string;
   itemLabel?: string;
   tip?: string;

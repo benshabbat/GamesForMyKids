@@ -6,7 +6,7 @@ export function DyslexiaSection() {
     <SectionContainer title="קריאה נגישה" emoji="📖">
       <AccessibilityToggleRow
         flag="dyslexiaMode"
-        title="מצב קריאה לדיסלקציה 🔤"
+        title="מצב קריאה לדיסלקציה 📖"
         description="מגדיל מרווח בין אותיות ושורות ומקל על קריאת טקסט במשחקים"
         ariaLabel="הפעל מצב קריאה לדיסלקציה"
       />

@@ -4,7 +4,12 @@ import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/componen
 import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 import { QuestionHudBar, QuestionStrip } from '@/components/game/shared/QuestionHud';
 
-const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-blue-900 to-blue-700' };
+const THEME: ArcadeTheme = {
+  gradientClass: 'from-blue-100 to-indigo-200',
+  buttonClass: 'from-blue-600 to-indigo-700',
+  accentClass: 'text-blue-800 dark:text-blue-300',
+  cellClass: 'bg-blue-50',
+};
 
 export default function CannonClient() {
   const {
@@ -38,7 +43,7 @@ export default function CannonClient() {
         subtitle={`פגעת ב־${score} מטרות!`}
         stats={[
           { value: score, label: 'פגיעות' },
-          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-400' },
+          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-600' },
         ]}
         onRestart={startGame}
       />

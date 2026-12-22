@@ -2,6 +2,7 @@
 import { useHangman } from './useHangman';
 import { CATEGORY_NAMES } from './data/wordCategories';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 
 const DOODLE_STEPS = ['😐', '😟', '😨', '😰', '😱', '💀'];
 const WRONG_PARTS = [
@@ -29,31 +30,32 @@ export default function HangmanClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-violet-800 to-purple-700 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full flex flex-col items-center gap-6">
-          <div className="text-6xl">🎯</div>
-          <h1 className="text-3xl font-extrabold text-violet-800 text-center">תלייה עברית</h1>
-          <p className="text-center text-gray-600">נחש את המילה לפני שהדמות מתמוטטת!</p>
-          <div className="flex flex-col gap-3 w-full">
-            <p className="text-sm font-bold text-gray-500 text-center">בחר קטגוריה:</p>
-            {CATEGORY_NAMES.map(cat => (
-              <button
-                key={cat}
-                onClick={() => startGame(cat)}
-                className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
-              >
-                <span className="text-3xl">{CATEGORY_EMOJIS[cat] ?? '📝'}</span>
-                <span>{cat}</span>
-              </button>
-            ))}
-          </div>
-          {score > 0 && (
-            <div className="text-violet-700 font-bold text-center">
-              ניקוד: {score} | רצף: {streak} 🔥
-            </div>
+      <MenuScreen
+        emoji="🎯"
+        title="תלייה עברית"
+        description="נחש את המילה לפני שהדמות מתמוטטת!"
+        gradientClass="from-violet-50 to-purple-100"
+        titleColor="text-violet-800 dark:text-violet-300"
+      >
+        <p className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-3">בחר קטגוריה:</p>
+        <MenuOptions
+          items={CATEGORY_NAMES}
+          onSelect={(cat) => startGame(cat)}
+          className="flex flex-col gap-3"
+          itemClassName="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+          renderItem={(cat) => (
+            <>
+              <span className="text-3xl">{CATEGORY_EMOJIS[cat] ?? '📝'}</span>
+              <span>{cat}</span>
+            </>
           )}
-        </div>
-      </div>
+        />
+        {score > 0 && (
+          <p className="mt-4 text-violet-700 dark:text-violet-300 font-bold">
+            ניקוד: {score} | רצף: {streak} 🔥
+          </p>
+        )}
+      </MenuScreen>
     );
   }
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import { CUSTOM_QUIZ_GAMES } from '@/lib/quiz/registry/customQuizGames';
@@ -8,8 +8,12 @@ import { SOCCER_QUESTIONS } from '@/lib/quiz/data/soccer';
 vi.mock('@/hooks/shared/progress/useGameCompletion', () => ({
   useGameCompletion: () => ({ saveGameResultRef: { current: vi.fn() } }),
 }));
+// The menu card's home link and Escape key use the app router.
+vi.mock('next/navigation', () => ({ useRouter: () => ({ back: vi.fn(), push: vi.fn() }), useParams: () => ({}) }));
 
 describe('soccer quiz (registry wiring)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   beforeEach(() => {
     cleanup();
     useQuizGameStore.getState().goToMenu();
@@ -32,6 +36,10 @@ describe('soccer quiz (registry wiring)', () => {
   });
 
   it('answering correctly scores, and the last answer leads to the result screen with a working replay', async () => {
+    // The shared result card's celebration asks for the reduced-motion preference.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {},
+    }));
     const Soccer = CUSTOM_QUIZ_GAMES['soccer']!;
     render(<Soccer />);
     fireEvent.click(await screen.findByRole('button', { name: /הכל/ }));

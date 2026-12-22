@@ -3,6 +3,12 @@ import { countLabel } from '@/lib/utils/hebrewText';
 import { useWordMaze } from './useWordMaze';
 import WordMazeCanvas from './components/WordMazeCanvas';
 import { MAZE_WORD_LENGTH, type MazeDifficulty } from '@/lib/constants/wordMazeWords';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-amber-100 to-emerald-100';
+const BUTTON = 'from-amber-700 to-orange-700';
+const LEVELS: MazeDifficulty[] = ['easy', 'medium', 'hard'];
 
 const LEVEL_LABELS: Record<MazeDifficulty, string> = {
   easy: `קל (${MAZE_WORD_LENGTH.easy} אותיות)`,
@@ -21,54 +27,42 @@ export default function WordMazeClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4"
-        style={{ background: 'linear-gradient(135deg, #fef3c7 0%, #d1fae5 100%)' }}
-        dir="rtl">
-        <div className="w-full max-w-sm space-y-6 text-center">
-          <div className="text-7xl">🗺️</div>
-          <h1 className="text-3xl font-extrabold text-amber-800">מבוך מילים</h1>
-          <p className="text-gray-600">נווט במבוך ואסוף אותיות בסדר הנכון כדי לאיית מילה!</p>
-          <div className="space-y-3">
-            {(['easy', 'medium', 'hard'] as MazeDifficulty[]).map((lvl) => (
-              <button key={lvl} onClick={() => startGame(lvl)}
-                className="w-full bg-linear-to-br from-amber-700 to-orange-700 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-                {LEVEL_LABELS[lvl]}
-              </button>
-            ))}
-          </div>
-          {wordsCompleted > 0 && (
-            <div className="text-gray-500">✅ השלמת {countLabel(wordsCompleted, { one: 'מילה אחת', many: 'מילים' })} עד כה!</div>
-          )}
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🗺️"
+        title="מבוך מילים"
+        description="נווט במבוך ואסוף אותיות בסדר הנכון כדי לאיית מילה!"
+        hint={wordsCompleted > 0 ? `✅ השלמת ${countLabel(wordsCompleted, { one: 'מילה אחת', many: 'מילים' })} עד כה!` : undefined}
+        titleColor="text-amber-800 dark:text-amber-200"
+        gradientClass={GRADIENT}
+      >
+        <MenuOptions
+          items={LEVELS}
+          onSelect={(lvl) => startGame(lvl)}
+          className="space-y-3"
+          itemClassName={`w-full bg-linear-to-br ${BUTTON} text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform`}
+          renderItem={(lvl) => LEVEL_LABELS[lvl]}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'win') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4"
-        style={{ background: 'linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%)' }}
-        dir="rtl">
-        <div className="w-full max-w-sm space-y-6 text-center">
-          <div className="text-7xl animate-bounce">🎉</div>
-          <h2 className="text-3xl font-extrabold text-green-700">כל הכבוד!</h2>
-          <div className="bg-white rounded-3xl shadow-xl p-6">
-            <div className="text-4xl font-extrabold text-purple-700 mb-2">{targetWord}</div>
-            <div className="text-gray-500">ניקוד: {score}</div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <button onClick={restart}
-              className="bg-white border-2 border-amber-400 text-amber-700 font-bold py-3 rounded-2xl active:scale-95 transition-transform">
-              שוב! 🎮
-            </button>
-            <button onClick={nextLevel}
-              className="bg-linear-to-br from-amber-700 to-orange-700 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-              הבא! ←
-            </button>
-          </div>
-          <button onClick={backToMenu} className="text-gray-500 underline text-sm">חזרה לתפריט</button>
-        </div>
-      </div>
+      <GameResultCard
+        emoji="🎉"
+        animateEmoji
+        title="כל הכבוד!"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        subtitle={<span className="text-4xl font-extrabold text-purple-700 dark:text-purple-300">{targetWord}</span>}
+        stats={[{ value: score, label: 'ניקוד', bgClass: 'bg-amber-50', textClass: 'text-amber-700', labelClass: 'text-amber-800' }]}
+        onRestart={nextLevel}
+        restartLabel="הבא! ←"
+        secondaryAction={{ label: 'שוב! 🎮', onClick: restart }}
+        footer={
+          <button onClick={backToMenu} className="mt-4 text-gray-500 dark:text-gray-400 underline text-sm">חזרה לתפריט</button>
+        }
+      />
     );
   }
 

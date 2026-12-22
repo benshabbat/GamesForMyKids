@@ -8,8 +8,8 @@ export default function SimonGameOverScreen({ score, best, onRestart }: Props) {
     <ScoreBestResult
       emoji="😵"
       title="טעית!"
-      gradientClass="from-gray-800 to-gray-900"
-      buttonClass="from-gray-600 to-gray-800"
+      gradientClass="from-red-50 via-yellow-50 to-blue-100"
+      buttonClass="from-red-500 to-rose-600"
       score={score}
       best={best}
       scoreLabel="סיבובים"

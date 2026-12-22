@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { QuizResultScreen } from '@/components/game/quiz';
 import { makeQuizGame } from '../../makeQuizGame';
 import { makeStandardQuizGame } from './standardQuizGame';
-import MenuScreen, { MENU_LOOKS, MenuOptions, type MenuLook } from '@/components/game/shared/MenuScreen';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import ClockFace from '@/components/game/quiz/screens/ClockFace';
 import { useClockGame } from '@/lib/quiz/useClockGame';
 import { useSequencesGame } from '@/lib/quiz/useSequencesGame';
@@ -19,15 +19,6 @@ const SequencesQuestion  = dynamic(() => import('@/components/game/quiz/screens/
 const PatternQuestion    = dynamic(() => import('@/components/game/quiz/screens/PatternQuestion'), { loading: () => <QuizGameSkeleton /> });
 const DivisionQuestion     = dynamic(() => import('@/components/game/quiz/screens/DivisionQuestion'), { loading: () => <QuizGameSkeleton /> });
 
-const CLOCK_LOOK: MenuLook = {
-  frame: 'min-h-screen p-6 flex items-center',
-  card: 'max-w-md mx-auto w-full text-center',
-  emoji: 'flex justify-center mb-4',
-  title: 'text-3xl font-bold mb-3',
-  description: 'mb-8',
-  button: 'w-full py-5 rounded-2xl text-white font-bold text-2xl shadow-xl hover:opacity-90 active:scale-95 transition-[transform,opacity]',
-};
-
 /** Numbers, time and patterns quiz games. */
 export const MATH_QUIZ_GAMES: Record<string, ComponentType> = {
   'clock': makeQuizGame(
@@ -35,9 +26,9 @@ export const MATH_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={CLOCK_LOOK} gradientClass="from-violet-50 to-indigo-100" titleColor="text-indigo-800" descriptionColor="text-indigo-600"
-          emoji={<ClockFace hour={10} minute={10} size={160} />} title="הכרת השעון" description="ראה את השעון — בחר את השעה הנכונה!"
-          startLabel="🕐 התחל!" buttonClass="bg-gradient-to-l from-violet-500 to-indigo-600" onStart={startGame}
+          gradientClass="from-violet-50 to-indigo-100" titleColor="text-indigo-800 dark:text-indigo-300" descriptionColor="text-indigo-600 dark:text-indigo-300"
+          emoji={<span className="flex justify-center"><ClockFace hour={10} minute={10} size={128} /></span>} title="הכרת השעון" description="ראה את השעון — בחר את השעה הנכונה!"
+          startLabel="🕐 התחל!" buttonClass="from-violet-500 to-indigo-600" onStart={startGame}
         />
       ),
       question: current ? <ClockQuestion current={current} choices={choices} onSelect={selectAnswer} /> : null,
@@ -50,13 +41,13 @@ export const MATH_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ level, levels, current, choices, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.page} gradientClass="from-sky-50 to-cyan-100" titleColor="text-cyan-800" descriptionColor="text-cyan-600"
+          gradientClass="from-sky-50 to-cyan-100" titleColor="text-cyan-800 dark:text-cyan-300" descriptionColor="text-cyan-600 dark:text-cyan-300"
           emoji="🔢" title="סדרות מספרים" description="מה המספר הבא בסדרה?"
         >
           <MenuOptions
-            items={levels} getKey={(_, i) => i} onSelect={(lv) => startGame(lv)} className="grid grid-cols-2 gap-4"
-            itemClassName="p-5 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition-transform text-start bg-gradient-to-br from-cyan-700 to-sky-700 font-bold"
-            renderItem={(lv) => <><div className="text-2xl font-black mb-1">{lv.emoji} {lv.label}</div><div className="text-sm">{lv.desc}</div></>}
+            items={levels} getKey={(_, i) => i} onSelect={(lv) => startGame(lv)} className="grid grid-cols-2 gap-3"
+            itemClassName="p-4 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition-transform text-start bg-gradient-to-br from-cyan-700 to-sky-700 font-bold"
+            renderItem={(lv) => <><div className="text-xl font-black mb-1">{lv.emoji} {lv.label}</div><div className="text-sm">{lv.desc}</div></>}
           />
         </MenuScreen>
       ),

@@ -30,7 +30,7 @@ export const MULTIPLICATION_CONFIG: TimedMathConfig<number, MultiplicationQuesti
       {isLevelMastered(lv) && <span className="text-sm mt-0.5">⭐</span>}
     </span>
   ),
-  levelColumns: 5,
+  levelColumns: 4,
   levelGap: 3,
   levelButtonClass: 'aspect-square rounded-2xl text-2xl font-black text-white shadow-lg hover:scale-105 active:scale-95 transition bg-gradient-to-br from-purple-500 to-violet-600 hover:from-purple-400 hover:to-violet-500',
   menuFooter: (

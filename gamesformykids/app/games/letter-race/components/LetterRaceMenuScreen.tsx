@@ -4,13 +4,13 @@ import { DIFFICULTY_TIME } from '../letterRaceStore';
 
 export default createGameMenuScreen(
   {
-    emoji: '🔤',
+    emoji: 'א',
     title: 'מרוץ אותיות',
     description: 'ראה תמונה — בחר את האות הראשונה!',
     difficultyHint: (d) => `${DIFFICULTY_TIME[d]} שניות · רצף 3+ = 20 נקודות · תראה תמונה ובחר את האות`,
     gradientClass: 'from-violet-100 to-purple-200',
     buttonClass: 'from-violet-500 to-purple-600',
-    startLabel: '🔤 התחל!',
+    startLabel: '🏁 התחל!',
   },
   useLetterRaceGame,
 );

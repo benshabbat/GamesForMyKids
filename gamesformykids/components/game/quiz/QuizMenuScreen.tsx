@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import MenuScreen, { MENU_LOOKS } from '@/components/game/shared/MenuScreen';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 import { QUIZ_THEMES, type QuizTheme } from './quizTheme';
 import { useGameStore } from '@/lib/stores/gameStore';
 import { useGameTypeStore } from '@/lib/stores/gameTypeStore';
@@ -20,7 +20,7 @@ interface Props {
 /** A label that already opens with its own emoji is shown as written; otherwise the game emoji leads it. */
 const STARTS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
 
-/** MenuScreen in the quiz look, coloured by the quiz theme, with the stored best score. */
+/** The shared card menu, coloured by the quiz theme, with the stored best score. */
 export function QuizMenuScreen({
   emoji,
   title,
@@ -36,22 +36,21 @@ export function QuizMenuScreen({
 
   return (
     <MenuScreen
-      look={MENU_LOOKS.quiz}
       gradientClass={t.gradient}
-      titleColor={t.text}
+      titleColor={`${t.text} ${t.textDark}`}
       emoji={emoji}
       title={title}
       description={description}
       onStart={onStart}
-      startLabel={STARTS_WITH_EMOJI.test(buttonLabel) ? buttonLabel : `${emoji} ${buttonLabel}`}
+      startLabel={STARTS_WITH_EMOJI.test(buttonLabel) || !STARTS_WITH_EMOJI.test(emoji) ? buttonLabel : `${emoji} ${buttonLabel}`}
       buttonClass={t.button}
       footer={prevBest > 0 && (
-        <p className={`mt-4 text-sm font-medium ${t.text} opacity-75`}>
+        <p className={`mt-4 text-sm font-medium ${t.text} ${t.textDark} opacity-75`}>
           🏅 השיא שלך: {prevBest} — אפשר יותר?
         </p>
       )}
     >
-      {preview && <div className={`${t.card} rounded-2xl p-4 mb-6`}>{preview}</div>}
+      {preview && <div className={`${t.card} rounded-2xl p-4`}>{preview}</div>}
     </MenuScreen>
   );
 }

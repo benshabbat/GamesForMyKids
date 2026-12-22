@@ -10,7 +10,7 @@ export default function DrawingStartScreen() {
       emoji="🎨"
       title="משחק ציורים"
       description="בואו ניצור יצירות אמנות יפות! בחרו צבעים, ציירו ומחקו כל מה שבא לכם"
-      gradientClass="from-purple-400 via-pink-400 to-orange-400"
+      gradientClass="from-purple-100 via-pink-100 to-orange-100"
       buttonClass="from-blue-500 to-purple-600"
       startLabel="🎨 בואו נתחיל לצייר!"
       animateEmoji

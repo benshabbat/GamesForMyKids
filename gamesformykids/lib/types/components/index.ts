@@ -11,7 +11,6 @@
 export * from '../ui/core';
 
 // ===== ממשק ואינטראקציות =====
-export * from './headers';    
 // הערה: layout לא נכלל כאן בגלל קונפליקט עם LoadingScreenProps מ-ui/core
 
 // ===== קומפוננטות משחק =====

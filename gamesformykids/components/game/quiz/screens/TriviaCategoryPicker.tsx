@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import {
   TRIVIA_CAT_CATEGORIES,
   TRIVIA_CAT_DIFFICULTIES,
@@ -21,10 +21,9 @@ export default function TriviaCategoryPicker({ onStart }: Props) {
   if (!selectedCategory) {
     return (
       <MenuScreen
-        look={{ ...MENU_LOOKS.picker, card: 'bg-white rounded-3xl shadow-xl p-8 max-w-lg w-full text-center', emoji: 'text-6xl mb-4', title: 'text-3xl font-bold mb-2' }}
         gradientClass="from-amber-50 to-yellow-100"
-        titleColor="text-amber-800"
-        descriptionColor="text-amber-700"
+        titleColor="text-amber-800 dark:text-amber-300"
+        descriptionColor="text-amber-700 dark:text-amber-300"
         emoji="🧠"
         title="טריוויה מדורגת"
         description="בחר נושא להתחלה!"
@@ -41,25 +40,29 @@ export default function TriviaCategoryPicker({ onStart }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 flex flex-col items-center justify-center p-6" dir="rtl">
-      <div className="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full text-center">
+    <MenuScreen
+      gradientClass="from-amber-50 to-yellow-100"
+      titleColor="text-amber-800 dark:text-amber-300"
+      descriptionColor="text-amber-600 dark:text-amber-300"
+      emoji={TRIVIA_CAT_CATEGORY_EMOJIS[selectedCategory]}
+      title={selectedCategory}
+      description="בחר רמת קושי:"
+      footer={
         <button
           onClick={() => setSelectedCategory(null)}
-          className="mb-4 text-amber-600 hover:text-amber-800 text-sm font-medium flex items-center gap-1"
+          className="text-amber-600 hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200 text-sm font-medium"
         >
           → חזרה לנושאים
         </button>
-        <div className="text-5xl mb-3">{TRIVIA_CAT_CATEGORY_EMOJIS[selectedCategory]}</div>
-        <h2 className="text-2xl font-bold text-amber-800 mb-2">{selectedCategory}</h2>
-        <p className="text-amber-600 mb-6">בחר רמת קושי:</p>
-        <MenuOptions
-          items={TRIVIA_CAT_DIFFICULTIES}
-          onSelect={(diff) => onStart(selectedCategory, diff)}
-          className="flex flex-col gap-3"
-          itemClassName={(diff) => `bg-gradient-to-r ${DIFFICULTY_COLORS[diff]} text-white font-bold py-4 px-6 rounded-2xl text-lg flex items-center justify-between hover:opacity-90 active:scale-95 transition-[opacity,transform] shadow-md`}
-          renderItem={(diff) => <><span>{DIFFICULTY_EMOJIS[diff]}</span><span>{diff}</span><span className="opacity-0">x</span></>}
-        />
-      </div>
-    </div>
+      }
+    >
+      <MenuOptions
+        items={TRIVIA_CAT_DIFFICULTIES}
+        onSelect={(diff) => onStart(selectedCategory, diff)}
+        className="flex flex-col gap-3"
+        itemClassName={(diff) => `bg-gradient-to-r ${DIFFICULTY_COLORS[diff]} text-white font-bold py-4 px-6 rounded-2xl text-lg flex items-center justify-between hover:opacity-90 active:scale-95 transition-[opacity,transform] shadow-md`}
+        renderItem={(diff) => <><span>{DIFFICULTY_EMOJIS[diff]}</span><span>{diff}</span><span className="opacity-0" aria-hidden>x</span></>}
+      />
+    </MenuScreen>
   );
 }

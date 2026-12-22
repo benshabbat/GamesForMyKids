@@ -1,4 +1,5 @@
 'use client';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import type { Story } from '@/lib/constants/stories/stories';
 
 interface Props {
@@ -14,40 +15,38 @@ export function countEndings(story: Story): number {
 
 export default function StoryMenu({ stories, getEndingsCount, onSelect }: Props) {
   return (
-    <div className="flex flex-col items-center gap-6 px-4 py-8 max-w-md mx-auto" dir="rtl">
-      <div className="text-center">
-        <div className="text-6xl mb-3">📚</div>
-        <h1 className="text-3xl font-bold text-indigo-800">ספר הרפתקאות</h1>
-        <p className="text-gray-500 mt-1">בחר סיפור וגלה מה יקרה!</p>
-      </div>
-
-      <div className="flex flex-col gap-4 w-full">
-        {stories.map((story) => {
+    <MenuScreen
+      emoji="📚"
+      title="ספר הרפתקאות"
+      description="בחר סיפור וגלה מה יקרה!"
+      gradientClass="from-indigo-50 to-fuchsia-50"
+      titleColor="text-indigo-800 dark:text-indigo-300"
+    >
+      <MenuOptions
+        items={stories}
+        onSelect={(story) => onSelect(story)}
+        getKey={(story) => story.id}
+        className="flex flex-col gap-3"
+        itemClassName={(story) => `w-full bg-gradient-to-l ${story.color} text-white rounded-2xl p-4 text-start shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform`}
+        renderItem={(story) => {
           const found = getEndingsCount(story.id);
-          const total = countEndings(story);
           return (
-            <button
-              key={story.id}
-              onClick={() => onSelect(story)}
-              className={`w-full bg-gradient-to-l ${story.color} text-white rounded-3xl p-5 text-right shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-5xl">{story.emoji}</span>
-                <div className="flex-1">
-                  <h2 className="text-xl font-bold">{story.title}</h2>
-                  <p className="text-sm mt-0.5">{story.description}</p>
-                  {found > 0 && (
-                    <p className="text-xs mt-1">
-                      🔍 גילית {found}/{total} סיומים
-                    </p>
-                  )}
-                </div>
-                <span className="text-3xl">←</span>
+            <div className="flex items-center gap-3">
+              <span className="text-4xl">{story.emoji}</span>
+              <div className="flex-1">
+                <h2 className="text-lg font-bold">{story.title}</h2>
+                <p className="text-sm mt-0.5">{story.description}</p>
+                {found > 0 && (
+                  <p className="text-xs mt-1">
+                    🔍 גילית {found}/{countEndings(story)} סיומים
+                  </p>
+                )}
               </div>
-            </button>
+              <span className="text-2xl" aria-hidden>←</span>
+            </div>
           );
-        })}
-      </div>
-    </div>
+        }}
+      />
+    </MenuScreen>
   );
 }

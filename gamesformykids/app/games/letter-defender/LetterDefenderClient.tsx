@@ -8,6 +8,11 @@ import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 import { countLabel } from '@/lib/utils/hebrewText';
+import MenuScreen, { MenuRules } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-emerald-50 to-teal-100';
+const BUTTON = 'from-emerald-600 to-teal-600';
 
 export default function LetterDefenderClient() {
   const {
@@ -29,47 +34,44 @@ export default function LetterDefenderClient() {
 
   if (phase === 'idle') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-emerald-50 to-teal-100 flex flex-col items-center justify-center p-6" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
-          <div className="text-6xl mb-4">🏰</div>
-          <h1 className="text-2xl font-black text-emerald-800 mb-2">מגן האותיות</h1>
-          <p className="text-gray-600 text-sm mb-6">מילים צועדות אל הטירה — רק המילה הנכונה מוזמנת!</p>
-          <div className="text-sm text-gray-500 mb-6 space-y-1 text-right">
-            <p>👆 לחצו על מילה שגויה כדי לעצור אותה</p>
-            <p>✅ את המילה הנכונה תנו להגיע לטירה 🏰</p>
-            <p>💔 מילה שגויה שנכנסת, או לחיצה על המילה הנכונה — עולה לב</p>
-          </div>
-          <button
-            onClick={startGame}
-            className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xl active:scale-95 transition-[transform,background-color]"
-          >
-            🏰 התחל לשמור!
-          </button>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🏰"
+        title="מגן האותיות"
+        description="מילים צועדות אל הטירה — רק המילה הנכונה מוזמנת!"
+        titleColor="text-emerald-800 dark:text-emerald-200"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        startLabel="🏰 התחל לשמור!"
+        onStart={startGame}
+      >
+        <MenuRules
+          accentClass="bg-emerald-50"
+          items={[
+            '👆 לחצו על מילה שגויה כדי לעצור אותה',
+            '✅ את המילה הנכונה תנו להגיע לטירה 🏰',
+            '💔 מילה שגויה שנכנסת, או לחיצה על המילה הנכונה — עולה לב',
+          ]}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'gameOver') {
     const won = wave >= totalWaves - 1 && lives > 0;
     return (
-      <div className="min-h-screen bg-linear-to-br from-emerald-50 to-teal-100 flex flex-col items-center justify-center p-6" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
-          <div className="text-7xl mb-4">{won ? '🏆' : '💔'}</div>
-          <h2 className="text-2xl font-black text-emerald-800 mb-2">
-            {won ? 'ניצחון!' : 'המשחק נגמר'}
-          </h2>
-          <p className="text-gray-600 mb-2">גל: {wave + 1} / {totalWaves}</p>
-          <div className="text-4xl font-black text-emerald-600 mb-1">{score}</div>
-          <p className="text-gray-400 mb-6">נקודות</p>
-          <button
-            onClick={restartGame}
-            className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg active:scale-95 transition-[transform,background-color]"
-          >
-            שחק שוב
-          </button>
-        </div>
-      </div>
+      <GameResultCard
+        emoji={won ? '🏆' : '💔'}
+        title={won ? 'ניצחון!' : 'המשחק נגמר'}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        score={score}
+        stats={[
+          { value: score, label: 'נקודות', bgClass: 'bg-emerald-50', textClass: 'text-emerald-600', labelClass: 'text-emerald-700', countUp: true },
+          { value: `${wave + 1}/${totalWaves}`, label: 'גל', bgClass: 'bg-teal-50', textClass: 'text-teal-600', labelClass: 'text-teal-700' },
+        ]}
+        onRestart={restartGame}
+        restartLabel="שחק שוב"
+      />
     );
   }
 

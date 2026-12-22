@@ -23,15 +23,10 @@ export default function ChooseAdventureClient() {
   }
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%)' }}
-    >
-      <StoryMenu
-        stories={stories}
-        getEndingsCount={getEndingsCount}
-        onSelect={selectStory}
-      />
-    </div>
+    <StoryMenu
+      stories={stories}
+      getEndingsCount={getEndingsCount}
+      onSelect={selectStory}
+    />
   );
 }

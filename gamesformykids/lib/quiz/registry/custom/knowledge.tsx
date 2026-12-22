@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { makeQuizGame } from '../../makeQuizGame';
 import { makeStandardQuizGame } from './standardQuizGame';
 import { QuizResultScreen, CategoryIndexedQuestion } from '@/components/game/quiz';
-import MenuScreen, { MENU_LOOKS, MenuOptions, type MenuLook } from '@/components/game/shared/MenuScreen';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import { useTriviaCategoriesGame } from '@/lib/quiz/useTriviaCategoriesGame';
 import { useHumanBodyGame } from '@/lib/quiz/useHumanBodyGame';
 import { useTriviaGame } from '@/lib/quiz/useTriviaGame';
@@ -33,10 +33,9 @@ const SoccerQuestion     = dynamic(() => import('@/app/games/soccer/components/S
 const SoccerResultScreen = dynamic(() => import('@/app/games/soccer/components/SoccerResultScreen'), { loading: () => <QuizGameSkeleton /> });
 const LifeCyclesQuestion = dynamic(() => import('@/components/game/quiz/screens/LifeCyclesQuestion'), { loading: () => <QuizGameSkeleton /> });
 
-// Menu looks/classes shared by the category and topic menus below.
-const QUIZ_CATEGORY_LOOK: MenuLook = { ...MENU_LOOKS.quiz, emoji: 'text-6xl mb-6', description: 'mb-4' };
-const TOPIC_ALL_BTN = 'w-full mb-5 p-5 rounded-2xl text-white font-bold text-xl shadow-lg hover:scale-105 active:scale-95 transition-transform bg-gradient-to-l';
-const TOPIC_BTN = 'p-4 rounded-2xl font-bold text-start shadow-md hover:scale-105 active:scale-95 transition-transform';
+// Classes shared by the topic menus below.
+const TOPIC_ALL_BTN = 'w-full mb-3 py-4 rounded-2xl text-white font-bold text-lg shadow-lg hover:scale-105 active:scale-95 transition-transform bg-gradient-to-l';
+const TOPIC_BTN = 'p-3 rounded-2xl font-bold shadow-md hover:scale-105 active:scale-95 transition-transform';
 const topicLabel = (emoji: string, topic: string) => <><div className="text-3xl mb-1">{emoji}</div><div>{topic}</div></>;
 
 /** General-knowledge, science, nature and places quiz games. */
@@ -54,11 +53,11 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ currentQuestion, choices, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.plain} gradientClass="from-red-50 to-pink-100" titleColor="text-red-700"
+          gradientClass="from-red-50 to-pink-100" titleColor="text-red-700 dark:text-red-300"
           emoji="🦴" title="גוף האדם" description="גלה את הפלאות של גוף האדם!"
         >
           <MenuOptions
-            items={BODY_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3 mb-8 w-full max-w-sm"
+            items={BODY_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-2 gap-3"
             itemClassName={(cat) => `py-3 px-4 rounded-xl font-bold text-white shadow-md active:scale-95 transition-transform bg-gradient-to-r ${BODY_COLORS[cat] ?? 'from-gray-500 to-gray-700'} ${cat === 'הכל' ? 'col-span-2' : ''}`}
             renderItem={(cat) => BODY_CATEGORY_LABELS[cat]}
           />
@@ -74,7 +73,7 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.page} gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800" descriptionColor="text-amber-600"
+          gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800 dark:text-amber-300" descriptionColor="text-amber-600 dark:text-amber-300"
           emoji="🎯" title="ידע כללי" description="בחר נושא או שחק הכל!"
         >
           <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-amber-600 to-yellow-700`}>🎯 שאלות מכל הנושאים!</button>
@@ -95,7 +94,7 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.page} gradientClass="from-cyan-50 to-indigo-100" titleColor="text-indigo-800" descriptionColor="text-indigo-600"
+          gradientClass="from-cyan-50 to-indigo-100" titleColor="text-indigo-800 dark:text-indigo-300" descriptionColor="text-indigo-600 dark:text-indigo-300"
           emoji="🔬" title="מדע לילדים" description="גלה סודות המדע!"
         >
           <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-cyan-600 to-indigo-600`}>🌟 כל הנושאים</button>
@@ -116,11 +115,11 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={QUIZ_CATEGORY_LOOK} gradientClass="from-green-50 to-emerald-100" titleColor="text-green-700"
+          gradientClass="from-green-50 to-emerald-100" titleColor="text-green-700 dark:text-green-300"
           emoji="🌱" title="עולם הטבע" description="בחר קטגוריה ולמד על הטבע!"
         >
           <MenuOptions
-            items={NATURE_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2 mb-6"
+            items={NATURE_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2"
             itemClassName={(cat) => `py-3 rounded-xl font-bold text-sm transition-opacity shadow hover:opacity-90 ${NATURE_COLORS[cat] ?? 'bg-gray-400 text-white'}`}
           />
         </MenuScreen>
@@ -135,11 +134,11 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={QUIZ_CATEGORY_LOOK} gradientClass="from-blue-50 to-cyan-100" titleColor="text-blue-700"
+          gradientClass="from-blue-50 to-cyan-100" titleColor="text-blue-700 dark:text-blue-300"
           emoji="🇮🇱" title="ישראל שלי" description="בחר קטגוריה ובחן את הידע שלך!"
         >
           <MenuOptions
-            items={ISRAEL_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2 mb-6"
+            items={ISRAEL_CATEGORIES} onSelect={(cat) => startGame(cat)} className="grid grid-cols-3 gap-2"
             itemClassName={(cat) => `py-3 px-2 rounded-xl font-bold text-sm transition-opacity shadow hover:opacity-90 ${ISRAEL_COLORS[cat] ?? 'bg-gray-400 text-white'}`}
           />
         </MenuScreen>

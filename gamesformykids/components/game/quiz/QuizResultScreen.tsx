@@ -38,18 +38,14 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
 
   return (
     <GameResultCard
-      variant="plain"
       emoji={emoji}
       header={headerContent}
       title={title}
       subtitle={subtitle ?? `ענית נכון על ${correctCount} מתוך ${total} שאלות`}
-      bgClass={`bg-linear-to-br ${t.gradient}`}
+      gradientClass={t.gradient}
       classes={{
-        root: 'min-h-screen flex flex-col items-center justify-center p-4',
-        card: 'bg-white rounded-3xl shadow-2xl p-6 sm:p-8 max-w-md w-full text-center',
-        emoji: 'text-8xl mb-4',
-        title: `text-2xl font-bold ${t.text} mb-2`,
-        subtitle: 'text-gray-600 mb-4',
+        title: `text-2xl font-bold ${t.text} ${t.textDark} mb-2`,
+        subtitle: 'text-gray-600 dark:text-gray-300 mb-4',
         actions: '',
       }}
       celebrate={pct >= 60}
@@ -64,7 +60,7 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
         ...(nextGame ? [{
           href: nextGame.href,
           label: <><span>{nextGame.emoji} {nextGame.title}</span><span aria-hidden>←</span></>,
-          className: 'mt-3 w-full py-3 rounded-2xl border-2 border-gray-200 text-gray-700 font-bold text-lg flex items-center justify-center gap-2 hover:bg-gray-50 active:scale-95 transition-[transform,background-color]',
+          className: 'mt-3 w-full py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-bold text-lg flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700 active:scale-95 transition-[transform,background-color]',
         }] : []),
       ]}
       footer={
@@ -74,17 +70,17 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
           {pct >= 80 && <CertificateButton emoji={emoji} title={title} scorePercent={pct} />}
           <Link
             href="/"
-            className="mt-3 flex items-center justify-center gap-1.5 w-full py-2 text-gray-600 text-sm hover:text-gray-800 transition-colors"
+            className="mt-3 flex items-center justify-center gap-1.5 w-full py-2 text-gray-600 dark:text-gray-400 text-sm hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
           >
             <span aria-hidden>🏠</span>
             <span>חזור לדף הבית</span>
           </Link>
-          <GameRatingPrompt gameType={storeGameType} darkAware={false} />
+          <GameRatingPrompt gameType={storeGameType} />
         </>
       }
     >
-      <div className={`text-5xl font-black ${t.text} mb-1`}>{score}</div>
-      <p className="text-gray-400 text-base mb-6">נקודות</p>
+      <div className={`text-5xl font-black ${t.text} ${t.textDark} mb-1`}>{score}</div>
+      <p className="text-gray-400 text-base">נקודות</p>
     </GameResultCard>
   );
 }

@@ -18,7 +18,6 @@ export * from './displays';
 export * from './headers';
 
 // Feedback
-export * from './feedback';
 
 // Remaining components
 

@@ -1,5 +1,10 @@
 'use client';
 import { useCookingGame } from './useCookingGame';
+import MenuScreen, { MenuRules } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-orange-50 via-yellow-50 to-red-50';
+const BUTTON = 'from-orange-600 to-red-500';
 
 export default function CookingClient() {
   const {
@@ -12,66 +17,56 @@ export default function CookingClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-orange-50 via-yellow-50 to-red-50 flex flex-col items-center justify-center p-4">
-        <div className="text-center mb-8">
-          <div className="text-7xl mb-4">👨‍🍳</div>
-          <h1 className="text-4xl font-bold text-orange-800 mb-2">המטבח של הילדים</h1>
-          <p className="text-orange-600 text-lg">בשל מנות טעימות — הקשב להוראות!</p>
-        </div>
-        <div className="grid grid-cols-3 gap-3 mb-8 max-w-xs">
+      <MenuScreen
+        emoji="👨‍🍳"
+        title="המטבח של הילדים"
+        description="בשל מנות טעימות — הקשב להוראות!"
+        titleColor="text-orange-800 dark:text-orange-200"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        startLabel="בואו נבשל! 👨‍🍳"
+        onStart={startGame}
+      >
+        <div className="grid grid-cols-3 gap-2 mb-4">
           {RECIPES.map(r => (
-            <div key={r.name} className="bg-white rounded-2xl p-3 text-center shadow border border-orange-100">
+            <div key={r.name} className="bg-orange-50 dark:bg-gray-700/50 rounded-2xl p-2 text-center">
               <div className="text-3xl">{r.emoji}</div>
-              <p className="text-xs font-bold text-gray-700 mt-1">{r.name}</p>
+              <p className="text-xs font-bold text-gray-700 dark:text-gray-200 mt-1">{r.name}</p>
             </div>
           ))}
         </div>
-        <div className="bg-white/80 rounded-2xl p-4 mb-6 text-sm text-orange-800 space-y-1 max-w-xs w-full text-center">
-          <p>👂 הקשב להוראה</p>
-          <p>👆 לחץ על המרכיב הנכון</p>
-          <p>🔢 לחץ את הכמות הנכונה</p>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-linear-to-r from-orange-600 to-red-500 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
-        >
-          בואו נבשל! 👨‍🍳
-        </button>
-      </div>
+        <MenuRules
+          accentClass="bg-orange-50"
+          items={[
+            '👂 הקשב להוראה',
+            '👆 לחץ על המרכיב הנכון',
+            '🔢 לחץ את הכמות הנכונה',
+          ]}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'recipe-done') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-yellow-50 to-orange-100 flex flex-col items-center justify-center p-4">
-        <div className="bg-white rounded-3xl p-8 text-center max-w-sm w-full shadow-xl">
-          <div className="text-7xl mb-4">{recipe?.emoji}</div>
-          <h2 className="text-2xl font-bold text-orange-800 mb-1">המנה מוכנה!</h2>
-          <p className="text-3xl font-bold text-orange-600 mb-4">{recipe?.name}</p>
-          <div className="text-4xl font-bold text-yellow-500 mb-1">{score}</div>
-          <p className="text-gray-500 text-sm mb-6">נקודות</p>
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={() => {
-                const next = (recipeIdx + 1) % RECIPES.length;
-                setRecipeIdx(next);
-                setStepIdx(0);
-                setPhase('cooking');
-                beginStep(next, 0);
-              }}
-              className="bg-orange-400 text-white font-bold px-5 py-3 rounded-xl hover:bg-orange-500 transition"
-            >
-              מנה הבאה ←
-            </button>
-            <button
-              onClick={() => setPhase('menu')}
-              className="bg-gray-200 text-gray-700 font-bold px-5 py-3 rounded-xl hover:bg-gray-300 transition"
-            >
-              תפריט
-            </button>
-          </div>
-        </div>
-      </div>
+      <GameResultCard
+        emoji={recipe?.emoji ?? '🍽️'}
+        title="המנה מוכנה!"
+        subtitle={<span className="text-3xl font-bold text-orange-600">{recipe?.name}</span>}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        score={score}
+        stats={[{ value: score, label: 'נקודות', bgClass: 'bg-yellow-50', textClass: 'text-yellow-600', labelClass: 'text-yellow-700', countUp: true }]}
+        onRestart={() => {
+          const next = (recipeIdx + 1) % RECIPES.length;
+          setRecipeIdx(next);
+          setStepIdx(0);
+          setPhase('cooking');
+          beginStep(next, 0);
+        }}
+        restartLabel="מנה הבאה ←"
+        secondaryAction={{ label: 'תפריט', onClick: () => setPhase('menu') }}
+      />
     );
   }
 

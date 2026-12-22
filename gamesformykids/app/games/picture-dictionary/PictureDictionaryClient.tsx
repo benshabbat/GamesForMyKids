@@ -5,7 +5,7 @@ import DictionaryBrowse from './components/DictionaryBrowse';
 import DictionaryCard from './components/DictionaryCard';
 
 const TABS: { mode: BrowseMode; label: string; icon: string }[] = [
-  { mode: 'letter', label: 'לפי אות', icon: '🔤' },
+  { mode: 'letter', label: 'לפי אות', icon: 'א' },
   { mode: 'category', label: 'לפי נושא', icon: '📂' },
   { mode: 'search', label: 'חיפוש', icon: '🔍' },
   { mode: 'collection', label: 'האוסף שלי', icon: '⭐' },

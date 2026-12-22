@@ -10,7 +10,10 @@ import RealPhotoToggleButton from '../buttons/RealPhotoToggleButton';
 import PrintWorksheetButton from '../buttons/PrintWorksheetButton';
 import { REAL_PHOTO_CARD_MAP } from '../GameCardMap';
 import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
-import { getStartScreenTone } from './startScreenTone';
+import { START_SCREEN_CHIP } from './startScreenTheme';
+
+/** The start screen's toggle chips (study first, speed mode, mistakes review). */
+const CHIP = 'flex items-center gap-1.5 min-h-11 px-3 py-2 rounded-xl text-sm font-semibold border-2 transition-[background-color,border-color,box-shadow,color]';
 
 export default function AutoStartScreen() {
   const { config, speakItemName, gameType, items, startGame, lastMistakeItems, startMistakeReview } = useUniversalGame();
@@ -32,8 +35,6 @@ export default function AutoStartScreen() {
       </div>
     );
   }
-
-  const tone = getStartScreenTone(config.colors?.background);
 
   if (inStudy) {
     return (
@@ -62,42 +63,32 @@ export default function AutoStartScreen() {
       }}
       customOnStart={studyMode ? handleStartWithStudy : undefined}
       extraControls={
-        <div className="flex flex-col items-center gap-3 mt-3">
-          <div className="flex justify-center gap-3 flex-wrap">
+        <div className="flex justify-center gap-2 flex-wrap mt-4">
           <button
             onClick={() => setStudyMode(v => !v)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-[background-color,border-color,box-shadow,color] border-2 ${
-              studyMode
-                ? 'bg-amber-400 border-amber-500 text-amber-900 shadow-md'
-                : tone.chip
-            }`}
+            className={`${CHIP} ${studyMode ? 'bg-amber-400 border-amber-500 text-amber-900 shadow-md' : START_SCREEN_CHIP}`}
             aria-pressed={studyMode}
           >
             📖 {studyMode ? 'לימוד קודם ✓' : 'לימוד קודם'}
           </button>
           <button
             onClick={toggleSpeed}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-[background-color,border-color,box-shadow,color] border-2 ${
-              speedEnabled
-                ? 'bg-yellow-400 border-yellow-500 text-yellow-900 shadow-md'
-                : tone.chip
-            }`}
+            className={`${CHIP} ${speedEnabled ? 'bg-yellow-400 border-yellow-500 text-yellow-900 shadow-md' : START_SCREEN_CHIP}`}
             aria-pressed={speedEnabled}
             title="מצב מהירות — 60 שניות לענות על כמה שיותר שאלות"
           >
             ⚡ {speedEnabled ? 'מהיר ✓' : 'מהיר'}
           </button>
           {gameType && gameType in REAL_PHOTO_CARD_MAP && <RealPhotoToggleButton />}
-          <PrintWorksheetButton items={items as BaseGameItem[]} title={config.title ?? gameType ?? ''} colorClassName={tone.chip} />
+          <PrintWorksheetButton items={items as BaseGameItem[]} title={config.title ?? gameType ?? ''} colorClassName={START_SCREEN_CHIP} />
           {lastMistakeItems.length >= 2 && (
             <button
               onClick={() => startMistakeReview()}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all border-2 bg-rose-400 border-rose-500 text-white hover:bg-rose-500 shadow-md"
+              className={`${CHIP} bg-rose-500 border-rose-600 text-white hover:bg-rose-600 shadow-md`}
             >
               🔁 תרגל טעויות ({lastMistakeItems.length})
             </button>
           )}
-          </div>
         </div>
       }
     />

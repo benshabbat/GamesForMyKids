@@ -13,6 +13,8 @@ vi.mock('@/hooks/shared/progress/useGameCompletion', () => ({
   useGameCompletion: () => ({ saveGameResult: saveSpy, saveGameResultRef: { current: saveSpy } }),
 }));
 vi.mock('@/app/games/chess/logic/chessAI', () => ({ bestComputerMove: bestMoveMock }));
+// The win screen (the shared result card) throws confetti, which needs browser APIs jsdom lacks.
+vi.mock('@/components/game/shared/GameCompletionCelebration', () => ({ GameCompletionCelebration: () => null }));
 
 import { useChessStore } from '@/app/games/chess/store/useChessStore';
 import { useChessAI } from '@/app/games/chess/store/useChessAI';

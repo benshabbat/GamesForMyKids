@@ -2,6 +2,8 @@
 import { useLetterMergeStore, WIN_LETTER, WIN_LETTER_NAME } from './letterMergeStore';
 import LetterMergeScreen from './components/LetterMergeScreen';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+import MenuScreen, { MenuRules } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
 
 const useLetterMergeGame = createPhaseGameHook(
   useLetterMergeStore,
@@ -10,57 +12,56 @@ const useLetterMergeGame = createPhaseGameHook(
   ['result'],
 );
 
+const GRADIENT = 'from-blue-100 to-purple-100';
+const BUTTON = 'from-blue-500 to-purple-500';
+
 function LetterMergeMenu({ onStart }: { onStart: () => void }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-blue-100 to-purple-100 p-6" dir="rtl">
-      <div className="text-8xl mb-6">🔤</div>
-      <h1 className="text-4xl font-black text-blue-800 mb-3 text-center">מיזוג אותיות</h1>
-      <p className="text-blue-600 text-lg mb-2 text-center">שחרר אותיות — שתי אותיות זהות מתמזגות לאות הבאה!</p>
-      <div className="bg-white rounded-2xl p-5 shadow-md mb-8 max-w-xs w-full">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">👆</span>
-            <span className="text-gray-700">לחץ עמודה כדי להוריד אות</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🔤</span>
-            <span className="text-gray-700">שתי זהות מתמזגות: א+א←ב</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🏆</span>
-            <span className="text-gray-700">הגע לאות {WIN_LETTER} ({WIN_LETTER_NAME}) כדי לנצח!</span>
-          </div>
-        </div>
-      </div>
-      <button
-        onClick={onStart}
-        className="bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all"
-      >
-        התחל! 🔤
-      </button>
-    </div>
+    <MenuScreen
+      emoji="א"
+      title="מיזוג אותיות"
+      description="שחרר אותיות — שתי אותיות זהות מתמזגות לאות הבאה!"
+      titleColor="text-blue-800 dark:text-blue-200"
+      gradientClass={GRADIENT}
+      buttonClass={BUTTON}
+      startLabel="התחל! ✨"
+      onStart={onStart}
+    >
+      <MenuRules
+        accentClass="bg-blue-50"
+        items={[
+          '👆 לחץ עמודה כדי להוריד אות',
+          <><span className="font-black text-blue-600 dark:text-blue-300" aria-hidden="true">א</span> שתי זהות מתמזגות: א+א←ב</>,
+          `🏆 הגע לאות ${WIN_LETTER} (${WIN_LETTER_NAME}) כדי לנצח!`,
+        ]}
+      />
+    </MenuScreen>
   );
 }
 
-function LetterMergeResult({ score, won, onRestart }: { score: number; won: boolean; onRestart: () => void }) {
+function LetterMergeResult({ score, won, maxLetter, onRestart }: {
+  score: number; won: boolean; maxLetter: string; onRestart: () => void;
+}) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-blue-100 to-purple-100 p-6" dir="rtl">
-      <div className="text-7xl mb-4">{won ? '🏆' : '😅'}</div>
-      <h2 className="text-3xl font-black text-blue-800 mb-2">{won ? `ניצחת! הגעת לאות ${WIN_LETTER}!` : 'המשחק נגמר'}</h2>
-      <p className="text-blue-600 text-xl font-bold mb-6">ניקוד: {score}</p>
-      <button
-        onClick={onRestart}
-        className="bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all"
-      >
-        שחק שוב! 🔄
-      </button>
-    </div>
+    <GameResultCard
+      emoji={won ? '🏆' : '😅'}
+      title={won ? `ניצחת! הגעת לאות ${WIN_LETTER}!` : 'המשחק נגמר'}
+      gradientClass={GRADIENT}
+      buttonClass={BUTTON}
+      score={score}
+      stats={[
+        { value: score, label: 'ניקוד', bgClass: 'bg-blue-50', textClass: 'text-blue-600', labelClass: 'text-blue-500', countUp: true },
+        { value: maxLetter, label: 'האות הגבוהה', bgClass: 'bg-purple-50', textClass: 'text-purple-600', labelClass: 'text-purple-500' },
+      ]}
+      onRestart={onRestart}
+      restartLabel="שחק שוב! 🔄"
+    />
   );
 }
 
 export default function LetterMergeClient() {
-  const { phase, score, won, startGame, reset } = useLetterMergeGame();
+  const { phase, score, won, maxLetterReached, startGame, reset } = useLetterMergeGame();
   if (phase === 'idle')   return <LetterMergeMenu onStart={startGame} />;
-  if (phase === 'result') return <LetterMergeResult score={score} won={won} onRestart={reset} />;
+  if (phase === 'result') return <LetterMergeResult score={score} won={won} maxLetter={maxLetterReached} onRestart={reset} />;
   return <LetterMergeScreen />;
 }

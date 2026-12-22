@@ -162,7 +162,7 @@ export const genderConfig = defineConfig({
 });
 
 export const finalLettersConfig = defineConfig({
-  gameType: 'final-letters', emoji: '🔤', title: 'אותיות סופיות',
+  gameType: 'final-letters', emoji: 'א', title: 'אותיות סופיות',
   description: 'למד את חמש האותיות הסופיות בעברית!', theme: 'indigo',
   preview: (
     <div className="grid grid-cols-5 gap-1">
@@ -171,7 +171,7 @@ export const finalLettersConfig = defineConfig({
       ))}
     </div>
   ),
-  buttonLabel: '🔤 בואו נלמד!',
+  buttonLabel: '✏️ בואו נלמד!',
   questions: FINAL_LETTER_QUESTIONS, questionsPerGame: QUESTIONS_PER_GAME,
   getChoices: (q) => shuffle([q.answer, ...q.wrongOptions]),
   isCorrect: (c, q) => c === q.answer,

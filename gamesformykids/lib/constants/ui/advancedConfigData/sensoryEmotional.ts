@@ -24,6 +24,7 @@ export const sensoryEmotionalConfigs: Partial<Record<string, GameUIConfig>> = {
     },
     challengeTitle: "איזה קול שמעת?",
     challengeIcon: "🎤🔊🎵🔉",
+    challengeIsSound: true,
     challengeDescription: "חקה את הקול ובחר את התמונה הנכונה!",
     itemLabel: "קול",
     tip: "💡 טיפ: תקשיב בעיון לקול!",

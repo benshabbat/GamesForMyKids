@@ -2,6 +2,7 @@
 import { useFindInScene } from './useFindInScene';
 import SceneCanvas from './components/SceneCanvas';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 
 export default function FindInSceneClient() {
   const {
@@ -12,28 +13,28 @@ export default function FindInSceneClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-sky-800 to-teal-700 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full flex flex-col items-center gap-6">
-          <div className="text-6xl">🔍</div>
-          <h1 className="text-3xl font-extrabold text-teal-800 text-center">מצא בסצנה</h1>
-          <p className="text-center text-gray-600 leading-relaxed">
-            האזן לרמז, מצא את החפצים הנסתרים בתוך 60 שניות!
-          </p>
-          <div className="flex flex-col gap-3 w-full">
-            <p className="text-sm font-bold text-gray-500 text-center">בחר מיקום:</p>
-            {scenes.map(s => (
-              <button
-                key={s.id}
-                onClick={() => handleStart(s.id)}
-                className="w-full bg-gradient-to-r from-teal-700 to-sky-700 hover:from-teal-800 hover:to-sky-800 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
-              >
-                <span className="text-3xl">{s.emoji}</span>
-                <span>{s.title}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🔍"
+        title="מצא בסצנה"
+        description="האזן לרמז, מצא את החפצים הנסתרים בתוך 60 שניות!"
+        gradientClass="from-teal-50 to-sky-100"
+        titleColor="text-teal-800 dark:text-teal-300"
+      >
+        <p className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-3">בחר מיקום:</p>
+        <MenuOptions
+          items={scenes}
+          onSelect={(s) => handleStart(s.id)}
+          getKey={(s) => s.id}
+          className="flex flex-col gap-3"
+          itemClassName="w-full bg-gradient-to-r from-teal-700 to-sky-700 hover:from-teal-800 hover:to-sky-800 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+          renderItem={(s) => (
+            <>
+              <span className="text-3xl">{s.emoji}</span>
+              <span>{s.title}</span>
+            </>
+          )}
+        />
+      </MenuScreen>
     );
   }
 

@@ -4,19 +4,21 @@ import { useCharityCoinGame } from './useCharityCoinGame';
 import CharityGameHeader from './components/CharityGameHeader';
 import CharityCoin from './components/CharityCoin';
 import CharityBasket from './components/CharityBasket';
-import GameControls from './components/GameControls';
 import GameAreaBackground from './components/GameAreaBackground';
 import TzedakahGameInstructions from './components/TzedakahGameInstructions';
+import TzedakahMenu from './components/TzedakahMenu';
+import TzedakahResult from './components/TzedakahResult';
 
 const CharityCoinGame = () => {
-  const { gameWidth, gameHeight, handleMouseMove, handleTouchMove, coins } = useCharityCoinGame();
+  const { gameWidth, gameHeight, handleMouseMove, handleTouchMove, coins, gameStarted, gameTime } = useCharityCoinGame();
+
+  if (!gameStarted) return gameTime > 0 ? <TzedakahMenu /> : <TzedakahResult />;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-100 via-blue-100 to-indigo-200 p-2 md:p-4">
       <div className="max-w-6xl mx-auto">
 
         <CharityGameHeader />
-        <GameControls />
 
         <div className="flex justify-center">
           <div

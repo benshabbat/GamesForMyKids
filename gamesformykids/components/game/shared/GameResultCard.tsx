@@ -38,6 +38,9 @@ export interface ResultAction {
 
 const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(' ');
 
+/** Grid columns by stat count; anything else gets two. */
+const STAT_COLUMNS: Record<number, string> = { 1: 'grid-cols-1', 3: 'grid-cols-3' };
+
 /** A div with the given classes, or nothing around the children when the classes are ''. */
 function Wrap({ className, children }: { className: string; children: ReactNode }) {
   return className ? <div className={className}>{children}</div> : <Fragment>{children}</Fragment>;
@@ -65,7 +68,7 @@ interface Props {
   /** Inline background of the frame, for gradients Tailwind can't express. */
   bgStyle?: CSSProperties;
   classes?: ResultClasses;
-  /** Stat cells shown after `children`. Two or four make two columns, three make three. */
+  /** Stat cells shown after `children`. One fills the row, two or four make two columns, three make three. */
   stats?: ResultStat[];
   /** Colour classes of the restart button (drawn as a left gradient on `page`). */
   buttonClass?: string;
@@ -135,7 +138,7 @@ export default function GameResultCard({
   const showConfetti = celebrate ?? (variant === 'page' && showCelebration);
   const showBanner = isNewRecord && (!countStat || counter.done);
   // Plain stats sit in a row; the card variants lay them out on a grid.
-  const statsClass = classes.stats ?? (variant === 'plain' ? p.stats : cx(p.stats, stats?.length === 3 ? 'grid-cols-3' : 'grid-cols-2'));
+  const statsClass = classes.stats ?? (variant === 'plain' ? p.stats : cx(p.stats, STAT_COLUMNS[stats?.length ?? 0] ?? 'grid-cols-2'));
   const buttons = actions ?? [
     { label: restartLabel, onClick: onRestart, className: cx(p.button, buttonClass) },
     ...(secondaryAction ? [{ ...secondaryAction, className: secondaryAction.className ?? p.secondary }] : []),

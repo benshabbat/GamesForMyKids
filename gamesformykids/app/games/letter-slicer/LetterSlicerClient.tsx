@@ -4,9 +4,10 @@ import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/componen
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 
 const THEME: ArcadeTheme = {
-  bgClass: 'bg-linear-to-br from-slate-900 via-indigo-950 to-slate-900',
-  mutedClass: 'text-indigo-300',
-  buttonClass: 'bg-linear-to-r from-indigo-500 to-purple-500 text-white',
+  gradientClass: 'from-slate-100 to-indigo-200',
+  buttonClass: 'from-indigo-600 to-purple-700',
+  accentClass: 'text-indigo-800 dark:text-indigo-300',
+  cellClass: 'bg-indigo-50',
 };
 
 export default function LetterSlicerClient() {
@@ -31,13 +32,14 @@ export default function LetterSlicerClient() {
         startLabel="התחל! ✂️"
         onStart={() => startGame(diff)}
       >
-        <p className="text-indigo-300 mb-3 font-semibold">בחר רמת קושי:</p>
-        <div className="flex gap-3 mb-6">
+        <p className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">בחר רמת קושי:</p>
+        <div className="flex flex-wrap justify-center gap-2">
           {(['slow', 'medium', 'fast'] as Difficulty[]).map(d => (
             <button
               key={d}
               onClick={() => setDiff(d)}
-              className={`px-4 py-2 rounded-xl font-bold text-sm transition-all ${diff === d ? 'bg-indigo-500 text-white scale-110' : 'bg-white/20 text-white hover:bg-white/30'}`}
+              aria-pressed={diff === d}
+              className={`px-4 py-2 min-h-11 rounded-xl font-bold text-sm transition-all ${diff === d ? 'bg-indigo-600 text-white scale-110' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-gray-700 dark:text-gray-100'}`}
             >
               {d === 'slow' ? '🐢 איטי' : d === 'medium' ? '🚶 בינוני' : '🐇 מהיר'}
             </button>

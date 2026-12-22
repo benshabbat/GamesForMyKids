@@ -3,56 +3,57 @@ import { useIsraelMap } from './useIsraelMap';
 import { LOCATIONS } from './data/locations';
 import IsraelSVG from './components/IsraelSVG';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 const QUESTIONS_PER_GAME = 10;
+
+const LEVELS = [
+  { level: 1, label: '🏙️ ערים', buttonClass: 'from-blue-600 to-blue-700' },
+  { level: 2, label: '🌊 טבע ואזורים', buttonClass: 'from-teal-600 to-teal-700' },
+] as const;
 
 export default function IsraelMapClient() {
   const { phase, current, foundIds, score, total, lastResult, feedback, startGame, handleTap, resetGame } = useIsraelMap();
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-100 to-teal-100 flex flex-col items-center justify-center p-6">
-        <div className="text-6xl mb-4">🗺️</div>
-        <h1 className="text-3xl font-bold text-blue-900 mb-2">מפת ישראל</h1>
-        <p className="text-blue-700 mb-8 text-center">לחץ על המקום הנכון במפה!</p>
-        <div className="flex flex-col gap-4 w-full max-w-xs">
-          <button
-            onClick={() => startGame(1)}
-            className="bg-blue-600 text-white py-4 rounded-2xl font-bold text-xl shadow-lg hover:bg-blue-700 transition-colors"
-          >
-            🏙️ ערים
-          </button>
-          <button
-            onClick={() => startGame(2)}
-            className="bg-teal-600 text-white py-4 rounded-2xl font-bold text-xl shadow-lg hover:bg-teal-700 transition-colors"
-          >
-            🌊 טבע ואזורים
-          </button>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🗺️"
+        title="מפת ישראל"
+        description="לחץ על המקום הנכון במפה!"
+        gradientClass="from-blue-100 to-teal-100"
+        titleColor="text-blue-900 dark:text-blue-200"
+      >
+        <MenuOptions
+          items={LEVELS}
+          onSelect={(l) => startGame(l.level)}
+          className="flex flex-col gap-3"
+          itemClassName={(l) => `${MENU_LOOKS.card.button} ${l.buttonClass}`}
+          renderItem={(l) => l.label}
+          getKey={(l) => l.level}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'result') {
     const pct = Math.round((score / QUESTIONS_PER_GAME) * 100);
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-100 to-teal-100 flex items-center justify-center p-6">
-        <GameResultCard
-          emoji="🗺️"
-          title="סיימת את מסע ישראל!"
-          gradientClass="from-blue-400 to-teal-500"
-          buttonClass="bg-blue-600 hover:bg-blue-700"
-          onRestart={resetGame}
-          restartLabel="שחק שוב"
-          score={score}
-          scorePercent={pct}
-        >
-          <p className="text-center text-blue-700 font-medium mt-2">
-            מצאת {score} מתוך {QUESTIONS_PER_GAME} מקומות בניסיון הראשון!
-          </p>
-        </GameResultCard>
-      </div>
+      <GameResultCard
+        emoji="🗺️"
+        title="סיימת את מסע ישראל!"
+        gradientClass="from-blue-100 to-teal-100"
+        buttonClass="from-blue-600 to-teal-600"
+        onRestart={resetGame}
+        restartLabel="שחק שוב"
+        score={score}
+        scorePercent={pct}
+      >
+        <p className="text-center text-blue-700 dark:text-blue-300 font-medium">
+          מצאת {score} מתוך {QUESTIONS_PER_GAME} מקומות בניסיון הראשון!
+        </p>
+      </GameResultCard>
     );
   }
 

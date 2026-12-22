@@ -1,5 +1,6 @@
 'use client';
 import { useJokesBrowser } from './useJokesBrowser';
+import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
 import { JOKE_CATEGORY_LABELS, JOKE_CATEGORY_COLORS, type JokeCategory } from '@/lib/constants/jokes';
 
 const CATEGORIES: JokeCategory[] = ['animals', 'school', 'food'];
@@ -12,23 +13,22 @@ export default function JokesBrowserClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4"
-        style={{ background: 'linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%)' }}
-        dir="rtl">
-        <div className="w-full max-w-sm space-y-6 text-center">
-          <div className="text-7xl animate-bounce">😂</div>
-          <h1 className="text-3xl font-extrabold text-yellow-800">ספריית בדיחות</h1>
-          <p className="text-gray-600">בחר קטגוריה ותצחק!</p>
-          <div className="space-y-3">
-            {CATEGORIES.map((cat) => (
-              <button key={cat} onClick={() => selectCategory(cat)}
-                className={`w-full bg-linear-to-br ${JOKE_CATEGORY_COLORS[cat]} text-white font-bold py-4 rounded-2xl shadow-lg text-xl active:scale-95 transition-transform`}>
-                {JOKE_CATEGORY_LABELS[cat]}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="😂"
+        animateEmoji
+        title="ספריית בדיחות"
+        description="בחר קטגוריה ותצחק!"
+        gradientClass="from-yellow-100 to-green-100"
+        titleColor="text-yellow-800 dark:text-yellow-300"
+      >
+        <MenuOptions
+          items={CATEGORIES}
+          onSelect={(cat) => selectCategory(cat)}
+          className="flex flex-col gap-3"
+          itemClassName={(cat) => `${MENU_LOOKS.card.button} shadow-lg ${JOKE_CATEGORY_COLORS[cat]}`}
+          renderItem={(cat) => JOKE_CATEGORY_LABELS[cat]}
+        />
+      </MenuScreen>
     );
   }
 

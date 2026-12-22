@@ -13,12 +13,12 @@ export default function DamkaResultScreen() {
     <GameResultCard
       emoji={phase === 'won' ? '🎉' : phase === 'draw' ? '🤝' : '😢'}
       title={phase === 'won' ? 'ניצחת!' : phase === 'draw' ? 'תיקו!' : 'המחשב ניצח!'}
-      gradientClass="from-amber-50 to-yellow-100"
-      buttonClass="from-amber-400 to-orange-500"
+      gradientClass="from-amber-50 to-orange-100"
+      buttonClass="from-amber-600 to-orange-700"
       onRestart={startGame}
       restartLabel="🔄 שחק שוב"
     >
-      <div className="flex gap-6 text-gray-700 text-xl font-semibold justify-center">
+      <div className="flex gap-6 text-gray-700 dark:text-gray-200 text-xl font-semibold justify-center">
         <span>🔴 אתה: {playerScore}</span>
         <span>⚪ מחשב: {computerScore}</span>
       </div>

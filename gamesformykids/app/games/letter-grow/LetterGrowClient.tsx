@@ -4,7 +4,12 @@ import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/componen
 import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 import LivesDisplay from '@/components/game/shared/LivesDisplay';
 
-const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-indigo-950 to-purple-900', mutedClass: 'text-purple-200' };
+const THEME: ArcadeTheme = {
+  gradientClass: 'from-indigo-100 to-purple-200',
+  buttonClass: 'from-indigo-600 to-purple-700',
+  accentClass: 'text-indigo-800 dark:text-indigo-300',
+  cellClass: 'bg-indigo-50',
+};
 
 export default function LetterGrowClient() {
   const {
@@ -54,7 +59,7 @@ export default function LetterGrowClient() {
         subtitle={`גידלת ${score} מתוך ${ROUNDS_PER_GAME} מילים!`}
         stats={[
           { value: score, label: 'מילים שגדלו' },
-          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-400' },
+          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-green-600' },
         ]}
         onRestart={startGame}
       />

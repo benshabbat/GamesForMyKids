@@ -4,7 +4,12 @@ import { PERFECT_POINTS, GOOD_POINTS } from './drumsConstants';
 import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/components/game/shared/ArcadeResultPanel';
 import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 
-const THEME: ArcadeTheme = { bgClass: 'bg-linear-to-b from-slate-900 to-indigo-900', mutedClass: 'text-indigo-200' };
+const THEME: ArcadeTheme = {
+  gradientClass: 'from-slate-100 to-indigo-200',
+  buttonClass: 'from-indigo-600 to-violet-700',
+  accentClass: 'text-indigo-800 dark:text-indigo-300',
+  cellClass: 'bg-indigo-50',
+};
 
 export default function DrumsClient() {
   const {
@@ -24,10 +29,10 @@ export default function DrumsClient() {
         startLabel="🎮 התחל לתפוף!"
         onStart={startGame}
       >
-        <div className="flex gap-6 mb-6 text-center text-sm">
-          <div><div className="text-green-400 font-bold text-lg">{PERFECT_POINTS}</div><div className="text-indigo-300">מושלם</div></div>
-          <div><div className="text-yellow-400 font-bold text-lg">{GOOD_POINTS}</div><div className="text-indigo-300">טוב</div></div>
-          <div><div className="text-gray-400 font-bold text-lg">0</div><div className="text-indigo-300">פספסת</div></div>
+        <div className="flex justify-center gap-6 text-center text-sm">
+          <div><div className="text-green-600 font-bold text-lg">{PERFECT_POINTS}</div><div className="text-gray-600 dark:text-gray-300">מושלם</div></div>
+          <div><div className="text-amber-600 font-bold text-lg">{GOOD_POINTS}</div><div className="text-gray-600 dark:text-gray-300">טוב</div></div>
+          <div><div className="text-gray-500 dark:text-gray-400 font-bold text-lg">0</div><div className="text-gray-600 dark:text-gray-300">פספסת</div></div>
         </div>
       </ArcadeMenuPanel>
     );
@@ -43,7 +48,7 @@ export default function DrumsClient() {
         subtitle={`ניקוד סופי: ${score} נקודות`}
         stats={[
           { value: score, label: 'נקודות' },
-          { value: `${cleanWords}/${WORDS_PER_GAME}`, label: 'מילים בלי פספוס', valueClass: 'text-green-400' },
+          { value: `${cleanWords}/${WORDS_PER_GAME}`, label: 'מילים בלי פספוס', valueClass: 'text-green-600' },
         ]}
         onRestart={startGame}
       />

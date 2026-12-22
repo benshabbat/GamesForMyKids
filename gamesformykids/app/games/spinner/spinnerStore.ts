@@ -12,7 +12,7 @@ const PRESETS: Record<SegmentPreset, string[]> = {
 };
 
 export const PRESET_LABELS: Record<SegmentPreset, string> = {
-  letters: '🔤 אותיות',
+  letters: '✏️ אותיות',
   numbers: '🔢 מספרים',
   colors: '🎨 צבעים',
   animals: '🐾 חיות',

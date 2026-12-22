@@ -18,6 +18,8 @@ interface QuizThemeConfig {
   gradient: string;
   /** primary text color, e.g. 'text-green-700' */
   text: string;
+  /** the same colour on the dark card, e.g. 'dark:text-green-300' */
+  textDark: string;
   /** score badge classes, e.g. 'bg-green-100 text-green-700' */
   badge: string;
   /** progress bar fill, e.g. 'bg-green-500' */
@@ -34,6 +36,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   green: {
     gradient:    'from-green-50 to-emerald-100',
     text:        'text-green-700',
+    textDark:    'dark:text-green-300',
     badge:       'bg-green-100 text-green-700',
     progress:    'bg-green-500',
     card:        'bg-green-50',
@@ -43,6 +46,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   blue: {
     gradient:    'from-blue-50 to-cyan-100',
     text:        'text-blue-700',
+    textDark:    'dark:text-blue-300',
     badge:       'bg-blue-100 text-blue-700',
     progress:    'bg-blue-500',
     card:        'bg-blue-50',
@@ -52,6 +56,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   purple: {
     gradient:    'from-purple-50 to-indigo-100',
     text:        'text-purple-700',
+    textDark:    'dark:text-purple-300',
     badge:       'bg-purple-100 text-purple-700',
     progress:    'bg-purple-500',
     card:        'bg-purple-50',
@@ -61,6 +66,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   teal: {
     gradient:    'from-teal-50 to-cyan-100',
     text:        'text-teal-700',
+    textDark:    'dark:text-teal-300',
     badge:       'bg-teal-100 text-teal-700',
     progress:    'bg-teal-500',
     card:        'bg-teal-50',
@@ -70,6 +76,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   rose: {
     gradient:    'from-rose-50 to-pink-100',
     text:        'text-rose-700',
+    textDark:    'dark:text-rose-300',
     badge:       'bg-rose-100 text-rose-700',
     progress:    'bg-rose-500',
     card:        'bg-rose-50',
@@ -79,6 +86,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   indigo: {
     gradient:    'from-indigo-50 to-blue-100',
     text:        'text-indigo-700',
+    textDark:    'dark:text-indigo-300',
     badge:       'bg-indigo-100 text-indigo-700',
     progress:    'bg-indigo-500',
     card:        'bg-indigo-50',
@@ -88,6 +96,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   amber: {
     gradient:    'from-amber-50 to-yellow-100',
     text:        'text-amber-700',
+    textDark:    'dark:text-amber-300',
     badge:       'bg-amber-100 text-amber-700',
     progress:    'bg-amber-500',
     card:        'bg-amber-50',
@@ -97,6 +106,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   orange: {
     gradient:    'from-orange-50 to-red-100',
     text:        'text-orange-700',
+    textDark:    'dark:text-orange-300',
     badge:       'bg-orange-100 text-orange-700',
     progress:    'bg-orange-500',
     card:        'bg-orange-50',
@@ -106,6 +116,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   violet: {
     gradient:    'from-violet-50 to-purple-100',
     text:        'text-violet-700',
+    textDark:    'dark:text-violet-300',
     badge:       'bg-violet-100 text-violet-700',
     progress:    'bg-violet-500',
     card:        'bg-violet-50',
@@ -115,6 +126,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   sky: {
     gradient:    'from-sky-50 to-blue-100',
     text:        'text-sky-700',
+    textDark:    'dark:text-sky-300',
     badge:       'bg-sky-100 text-sky-700',
     progress:    'bg-sky-500',
     card:        'bg-sky-50',
@@ -124,6 +136,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   red: {
     gradient:    'from-red-50 to-pink-100',
     text:        'text-red-700',
+    textDark:    'dark:text-red-300',
     badge:       'bg-red-100 text-red-700',
     progress:    'bg-red-500',
     card:        'bg-red-50',
@@ -133,6 +146,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   emerald: {
     gradient:    'from-emerald-50 to-green-100',
     text:        'text-emerald-700',
+    textDark:    'dark:text-emerald-300',
     badge:       'bg-emerald-100 text-emerald-700',
     progress:    'bg-emerald-500',
     card:        'bg-emerald-50',
@@ -142,6 +156,7 @@ export const QUIZ_THEMES: Record<QuizTheme, QuizThemeConfig> = {
   cyan: {
     gradient:    'from-cyan-50 to-indigo-100',
     text:        'text-cyan-700',
+    textDark:    'dark:text-cyan-300',
     badge:       'bg-cyan-100 text-cyan-700',
     progress:    'bg-cyan-500',
     card:        'bg-cyan-50',

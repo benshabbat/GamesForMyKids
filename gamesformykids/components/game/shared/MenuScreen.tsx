@@ -35,6 +35,9 @@ export interface MenuScreenProps {
   footer?: ReactNode;
 }
 
+/** Only a pictograph leads the default start label: a letter icon ("א") would read as a word. */
+const LEADS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
+
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
 
 /** The one menu/start screen: emoji, title, description, picker slot and start button. */
@@ -71,12 +74,12 @@ export default function MenuScreen({
 
   const content = (
     <>
-      {look.header ? <div className={look.header}>{heading}</div> : heading}
+      {heading}
       {children && (look.body ? <div className={look.body}>{children}</div> : children)}
       {!children && onStart && look.spacer && <div className={look.spacer} />}
       {onStart && (
         <button onClick={onStart} className={cx(look.button, buttonClass)}>
-          {startLabel ?? `${typeof emoji === 'string' ? `${emoji} ` : ''}התחל!`}
+          {startLabel ?? `${typeof emoji === 'string' && LEADS_WITH_EMOJI.test(emoji) ? `${emoji} ` : ''}התחל!`}
         </button>
       )}
       {footer}
@@ -135,5 +138,21 @@ export function MenuOptions<T>({ items, onSelect, className, itemClassName, rend
         </button>
       ))}
     </div>
+  );
+}
+
+interface MenuRulesProps {
+  /** One line each: the short "how to play" of the game. */
+  items: readonly ReactNode[];
+  /** The box's light background in the game's accent, e.g. "bg-emerald-50". */
+  accentClass?: string;
+}
+
+/** The "how to play" list inside a menu card (pass it as a child of MenuScreen). */
+export function MenuRules({ items, accentClass = 'bg-gray-50' }: MenuRulesProps) {
+  return (
+    <ul className={cx(accentClass, 'dark:bg-gray-700/50 rounded-2xl p-4 text-sm text-gray-600 dark:text-gray-300 space-y-1.5')}>
+      {items.map((item, i) => <li key={i}>{item}</li>)}
+    </ul>
   );
 }

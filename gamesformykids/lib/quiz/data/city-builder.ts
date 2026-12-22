@@ -35,8 +35,8 @@ export const CITY_BUILDER_QUESTIONS: CityBuilderQuestion[] = [
   { id: 21, question: 'מה ההפך של "גדול"?', answer: 'קטן', emoji: '📏', wrongOptions: ['עגול', 'שמן', 'חזק'], category: 'שפה' },
   { id: 22, question: 'מה ההפך של "יום"?', answer: 'לילה', emoji: '🕒', wrongOptions: ['שמש', 'ענן', 'שחר'], category: 'שפה' },
   { id: 23, question: 'מה ההפך של "חם"?', answer: 'קר', emoji: '🌡️', wrongOptions: ['רטוב', 'שקט', 'גדול'], category: 'שפה' },
-  { id: 24, question: 'כמה אותיות יש באלפבית העברי?', answer: 'עשרים ושתיים', emoji: '🔤', wrongOptions: ['עשרים', 'עשרים וארבע', 'שמונה עשרה'], category: 'שפה' },
-  { id: 25, question: 'איזו אות באה ראשונה באלפבית?', answer: 'אלף', emoji: '🔤', wrongOptions: ['בית', 'גימל', 'דלת'], category: 'שפה' },
+  { id: 24, question: 'כמה אותיות יש באלפבית העברי?', answer: 'עשרים ושתיים', emoji: '✏️', wrongOptions: ['עשרים', 'עשרים וארבע', 'שמונה עשרה'], category: 'שפה' },
+  { id: 25, question: 'איזו אות באה ראשונה באלפבית?', answer: 'אלף', emoji: '✏️', wrongOptions: ['בית', 'גימל', 'דלת'], category: 'שפה' },
   // ידע כללי לילדים
   { id: 26, question: 'מה עושים כשיש אש?', answer: 'מתקשרים ל-102', emoji: '🚒', wrongOptions: ['שותים מים', 'ישנים', 'מחכים'], category: 'בטיחות' },
   { id: 27, question: 'כמה שנות לימוד בבית ספר יסודי?', answer: 'שש', emoji: '🏫', wrongOptions: ['ארבע', 'שמונה', 'שלוש'], category: 'ידע כללי' },

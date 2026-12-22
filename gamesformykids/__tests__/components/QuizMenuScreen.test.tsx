@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen } from '@testing-library/react';
 import { QuizMenuScreen } from '@/components/game/quiz/QuizMenuScreen';
+
+// The menu card's home link reads the router.
+vi.mock('next/navigation', () => ({ useRouter: () => ({ back: vi.fn(), push: vi.fn() }) }));
 
 afterEach(cleanup);
 
@@ -21,5 +24,10 @@ describe('QuizMenuScreen start button', () => {
   it('puts the game emoji before a plain label', () => {
     render(<QuizMenuScreen emoji="🔤" title="ניקוד חי" description="" theme="violet" buttonLabel="בואו נתחיל!" onStart={() => {}} />);
     expect(startButton().textContent?.trim()).toBe('🔤 בואו נתחיל!');
+  });
+
+  it('does not put a letter icon (not an emoji) in front of the label', () => {
+    render(<QuizMenuScreen emoji="אָ" title="ניקוד חי" description="" theme="violet" buttonLabel="בואו נתחיל!" onStart={() => {}} />);
+    expect(startButton().textContent?.trim()).toBe('בואו נתחיל!');
   });
 });

@@ -36,6 +36,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 const shownQuestion = () => {
@@ -107,6 +108,10 @@ describe('soccer game', () => {
   });
 
   it('plays through to the result screen and saves the result once', async () => {
+    // The shared result card's celebration asks for the reduced-motion preference.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {},
+    }));
     await startGame();
     for (let i = 0; i < QUESTIONS_PER_GAME; i++) {
       answerCurrent(true);

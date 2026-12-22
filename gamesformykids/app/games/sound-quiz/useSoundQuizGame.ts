@@ -4,6 +4,7 @@ import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
 import { SOUND_CLIPS, type SoundCategory, type SoundClip } from './data/soundClips';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { playSoundFile, preloadSoundFiles, stopSoundFile } from '@/lib/utils/audio/playSoundFile';
 import { shuffle } from '@/lib/utils';
 import { useTimeout } from '@/hooks/shared/useTimeout';
 
@@ -40,25 +41,31 @@ export function useSoundQuizGame() {
     setChoicesRevealed(false);
   }, [current]);
 
+  // A sound still playing must not run on into the next game or page.
+  useEffect(() => stopSoundFile, []);
+
   const startGame = useCallback((cat: SoundCategory | 'all') => {
     advanceTimer.clear();
     setCategory(cat);
-    begin(buildRounds(poolFor(cat)));
+    const rounds = buildRounds(poolFor(cat));
+    preloadSoundFiles(rounds.map((round) => round.clip.sound.file));
+    begin(rounds);
   }, [begin, advanceTimer]);
 
   const playSound = useCallback(() => {
     if (!current) return;
     setChoicesRevealed(true);
-    speakHebrew(current.clip.soundText);
+    void playSoundFile(current.clip.sound);
   }, [current]);
 
   const replaySound = useCallback(() => {
     if (!current) return;
-    speakHebrew(current.clip.soundText);
+    void playSoundFile(current.clip.sound);
   }, [current]);
 
   const selectAnswer = useCallback((clip: SoundClip) => {
     if (!current) return;
+    stopSoundFile();
     const correct = clip.id === current.clip.id;
     answer(clip.id, correct);
     const spokenName = current.clip.nameNikud ?? current.clip.name;
@@ -68,7 +75,10 @@ export function useSoundQuizGame() {
 
   const restart = useCallback(() => {
     advanceTimer.clear();
-    reset(buildRounds(poolFor(category)));
+    stopSoundFile();
+    const rounds = buildRounds(poolFor(category));
+    preloadSoundFiles(rounds.map((round) => round.clip.sound.file));
+    reset(rounds);
   }, [reset, advanceTimer, category]);
 
   return { phase, current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart };

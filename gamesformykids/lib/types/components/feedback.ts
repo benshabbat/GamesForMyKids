@@ -30,13 +30,6 @@ export interface TipsBoxProps {
   description?: string; // For single tip compatibility
 }
 
-export interface SimpleGameInstructionsProps {
-  title: string;
-  instructions: string[];
-  showSteps?: boolean;
-  variant?: 'simple' | 'detailed';
-}
-
 /**
  * Props GameChallengeSection hands every challenge box: the round's item and
  * what the box needs from the game reader.

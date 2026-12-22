@@ -23,7 +23,7 @@ interface TimedMathStore<Level, Q> {
 }
 
 // Full class strings so Tailwind keeps them.
-const LEVEL_COLS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 5: 'sm:grid-cols-5' } as const;
+const LEVEL_COLS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5' } as const;
 const LEVEL_GAP = { 2: 'gap-2', 3: 'gap-3', 4: 'gap-4', 6: 'gap-6' } as const;
 
 export interface TimedMathConfig<Level, Q extends { answer: number; choices: number[] }> {
@@ -95,7 +95,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
           onSelect={(lv) => startGame(lv)}
           renderItem={config.renderLevelItem}
           itemClassName={config.levelButtonClass}
-          className={`grid grid-cols-2 ${LEVEL_COLS[config.levelColumns ?? 2]} ${LEVEL_GAP[config.levelGap ?? 3]}`}
+          className={`grid ${LEVEL_COLS[config.levelColumns ?? 2]} ${LEVEL_GAP[config.levelGap ?? 3]}`}
         />
         {config.menuFooter}
       </MenuScreen>

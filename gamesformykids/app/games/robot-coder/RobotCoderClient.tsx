@@ -3,6 +3,7 @@ import { useRobotCoder } from './useRobotCoder';
 import RobotGrid from './components/RobotGrid';
 import CommandStrip from './components/CommandStrip';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen from '@/components/game/shared/MenuScreen';
 
 export default function RobotCoderClient() {
   const {
@@ -14,27 +15,23 @@ export default function RobotCoderClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full flex flex-col items-center gap-6">
-          <div className="text-6xl">🤖</div>
-          <h1 className="text-3xl font-extrabold text-indigo-800 text-center">תכנת את הרובוט</h1>
-          <p className="text-center text-gray-600 leading-relaxed">
-            הכנס פקודות לרובוט, הרץ אותו — ואסוף אותיות עברית לפי הסדר!
-          </p>
-          <div className="bg-indigo-50 rounded-2xl p-4 text-sm text-indigo-700 text-right w-full">
-            <p>↑ ↓ ← → לתנועה</p>
-            <p>לחץ על חץ להוספה לפס הפקודות</p>
-            <p>לחץ על פקודה בפס להסרתה</p>
-            <p>לחץ &quot;הרץ!&quot; להפעלה</p>
-          </div>
-          <button
-            onClick={startGame}
-            className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-extrabold text-xl rounded-2xl py-4 transition active:scale-95 shadow-md"
-          >
-            🤖 בואו נתכנת!
-          </button>
+      <MenuScreen
+        emoji="🤖"
+        title="תכנת את הרובוט"
+        description="הכנס פקודות לרובוט, הרץ אותו — ואסוף אותיות עברית לפי הסדר!"
+        gradientClass="from-indigo-50 to-purple-100"
+        titleColor="text-indigo-800 dark:text-indigo-300"
+        buttonClass="from-indigo-500 to-purple-600"
+        onStart={startGame}
+        startLabel="🤖 בואו נתכנת!"
+      >
+        <div className="bg-indigo-50 dark:bg-gray-700 rounded-2xl p-4 text-sm text-indigo-700 dark:text-indigo-200 text-start space-y-1">
+          <p>↑ ↓ ← → לתנועה</p>
+          <p>לחץ על חץ להוספה לפס הפקודות</p>
+          <p>לחץ על פקודה בפס להסרתה</p>
+          <p>לחץ &quot;הרץ!&quot; להפעלה</p>
         </div>
-      </div>
+      </MenuScreen>
     );
   }
 
@@ -63,27 +60,25 @@ export default function RobotCoderClient() {
 
   if (phase === 'fail') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-100 to-orange-100 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 max-w-sm w-full flex flex-col items-center gap-4">
-          <div className="text-5xl">😅</div>
-          <h2 className="text-2xl font-bold text-red-700">לא הצלחנו הפעם!</h2>
-          <p className="text-gray-600 text-center">
+      <GameResultCard
+        emoji="😅"
+        title="לא הצלחנו הפעם!"
+        gradientClass="from-red-50 to-orange-100"
+        buttonClass="from-indigo-500 to-purple-600"
+        onRestart={resetLevel}
+        restartLabel="נסה שוב"
+        secondaryAction={{ label: 'חזור לתפריט', onClick: resetGame }}
+        celebrate={false}
+      >
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-gray-600 dark:text-gray-300 text-center">
             הרובוט לא אסף את <strong>{level.targetWord}</strong> בסדר הנכון.
           </p>
-          <p className="text-sm text-amber-600 bg-amber-50 rounded-xl px-4 py-2">
+          <p className="text-sm text-amber-700 bg-amber-50 rounded-xl px-4 py-2">
             💡 {level.hint}
           </p>
-          <button
-            onClick={resetLevel}
-            className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-lg rounded-2xl py-3 transition active:scale-95"
-          >
-            נסה שוב
-          </button>
-          <button onClick={resetGame} className="text-sm text-gray-400 underline">
-            חזור לתפריט
-          </button>
         </div>
-      </div>
+      </GameResultCard>
     );
   }
 

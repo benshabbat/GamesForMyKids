@@ -5,11 +5,10 @@ import { ArcadeMenuPanel, ArcadeResultPanel, type ArcadeTheme } from '@/componen
 import { medalFor, percentOf } from '@/lib/utils/arcadeMedal';
 
 const THEME: ArcadeTheme = {
-  bgClass: 'bg-linear-to-b from-blue-200 to-blue-400',
-  textClass: 'text-blue-900',
-  mutedClass: 'text-blue-800',
-  cardClass: 'bg-white/30',
-  buttonClass: 'bg-purple-600 hover:bg-purple-500 text-white',
+  gradientClass: 'from-sky-100 to-blue-200',
+  buttonClass: 'from-purple-600 to-violet-700',
+  accentClass: 'text-blue-900 dark:text-blue-300',
+  cellClass: 'bg-blue-50',
 };
 
 export default function SlingshotClient() {
@@ -43,8 +42,8 @@ export default function SlingshotClient() {
         title="כל הכבוד, קלעי!"
         subtitle={`ניקוד: ${score} מתוך ${maxScore}`}
         stats={[
-          { value: score, label: 'נקודות', valueClass: 'text-blue-900' },
-          { value: `${pct}%`, label: 'דיוק', valueClass: 'text-blue-900' },
+          { value: score, label: 'נקודות' },
+          { value: `${pct}%`, label: 'דיוק' },
         ]}
         onRestart={startGame}
       />
