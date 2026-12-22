@@ -35,6 +35,8 @@ interface State {
   score: number;
   streak: number;
   alphabet: string[];
+  /** Words already played in this category run, so "מילה נוספת" does not bring one back. */
+  usedWords: string[];
 }
 
 interface Actions {
@@ -48,6 +50,18 @@ function pickRandom<T>(arr: T[]): T {
   return getRandomItem(arr);
 }
 
+/**
+ * A word of the category not played yet in this run. Once all have been played the run starts
+ * over — still never the word just played. (Picking with replacement gave the same word again
+ * right after it was solved, 1 time in 20.)
+ */
+export function pickFreshEntry(words: WordEntry[], usedWords: readonly string[], lastWord: string): WordEntry {
+  const fresh = words.filter((w) => !usedWords.includes(w.word));
+  if (fresh.length > 0) return pickRandom(fresh);
+  const notLast = words.filter((w) => w.word !== lastWord);
+  return pickRandom(notLast.length > 0 ? notLast : words);
+}
+
 export const useHangmanStore = create<State & Actions>((set, get) => ({
   phase: 'menu',
   categoryName: '',
@@ -57,12 +71,13 @@ export const useHangmanStore = create<State & Actions>((set, get) => ({
   score: 0,
   streak: 0,
   alphabet: [...HEBREW_ALPHABET],
+  usedWords: [],
 
   startGame: (categoryName) => {
     const words = WORD_CATEGORIES[categoryName];
     if (!words || words.length === 0) return;
     const entry = pickRandom(words);
-    set({ phase: 'playing', categoryName, entry, guessed: new Set(), wrongCount: 0 });
+    set({ phase: 'playing', categoryName, entry, guessed: new Set(), wrongCount: 0, usedWords: [entry.word] });
   },
 
   guessLetter: (letter) => {
@@ -88,15 +103,18 @@ export const useHangmanStore = create<State & Actions>((set, get) => ({
   },
 
   nextWord: () => {
-    const { categoryName } = get();
+    const { categoryName, usedWords, entry: last } = get();
     const words = WORD_CATEGORIES[categoryName];
     if (!words || words.length === 0) return;
-    const entry = pickRandom(words);
-    set({ phase: 'playing', entry, guessed: new Set(), wrongCount: 0 });
+    const played = usedWords.includes(last.word) ? usedWords : [...usedWords, last.word];
+    const entry = pickFreshEntry(words, played, last.word);
+    // A new run of the category starts once every word has been played.
+    const run = played.length >= words.length ? [] : played;
+    set({ phase: 'playing', entry, guessed: new Set(), wrongCount: 0, usedWords: [...run, entry.word] });
   },
 
   resetGame: () => {
     const cat = pickRandom(CATEGORY_NAMES);
-    set({ phase: 'menu', categoryName: cat, score: 0, streak: 0, guessed: new Set(), wrongCount: 0 });
+    set({ phase: 'menu', categoryName: cat, score: 0, streak: 0, guessed: new Set(), wrongCount: 0, usedWords: [] });
   },
 }));

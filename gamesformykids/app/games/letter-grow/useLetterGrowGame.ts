@@ -31,8 +31,19 @@ export { ROUNDS_PER_GAME, CATCHES_TO_EVOLVE, MAX_LIVES } from './letterGrowConst
 
 let _nextId = 0;
 
+type LetterGrowPhase = 'menu' | 'playing' | 'evolving' | 'result';
+
+/**
+ * The phase the completion tracker sees. The evolve animation between rounds is part of the same
+ * game: a win ends evolving → result, and the tracker only saves on playing → result, so without
+ * this a game the child won (all rounds) was never saved — only a lost one was.
+ */
+export function completionPhaseOf(phase: LetterGrowPhase): string {
+  return phase === 'evolving' ? 'playing' : phase;
+}
+
 export function useLetterGrowGame() {
-  const [phase, setPhase, phaseRef] = useRefState<'menu' | 'playing' | 'evolving' | 'result'>('menu');
+  const [phase, setPhase, phaseRef] = useRefState<LetterGrowPhase>('menu');
   const [lives, setLives] = useState(MAX_LIVES);
   const [catchCount, setCatchCount] = useState(0);
   const [score, setScore] = useState(0);
@@ -194,7 +205,7 @@ export function useLetterGrowGame() {
   const target = roundLettersRef.current[roundIdx];
 
   const { saveGameResultRef } = useGameCompletion('letter-grow');
-  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
+  usePhaseGameCompletion(completionPhaseOf(phase), saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));
 
   return {
     goodCatches, badCatches,

@@ -21,6 +21,7 @@ export function useGameOptions({
   baseCount = 4,
   increment = 1,
   levelThreshold = 3,
+  optionsCount = GAME_CONSTANTS.OPTIONS_COUNT,
   uniqueByField,
   distinctVisuals = false,
 }: UseGameOptionsProps) {
@@ -39,12 +40,12 @@ export function useGameOptions({
 
   const getOptionsForChallenge = (challenge: BaseGameItem) => {
     if (uniqueByField) {
-      return generateUniqueGroupOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, uniqueByField);
+      return generateUniqueGroupOptions(challenge, availableItems, optionsCount, uniqueByField);
     }
     if (distinctVisuals) {
-      return generateVisuallyDistinctOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, 'name');
+      return generateVisuallyDistinctOptions(challenge, availableItems, optionsCount, 'name');
     }
-    return generateGameOptions(challenge, availableItems, GAME_CONSTANTS.OPTIONS_COUNT, 'name');
+    return generateGameOptions(challenge, availableItems, optionsCount, 'name');
   };
 
   return {

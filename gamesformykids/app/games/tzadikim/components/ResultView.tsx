@@ -7,13 +7,15 @@ interface ResultViewProps {
   storyIndex: number;
   totalStories: number;
   score: number;
+  /** Correct answers in this story's quiz — what the stars show. */
+  storyScore: number;
   maxScore: number;
   onNextStory: () => void;
 }
 
-export default function ResultView({ story, storyIndex, totalStories, score, maxScore, onNextStory }: ResultViewProps) {
+export default function ResultView({ story, storyIndex, totalStories, score, storyScore, maxScore, onNextStory }: ResultViewProps) {
   const isLastStory = storyIndex >= totalStories - 1;
-  const starsLit = score % 3 === 0 && score > 0 ? 3 : score % 3;
+  const totalQuestions = story.questions.length;
 
   return (
     <StoryInterludeCard
@@ -33,8 +35,8 @@ export default function ResultView({ story, storyIndex, totalStories, score, max
         <p className="text-amber-700">{story.lesson}</p>
       </div>
       <div className="flex justify-center gap-2 mb-6">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <span key={i} className={`text-4xl ${i < starsLit ? 'opacity-100' : 'opacity-25'}`}>⭐</span>
+        {Array.from({ length: totalQuestions }).map((_, i) => (
+          <span key={i} className={`text-4xl ${i < storyScore ? 'opacity-100' : 'opacity-25'}`}>⭐</span>
         ))}
       </div>
     </StoryInterludeCard>

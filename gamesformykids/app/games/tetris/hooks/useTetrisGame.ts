@@ -55,6 +55,17 @@ export const useTetrisGame = () => {
     prevGameOverRef.current = isGameOver;
   }, [isGameOver, saveGameResultRef]);
 
+  // Hidden tab / app in the background: pause. The drop interval keeps firing there (throttled to
+  // about once a second), so the pieces kept falling and the child came back to a game over.
+  // Resuming is left to the child (the board's pause screen), so it never restarts by surprise.
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.hidden && useTetrisStore.getState().phase === 'playing') togglePause();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [togglePause]);
+
   // לולאת נפילה — תלויה ברמה כדי לעדכן מהירות
   useEffect(() => {
     if (!isPlaying) return;

@@ -1,7 +1,8 @@
 'use client';
+import { useEffect } from 'react';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 import type { StoryTemplate } from '@/lib/quiz/data/storyBuilderData';
-import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 
 interface Props {
   story: StoryTemplate;
@@ -12,6 +13,10 @@ interface Props {
 }
 
 export default function StoryBuilderResult({ story, completedStory, spokenStory, onRestart }: Props) {
+  // The story takes several sentences to read: stop it on "סיפור חדש" and when leaving the game,
+  // or it goes on over the next story's blanks or another page.
+  useEffect(() => cancelSpeech, []);
+
   return (
     <GameResultCard
       emoji="🎉"

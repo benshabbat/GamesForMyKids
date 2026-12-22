@@ -78,7 +78,11 @@ export function useSpotGame() {
     const foundSet = foundRef.current;
     const diff = scene.diffs.find(d => d.index === index);
 
-    if (diff && !foundSet.has(index)) {
+    // A difference already found (shown green with ✓) is not a wrong tap — it used to flash red
+    // and say "no difference here". Nor is any tap in the pause after the last one is found.
+    if ((diff && foundSet.has(index)) || foundSet.size >= scene.diffs.length) return;
+
+    if (diff) {
       const newFound = new Set(foundSet);
       newFound.add(index);
       setFound(newFound);

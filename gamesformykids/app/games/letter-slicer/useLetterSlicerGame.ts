@@ -5,6 +5,7 @@ import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { useCanvasLoop } from '@/hooks/canvas/useCanvasLoop';
 import { useCanvasResize } from '@/hooks/canvas/useCanvasResize';
+import { useTimeout } from '@/hooks/shared/useTimeout';
 import { pointerToCanvas } from '@/hooks/canvas/pointerToCanvas';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { getRandomItem } from '@/lib/utils';
@@ -60,6 +61,10 @@ export function useLetterSlicerGame() {
   const targetAge = useRef(0);
   const flashTimer = useRef(0);
   const successTimer = useRef(0);
+  // The pause between the last heart and the result screen, and the delayed result line: both
+  // owned, so leaving (or going back to the menu) cancels them instead of ending a game later.
+  const endTimer = useTimeout();
+  const endSpeechTimer = useTimeout();
 
   const pickTarget = useCallback(() => {
     const pool = bubblesRef.current;
@@ -77,22 +82,25 @@ export function useLetterSlicerGame() {
     spawnTimer.current = 0; targetTimer.current = 0;
     flashTimer.current = 0; successTimer.current = 0;
     diffRef.current = d;
+    endTimer.clear(); endSpeechTimer.clear();
     setPhase('playing'); setHearts(HEARTS_MAX); setScore(0); setTarget(''); setDiff(d);
-  }, [setPhase]);
+  }, [setPhase, endTimer, endSpeechTimer]);
 
   const backToMenu = useCallback(() => {
     bubblesRef.current = []; popsRef.current = []; targetRef.current = '';
+    endTimer.clear(); endSpeechTimer.clear();
     setTarget('');
     setPhase('menu');
-  }, [setPhase]);
+  }, [setPhase, endTimer, endSpeechTimer]);
 
   const endGame = useCallback(() => {
     setPhase('result');
-    setTimeout(() => speakHebrew(`כָּל הַכָּבוֹד! קִבַּלְתָּ ${scoreRef.current} נְקֻדּוֹת!`, { interrupt: true }), 300);
-  }, [setPhase]);
+    endSpeechTimer.set(() => speakHebrew(`כָּל הַכָּבוֹד! קִבַּלְתָּ ${scoreRef.current} נְקֻדּוֹת!`, { interrupt: true }), 300);
+  }, [setPhase, endSpeechTimer]);
 
   const canvasRef = useCanvasLoop(useCallback((ctx: CanvasRenderingContext2D, dt: number) => {
-    if (phaseRef.current !== 'playing') return;
+    // Freeze on the last frame once the hearts are gone (no new target is picked and announced).
+    if (phaseRef.current !== 'playing' || heartsRef.current <= 0) return;
     const W = ctx.canvas.width;
     const H = ctx.canvas.height;
     const spd = SPEED_MAP[diffRef.current];
@@ -181,7 +189,9 @@ export function useLetterSlicerGame() {
   useCanvasResize(canvasRef);
 
   const handlePointer = useCallback((e: React.PointerEvent<HTMLElement>) => {
-    if (phaseRef.current !== 'playing') return;
+    // Out of hearts: the game is over, the result screen just has not come up yet. Taps in that
+    // half second used to keep scoring, drive the hearts below zero and end the game again.
+    if (phaseRef.current !== 'playing' || heartsRef.current <= 0) return;
     const canvas = canvasRef.current; if (!canvas) return;
     const { x: tx, y: ty } = pointerToCanvas(canvas, e.clientX, e.clientY);
     for (let i = bubblesRef.current.length - 1; i >= 0; i--) {
@@ -198,11 +208,11 @@ export function useLetterSlicerGame() {
         flashTimer.current = 400;
         heartsRef.current -= 1; setHearts(heartsRef.current);
         speakHebrew('לֹא נָכוֹן!', { interrupt: true });
-        if (heartsRef.current <= 0) setTimeout(endGame, 500);
+        if (heartsRef.current <= 0) endTimer.set(endGame, 500);
       }
       break;
     }
-  }, [canvasRef, endGame, phaseRef]);
+  }, [canvasRef, endGame, endTimer, phaseRef]);
 
   const { saveGameResultRef } = useGameCompletion('letter-slicer');
   usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score: scoreRef.current, level: 1 }));

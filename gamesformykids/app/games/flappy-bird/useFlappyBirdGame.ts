@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useFlappyBirdStore } from './flappyBirdStore';
 import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
@@ -69,6 +70,11 @@ const useFlappyBirdBase = createCanvasArcadeHook({
 
 export function useFlappyBirdGame() {
   const { st, canvasRef } = useFlappyBirdBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { useFlappyBirdStore.setState({ phase: 'menu' }); }, []);
 
 
   const resetGame = () => {

@@ -22,6 +22,17 @@ export function useQuizStoreReset(gameType: string) {
   }, [gameType]);
 }
 
+/**
+ * A new round must not open on the question that is still on screen (the last one of the round
+ * just played, or the first one of the round left for the menu): every game draws its answer
+ * order once per question object, so the child would get the very same buttons in the very same
+ * places. Small category pools (2–3 questions) hit this every other replay.
+ */
+export function avoidRepeatOpening<Q>(qs: Q[], shown: Q | null): Q[] {
+  if (shown === null || qs.length < 2 || qs[0] !== shown) return qs;
+  return [qs[1]!, qs[0]!, ...qs.slice(2)];
+}
+
 interface QuizSessionOptions {
   /**
    * Points the game awards in its own way (riddles-pro: 1–3 per riddle). Default: correct
@@ -42,18 +53,20 @@ export function useQuizSession<Q>(gameType: string, options: QuizSessionOptions 
 
   const [questions, setQuestions] = useState<Q[]>([]);
   const current = questions[index] ?? null;
+  const currentRef = useLatestRef(current);
 
   const { saveGameResultRef } = useGameCompletion(gameType as GameType);
   const startTimeRef = useRef(0);
 
-  const begin = useCallback((qs: Q[]) => {
+  const begin = useCallback((drawn: Q[]) => {
+    const qs = avoidRepeatOpening(drawn, currentRef.current);
     setQuestions(qs);
     startQuiz(gameType, qs.length);
     startTimeRef.current = Date.now();
     useGameStore.getState().startGame(gameType);
     useGameProgressStore.getState().resetProgress();
     useGameProgressStore.getState().setGameActive(true);
-  }, [startQuiz, gameType]);
+  }, [startQuiz, gameType, currentRef]);
 
   const answer = useCallback((value: string, correct: boolean) => {
     if (selected !== null || !current) return;
@@ -61,14 +74,15 @@ export function useQuizSession<Q>(gameType: string, options: QuizSessionOptions 
     useGameProgressStore.getState().recordAttempt(correct);
   }, [selected, current, storeSelect]);
 
-  const reset = useCallback((qs: Q[]) => {
+  const reset = useCallback((drawn: Q[]) => {
+    const qs = avoidRepeatOpening(drawn, currentRef.current);
     setQuestions(qs);
     restartQuiz(gameType, qs.length);
     startTimeRef.current = Date.now();
     useGameStore.getState().startGame(gameType);
     useGameProgressStore.getState().resetProgress();
     useGameProgressStore.getState().setGameActive(true);
-  }, [restartQuiz, gameType]);
+  }, [restartQuiz, gameType, currentRef]);
 
   useEffect(() => {
     if (phase === 'result') {

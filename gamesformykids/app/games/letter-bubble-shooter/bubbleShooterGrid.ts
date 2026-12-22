@@ -54,3 +54,14 @@ export function gridTooLow(grid: (string|null)[][], threshold: number): boolean 
   for (let row = threshold; row < GRID_ROWS; row++) { if (grid[row]?.some(c => c !== null)) return true; }
   return false;
 }
+
+/**
+ * A letter for the shooter: one still on the board, so every shot can make a match. A random one
+ * of all six kept offering letters that were already cleared from the board — those shots can
+ * never pop and only push the board down, so a nearly cleared board was all but impossible to
+ * finish. Any letter once the board is empty.
+ */
+export function shooterLetter(grid: (string | null)[][]): string {
+  const onBoard = [...new Set(grid.flat().filter((c): c is string => c !== null))];
+  return getRandomItem(onBoard.length > 0 ? onBoard : LETTERS)!;
+}

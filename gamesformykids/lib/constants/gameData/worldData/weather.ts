@@ -2,32 +2,32 @@ import { BaseGameItem } from "@/lib/types/core/base";
 import { createItemsList } from "@/lib/constants/core";
 
 export const WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
-  SUNNY: { name: "sunny", hebrew: "שמש", hebrewNikud: "שֶׁמֶשׁ", english: "Sunny", emoji: "☀️", color: "bg-yellow-500", sound: [392, 494, 587] },
-  RAINY: { name: "rainy", hebrew: "גשום", hebrewNikud: "גָּשׁוּם", english: "Rainy", emoji: "🌧️", color: "bg-blue-500", sound: [523, 659, 784] },
-  CLOUDY: { name: "cloudy", hebrew: "מעונן", hebrewNikud: "מְעֻנָּן", english: "Cloudy", emoji: "☁️", color: "bg-gray-500", sound: [294, 370, 440] },
-  SNOWY: { name: "snowy", hebrew: "שלג", hebrewNikud: "שֶׁלֶג", english: "Snowy", emoji: "❄️", color: "bg-cyan-500", sound: [659, 831, 988] },
-  STORMY: { name: "stormy", hebrew: "סערה", hebrewNikud: "סְעָרָה", english: "Stormy", emoji: "🌩️", color: "bg-purple-600", sound: [196, 247, 294] },
-  WINDY: { name: "windy", hebrew: "רוח", hebrewNikud: "רוּחַ", english: "Windy", emoji: "💨", color: "bg-teal-500", sound: [349, 440, 523] },
-  PARTLY_CLOUDY: { name: "partly_cloudy", hebrew: "מעונן חלקית", hebrewNikud: "מְעֻנָּן חֶלְקִית", english: "Partly Cloudy", emoji: "⛅", color: "bg-orange-400", sound: [330, 415, 494] },
-  FOGGY: { name: "foggy", hebrew: "ערפילי", hebrewNikud: "עַרְפִלִּי", english: "Foggy", emoji: "🌫️", color: "bg-gray-400", sound: [220, 277, 330] },
-  HOT: { name: "hot", hebrew: "חם", hebrewNikud: "חַם", english: "Hot", emoji: "🥵", color: "bg-red-600", sound: [440, 550, 660] },
-  COLD: { name: "cold", hebrew: "קר", hebrewNikud: "קַר", english: "Cold", emoji: "🥶", color: "bg-blue-300", sound: [262, 330, 392] },
+  SUNNY: { name: "sunny", hebrew: "שמש", hebrewNikud: "שֶׁמֶשׁ", english: "Sunny", emoji: "☀️", color: "bg-yellow-500" },
+  RAINY: { name: "rainy", hebrew: "גשום", hebrewNikud: "גָּשׁוּם", english: "Rainy", emoji: "🌧️", color: "bg-blue-500" },
+  CLOUDY: { name: "cloudy", hebrew: "מעונן", hebrewNikud: "מְעֻנָּן", english: "Cloudy", emoji: "☁️", color: "bg-gray-500" },
+  SNOWY: { name: "snowy", hebrew: "שלג", hebrewNikud: "שֶׁלֶג", english: "Snowy", emoji: "❄️", color: "bg-cyan-500" },
+  STORMY: { name: "stormy", hebrew: "סערה", hebrewNikud: "סְעָרָה", english: "Stormy", emoji: "🌩️", color: "bg-purple-600" },
+  WINDY: { name: "windy", hebrew: "רוח", hebrewNikud: "רוּחַ", english: "Windy", emoji: "💨", color: "bg-teal-500" },
+  PARTLY_CLOUDY: { name: "partly_cloudy", hebrew: "מעונן חלקית", hebrewNikud: "מְעֻנָּן חֶלְקִית", english: "Partly Cloudy", emoji: "⛅", color: "bg-orange-400" },
+  FOGGY: { name: "foggy", hebrew: "ערפילי", hebrewNikud: "עַרְפִלִּי", english: "Foggy", emoji: "🌫️", color: "bg-gray-400" },
+  HOT: { name: "hot", hebrew: "חם", hebrewNikud: "חַם", english: "Hot", emoji: "🥵", color: "bg-red-600" },
+  COLD: { name: "cold", hebrew: "קר", hebrewNikud: "קַר", english: "Cold", emoji: "🥶", color: "bg-blue-300" },
 };
 
 export const ALL_WEATHERS = createItemsList(WEATHER_CONSTANTS);
 
 export const ADVANCED_WEATHER_CONSTANTS: Record<string, BaseGameItem> = {
-  TORNADO: { name: "tornado", hebrew: "סופת טורנדו", hebrewNikud: "סוּפַת טוֹרְנָדוֹ", english: "Tornado", emoji: "🌪️", color: "bg-gray-600", sound: [220, 330, 440] },
-  AURORA: { name: "aurora", hebrew: "זוהר צפוני", hebrewNikud: "זוֹהַר צְפוֹנִי", english: "Aurora", emoji: "🌌", color: "bg-purple-500", sound: [523, 659, 784] },
-  HAIL: { name: "hail", hebrew: "ברד", hebrewNikud: "בָּרָד", english: "Hail", emoji: "🧊", color: "bg-cyan-400", sound: [659, 784, 880] },
-  MONSOON: { name: "monsoon", hebrew: "מונסון", hebrewNikud: "מוֹנְסוּן", english: "Monsoon", emoji: "🌧️", color: "bg-blue-500", sound: [330, 415, 523] },
-  BLIZZARD: { name: "blizzard", hebrew: "סופת שלגים", hebrewNikud: "סוּפַת שְׁלָגִים", english: "Blizzard", emoji: "🌨️", color: "bg-white", sound: [440, 554, 659] },
-  SANDSTORM: { name: "sandstorm", hebrew: "סופת חול", hebrewNikud: "סוּפַת חוֹל", english: "Sandstorm", emoji: "🏜️", color: "bg-yellow-600", sound: [247, 311, 370] },
-  CYCLONE: { name: "cyclone", hebrew: "ציקלון", hebrewNikud: "צִיקְלוֹן", english: "Cyclone", emoji: "🌀", color: "bg-gray-500", sound: [185, 247, 311] },
-  DROUGHT: { name: "drought", hebrew: "בצורת", hebrewNikud: "בַּצֹּרֶת", english: "Drought", emoji: "🌵", color: "bg-orange-400", sound: [294, 370, 440] },
-  HUMIDITY: { name: "humidity", hebrew: "לחות גבוהה", hebrewNikud: "לַחוּת גְּבוֹהָה", english: "High Humidity", emoji: "💧", color: "bg-blue-300", sound: [415, 523, 622] },
-  FROST: { name: "frost", hebrew: "כפור", hebrewNikud: "כְּפוֹר", english: "Frost", emoji: "❄️", color: "bg-blue-100", sound: [622, 740, 831] },
-  LIGHTNING: { name: "lightning", hebrew: "ברק", hebrewNikud: "בָּרָק", english: "Lightning", emoji: "⚡", color: "bg-yellow-400", sound: [740, 831, 988] },
+  TORNADO: { name: "tornado", hebrew: "סופת טורנדו", hebrewNikud: "סוּפַת טוֹרְנָדוֹ", english: "Tornado", emoji: "🌪️", color: "bg-gray-600" },
+  AURORA: { name: "aurora", hebrew: "זוהר צפוני", hebrewNikud: "זוֹהַר צְפוֹנִי", english: "Aurora", emoji: "🌌", color: "bg-purple-500" },
+  HAIL: { name: "hail", hebrew: "ברד", hebrewNikud: "בָּרָד", english: "Hail", emoji: "🧊", color: "bg-cyan-400" },
+  MONSOON: { name: "monsoon", hebrew: "מונסון", hebrewNikud: "מוֹנְסוּן", english: "Monsoon", emoji: "🌧️", color: "bg-blue-500" },
+  BLIZZARD: { name: "blizzard", hebrew: "סופת שלגים", hebrewNikud: "סוּפַת שְׁלָגִים", english: "Blizzard", emoji: "🌨️", color: "bg-white" },
+  SANDSTORM: { name: "sandstorm", hebrew: "סופת חול", hebrewNikud: "סוּפַת חוֹל", english: "Sandstorm", emoji: "🏜️", color: "bg-yellow-600" },
+  CYCLONE: { name: "cyclone", hebrew: "ציקלון", hebrewNikud: "צִיקְלוֹן", english: "Cyclone", emoji: "🌀", color: "bg-gray-500" },
+  DROUGHT: { name: "drought", hebrew: "בצורת", hebrewNikud: "בַּצֹּרֶת", english: "Drought", emoji: "🌵", color: "bg-orange-400" },
+  HUMIDITY: { name: "humidity", hebrew: "לחות גבוהה", hebrewNikud: "לַחוּת גְּבוֹהָה", english: "High Humidity", emoji: "💧", color: "bg-blue-300" },
+  FROST: { name: "frost", hebrew: "כפור", hebrewNikud: "כְּפוֹר", english: "Frost", emoji: "❄️", color: "bg-blue-100" },
+  LIGHTNING: { name: "lightning", hebrew: "ברק", hebrewNikud: "בָּרָק", english: "Lightning", emoji: "⚡", color: "bg-yellow-400" },
 };
 
 export const ADVANCED_WEATHER_ITEMS = createItemsList(ADVANCED_WEATHER_CONSTANTS);

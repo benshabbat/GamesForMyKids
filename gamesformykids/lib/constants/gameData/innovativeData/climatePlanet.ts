@@ -3,24 +3,24 @@ import { createItemsList } from "@/lib/constants/core";
 
 export const CLIMATE_PLANET_CONSTANTS: Record<string, BaseGameItem> = {
   // אזורי אקלים
-  DESERT_HOT: { name: "desert_hot", hebrew: "מדבר חם", hebrewNikud: "מִדְבָּר חַם", english: "Hot Desert", emoji: "🏜️", color: "bg-yellow-600", sound: [294, 330, 370] },
-  RAINFOREST_WET: { name: "rainforest_wet", hebrew: "יער גשם רטוב", hebrewNikud: "יַעַר גֶּשֶׁם רָטֹב", english: "Wet Rainforest", emoji: "🌳", color: "bg-green-600", sound: [392, 440, 494] },
-  ARCTIC_COLD: { name: "arctic_cold", hebrew: "קור ארקטי", hebrewNikud: "קוֹר אַרְקְטִי", english: "Cold Arctic", emoji: "🧊", color: "bg-blue-200", sound: [220, 262, 311] },
-  GRASSLAND_MILD: { name: "grassland_mild", hebrew: "ערבות מתונות", hebrewNikud: "עֲרָבוֹת מְתוּנוֹת", english: "Mild Grassland", emoji: "🌾", color: "bg-green-400", sound: [349, 392, 440] },
+  DESERT_HOT: { name: "desert_hot", hebrew: "מדבר חם", hebrewNikud: "מִדְבָּר חַם", english: "Hot Desert", emoji: "🏜️", color: "bg-yellow-600" },
+  RAINFOREST_WET: { name: "rainforest_wet", hebrew: "יער גשם רטוב", hebrewNikud: "יַעַר גֶּשֶׁם רָטֹב", english: "Wet Rainforest", emoji: "🌳", color: "bg-green-600" },
+  ARCTIC_COLD: { name: "arctic_cold", hebrew: "קור ארקטי", hebrewNikud: "קוֹר אַרְקְטִי", english: "Cold Arctic", emoji: "🧊", color: "bg-blue-200" },
+  GRASSLAND_MILD: { name: "grassland_mild", hebrew: "ערבות מתונות", hebrewNikud: "עֲרָבוֹת מְתוּנוֹת", english: "Mild Grassland", emoji: "🌾", color: "bg-green-400" },
 
   // יבשות
-  AFRICA_CONTINENT: { name: "africa_continent", hebrew: "יבשת אפריקה", hebrewNikud: "יַבֶּשֶׁת אַפְרִיקָה", english: "Africa Continent", emoji: "🌍", color: "bg-orange-500", sound: [440, 523, 622] },
-  ASIA_CONTINENT: { name: "asia_continent", hebrew: "יבשת אסיה", hebrewNikud: "יַבֶּשֶׁת אַסְיָה", english: "Asia Continent", emoji: "🐼", color: "bg-red-500", sound: [494, 587, 698] },
-  EUROPE_CONTINENT: { name: "europe_continent", hebrew: "יבשת אירופה", hebrewNikud: "יַבֶּשֶׁת אֵירוֹפָּה", english: "Europe Continent", emoji: "🏰", color: "bg-blue-500", sound: [370, 440, 523] },
-  AMERICA_CONTINENT: { name: "america_continent", hebrew: "יבשת אמריקה", hebrewNikud: "יַבֶּשֶׁת אַמֶרִיקָה", english: "America Continent", emoji: "🗽", color: "bg-purple-500", sound: [415, 494, 587] },
+  AFRICA_CONTINENT: { name: "africa_continent", hebrew: "יבשת אפריקה", hebrewNikud: "יַבֶּשֶׁת אַפְרִיקָה", english: "Africa Continent", emoji: "🌍", color: "bg-orange-500" },
+  ASIA_CONTINENT: { name: "asia_continent", hebrew: "יבשת אסיה", hebrewNikud: "יַבֶּשֶׁת אַסְיָה", english: "Asia Continent", emoji: "🐼", color: "bg-red-500" },
+  EUROPE_CONTINENT: { name: "europe_continent", hebrew: "יבשת אירופה", hebrewNikud: "יַבֶּשֶׁת אֵירוֹפָּה", english: "Europe Continent", emoji: "🏰", color: "bg-blue-500" },
+  AMERICA_CONTINENT: { name: "america_continent", hebrew: "יבשת אמריקה", hebrewNikud: "יַבֶּשֶׁת אַמֶרִיקָה", english: "America Continent", emoji: "🗽", color: "bg-purple-500" },
 
   // ים והרים
-  PACIFIC_OCEAN: { name: "pacific_ocean", hebrew: "האוקיינוס השקט", hebrewNikud: "הָאוֹקְיָנוֹס הַשָּׁקֵט", english: "Pacific Ocean", emoji: "🌊", color: "bg-blue-600", sound: [262, 311, 370] },
-  VOLCANO: { name: "volcano", hebrew: "הר געש", hebrewNikud: "הַר גַּעַשׁ", english: "Volcano", emoji: "🌋", color: "bg-red-700", sound: [311, 370, 440] },
+  PACIFIC_OCEAN: { name: "pacific_ocean", hebrew: "האוקיינוס השקט", hebrewNikud: "הָאוֹקְיָנוֹס הַשָּׁקֵט", english: "Pacific Ocean", emoji: "🌊", color: "bg-blue-600" },
+  VOLCANO: { name: "volcano", hebrew: "הר געש", hebrewNikud: "הַר גַּעַשׁ", english: "Volcano", emoji: "🌋", color: "bg-red-700" },
 
   // סביבה ואקולוגיה
-  CLEAN_AIR: { name: "clean_air", hebrew: "אוויר נקי", hebrewNikud: "אֲוִיר נָקִי", english: "Clean Air", emoji: "💨", color: "bg-cyan-300", sound: [523, 622, 740] },
-  RECYCLING_EARTH: { name: "recycling_earth", hebrew: "מחזור לכדור הארץ", hebrewNikud: "מִחְזוּר לְכַדּוּר הָאָרֶץ", english: "Recycling Earth", emoji: "♻️", color: "bg-green-500", sound: [440, 523, 587] },
+  CLEAN_AIR: { name: "clean_air", hebrew: "אוויר נקי", hebrewNikud: "אֲוִיר נָקִי", english: "Clean Air", emoji: "💨", color: "bg-cyan-300" },
+  RECYCLING_EARTH: { name: "recycling_earth", hebrew: "מחזור לכדור הארץ", hebrewNikud: "מִחְזוּר לְכַדּוּר הָאָרֶץ", english: "Recycling Earth", emoji: "♻️", color: "bg-green-500" },
 };
 
 export const CLIMATE_PLANET_ITEMS = createItemsList(CLIMATE_PLANET_CONSTANTS);

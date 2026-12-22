@@ -25,7 +25,6 @@ import { ContextProgressDisplay } from "../../../shared";
 import { UltimateStartScreen } from "./UltimateStartScreen";
 import SpeedBurstTimer from "../../shared/SpeedBurstTimer";
 import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
-import AdaptiveDifficultyBanner from "../../shared/AdaptiveDifficultyBanner";
 import { GameShellFallback } from "../../GameShell";
 
 // Re-export co-located components for convenience
@@ -87,7 +86,6 @@ function CardGamePage() {
       style={{ background: game.config.colors?.background || DEFAULT_BG }}
     >
       {speedEnabled && <SpeedBurstTimer gameType={String(game.gameType)} />}
-      <AdaptiveDifficultyBanner />
       <div className={`max-w-5xl mx-auto ${speedEnabled ? 'pt-8' : ''}`}>
         <GameHeaderSection />
         <GameMainContent />

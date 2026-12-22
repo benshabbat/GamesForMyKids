@@ -7,6 +7,7 @@ import { QUIZ_QUESTIONS, SHAPES_3D } from '@/lib/quiz/data/shapes-3d';
 import { SKIP_COUNTING_QUESTIONS } from '@/lib/quiz/data/skip-counting';
 import { VISUAL_ADDITION_QUESTIONS } from '@/lib/quiz/data/visual-addition';
 import { MATH_STORY_QUESTIONS } from '@/lib/quiz/data/math-stories';
+import { nameLoneLetters } from '@/lib/quiz/spokenLetters';
 import FractionBar from '@/components/game/quiz/FractionBar';
 import { Equation } from '@/components/game/shared/Equation';
 import { defineConfig } from './types';
@@ -37,6 +38,8 @@ export const gematriaConfig = defineConfig({
   isCorrect: (c, q) => c === q.answer,
   getCorrectLabel: (q) => q.answer,
   wrongMsg: (q) => q.hint,
+  // "מה ערך האות א?" is heard as "...האות אָלֶף?".
+  speakText: (q) => nameLoneLetters(q.question),
   renderQuestion: (q) => (
     <>
       <div className="text-5xl mb-3 font-hebrew">{q.emoji}</div>

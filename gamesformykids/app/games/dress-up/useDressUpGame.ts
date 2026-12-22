@@ -64,6 +64,9 @@ export function useDressUpGame() {
   const { phase, current, begin, answer, reset } = useQuizSession<ClothingItem>('dress-up');
   const [dressed, setDressed] = useState<Partial<Record<Zone, ClothingItem>>>({});
   const [wrongFlash, setWrongFlash] = useState(false);
+  // The item is always found in the end (the doll gets dressed), but only a first-try find scores:
+  // counting every retry made the result 8/8 however many wrong taps there were.
+  const [missed, setMissed] = useState<ClothingItem | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const choices = useMemo(() => current ? buildChoices(current, CLOTHING) : [], [current]);
@@ -85,15 +88,16 @@ export function useDressUpGame() {
     if (!current || wrongFlash) return;
     if (item.name === current.name) {
       setDressed(d => ({ ...d, [current.zone]: current }));
-      answer(item.name, true);
+      answer(item.name, missed !== current);
       speakHebrew(`כֵּן! ${current.hebrew}!`, { interrupt: true });
       timerRef.current = setTimeout(() => useQuizGameStore.getState().nextQuestion(), ADVANCE_DELAY_MS);
     } else {
       setWrongFlash(true);
+      setMissed(current);
       speakHebrew('לֹא נָכוֹן, נַסֵּה שׁוּב!', { interrupt: true });
       timerRef.current = setTimeout(() => setWrongFlash(false), RETRY_DELAY_MS);
     }
-  }, [current, wrongFlash, answer]);
+  }, [current, wrongFlash, missed, answer]);
 
   const restart = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);

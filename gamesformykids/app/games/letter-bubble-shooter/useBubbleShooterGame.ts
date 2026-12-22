@@ -9,7 +9,7 @@ import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { hebrewLetterName } from '@/lib/constants/hebrewAlphabet';
 import { GRID_ROWS, R, BOARD_W, SPEED, MIN_MATCH, LETTERS, COLORS } from './bubbleShooterConstants';
 import type { Phase, FlyBubble, PopAnim } from './bubbleShooterConstants';
-import { bx, by, colsInRow, mkGrid, flood, snapToGrid, isGridClear, gridTooLow } from './bubbleShooterGrid';
+import { bx, by, colsInRow, mkGrid, flood, snapToGrid, isGridClear, gridTooLow, shooterLetter } from './bubbleShooterGrid';
 import { drawBubble } from './bubbleShooterRenderer';
 import { aimAngle, stepFlyBubble } from './bubbleShooterPhysics';
 import { getRandomItem } from '@/lib/utils';
@@ -35,8 +35,8 @@ export function useBubbleShooterGame() {
   const startGame = useCallback(() => {
     gridRef.current = mkGrid();
     flyRef.current = null;
-    currentRef.current = getRandomItem(LETTERS)!;
-    nextRef.current = getRandomItem(LETTERS)!;
+    currentRef.current = shooterLetter(gridRef.current);
+    nextRef.current = shooterLetter(gridRef.current);
     aimRef.current = -Math.PI / 2;
     popsRef.current = [];
     scoreRef.current = 0;
@@ -64,6 +64,9 @@ export function useBubbleShooterGame() {
       scoreRef.current += pts;
       setScore(scoreRef.current);
       speakHebrew(hebrewLetterName(fly.letter) + '!', { interrupt: true });
+      // A letter waiting in the shooter may just have left the board.
+      if (!grid.some(r => r.includes(currentRef.current))) currentRef.current = shooterLetter(grid);
+      if (!grid.some(r => r.includes(nextRef.current))) nextRef.current = shooterLetter(grid);
     }
   }, []);
 
@@ -77,7 +80,7 @@ export function useBubbleShooterGame() {
       vx: Math.cos(angle) * SPEED, vy: Math.sin(angle) * SPEED,
     };
     currentRef.current = nextRef.current;
-    nextRef.current = getRandomItem(LETTERS)!;
+    nextRef.current = shooterLetter(gridRef.current);
   }, [phaseRef]);
 
   const aimAt = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {

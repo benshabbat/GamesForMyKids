@@ -1,19 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { TZADIKIM_STORIES, TzaddikStory } from './data/tzadikim';
 import { useQuizQuestionState } from '@/lib/quiz/useQuizQuestionState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 
 type GamePhase = 'menu' | 'story' | 'quiz' | 'result' | 'complete';
 
 export function useTzadikimGame() {
   const [phase, setPhase] = useState<GamePhase>('menu');
   const [storyIndex, setStoryIndex] = useState(0);
-  const [score, setScore] = useState(0);
+  // Correct answers per story (keyed by story index). Retaking a story's quiz — back to the
+  // menu, then the same story again — replaces its entry instead of adding to the total, so
+  // the score can never pass maxScore.
+  const [storyScores, setStoryScores] = useState<Record<number, number>>({});
 
   const currentStory: TzaddikStory = TZADIKIM_STORIES[storyIndex]!;
   const totalStories = TZADIKIM_STORIES.length;
-  const maxScore = totalStories * 3;
+  const maxScore = TZADIKIM_STORIES.reduce((sum, s) => sum + s.questions.length, 0);
+  const score = Object.values(storyScores).reduce((sum, n) => sum + n, 0);
+  const storyScore = storyScores[storyIndex] ?? 0;
+
+  const { saveGameResultRef } = useGameCompletion('tzadikim');
+  const startTimeRef = useRef(0);
 
   const {
     questionIndex,
@@ -26,11 +35,12 @@ export function useTzadikimGame() {
     resetQuestionState,
   } = useQuizQuestionState({
     questions: currentStory.questions,
-    onCorrect: () => setScore(prev => prev + 1),
+    onCorrect: () => setStoryScores(prev => ({ ...prev, [storyIndex]: (prev[storyIndex] ?? 0) + 1 })),
     onComplete: () => setPhase('result'),
   });
 
   const startStory = (index: number) => {
+    if (startTimeRef.current === 0) startTimeRef.current = Date.now();
     setStoryIndex(index);
     resetQuestionState();
     setPhase('story');
@@ -38,6 +48,7 @@ export function useTzadikimGame() {
 
   const startQuiz = () => {
     resetQuestionState();
+    setStoryScores(prev => ({ ...prev, [storyIndex]: 0 }));
     setPhase('quiz');
   };
 
@@ -47,6 +58,12 @@ export function useTzadikimGame() {
       resetQuestionState();
       setPhase('story');
     } else {
+      // The final summary shows `score` — save that same number, once, on reaching it.
+      saveGameResultRef.current({
+        score,
+        level: 1,
+        durationSeconds: Math.round((Date.now() - startTimeRef.current) / 1000),
+      });
       setPhase('complete');
     }
   };
@@ -56,7 +73,8 @@ export function useTzadikimGame() {
   const restartGame = () => {
     setPhase('menu');
     setStoryIndex(0);
-    setScore(0);
+    setStoryScores({});
+    startTimeRef.current = 0;
     resetQuestionState();
   };
 
@@ -67,6 +85,7 @@ export function useTzadikimGame() {
     storyIndex,
     questionIndex,
     score,
+    storyScore,
     maxScore,
     selected,
     isCorrect,

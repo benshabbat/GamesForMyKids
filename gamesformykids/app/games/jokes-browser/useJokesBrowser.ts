@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { JOKES, type JokeCategory, type Joke } from '@/lib/constants/jokes';
 import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 
@@ -10,6 +10,9 @@ export function useJokesBrowser() {
   const [category, setCategory] = useState<JokeCategory>('animals');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+
+  // A joke being read must not carry on over the next page after the child leaves.
+  useEffect(() => () => cancelSpeech(), []);
 
   const categoryJokes = JOKES.filter(j => j.category === category);
   const current: Joke | undefined = categoryJokes[currentIndex];

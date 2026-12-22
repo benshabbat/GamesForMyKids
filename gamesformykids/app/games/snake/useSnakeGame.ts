@@ -22,6 +22,7 @@ export function useSnakeGame() {
   const st = useRef<SnakeRefs>({
     phase: 'menu',
     waiting: false,
+    moved: false,
     snake: [{ x: 10, y: 10 }],
     dir: 'R',
     nextDir: 'R',
@@ -77,6 +78,7 @@ export function useSnakeGame() {
     if (!ate) newSnake.pop();
 
     s.snake = newSnake;
+    s.moved = true;
 
     if (ate) {
       s.score += 10;
@@ -106,6 +108,7 @@ export function useSnakeGame() {
     s.level = 1;
     s.startTime = Date.now();
     s.waiting = true;
+    s.moved = false;
     useGameProgressStore.getState().resetProgress();
     useGameProgressStore.getState().setGameActive(true);
     useGameStore.getState().startGame('snake');
@@ -115,9 +118,24 @@ export function useSnakeGame() {
 
   const onFirstMove = () => {
     const s = st.current;
-    s.startTime = Date.now();
+    // The clock starts at the first move — but a resume after a pause keeps the run's time.
+    if (!s.moved) s.startTime = Date.now();
     scheduleStep();
   };
+
+  // Hidden tab / app in the background: stop the snake where it is. The step timer keeps firing
+  // there (about once a second), so it crawled into a wall and the child came back to game over.
+  // It waits like at the start, and the next direction the child gives moves it on.
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      const s = st.current;
+      if (!document.hidden || s.phase !== 'playing' || s.waiting) return;
+      clearTimeout(s.timer as ReturnType<typeof setTimeout>);
+      s.waiting = true;
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
 
   // ─── Sub-hooks ───────────────────────────────────────────────────────────────
 

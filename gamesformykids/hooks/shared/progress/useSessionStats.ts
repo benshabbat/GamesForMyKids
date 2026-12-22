@@ -71,22 +71,25 @@ export function useSessionStats(gameType: GameType) {
     });
   }, []);
 
-  // End current session and save progress
+  // End current session and save progress. A session with no answers is dropped:
+  // it would count as a 0% play in the mastery stars and the parent's history.
   const endSession = useCallback(() => {
-    if (currentSession) {
+    if (!currentSession) return;
+    if (currentSession.totalAnswers > 0) {
       const childProfileId = useChildProfileStore.getState().activeProfileId;
+      const endTime = new Date();
+      const accuracy = Math.round((currentSession.correctAnswers / currentSession.totalAnswers) * 100);
       const completedSession: GameSession = {
         ...currentSession,
-        endTime: new Date(),
+        endTime,
+        accuracy,
+        duration: Math.round((endTime.getTime() - new Date(currentSession.startTime).getTime()) / 1000),
         ...(childProfileId ? { childProfileId } : {}),
       };
       addSession(completedSession);
-      const accuracy = completedSession.totalAnswers > 0
-        ? Math.round((completedSession.correctAnswers / completedSession.totalAnswers) * 100)
-        : 0;
       recordGameSession(String(gameType), accuracy);
-      setCurrentSession(null);
     }
+    setCurrentSession(null);
   }, [currentSession, addSession, gameType]);
 
   // Get accuracy rate for current session

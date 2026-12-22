@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useBrickBreakerStore } from './brickBreakerStore';
 import { createCanvasArcadeHook, finishRun, paddleBounceVelocity } from '@/hooks/canvas';
@@ -115,6 +115,11 @@ const useBrickBreakerBase = createCanvasArcadeHook({
 
 export function useBrickBreakerGame() {
   const { st, canvasRef, handlers } = useBrickBreakerBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { useBrickBreakerStore.setState({ phase: 'menu' }); }, []);
 
 
   const startGame = useCallback((level = 1) => startLevel(st.current, level), [st]);

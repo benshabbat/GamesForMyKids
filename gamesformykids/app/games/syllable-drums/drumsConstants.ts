@@ -31,6 +31,16 @@ export const FALL_DURATION_MS = 1400;
 export const HIT_FRAC = 0.73;
 export const PERFECT_WINDOW = 160;
 export const GOOD_WINDOW = 340;
+
+/**
+ * A beat counts as missed once a tap could no longer score "good" on it. Timed against the beat,
+ * not by how far the circle has fallen: the old "40px below the line" rule ran out 150-240ms after
+ * the beat (sooner on taller screens), so a late tap inside the good window was scored a miss and
+ * the child was told "too early" (for the next circle).
+ */
+export function isBeatMissed(nowMs: number, perfectTimeMs: number): boolean {
+  return nowMs - perfectTimeMs > GOOD_WINDOW;
+}
 export const CIRCLE_R = 36;
 /** Points for a perfect beat — the best possible score of a word is syllables x this. */
 export const PERFECT_POINTS = 30;

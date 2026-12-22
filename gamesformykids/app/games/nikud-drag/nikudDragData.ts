@@ -42,3 +42,18 @@ export const NIKUD_QUESTIONS: NikudQuestion[] = [
   { id: 19, consonant: 'צ', targetNikudId: 'holam',   syllable: 'צוֹ', ttsText: 'צוֹ' },
   { id: 20, consonant: 'ק', targetNikudId: 'segol',   syllable: 'קֶ', ttsText: 'קֶ'   },
 ];
+
+/**
+ * Nikud marks that sound alike: צֵירֵי and סֶגּוֹל are both read "e" in today's Hebrew, so a child
+ * who hears "כֵּ" cannot tell which of the two was said.
+ */
+const SAME_SOUND: Readonly<Record<string, string>> = { tsere: 'segol', segol: 'tsere' };
+
+/**
+ * The options offered for a question: every nikud except the one that sounds the same as the
+ * answer — with both on screen, "pick the nikud you heard" had two right answers.
+ */
+export function nikudChoicesFor(question: Pick<NikudQuestion, 'targetNikudId'>): NikudOption[] {
+  const twin = SAME_SOUND[question.targetNikudId];
+  return NIKUD_OPTIONS.filter((opt) => opt.id !== twin);
+}

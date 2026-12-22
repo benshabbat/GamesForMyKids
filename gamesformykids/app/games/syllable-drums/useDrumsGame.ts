@@ -15,6 +15,7 @@ import {
   HIT_FRAC,
   PERFECT_WINDOW,
   GOOD_WINDOW,
+  isBeatMissed,
   CIRCLE_R,
   CIRCLE_COLORS,
   PERFECT_POINTS,
@@ -171,7 +172,7 @@ export function useDrumsGame() {
     for (const c of circlesRef.current) {
       if (c.tapped) { if (c.ripple > 0) c.ripple -= dt; continue; }
       c.y += c.vy * dt;
-      if (c.y > hitY + CIRCLE_R + 40 && !c.missed) {
+      if (!c.missed && isBeatMissed(gameTimeRef.current, c.perfectTimeMs)) {
         c.missed = true;
         c.ripple = 500;
         c.rippleOk = false;

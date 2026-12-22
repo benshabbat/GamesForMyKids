@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import type { StoryResponse } from '@/app/api/story-agent/route';
 import type { StoryAgentPhase } from '../useStoryAgent';
@@ -27,14 +27,15 @@ export default function StoryAgentScreen({
   onRetry,
   onMenu,
 }: Props) {
-  const spokenRef = useRef<string>('');
-
+  // Read each story page aloud when it arrives. The cleanup stops it on the next page or when the
+  // child leaves — leaving by any way but the "menu" buttons kept the story being read over the
+  // next page.
+  const storyText = current?.storyText;
   useEffect(() => {
-    if (current && current.storyText !== spokenRef.current) {
-      spokenRef.current = current.storyText;
-      void speakHebrew(current.storyText, { interrupt: true });
-    }
-  }, [current]);
+    if (!storyText) return;
+    void speakHebrew(storyText, { interrupt: true });
+    return () => cancelSpeech();
+  }, [storyText]);
 
   return (
     <div

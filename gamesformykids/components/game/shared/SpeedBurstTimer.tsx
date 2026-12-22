@@ -14,7 +14,7 @@ export default function SpeedBurstTimer({ gameType }: Props) {
 }
 
 function SpeedBurstRound({ gameType }: Props) {
-  const { timeLeft, done, personalBest, correct, total, pct, barColor, handleRestart } = useSpeedBurst(gameType);
+  const { timeLeft, done, personalBest, correct, total, pct, barColor, handleRestart, handleFinish } = useSpeedBurst(gameType);
 
   return (
     <>
@@ -70,6 +70,12 @@ function SpeedBurstRound({ gameType }: Props) {
               className="w-full py-4 rounded-2xl bg-linear-to-l from-purple-500 to-indigo-600 text-white font-bold text-lg hover:opacity-90 active:scale-95 transition-[transform,opacity]"
             >
               🔄 שחק שוב
+            </button>
+            <button
+              onClick={handleFinish}
+              className="w-full mt-3 py-3 min-h-11 rounded-2xl border-2 border-gray-200 text-gray-700 font-bold hover:bg-gray-50 transition-colors"
+            >
+              🏁 סיום משחק
             </button>
           </div>
         </div>

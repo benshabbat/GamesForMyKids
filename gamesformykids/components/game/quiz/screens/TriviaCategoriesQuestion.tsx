@@ -24,6 +24,9 @@ export default function TriviaCategoriesQuestion({ current, choices, correctLabe
       correctMsg="🌟 מעולה!"
       // correctLabel is an answer index; the message must name the answer itself.
       wrongMsg={`כמעט! 💙 הנכון: ${current.answers[current.correctIndex]}`}
+      // Read by the shell, which also stops it on an answer (so "כמעט!" is heard), offers a
+      // replay button and goes quiet on the result screen.
+      speakText={current.questionNikud ?? current.question}
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-bold text-amber-700">

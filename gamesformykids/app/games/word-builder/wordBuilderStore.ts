@@ -17,6 +17,12 @@ interface WordBuilderState {
   typed:     string[];
   available: AvailableLetter[];
   status:    'idle' | 'correct' | 'wrong';
+  /**
+   * A wrong try shows the word on screen ("נסה שוב! המילה: …"). After that a retry may still
+   * be solved, but it no longer earns the point — otherwise every word could be scored by
+   * tapping any order first and then copying the word that was shown.
+   */
+  revealed:  boolean;
 }
 
 interface WordBuilderActions {
@@ -28,7 +34,7 @@ interface WordBuilderActions {
 
 const INITIAL: WordBuilderState = {
   phase: 'menu', puzzles: [], index: 0, score: 0,
-  typed: [], available: [], status: 'idle',
+  typed: [], available: [], status: 'idle', revealed: false,
 };
 
 function makePuzzles(): WordPuzzle[] {
@@ -53,7 +59,7 @@ export const useWordBuilderStore = makeStore<WordBuilderState & WordBuilderActio
     },
 
     pressLetter: (idx: number) => {
-      const { status, available, typed, puzzles, index, score } = get();
+      const { status, available, typed, puzzles, index, score, revealed } = get();
       if (status !== 'idle') return;
       const letter = available[idx];
       if (!letter || letter.used) return;
@@ -70,7 +76,11 @@ export const useWordBuilderStore = makeStore<WordBuilderState & WordBuilderActio
       const attempt = newTyped.join('');
       const correct = attempt === puzzles[index]!.word;
       set(
-        { typed: newTyped, available: newAvail, status: correct ? 'correct' : 'wrong', score: correct ? score + 1 : score },
+        {
+          typed: newTyped, available: newAvail, status: correct ? 'correct' : 'wrong',
+          score: correct && !revealed ? score + 1 : score,
+          revealed: revealed || !correct,
+        },
         false, `wordBuilder/${correct ? 'correct' : 'wrong'}`,
       );
     },
@@ -88,7 +98,7 @@ export const useWordBuilderStore = makeStore<WordBuilderState & WordBuilderActio
       if (index < puzzles.length - 1) {
         const nextIdx = index + 1;
         set(
-          { index: nextIdx, available: loadLetters(puzzles[nextIdx]!.word), typed: [], status: 'idle' },
+          { index: nextIdx, available: loadLetters(puzzles[nextIdx]!.word), typed: [], status: 'idle', revealed: false },
           false, 'wordBuilder/next',
         );
       } else {

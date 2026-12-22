@@ -4,6 +4,8 @@ import SongPicker from './components/SongPicker';
 import LyricsDisplay from './components/LyricsDisplay';
 import SongQuiz from './components/SongQuiz';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export default function KidsSongsClient() {
   const {
@@ -17,6 +19,15 @@ export default function KidsSongsClient() {
     nextQuestion,
     resetGame,
   } = useKidsSongsStore();
+
+  // Song + quiz is one game: save once when its result shows, with the score the card shows.
+  const { saveGameResultRef } = useGameCompletion('kids-songs');
+  usePhaseGameCompletion(
+    phase === 'lyrics' || phase === 'quiz' ? 'playing' : phase,
+    saveGameResultRef,
+    () => ({ score, level: 1 }),
+    ['result'],
+  );
 
   if (phase === 'menu' || !currentSong) {
     return <SongPicker onSelect={selectSong} />;

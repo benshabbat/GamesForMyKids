@@ -7,11 +7,12 @@ import { useLifeCyclesInteraction } from './useLifeCyclesInteraction';
 
 interface Props {
   current: LifeCycleQuestion;
-  onComplete: () => void;
+  /** Called once all stages are placed; `firstTry` is false after any wrong tap. Render with `key={current.id}`. */
+  onComplete: (firstTry: boolean) => void;
 }
 
 export default function LifeCyclesQuestion({ current, onComplete }: Props) {
-  const { placed, shuffled, wrongIdx, isCorrect, tapStage } = useLifeCyclesInteraction(current, onComplete);
+  const { placed, shuffled, wrongIdx, isCorrect, tapStage } = useLifeCyclesInteraction(onComplete);
   const t = QUIZ_THEMES['green'];
 
   return (
@@ -60,7 +61,7 @@ export default function LifeCyclesQuestion({ current, onComplete }: Props) {
         {/* Available tiles */}
         {shuffled.length > 0 && (
           <div>
-            <p className="text-sm text-gray-500 text-center mb-2">לחץ על השלב הראשון:</p>
+            <p className="text-sm text-gray-500 text-center mb-2">{placed.length === 0 ? 'לחץ על השלב הראשון:' : 'לחץ על השלב הבא:'}</p>
             <div className="grid grid-cols-2 gap-2">
               {shuffled.map(stageIndex => {
                 const stage = current.stages[stageIndex];
@@ -86,10 +87,12 @@ export default function LifeCyclesQuestion({ current, onComplete }: Props) {
           </div>
         )}
 
-        {/* Success overlay when all placed */}
-        {isCorrect === true && (
+        {/* Shown once all stages are placed, until the next cycle comes up */}
+        {isCorrect !== null && (
           <div className="mt-4 text-center animate-pulse">
-            <p className="text-lg font-bold text-green-600">🎉 מעולה! המשך לחידה הבאה...</p>
+            <p className="text-lg font-bold text-green-600">
+              {isCorrect ? '🎉 מעולה! המשך לחידה הבאה...' : '👍 סידרת את כל השלבים! המשך לחידה הבאה...'}
+            </p>
           </div>
         )}
 

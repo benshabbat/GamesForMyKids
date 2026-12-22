@@ -11,8 +11,8 @@ export const VEHICLE_CONSTANTS: Record<string, BaseGameItem> = {
   BUS: { ...transport("bus"), color: "bg-yellow-500" },
   TRAIN: transport("train"),
   AIRPLANE: transport("airplane"),
-  BICYCLE: { ...transport("bicycle"), color: "bg-purple-500", sound: [294, 370, 440] },
-  MOTORCYCLE: { ...transport("motorcycle"), color: "bg-orange-500", sound: [330, 415, 494] },
+  BICYCLE: { ...transport("bicycle"), color: "bg-purple-500" },
+  MOTORCYCLE: { ...transport("motorcycle"), color: "bg-orange-500" },
 };
 
 export const ALL_VEHICLES = createItemsList(VEHICLE_CONSTANTS);

@@ -7,6 +7,8 @@
  * game-over state updates and any remaining timer cleanup there.
  */
 
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
+
 type TimerSet = (partial: Record<string, unknown>, replace?: false, label?: string) => void;
 type TimerGet = () => { timeLeft: number };
 
@@ -30,6 +32,7 @@ export function setupGameTimer({ name, set, get, onEnd }: GameTimerConfig): {
   function start() {
     stop();
     id = setInterval(() => {
+      if (isPageHidden()) return; // the clock stops while the child is away
       const t = get().timeLeft;
       if (t <= 1) {
         stop();

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useJumperStore } from './jumperStore';
 import { createCanvasArcadeHook } from '@/hooks/canvas';
@@ -92,6 +93,11 @@ const useJumperBase = createCanvasArcadeHook({
 
 export function useJumperGame() {
   const { st, canvasRef } = useJumperBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { useJumperStore.setState({ phase: 'menu' }); }, []);
 
 
   const startGame = () => {

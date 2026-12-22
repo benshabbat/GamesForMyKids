@@ -17,7 +17,6 @@ export interface ColoredShapeItem {
   readonly plural?: string;
   readonly emoji: string;
   readonly color: string;
-  readonly sound?: number[];
   readonly shape: string;
   readonly shapeHebrew: string;
   readonly svg: string;

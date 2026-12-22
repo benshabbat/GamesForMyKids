@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import type { Story, StoryNode } from '@/lib/constants/stories/stories';
 
@@ -13,14 +13,12 @@ interface Props {
 }
 
 export default function StoryPage({ story, node, phase, onChoice, onReadAgain, onMenu }: Props) {
-  const spokenRef = useRef<string>('');
-
+  // Read each page aloud when it opens. The cleanup stops it when the page changes or the child
+  // leaves — speech is not tied to the page, and leaving by any way but the "menu" buttons kept
+  // reading the story over whatever came next.
   useEffect(() => {
-    // Auto-speak when node changes (avoid double-speak on re-render)
-    if (node.id !== spokenRef.current) {
-      spokenRef.current = node.id;
-      void speakHebrew(node.text, { interrupt: true });
-    }
+    void speakHebrew(node.text, { interrupt: true });
+    return () => cancelSpeech();
   }, [node.id, node.text]);
 
   return (
