@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { makeQuizGame } from '../../makeQuizGame';
 import { makeStandardQuizGame } from './standardQuizGame';
 import { QuizResultScreen } from '@/components/game/quiz';
-import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import { useColorMixGame } from '@/lib/quiz/useColorMixGame';
 import { useSortingGame } from '@/lib/quiz/useSortingGame';
 import { useCityBuilderGame } from '@/lib/quiz/useCityBuilderGame';
@@ -48,7 +48,7 @@ export const ACTIVITY_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choicesRevealed, startGame, playSound, replaySound, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          look={MENU_LOOKS.picker} background="linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%)" titleColor="text-teal-800" descriptionColor="text-teal-700"
+          gradientClass="from-green-50 to-blue-50" titleColor="text-teal-800 dark:text-teal-300" descriptionColor="text-teal-700 dark:text-teal-300"
           emoji="🔊" title="מה הצליל?" description="שמע את הצליל ובחר מה עשה אותו!"
         >
           <MenuOptions

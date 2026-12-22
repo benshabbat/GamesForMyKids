@@ -14,7 +14,7 @@ export default function LetterRaceResultScreen() {
       buttonClass="from-violet-500 to-purple-600"
       onRestart={startGame}
       restartLabel="🔄 שוב!"
-      shareText={`🔤 זיהיתי ${score} נקודות במרוץ אותיות!`}
+      shareText={`🏁 זיהיתי ${score} נקודות במרוץ אותיות!`}
       score={score}
       best={best}
       stats={[

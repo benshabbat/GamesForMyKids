@@ -49,21 +49,19 @@ export default function KidsSongsClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center p-6">
-      <GameResultCard
-        emoji={currentSong.emoji}
-        title={`${currentSong.title} — סיימת!`}
-        gradientClass="from-purple-500 to-pink-600"
-        buttonClass="bg-purple-600 hover:bg-purple-700"
-        onRestart={resetGame}
-        restartLabel="שיר נוסף"
-        score={score}
-        scorePercent={(score / 2) * 100}
-      >
-        <p className="text-center text-purple-700 font-medium mt-2">
-          ענית נכון על {score} מתוך 2 שאלות
-        </p>
-      </GameResultCard>
-    </div>
+    <GameResultCard
+      emoji={currentSong.emoji}
+      title={`${currentSong.title} — סיימת!`}
+      gradientClass="from-purple-100 to-pink-100"
+      buttonClass="from-purple-600 to-pink-600"
+      onRestart={resetGame}
+      restartLabel="שיר נוסף"
+      score={score}
+      scorePercent={(score / 2) * 100}
+    >
+      <p className="text-center text-purple-700 dark:text-purple-300 font-medium">
+        ענית נכון על {score} מתוך 2 שאלות
+      </p>
+    </GameResultCard>
   );
 }

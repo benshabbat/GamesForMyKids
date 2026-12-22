@@ -3,6 +3,15 @@ import { useSnakesLadders } from './useSnakesLadders';
 import GameBoard from './components/GameBoard';
 import DiceRoller from './components/DiceRoller';
 import QuizPopup from './components/QuizPopup';
+import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-green-100 via-yellow-50 to-orange-100';
+
+const MODES = [
+  { mode: 'solo', label: '🤖 נגד המחשב', buttonClass: 'from-green-700 to-emerald-700' },
+  { mode: 'two-player', label: '👥 שני שחקנים', buttonClass: 'from-orange-600 to-orange-700' },
+] as const;
 
 export default function SnakesLaddersClient() {
   const game = useSnakesLadders();
@@ -15,62 +24,52 @@ export default function SnakesLaddersClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-100 via-yellow-50 to-orange-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 flex flex-col items-center gap-6">
-          <div className="text-6xl">🐍</div>
-          <h1 className="text-3xl font-black text-center text-green-800">נחשים וסולמות</h1>
-          <p className="text-center text-gray-600 text-sm" dir="rtl">
-            הטל קוביה, התקדם בלוח וענה על שאלות מתמטיות — עלה בסולמות והימנע מהנחשים!
-          </p>
-          <div className="bg-green-50 rounded-2xl p-4 w-full text-sm text-gray-800" dir="rtl">
-            <p className="font-bold text-green-800 mb-2">איך משחקים?</p>
-            <p>🪜 נחת על סולם ← ענה נכון ← עלה!</p>
-            <p>🐍 נחת על נחש ← ענה נכון ← הישאר!</p>
-          </div>
-          <div className="flex flex-col gap-3 w-full">
-            <button
-              onClick={() => startGame('solo')}
-              className="w-full py-4 bg-green-700 hover:bg-green-800 text-white font-black text-lg rounded-2xl transition-colors"
-            >
-              🤖 נגד המחשב
-            </button>
-            <button
-              onClick={() => startGame('two-player')}
-              className="w-full py-4 bg-orange-700 hover:bg-orange-800 text-white font-black text-lg rounded-2xl transition-colors"
-            >
-              👥 שני שחקנים
-            </button>
-          </div>
+      <MenuScreen
+        emoji="🐍"
+        title="נחשים וסולמות"
+        description="הטל קוביה, התקדם בלוח וענה על שאלות מתמטיות — עלה בסולמות והימנע מהנחשים!"
+        gradientClass={GRADIENT}
+        titleColor="text-green-800 dark:text-green-300"
+      >
+        <div className="bg-green-50 dark:bg-gray-700 rounded-2xl p-4 mb-4 text-sm text-gray-800 dark:text-gray-200 text-start">
+          <p className="font-bold text-green-800 dark:text-green-300 mb-2">איך משחקים?</p>
+          <p>🪜 נחת על סולם ← ענה נכון ← עלה!</p>
+          <p>🐍 נחת על נחש ← ענה נכון ← הישאר!</p>
         </div>
-      </div>
+        <MenuOptions
+          items={MODES}
+          onSelect={(m) => startGame(m.mode)}
+          getKey={(m) => m.mode}
+          className="flex flex-col gap-3"
+          itemClassName={(m) => `${MENU_LOOKS.card.button} ${m.buttonClass}`}
+          renderItem={(m) => m.label}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'result') {
     const w = winner !== null ? players[winner] : null;
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-orange-200 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 flex flex-col items-center gap-6 text-center">
-          <div className="text-6xl">🏆</div>
-          <h2 className="text-3xl font-black text-yellow-800">
-            {w ? `${w.emoji} ${w.name} ניצח!` : 'סיום!'}
-          </h2>
-          <div className="bg-gray-50 rounded-2xl p-4 w-full" dir="rtl">
-            {players.map((p, i) => (
-              <div key={i} className="flex justify-between items-center py-1">
-                <span className="font-bold">{p.emoji} {p.name}</span>
-                <span className="text-gray-600">ריבוע {p.position}</span>
-              </div>
-            ))}
-          </div>
-          <button
-            onClick={resetGame}
-            className="px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-black text-lg rounded-2xl transition-colors"
-          >
-            🎲 משחק חדש
-          </button>
+      <GameResultCard
+        emoji="🏆"
+        title={w ? `${w.emoji} ${w.name} ניצח!` : 'סיום!'}
+        gradientClass="from-yellow-100 to-orange-200"
+        buttonClass="from-green-600 to-emerald-700"
+        onRestart={resetGame}
+        restartLabel="🎲 משחק חדש"
+        // No confetti when the computer won.
+        celebrate={!w?.isAI}
+      >
+        <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-4 w-full">
+          {players.map((p, i) => (
+            <div key={i} className="flex justify-between items-center py-1">
+              <span className="font-bold text-gray-800 dark:text-gray-100">{p.emoji} {p.name}</span>
+              <span className="text-gray-600 dark:text-gray-300">ריבוע {p.position}</span>
+            </div>
+          ))}
         </div>
-      </div>
+      </GameResultCard>
     );
   }
 

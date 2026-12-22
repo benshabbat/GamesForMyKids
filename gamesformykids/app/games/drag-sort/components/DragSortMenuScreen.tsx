@@ -1,22 +1,14 @@
-import Link from 'next/link';
-import MenuScreen, { MENU_LOOKS, MenuOptions } from '@/components/game/shared/MenuScreen';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import { DRAG_LEVELS } from '../dragSortData';
 
 export function DragSortMenuScreen({ onStart }: { onStart: (i: number) => void }) {
   return (
     <MenuScreen
-      look={{ ...MENU_LOOKS.picker, card: 'bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center', title: 'text-3xl font-black mb-1', description: 'text-sm mb-6' }}
-      background="linear-gradient(135deg, #a78bfa 0%, #f472b6 100%)"
-      titleColor="text-purple-800"
-      descriptionColor="text-gray-500"
+      gradientClass="from-violet-100 to-pink-100"
+      titleColor="text-purple-800 dark:text-purple-300"
       emoji="🗂️"
       title="מיון גרירה"
       description="גרור כל פריט לקטגוריה הנכונה!"
-      footer={
-        <Link href="/" className="mt-5 inline-block text-sm text-gray-600 hover:text-gray-800">
-          → חזרה לבית
-        </Link>
-      }
     >
       <MenuOptions
         items={DRAG_LEVELS}

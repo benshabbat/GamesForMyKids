@@ -1,33 +1,20 @@
 'use client';
 import type { ReactNode } from 'react';
+import MenuScreen from './MenuScreen';
 import GameResultCard from './GameResultCard';
+import { HowToPlay } from '@/components/shared/screens/HowToPlay';
+import type { StartScreenTheme } from '@/components/shared/screens/startScreenTheme';
 
-/** Colour theme shared by the arcade menu and result screens. All values are full Tailwind classes. */
-export interface ArcadeTheme {
-  /** Full-screen background, e.g. "bg-linear-to-b from-blue-900 to-blue-700" */
-  bgClass: string;
-  /** Text colour of headings / body, e.g. "text-white" */
-  textClass?: string;
-  /** Text colour of the secondary lines */
-  mutedClass?: string;
-  /** Background + text of the stat / step cards */
-  cardClass?: string;
-  /** Start / restart button colours */
-  buttonClass?: string;
-}
+/**
+ * Colours shared by the arcade menu and result cards: the same shape as the card games' start
+ * screen theme. All values are full Tailwind classes, e.g.
+ * { gradientClass: 'from-sky-100 to-blue-200', buttonClass: 'from-blue-600 to-cyan-700',
+ *   accentClass: 'text-blue-800 dark:text-blue-300', cellClass: 'bg-sky-50' }.
+ */
+export type ArcadeTheme = StartScreenTheme;
 
-const DEFAULT_THEME: Required<Omit<ArcadeTheme, 'bgClass'>> = {
-  textClass: 'text-white',
-  mutedClass: 'text-blue-200',
-  cardClass: 'bg-white/10',
-  buttonClass: 'bg-yellow-400 hover:bg-yellow-300 text-yellow-900',
-};
-
-function resolve(theme: ArcadeTheme) {
-  return { ...DEFAULT_THEME, ...theme };
-}
-
-const BUTTON_BASE = 'font-bold text-xl px-10 py-4 rounded-2xl shadow-xl transition active:scale-95';
+/** Stat cells use the theme tint, dimmed to the card in dark mode (as HowToPlay does). */
+const cellBg = (theme: ArcadeTheme) => `${theme.cellClass} dark:bg-gray-700/60`;
 
 interface MenuProps {
   theme: ArcadeTheme;
@@ -38,31 +25,32 @@ interface MenuProps {
   steps?: Array<{ emoji: string; label: string }>;
   startLabel: string;
   onStart: () => void;
-  /** Extra content (e.g. a difficulty picker) shown above the start button. */
+  /** Extra content (e.g. a difficulty picker) shown in the card above the start button. */
   children?: ReactNode;
 }
 
-/** Shared menu screen of the full-page arcade games. */
+/** Menu of the full-page arcade games: the shared card display (MenuScreen), with how to play inside the card. */
 export function ArcadeMenuPanel({ theme, emoji, title, subtitle, hint, steps, startLabel, onStart, children }: MenuProps) {
-  const t = resolve(theme);
   return (
-    <div className={`min-h-screen flex flex-col items-center justify-center ${theme.bgClass} p-6 text-center ${t.textClass}`} dir="rtl">
-      <div className="text-7xl mb-4">{emoji}</div>
-      <h1 className="text-4xl font-bold mb-2">{title}</h1>
-      <p className={`text-xl mb-2 ${t.mutedClass}`}>{subtitle}</p>
-      {hint && <p className={`text-sm mb-8 opacity-80 ${t.mutedClass}`}>{hint}</p>}
+    <MenuScreen
+      gradientClass={theme.gradientClass}
+      emoji={emoji}
+      title={title}
+      titleColor={theme.accentClass}
+      description={subtitle}
+      hint={hint}
+      onStart={onStart}
+      startLabel={startLabel}
+      buttonClass={theme.buttonClass}
+    >
       {steps && (
-        <div className={`${t.cardClass} rounded-xl p-4 mb-8 max-w-sm w-full`}>
-          <div className="flex gap-4 text-sm text-center">
-            {steps.map((s) => (
-              <div key={s.label} className="flex-1"><div className="text-2xl mb-1">{s.emoji}</div><div>{s.label}</div></div>
-            ))}
-          </div>
-        </div>
+        <HowToPlay
+          steps={steps.map((s) => ({ icon: s.emoji, text: s.label }))}
+          className={theme.cellClass}
+        />
       )}
       {children}
-      <button onClick={onStart} className={`${BUTTON_BASE} ${t.buttonClass}`}>{startLabel}</button>
-    </div>
+    </MenuScreen>
   );
 }
 
@@ -72,34 +60,38 @@ interface ResultProps {
   medal: string;
   title: string;
   subtitle?: string;
+  /** `valueClass` replaces the theme accent of that value, e.g. "text-green-600" for accuracy. */
   stats: Array<{ value: string | number; label: string; valueClass?: string }>;
   restartLabel?: string;
   onRestart: () => void;
   secondaryAction?: { label: string; onClick: () => void };
 }
 
-/** Result screen of the full-page arcade games: GameResultCard's plain variant in the arcade theme. */
+/** Result of the full-page arcade games: the shared result card (GameResultCard) in the arcade theme. */
 export function ArcadeResultPanel({
   theme, medal, title, subtitle, stats, restartLabel = '🔄 שחק שוב', onRestart, secondaryAction,
 }: ResultProps) {
-  const t = resolve(theme);
   return (
     <GameResultCard
-      variant="plain"
       emoji={medal}
       title={title}
       subtitle={subtitle}
-      bgClass={`${theme.bgClass} text-center ${t.textClass}`}
-      classes={{ subtitle: `text-xl mb-6 ${t.mutedClass}` }}
+      gradientClass={theme.gradientClass}
+      // One stat fills the row instead of half of a two-column grid.
       stats={stats.map((s) => ({
-        value: s.value, label: s.label, bgClass: t.cardClass, textClass: s.valueClass ?? 'text-yellow-400', labelClass: t.mutedClass,
+        value: s.value,
+        label: s.label,
+        bgClass: cellBg(theme),
+        textClass: s.valueClass ?? theme.accentClass,
+        labelClass: 'text-gray-600 dark:text-gray-300',
       }))}
-      buttonClass={t.buttonClass}
+      buttonClass={theme.buttonClass}
       onRestart={onRestart}
       restartLabel={restartLabel}
-      {...(secondaryAction && {
-        secondaryAction: { ...secondaryAction, className: `${BUTTON_BASE} ${t.cardClass} hover:opacity-80` },
-      })}
+      {...(secondaryAction && { secondaryAction })}
+      // As before the move to the card: no confetti, success sound or spoken praise here
+      // (letter-slicer speaks its own score when the game ends).
+      celebrate={false}
     />
   );
 }

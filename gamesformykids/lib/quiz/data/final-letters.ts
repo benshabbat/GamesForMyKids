@@ -22,9 +22,9 @@ export const FINAL_LETTER_QUESTIONS: FinalLetterQuestion[] = [
   { id: 13, question: "במילה \"אַף\" — איזו אות בסוף?",    answer: "פ — ף",  emoji: "👃", wrongOptions: ["כ — ך", "נ — ן", "מ — ם"] },
   { id: 14, question: "כמה אותיות סופיות יש בעברית?", answer: "5", emoji: "🔢", wrongOptions: ["3", "4", "6"] },
   { id: 15, question: "מה הצורה הסופית של האות כ?",  answer: "ך", emoji: "כ", wrongOptions: ["ם", "ן", "ף"] },
-  { id: 16, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ם", emoji: "🔤", wrongOptions: ["מ", "נ", "פ"] },
-  { id: 17, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ץ", emoji: "🔤", wrongOptions: ["צ", "כ", "מ"] },
-  { id: 18, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ך", emoji: "🔤", wrongOptions: ["כ", "נ", "פ"] },
+  { id: 16, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ם", emoji: "✏️", wrongOptions: ["מ", "נ", "פ"] },
+  { id: 17, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ץ", emoji: "✏️", wrongOptions: ["צ", "כ", "מ"] },
+  { id: 18, question: "איזו מהאותיות הבאות היא אות סופית?", answer: "ך", emoji: "✏️", wrongOptions: ["כ", "נ", "פ"] },
   { id: 19, question: "במילה \"חוֹף\" — איזו אות בסוף?",   answer: "פ — ף",  emoji: "🏖️", wrongOptions: ["כ — ך", "מ — ם", "נ — ן"] },
   { id: 20, question: "במילה \"קַיִץ\" — איזו אות בסוף?",  answer: "צ — ץ",  emoji: "☀️", wrongOptions: ["נ — ן", "פ — ף", "מ — ם"] },
 ];

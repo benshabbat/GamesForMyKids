@@ -6,6 +6,11 @@ import SudokuBoard from './components/SudokuBoard';
 import SudokuNumberPad from './components/SudokuNumberPad';
 import { GameTutorial } from '@/components/game/GameTutorial';
 import { SIZE_CONFIGS, type Size, type Difficulty } from './sudokuLogic';
+import MenuScreen from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-sky-100 to-sky-300';
+const BUTTON = 'from-sky-600 to-sky-700';
 
 const SIZE_OPTIONS: { value: Size; label: string }[] = [
   { value: 6, label: '6×6 (קליל)' },
@@ -57,24 +62,29 @@ export default function SudokuClient() {
   const filledCells = puzzle.reduce((sum, row) => sum + row.filter((v) => v !== 0).length, 0);
   const progressPct = totalCells > 0 ? Math.round((filledCells / totalCells) * 100) : 0;
 
-  return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center p-4"
-      style={{ background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)' }}
-    >
-      <GameTutorial steps={SUDOKU_TUTORIAL} storageKey="gfk_tutorial_sudoku" />
+  const tutorial = <GameTutorial steps={SUDOKU_TUTORIAL} storageKey="gfk_tutorial_sudoku" />;
 
-      <h1 className="text-3xl font-bold text-sky-900 mb-1" dir="rtl">🔢 סודוקו</h1>
-      <p className="text-sky-700 text-sm mb-4" dir="rtl">מלאו כל שורה, עמודה וריבוע במספרים ללא חזרות!</p>
-
-      {phase === 'idle' && (
-        <div className="bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs text-center">
-          <p className="text-sky-800 font-bold mb-2" dir="rtl">גודל לוח</p>
+  if (phase === 'idle') {
+    return (
+      <>
+        {tutorial}
+        <MenuScreen
+          emoji="🔢"
+          title="סודוקו"
+          description="מלאו כל שורה, עמודה וריבוע במספרים ללא חזרות!"
+          titleColor="text-sky-900 dark:text-sky-200"
+          gradientClass={GRADIENT}
+          buttonClass={BUTTON}
+          startLabel="🚀 התחל משחק"
+          onStart={() => chooseSetup(pickedSize, pickedDifficulty)}
+        >
+          <p className="text-sky-800 dark:text-sky-200 font-bold mb-2">גודל לוח</p>
           <div className="flex gap-2 justify-center mb-4">
             {SIZE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => setPickedSize(opt.value)}
+                aria-pressed={pickedSize === opt.value}
                 className={`px-3 py-2 rounded-xl font-bold transition-colors ${
                   pickedSize === opt.value ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-700'
                 }`}
@@ -85,12 +95,13 @@ export default function SudokuClient() {
             ))}
           </div>
 
-          <p className="text-sky-800 font-bold mb-2" dir="rtl">רמת קושי</p>
-          <div className="flex gap-2 justify-center mb-6">
+          <p className="text-sky-800 dark:text-sky-200 font-bold mb-2">רמת קושי</p>
+          <div className="flex gap-2 justify-center">
             {DIFFICULTY_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => setPickedDifficulty(opt.value)}
+                aria-pressed={pickedDifficulty === opt.value}
                 className={`px-3 py-2 rounded-xl font-bold transition-colors ${
                   pickedDifficulty === opt.value ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-700'
                 }`}
@@ -99,19 +110,35 @@ export default function SudokuClient() {
               </button>
             ))}
           </div>
+        </MenuScreen>
+      </>
+    );
+  }
 
-          <button
-            onClick={() => chooseSetup(pickedSize, pickedDifficulty)}
-            className="bg-sky-700 hover:bg-sky-800 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
-          >
-            🚀 התחל משחק
-          </button>
+  if (phase === 'won') {
+    return (
+      <GameResultCard
+        emoji="🎉"
+        title="כל הכבוד! פתרת את הסודוקו!"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        stats={[{ value: mistakes, label: 'טעויות', bgClass: 'bg-sky-50', textClass: 'text-sky-700', labelClass: 'text-sky-800' }]}
+        onRestart={() => chooseSetup(size, difficulty)}
+        restartLabel="🔁 שוב, אותה רמה"
+        secondaryAction={{ label: 'משחק חדש', onClick: reset }}
+      />
+    );
+  }
 
-          <Link href="/" className="mt-4 block text-sm text-sky-700 hover:text-sky-900" dir="rtl">
-            → חזרה לבית
-          </Link>
-        </div>
-      )}
+  return (
+    <div
+      className="min-h-screen flex flex-col items-center justify-center p-4"
+      style={{ background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)' }}
+    >
+      {tutorial}
+
+      <h1 className="text-3xl font-bold text-sky-900 mb-1" dir="rtl">🔢 סודוקו</h1>
+      <p className="text-sky-700 text-sm mb-4" dir="rtl">מלאו כל שורה, עמודה וריבוע במספרים ללא חזרות!</p>
 
       {phase === 'generating' && (
         <div className="mt-6 text-center bg-white/90 rounded-2xl p-8 shadow-xl">
@@ -120,7 +147,7 @@ export default function SudokuClient() {
         </div>
       )}
 
-      {(phase === 'playing' || phase === 'won') && (
+      {phase === 'playing' && (
         <>
           {/* Wraps onto two rows on narrow phones instead of running off the screen. */}
           <div className="flex flex-wrap justify-center gap-2 mb-3 items-stretch">
@@ -163,33 +190,11 @@ export default function SudokuClient() {
           <SudokuNumberPad
             size={size}
             hintsLeft={hintsLeft}
-            canPlay={phase === 'playing'}
+            canPlay
             onInput={inputNumber}
             onHint={useHint}
           />
         </>
-      )}
-
-      {phase === 'won' && (
-        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
-          <div className="text-5xl mb-3">🎉</div>
-          <p className="text-2xl font-bold text-green-700 mb-1" dir="rtl">כל הכבוד! פתרת את הסודוקו!</p>
-          <p className="text-gray-600 text-sm mb-4" dir="rtl">טעויות: {mistakes}</p>
-          <div className="flex flex-wrap gap-2 justify-center">
-            <button
-              onClick={() => chooseSetup(size, difficulty)}
-              className="bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-2 rounded-xl transition-colors"
-            >
-              🔁 שוב, אותה רמה
-            </button>
-            <button
-              onClick={reset}
-              className="bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-2 rounded-xl transition-colors"
-            >
-              משחק חדש
-            </button>
-          </div>
-        </div>
       )}
     </div>
   );

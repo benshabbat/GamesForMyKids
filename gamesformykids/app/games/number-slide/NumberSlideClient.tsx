@@ -2,9 +2,50 @@
 import { useNumberSlide } from './useNumberSlide';
 import NumberSlideBoard from './components/NumberSlideBoard';
 import { TARGET } from './numberSlideStore';
+import MenuScreen from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-amber-100 to-yellow-200';
+const BUTTON = 'from-amber-600 to-orange-600';
 
 export default function NumberSlideClient() {
   const { grid, score, phase, startGame, reset, onTouchStart, onTouchEnd } = useNumberSlide();
+
+  if (phase === 'idle') {
+    return (
+      <MenuScreen
+        emoji="🔢"
+        title="גלישת מספרים"
+        description={`הגע ל-${TARGET}!`}
+        titleColor="text-amber-900 dark:text-amber-200"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        startLabel="🚀 התחל משחק"
+        onStart={startGame}
+      >
+        <p className="bg-amber-50 dark:bg-gray-700/50 rounded-2xl p-4 text-sm text-gray-600 dark:text-gray-300">
+          הזז את האריחים עם מקשי החצים או החלקה.<br />
+          שני אריחים זהים מתחברים לאריח אחד כפול! הגע ל-{TARGET}!
+        </p>
+      </MenuScreen>
+    );
+  }
+
+  if (phase === 'won' || phase === 'gameOver') {
+    const won = phase === 'won';
+    return (
+      <GameResultCard
+        emoji={won ? '🎉' : '😢'}
+        title={won ? `כל הכבוד! הגעת ל-${TARGET}!` : 'אין יותר מהלכים!'}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        score={score}
+        stats={[{ value: score, label: 'ניקוד', bgClass: 'bg-amber-50', textClass: 'text-amber-700', labelClass: 'text-amber-800', countUp: true }]}
+        onRestart={reset}
+        restartLabel={won ? 'משחק חדש' : 'נסה שוב'}
+      />
+    );
+  }
 
   return (
     <div
@@ -24,57 +65,9 @@ export default function NumberSlideClient() {
       <NumberSlideBoard grid={grid} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} />
 
       {/* Controls hint */}
-      {phase === 'playing' && (
-        <p className="text-amber-700 text-xs mt-4 text-center" dir="rtl">
-          ↑↓←→ מקשי חצים • החלק על המסך
-        </p>
-      )}
-
-      {/* Idle */}
-      {phase === 'idle' && (
-        <div className="mt-6 text-center">
-          <p className="text-amber-800 text-base mb-4 max-w-xs" dir="rtl">
-            הזז את האריחים עם מקשי החצים או החלקה.<br/>
-            שני אריחים זהים מתחברים לאריח אחד כפול! הגע ל-{TARGET}!
-          </p>
-          <button
-            onClick={startGame}
-            className="bg-amber-700 hover:bg-amber-800 text-white font-bold text-lg px-8 py-3 rounded-2xl shadow-lg transition-colors"
-          >
-            🚀 התחל משחק
-          </button>
-        </div>
-      )}
-
-      {/* Won */}
-      {phase === 'won' && (
-        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
-          <div className="text-5xl mb-3">🎉</div>
-          <p className="text-2xl font-bold text-green-700 mb-1" dir="rtl">כל הכבוד! הגעת ל-{TARGET}!</p>
-          <p className="text-gray-600 text-sm mb-4" dir="rtl">ניקוד: {score}</p>
-          <button
-            onClick={reset}
-            className="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-xl transition-colors"
-          >
-            משחק חדש
-          </button>
-        </div>
-      )}
-
-      {/* Game Over */}
-      {phase === 'gameOver' && (
-        <div className="mt-6 text-center bg-white/90 rounded-2xl p-6 shadow-xl max-w-xs">
-          <div className="text-5xl mb-3">😢</div>
-          <p className="text-2xl font-bold text-red-700 mb-1" dir="rtl">אין יותר מהלכים!</p>
-          <p className="text-gray-600 text-sm mb-4" dir="rtl">ניקוד: {score}</p>
-          <button
-            onClick={reset}
-            className="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-2 rounded-xl transition-colors"
-          >
-            נסה שוב
-          </button>
-        </div>
-      )}
+      <p className="text-amber-700 text-xs mt-4 text-center" dir="rtl">
+        ↑↓←→ מקשי חצים • החלק על המסך
+      </p>
     </div>
   );
 }

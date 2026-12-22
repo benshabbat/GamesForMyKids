@@ -4,7 +4,7 @@ import { useCraftGuide } from './useCraftGuide';
 import CraftMenu from './components/CraftMenu';
 import CraftStep from './components/CraftStep';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
-import { printCertificate } from '@/lib/utils/game/printCertificate';
+import GameResultCard, { CertificateButton } from '@/components/game/shared/GameResultCard';
 
 export default function CraftGuideClient() {
   const {
@@ -77,29 +77,22 @@ export default function CraftGuideClient() {
 
   if (phase === 'done' && project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-4"
-        style={{ background: 'linear-gradient(135deg, #fef9c3 0%, #d1fae5 100%)' }}
-        dir="rtl">
-        <div className="w-full max-w-md text-center space-y-6">
-          <div className="text-7xl animate-bounce">{project.emoji}</div>
-          <h2 className="text-3xl font-extrabold text-green-700">כל הכבוד! 🎉</h2>
-          <p className="text-xl text-gray-700">יצרת {project.name} — עבודה מדהימה!</p>
-          <div className="bg-white rounded-3xl shadow-xl p-6 space-y-4">
-            <div className="text-5xl">🏅</div>
-            <p className="text-gray-600">אתה יוצר אמיתי!</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <button onClick={backToMenu}
-              className="bg-white border-2 border-orange-300 text-orange-700 font-bold py-3 rounded-2xl active:scale-95 transition-transform">
-              🎨 עוד פרויקט
-            </button>
-            <button onClick={() => printCertificate({ emoji: project.emoji, title: `יצרתי ${project.name}!`, scorePercent: 100 })}
-              className="bg-linear-to-br from-yellow-400 to-orange-500 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-95 transition-transform">
-              🖨️ הדפס תעודה
-            </button>
-          </div>
+      <GameResultCard
+        emoji={project.emoji}
+        animateEmoji
+        title="כל הכבוד! 🎉"
+        subtitle={`יצרת ${project.name} — עבודה מדהימה!`}
+        gradientClass="from-yellow-100 to-emerald-100"
+        buttonClass="from-orange-600 to-amber-600"
+        onRestart={backToMenu}
+        restartLabel="🎨 עוד פרויקט"
+        footer={<CertificateButton emoji={project.emoji} title={`יצרתי ${project.name}!`} scorePercent={100} />}
+      >
+        <div className="bg-orange-50 dark:bg-gray-700 rounded-2xl p-4">
+          <div className="text-5xl mb-1">🏅</div>
+          <p className="text-gray-600 dark:text-gray-300">אתה יוצר אמיתי!</p>
         </div>
-      </div>
+      </GameResultCard>
     );
   }
 

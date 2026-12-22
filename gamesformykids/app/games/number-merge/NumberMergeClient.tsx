@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { useNumberMergeStore, type Difficulty } from './numberMergeStore';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
+import MenuScreen, { MenuOptions, MenuRules } from '@/components/game/shared/MenuScreen';
+import GameResultCard, { scoreBestStats } from '@/components/game/shared/GameResultCard';
 
 const MergeCanvas = dynamic(() => import('./components/MergeCanvas'), { ssr: false });
 
@@ -12,7 +14,12 @@ const DIFFICULTY_LABELS: Record<Difficulty, { label: string; desc: string; emoji
   hard:   { label: 'קשה',   desc: 'הגע ל-1000', emoji: '⭐⭐⭐', color: 'bg-red-600 hover:bg-red-700 text-white' },
 };
 
+const DIFFICULTIES = Object.keys(DIFFICULTY_LABELS) as Difficulty[];
+
 const DIFFICULTY_LEVEL: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
+
+const GRADIENT = 'from-orange-100 to-yellow-200';
+const BUTTON = 'from-orange-400 to-amber-500';
 
 // Saves the score once per game, on playing → result (target reached or board full).
 const useNumberMergeGame = createPhaseGameHook(
@@ -36,77 +43,55 @@ export default function NumberMergeClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-100 to-yellow-200 flex flex-col items-center justify-center p-4 gap-6" dir="rtl">
-        <div className="text-center">
-          <div className="text-6xl mb-2">🔢</div>
-          <h1 className="text-4xl font-bold text-orange-800">מיזוג מספרים</h1>
-          <p className="text-orange-600 mt-1">שחרר מספרים ומזג זוגות!</p>
-        </div>
-
-        <div className="bg-white rounded-2xl p-5 shadow-lg w-full max-w-xs text-center">
-          <p className="text-gray-600 mb-1 text-sm">שיא אישי</p>
-          <p className="text-3xl font-bold text-orange-500">{highScore}</p>
-        </div>
-
-        <div className="bg-white rounded-2xl p-5 shadow-lg w-full max-w-xs">
-          <p className="text-gray-700 font-bold mb-3 text-center">בחר רמת קושי</p>
-          <div className="flex flex-col gap-3">
-            {(Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map(d => {
-              const { label, desc, emoji, color } = DIFFICULTY_LABELS[d];
-              return (
-                <button
-                  key={d}
-                  onClick={() => startGame(d)}
-                  className={`${color} rounded-xl py-3 px-4 font-bold text-lg transition-all flex items-center justify-between`}
-                >
-                  <span>{emoji} {label}</span>
-                  <span className="text-sm">{desc}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="bg-white/70 rounded-xl p-4 w-full max-w-xs text-sm text-gray-600 text-center">
-          <p>👆 לחץ על הלוח במקום שבו המספר ייפול</p>
-          <p>🔢 שני מספרים זהים שנוגעים — מתמזגים!</p>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🔢"
+        title="מיזוג מספרים"
+        description="שחרר מספרים ומזג זוגות!"
+        titleColor="text-orange-800 dark:text-orange-200"
+        gradientClass={GRADIENT}
+        best={highScore}
+      >
+        <p className="text-sm font-bold text-gray-600 dark:text-gray-300 mb-2">בחר רמת קושי</p>
+        <MenuOptions
+          items={DIFFICULTIES}
+          onSelect={(d) => startGame(d)}
+          className="flex flex-col gap-3 mb-4"
+          itemClassName={(d) => `${DIFFICULTY_LABELS[d].color} rounded-xl py-3 px-4 font-bold text-lg active:scale-95 transition-all flex items-center justify-between`}
+          renderItem={(d) => (
+            <>
+              <span>{DIFFICULTY_LABELS[d].emoji} {DIFFICULTY_LABELS[d].label}</span>
+              <span className="text-sm">{DIFFICULTY_LABELS[d].desc}</span>
+            </>
+          )}
+        />
+        <MenuRules
+          accentClass="bg-orange-50"
+          items={[
+            '👆 לחץ על הלוח במקום שבו המספר ייפול',
+            '🔢 שני מספרים זהים שנוגעים — מתמזגים!',
+          ]}
+        />
+      </MenuScreen>
     );
   }
 
   if (phase === 'result') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-orange-100 to-yellow-200 flex flex-col items-center justify-center p-4 gap-6" dir="rtl">
-        <div className="text-6xl">{gameOver ? '💥' : '🎉'}</div>
-        <h2 className="text-3xl font-bold text-orange-800">
-          {gameOver ? 'המשחק נגמר!' : 'כל הכבוד!'}
-        </h2>
-
-        <div className="bg-white rounded-2xl p-6 shadow-xl text-center w-full max-w-xs">
-          <p className="text-gray-500 text-sm">הניקוד שלך</p>
-          <p className="text-5xl font-bold text-orange-500 my-2">{score}</p>
-          <p className="text-gray-500 text-sm">שיא: {highScore}</p>
-          {!gameOver && (
-            <p className="text-green-600 font-bold mt-2">🎯 הגעת ל-{targetScore}!</p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-3 w-full max-w-xs">
-          <button
-            onClick={() => startGame(difficulty)}
-            className="bg-orange-400 hover:bg-orange-500 text-white rounded-xl py-3 font-bold text-lg transition-all"
-          >
-            🔄 שחק שוב
-          </button>
-          <button
-            onClick={restart}
-            className="bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl py-3 font-bold text-lg transition-all"
-          >
-            🏠 תפריט ראשי
-          </button>
-        </div>
-      </div>
+      <GameResultCard
+        emoji={gameOver ? '💥' : '🎉'}
+        title={gameOver ? 'המשחק נגמר!' : 'כל הכבוד!'}
+        subtitle={gameOver ? undefined : `🎯 הגעת ל-${targetScore}!`}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        stats={scoreBestStats(score, highScore, {
+          label: 'הניקוד שלך', bgClass: 'bg-orange-50', textClass: 'text-orange-500', labelClass: 'text-orange-600', countUp: true,
+        })}
+        score={score}
+        best={highScore}
+        onRestart={() => startGame(difficulty)}
+        restartLabel="🔄 שחק שוב"
+        secondaryAction={{ label: '🏠 תפריט ראשי', onClick: restart }}
+      />
     );
   }
 

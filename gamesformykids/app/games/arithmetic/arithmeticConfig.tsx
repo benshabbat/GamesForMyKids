@@ -30,7 +30,7 @@ export const ARITHMETIC_CONFIG: TimedMathConfig<ArithmeticLevel, ArithmeticQuest
   ),
   levelColumns: 2,
   levelGap: 4,
-  levelButtonClass: 'p-5 rounded-2xl text-white font-bold text-lg shadow-lg hover:scale-105 active:scale-95 transition bg-gradient-to-br from-indigo-500 to-blue-600 text-start',
+  levelButtonClass: 'p-4 rounded-2xl text-white font-bold text-lg shadow-lg hover:scale-105 active:scale-95 transition bg-gradient-to-br from-indigo-500 to-blue-600 text-start',
 
   renderLevelLabel: (lv) => lv.label,
   renderEquation: (q) => <Equation>{q.a} {q.op} {q.b} = ?</Equation>,

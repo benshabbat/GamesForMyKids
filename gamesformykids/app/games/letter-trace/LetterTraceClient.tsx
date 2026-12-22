@@ -8,6 +8,7 @@ import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { SUCCESS_THRESHOLD } from './components/useLetterCanvas';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+import GameResultCard from '@/components/game/shared/GameResultCard';
 
 export default function LetterTraceClient() {
   const { phase, difficulty, letters, currentIndex, score, total, startGame, nextLetter, restart } =
@@ -48,26 +49,19 @@ export default function LetterTraceClient() {
   if (phase === 'result') {
     const pct = total > 0 ? Math.round((score / total) * 100) : 0;
     return (
-      <div
-        dir="rtl"
-        className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-green-100 to-teal-200 p-6"
-      >
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center">
-          <div className="text-6xl mb-4">🏆</div>
-          <h2 className="text-3xl font-extrabold text-green-800 mb-2">כל הכבוד!</h2>
-          <p className="text-gray-600 mb-2">סיימת את כל {letters.length} האותיות!</p>
-          <div className="text-5xl font-black text-green-600 mb-6">{pct}%</div>
-          <div className="text-gray-500 text-sm mb-6">
-            {score} מתוך {total} אותיות הצלחת
-          </div>
-          <button
-            onClick={restart}
-            className="bg-green-500 hover:bg-green-600 active:scale-95 text-white font-bold py-4 px-8 rounded-2xl text-lg transition-all w-full"
-          >
-            🔄 שחק שוב
-          </button>
-        </div>
-      </div>
+      <GameResultCard
+        emoji="🏆"
+        title="כל הכבוד!"
+        subtitle={`סיימת את כל ${letters.length} האותיות!`}
+        gradientClass="from-green-100 to-teal-200"
+        buttonClass="from-green-500 to-teal-500"
+        stats={[
+          { value: `${pct}%`, label: 'הצלחה', bgClass: 'bg-green-50', textClass: 'text-green-600', labelClass: 'text-green-700' },
+          { value: `${score}/${total}`, label: 'אותיות הצלחת', bgClass: 'bg-teal-50', textClass: 'text-teal-600', labelClass: 'text-teal-700' },
+        ]}
+        onRestart={restart}
+        restartLabel="🔄 שחק שוב"
+      />
     );
   }
 

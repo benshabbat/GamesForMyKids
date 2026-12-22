@@ -15,8 +15,8 @@ export function GameOverScreen() {
     <GameResultCard
       emoji={won ? '🎉' : '😢'}
       title={won ? 'ניצחת!' : 'הפסדת'}
-      gradientClass={won ? 'from-stone-950 via-amber-950 to-stone-950' : 'from-stone-950 via-slate-900 to-stone-950'}
-      buttonClass="from-amber-300 to-amber-500"
+      gradientClass={won ? 'from-amber-50 to-orange-100' : 'from-slate-100 to-stone-200'}
+      buttonClass="from-amber-600 to-orange-700"
       onRestart={startGame}
       restartLabel="🔄 שחק שוב"
     >

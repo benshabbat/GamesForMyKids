@@ -10,7 +10,7 @@ export default function BuildingStartScreen() {
       emoji="🏗️"
       title="משחק הבנייה"
       description="בנו עולמות מדהימים עם צורות, צבעים ויצירתיות!"
-      gradientClass="from-purple-600 via-pink-500 to-blue-600"
+      gradientClass="from-purple-100 via-pink-100 to-blue-200"
       buttonClass="from-purple-600 to-pink-600"
       startLabel="🚀 בואו נבנה!"
       onStart={startGame}

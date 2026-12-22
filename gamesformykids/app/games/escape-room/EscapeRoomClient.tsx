@@ -5,6 +5,7 @@ import PuzzleOverlay from './components/PuzzleOverlay';
 import DoorCodePanel from './components/DoorCodePanel';
 import { getCodeSlots } from './components/puzzleData';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 
 export default function EscapeRoomClient() {
   const {
@@ -16,31 +17,29 @@ export default function EscapeRoomClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 to-indigo-900 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full flex flex-col items-center gap-6">
-          <div className="text-6xl">🔐</div>
-          <h1 className="text-3xl font-extrabold text-purple-800 text-center">בריחה מהחדר</h1>
-          <p className="text-center text-gray-600 leading-relaxed">
-            פתח חפצים, פתור חידות, גלה ספרות סודיות — ופרוץ את הדלת הנעולה!
-          </p>
-          <div className="flex flex-col gap-3 w-full">
-            <p className="text-sm font-bold text-gray-500 text-center">בחר חדר:</p>
-            {rooms.map(r => (
-              <button
-                key={r.id}
-                onClick={() => handleStart(r.id)}
-                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
-              >
-                <span className="text-3xl">{r.emoji}</span>
-                <span>{r.title}</span>
-              </button>
-            ))}
-          </div>
-          <div className="text-xs text-gray-600 text-center" dir="rtl">
-            💡 לחץ על חפצים עם נקודה צהובה כדי לחשוף חידות
-          </div>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🔐"
+        title="בריחה מהחדר"
+        description="פתח חפצים, פתור חידות, גלה ספרות סודיות — ופרוץ את הדלת הנעולה!"
+        hint="💡 לחץ על חפצים עם נקודה צהובה כדי לחשוף חידות"
+        gradientClass="from-purple-50 to-indigo-100"
+        titleColor="text-purple-800 dark:text-purple-300"
+      >
+        <p className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-3">בחר חדר:</p>
+        <MenuOptions
+          items={rooms}
+          onSelect={(r) => handleStart(r.id)}
+          getKey={(r) => r.id}
+          className="flex flex-col gap-3"
+          itemClassName="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-lg rounded-2xl py-4 px-6 flex items-center gap-3 transition active:scale-95 shadow-md"
+          renderItem={(r) => (
+            <>
+              <span className="text-3xl">{r.emoji}</span>
+              <span>{r.title}</span>
+            </>
+          )}
+        />
+      </MenuScreen>
     );
   }
 

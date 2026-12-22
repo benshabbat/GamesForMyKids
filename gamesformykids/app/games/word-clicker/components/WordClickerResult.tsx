@@ -9,21 +9,17 @@ export default function WordClickerResult({ score, total, onRestart }: Props) {
 
   return (
     <GameResultCard
-      variant="plain"
       emoji={pct >= 80 ? '🎉' : '💪'}
       title="כל הכבוד!"
-      bgClass="bg-gradient-to-br from-pink-100 to-fuchsia-100"
-      classes={{
-        emoji: 'text-7xl mb-4',
-        title: 'text-3xl font-black text-pink-800 mb-2',
-        actions: '',
-        button: 'bg-pink-500 hover:bg-pink-600 active:scale-95 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg transition-all',
-      }}
+      subtitle={<span className="text-4xl">{stars}</span>}
+      gradientClass="from-pink-100 via-rose-50 to-fuchsia-100"
+      buttonClass="from-pink-500 to-fuchsia-500"
+      stats={[
+        { value: `${score}/${total}`, label: 'מילים בלי טעויות', bgClass: 'bg-pink-50', textClass: 'text-pink-600', labelClass: 'text-pink-700' },
+        { value: `${pct}%`, label: 'הצלחה', bgClass: 'bg-fuchsia-50', textClass: 'text-fuchsia-600', labelClass: 'text-fuchsia-700' },
+      ]}
       onRestart={onRestart}
       restartLabel="שחק שוב! 🔄"
-    >
-      <p className="text-6xl mb-2">{stars}</p>
-      <p className="text-pink-700 text-xl font-bold mb-6">{score} מתוך {total} מילים בלי טעויות</p>
-    </GameResultCard>
+    />
   );
 }

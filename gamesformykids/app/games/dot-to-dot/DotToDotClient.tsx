@@ -3,13 +3,37 @@ import { useDotToDot } from './useDotToDot';
 import DotToDotMenu from './components/DotToDotMenu';
 import DotToDotBoard from './components/DotToDotBoard';
 import DotToDotPrintButton from './components/DotToDotPrintButton';
-import { GameCompletionCelebration } from '@/components/game/shared/GameCompletionCelebration';
+import GameResultCard from '@/components/game/shared/GameResultCard';
 
 export default function DotToDotClient() {
   const { phase, picture, connected, selectPicture, clickDot, backToMenu, reset } = useDotToDot();
 
   if (phase === 'menu' || !picture) {
     return <DotToDotMenu onSelectPicture={selectPicture} />;
+  }
+
+  if (phase === 'complete') {
+    return (
+      <GameResultCard
+        emoji={picture.emoji}
+        header={
+          <div className="mb-4">
+            <DotToDotBoard picture={picture} connected={connected} onDotClick={clickDot} />
+          </div>
+        }
+        title="🎉 כל הכבוד!"
+        subtitle={`${picture.emoji} ${picture.title}`}
+        gradientClass="from-indigo-100 to-purple-200"
+        buttonClass="from-indigo-500 to-purple-600"
+        onRestart={reset}
+        restartLabel="🔄 שחק שוב"
+        secondaryAction={{ label: '🖼️ תמונה אחרת', onClick: backToMenu }}
+      >
+        <div className="flex justify-center">
+          <DotToDotPrintButton picture={picture} />
+        </div>
+      </GameResultCard>
+    );
   }
 
   return (
@@ -25,31 +49,9 @@ export default function DotToDotClient() {
         <DotToDotPrintButton picture={picture} />
       </div>
 
-      {phase === 'complete' && <GameCompletionCelebration />}
-
       <DotToDotBoard picture={picture} connected={connected} onDotClick={clickDot} />
 
-      {phase === 'complete' ? (
-        <div className="flex flex-col items-center gap-3">
-          <h2 className="text-2xl font-black text-yellow-300">🎉 כל הכבוד!</h2>
-          <div className="flex gap-3">
-            <button
-              onClick={reset}
-              className="px-6 py-3 bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-black rounded-2xl shadow-lg transition-transform active:scale-95"
-            >
-              🔄 שחק שוב
-            </button>
-            <button
-              onClick={backToMenu}
-              className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-black rounded-2xl shadow-lg transition-transform active:scale-95"
-            >
-              🖼️ תמונה אחרת
-            </button>
-          </div>
-        </div>
-      ) : (
-        <p className="text-sm text-indigo-300">חברו את הנקודה הבאה: {connected + 1}/{picture.points.length}</p>
-      )}
+      <p className="text-sm text-indigo-300">חברו את הנקודה הבאה: {connected + 1}/{picture.points.length}</p>
     </div>
   );
 }

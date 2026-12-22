@@ -20,7 +20,7 @@ export const DICE_TYPES: Record<DiceType, DiceDefinition> = {
   letters: {
     faces: HEBREW_ALPHABET.slice(0, 6),
     label: 'אותיות',
-    emoji: '🔤',
+    emoji: 'א',
     tts: HEBREW_ALPHABET.slice(0, 6).map(hebrewLetterName),
   },
   colors: {

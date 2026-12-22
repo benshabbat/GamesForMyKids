@@ -12,7 +12,7 @@ export const LEARNING_PATHS: LearningPath[] = [
   {
     id: 'letters-week',
     title: 'שבוע האותיות',
-    emoji: '🔤',
+    emoji: 'א',
     description: 'מסע מודרך להכרת האותיות העבריות — מזיהוי ועד קריאה',
     gameIds: ['letters', 'hebrew-letters', 'letter-trace', 'alphabet-order', 'final-letters'],
   },

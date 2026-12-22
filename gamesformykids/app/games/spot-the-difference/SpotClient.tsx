@@ -1,6 +1,11 @@
 'use client';
 import { useSpotGame } from './useSpotGame';
-import { SCENES } from './data';
+import { SCENES, TIMER_START, DIFF_POINTS } from './data';
+import MenuScreen, { MenuRules } from '@/components/game/shared/MenuScreen';
+import GameResultCard from '@/components/game/shared/GameResultCard';
+
+const GRADIENT = 'from-purple-50 to-pink-100';
+const BUTTON = 'from-purple-600 to-pink-600';
 
 export default function SpotClient() {
   const {
@@ -12,33 +17,34 @@ export default function SpotClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-linear-to-br from-purple-50 to-pink-100 flex flex-col items-center justify-center p-4">
-        <div className="text-center mb-8">
-          <div className="text-7xl mb-4">🔍</div>
-          <h1 className="text-4xl font-bold text-purple-900 mb-2">מצא את ההבדל</h1>
-          <p className="text-purple-600 text-lg">מצא {diffCount} הבדלים בין שתי התמונות!</p>
-        </div>
-        <div className="grid grid-cols-5 gap-2 mb-6">
+      <MenuScreen
+        emoji="🔍"
+        title="מצא את ההבדל"
+        description={`מצא ${diffCount} הבדלים בין שתי התמונות!`}
+        titleColor="text-purple-900 dark:text-purple-200"
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        startLabel="התחל! 🔍"
+        onStart={startGame}
+      >
+        <div className="grid grid-cols-5 gap-1 mb-4">
           {SCENES.map(s => (
             <div key={s.name} className="text-center">
               <div className="text-3xl">{s.emoji}</div>
-              <p className="text-xs text-gray-600 mt-1">{s.name}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">{s.name}</p>
             </div>
           ))}
         </div>
-        <div className="bg-white/80 rounded-2xl p-4 mb-6 text-sm text-purple-800 space-y-1 max-w-xs w-full text-center">
-          <p>👀 שתי תמונות זהות כמעט</p>
-          <p>🔍 מצא {diffCount} הבדלים</p>
-          <p>⏱️ 90 שניות לכל שלב</p>
-          <p>⭐ 20 נקודות לכל הבדל</p>
-        </div>
-        <button
-          onClick={startGame}
-          className="bg-linear-to-r from-purple-600 to-pink-600 text-white font-bold text-xl px-10 py-4 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all"
-        >
-          התחל! 🔍
-        </button>
-      </div>
+        <MenuRules
+          accentClass="bg-purple-50"
+          items={[
+            '👀 שתי תמונות זהות כמעט',
+            `🔍 מצא ${diffCount} הבדלים`,
+            `⏱️ ${TIMER_START} שניות לכל שלב`,
+            `⭐ ${DIFF_POINTS} נקודות לכל הבדל`,
+          ]}
+        />
+      </MenuScreen>
     );
   }
 
@@ -46,37 +52,22 @@ export default function SpotClient() {
     const foundAll = found.size >= diffCount;
     const stars = foundAll ? 3 : found.size >= 3 ? 2 : 1;
     return (
-      <div className="min-h-screen bg-linear-to-br from-purple-50 to-pink-100 flex flex-col items-center justify-center p-4">
-        <div className="bg-white rounded-3xl p-8 text-center max-w-sm w-full shadow-xl">
-          <div className="text-5xl mb-3">{foundAll ? '🏆' : found.size >= 3 ? '🥈' : '🥉'}</div>
-          <h2 className="text-2xl font-bold text-purple-900 mb-1">
-            {foundAll ? 'מדהים!' : 'כל הכבוד!'}
-          </h2>
-          <p className="text-gray-500 mb-2">מצאת {found.size} מתוך {diffCount} הבדלים</p>
-          <div className="text-4xl font-bold text-yellow-500 mb-1">{score}</div>
-          <p className="text-gray-400 text-sm mb-2">נקודות</p>
-          <div className="flex justify-center gap-1 text-3xl mb-5">
-            {Array.from({ length: 3 }, (_, i) => <span key={i}>{i < stars ? '⭐' : '☆'}</span>)}
-          </div>
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={() => {
-                const next = (sceneIdx + 1) % SCENES.length;
-                startScene(next, score);
-              }}
-              className="bg-purple-500 text-white font-bold px-5 py-3 rounded-xl hover:bg-purple-600 transition"
-            >
-              סצנה הבאה ←
-            </button>
-            <button
-              onClick={() => { stopTimer(); setPhase('menu'); }}
-              className="bg-gray-200 text-gray-700 font-bold px-5 py-3 rounded-xl hover:bg-gray-300 transition"
-            >
-              תפריט
-            </button>
-          </div>
+      <GameResultCard
+        emoji={foundAll ? '🏆' : found.size >= 3 ? '🥈' : '🥉'}
+        title={foundAll ? 'מדהים!' : 'כל הכבוד!'}
+        subtitle={`מצאת ${found.size} מתוך ${diffCount} הבדלים`}
+        gradientClass={GRADIENT}
+        buttonClass={BUTTON}
+        score={score}
+        stats={[{ value: score, label: 'נקודות', bgClass: 'bg-yellow-50', textClass: 'text-yellow-600', labelClass: 'text-yellow-700', countUp: true }]}
+        onRestart={() => startScene((sceneIdx + 1) % SCENES.length, score)}
+        restartLabel="סצנה הבאה ←"
+        secondaryAction={{ label: 'תפריט', onClick: () => { stopTimer(); setPhase('menu'); } }}
+      >
+        <div className="flex justify-center gap-1 text-3xl mb-4">
+          {Array.from({ length: 3 }, (_, i) => <span key={i}>{i < stars ? '⭐' : '☆'}</span>)}
         </div>
-      </div>
+      </GameResultCard>
     );
   }
 

@@ -108,7 +108,7 @@ test.describe('Deep correctness — Style A card games', () => {
       await page.goto(`/games/${id}`);
 
       // Match any start-CTA by the shared "לשחק" (play) substring rather than the exact default
-      // label — several games override SimpleGameStartButton's text (e.g. emotions: "😊 התחל לשחק!").
+      // label — several games override the start button's text (e.g. emotions: "😊 התחל לשחק!").
       // A plain button-position selector is unsafe: floating site-wide chrome (QR-share, mute)
       // renders before the game content and would be picked up by .first() instead.
       const startBtn = page.getByRole('button', { name: /לשחק/ }).first();

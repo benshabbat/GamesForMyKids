@@ -2,6 +2,7 @@
 import { useWordSearchStore } from './wordSearchStore';
 import SearchGrid from './components/SearchGrid';
 import GameResultCard from '@/components/game/shared/GameResultCard';
+import MenuScreen, { MenuOptions } from '@/components/game/shared/MenuScreen';
 import { WORD_SETS, WORD_PRONUNCIATIONS } from './data/wordSets';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { createPhaseGameHook } from '@/hooks/shared/progress/createPhaseGameHook';
@@ -31,25 +32,27 @@ export default function WordSearchClient() {
 
   if (phase === 'menu') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-800 to-teal-700 flex items-center justify-center p-4" dir="rtl">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full flex flex-col items-center gap-6">
-          <div className="text-6xl">🔎</div>
-          <h1 className="text-3xl font-extrabold text-emerald-800 text-center">חיפוש מילים</h1>
-          <p className="text-center text-gray-600">גרור לאורך המילה כדי למצוא אותה בגריד!</p>
-          <div className="grid grid-cols-2 gap-3 w-full">
-            {WORD_SETS.map((ws, i) => (
-              <button
-                key={ws.name}
-                onClick={() => startGame(i)}
-                className="bg-gradient-to-br from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold rounded-2xl py-4 px-3 flex flex-col items-center gap-1 transition active:scale-95 shadow-md"
-              >
-                <span className="text-3xl">{ws.emoji}</span>
-                <span className="text-sm">{ws.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <MenuScreen
+        emoji="🔎"
+        title="חיפוש מילים"
+        description="גרור לאורך המילה כדי למצוא אותה בגריד!"
+        gradientClass="from-emerald-50 to-teal-100"
+        titleColor="text-emerald-800 dark:text-emerald-300"
+      >
+        <MenuOptions
+          items={WORD_SETS}
+          onSelect={(_, i) => startGame(i)}
+          getKey={(ws) => ws.name}
+          className="grid grid-cols-2 gap-3"
+          itemClassName="bg-gradient-to-br from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold rounded-2xl py-4 px-3 flex flex-col items-center gap-1 transition active:scale-95 shadow-md"
+          renderItem={(ws) => (
+            <>
+              <span className="text-3xl">{ws.emoji}</span>
+              <span className="text-sm">{ws.name}</span>
+            </>
+          )}
+        />
+      </MenuScreen>
     );
   }
 
