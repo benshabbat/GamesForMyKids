@@ -1,9 +1,9 @@
 import type { BaseGameItem } from "@/lib/types/core/base";
 import { ALL_NUMBERS } from "@/lib/constants/gameData/basicData/numbers";
 
-/** 0–10 are the numbers deck's cards (without their tone); 11–20 exist only here. */
+/** 0–10 are the numbers deck's cards; 11–20 exist only here. */
 export const NUMBER_WORDS: BaseGameItem[] = [
-  ...ALL_NUMBERS.map(({ sound: _tone, ...word }) => word),
+  ...ALL_NUMBERS,
   { name: "eleven",    hebrew: "אחת עשרה",    hebrewNikud: "אַחַת עֶשְׂרֵה",       english: "Eleven",    emoji: "1️⃣1️⃣", digit: "11", color: "bg-gradient-to-br from-violet-400 to-violet-600" },
   { name: "twelve",    hebrew: "שתים עשרה",   hebrewNikud: "שְׁתֵּים עֶשְׂרֵה",     english: "Twelve",    emoji: "1️⃣2️⃣", digit: "12", color: "bg-gradient-to-br from-fuchsia-400 to-fuchsia-600" },
   { name: "thirteen",  hebrew: "שלוש עשרה",  hebrewNikud: "שְׁלוֹשׁ עֶשְׂרֵה",  english: "Thirteen",  emoji: "1️⃣3️⃣", digit: "13", color: "bg-gradient-to-br from-rose-400 to-rose-600" },

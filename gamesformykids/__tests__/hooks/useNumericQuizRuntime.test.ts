@@ -12,7 +12,7 @@ vi.mock('@/hooks/shared/progress/useGameCompletion', () => ({
 vi.mock('@/hooks/shared/audio/useGameAudio', () => ({
   useGameAudio: () => ({ audioContext: null, speechEnabled: false }),
 }));
-vi.mock('@/lib/utils/speech/enhancedSpeechUtils', () => ({ speakHebrew: vi.fn(async () => {}) }));
+vi.mock('@/lib/utils/speech/enhancedSpeechUtils', () => ({ speakHebrew: vi.fn(async () => {}), cancelSpeech: vi.fn() }));
 // Skip real delays and speech, but keep the real contract of handleCorrectGameAnswer:
 // it bumps the progress store level and then calls onLevelComplete.
 vi.mock('@/lib/utils/game/gameUtils', async (importOriginal) => {

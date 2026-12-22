@@ -25,3 +25,13 @@ describe('sound challenge', () => {
     expect(speak).toHaveBeenCalledWith('rain');
   });
 });
+
+describe('challenge decoration', () => {
+  it('never shows a letter or digit that could be one of the answer cards', () => {
+    // The icon line is the same for every question: an "א" or "1️⃣2️⃣3️⃣" in it reads as the answer.
+    for (const game of ['letters', 'numbers', 'number-words'] as const) {
+      const icon = (GAME_UI_CONFIGS[game] as { challengeIcon?: string }).challengeIcon ?? '';
+      expect(icon, game).not.toMatch(/[\u05D0-\u05EA0-9]/);
+    }
+  });
+});

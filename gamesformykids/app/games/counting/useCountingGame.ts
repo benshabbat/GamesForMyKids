@@ -11,22 +11,25 @@ import { useCountingChallengeStore } from "@/lib/stores/countingChallengeStore";
 import { useNumericQuizRuntime } from "@/hooks/games/useNumericQuizRuntime";
 import { useGameTypeStore } from "@/lib/stores/gameTypeStore";
 import { COUNTING_ITEMS as FALLBACK_ITEMS } from "@/lib/constants/gameData/counting";
+import { useGameDifficulty } from "@/lib/stores/gameDifficultyStore";
+import { cardDifficultyConstants } from "@/hooks/shared/game-state/baseGameHelpers";
 
 // ---------------------------------------------------------------------------
 // Pure helpers (defined outside hook — stable references, no closures)
 // ---------------------------------------------------------------------------
 
-function getMaxCount(level: number): number {
+/** `baseCount`: the largest count in the first rounds — 3/4/6 by the start screen's difficulty, like the card games. */
+export function getMaxCount(level: number, baseCount: number = COUNTING_GAME_CONSTANTS.BASE_COUNT): number {
   return Math.min(
-    COUNTING_GAME_CONSTANTS.BASE_COUNT +
+    baseCount +
       Math.floor((level - 1) / COUNTING_GAME_CONSTANTS.LEVEL_THRESHOLD) *
         COUNTING_GAME_CONSTANTS.INCREMENT,
     15,
   );
 }
 
-function generateCountingChallenge(level: number, items: BaseGameItem[]): CountingChallenge {
-  const maxCount = getMaxCount(level);
+export function generateCountingChallenge(level: number, items: BaseGameItem[], baseCount?: number): CountingChallenge {
+  const maxCount = getMaxCount(level, baseCount);
   const count = Math.floor(Math.random() * maxCount) + 1;
   const item = getRandomItem(items.length > 0 ? items : FALLBACK_ITEMS);
   return {
@@ -38,8 +41,8 @@ function generateCountingChallenge(level: number, items: BaseGameItem[]): Counti
   };
 }
 
-function generateCountingOptions(correctAnswer: number, level: number): number[] {
-  const maxCount = getMaxCount(level);
+function generateCountingOptions(correctAnswer: number, level: number, baseCount?: number): number[] {
+  const maxCount = getMaxCount(level, baseCount);
   const allNumbers = Array.from({ length: maxCount }, (_, i) => i + 1);
   const incorrect = shuffle(allNumbers.filter(n => n !== correctAnswer)).slice(0, 3);
   return shuffle([...incorrect, correctAnswer]);
@@ -65,6 +68,8 @@ function toOptionItem(n: number): BaseGameItem {
 
 export function useCountingGame() {
   const { speechEnabled } = useGameAudio();
+  const { difficulty } = useGameDifficulty();
+  const baseCount = cardDifficultyConstants(difficulty).BASE_COUNT;
   const storeItems = useGameTypeStore((s) => s.gameItems) as BaseGameItem[];
   // Use store items loaded server-side; fall back to the constant if store is empty.
   const items = storeItems.length > 0 ? storeItems : FALLBACK_ITEMS;
@@ -81,8 +86,8 @@ export function useCountingGame() {
   const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame, currentAccuracy } =
     useNumericQuizRuntime<CountingChallenge>({
       gameType: 'counting',
-      generateChallenge: (level) => generateCountingChallenge(level, items),
-      generateOptions: generateCountingOptions,
+      generateChallenge: (level) => generateCountingChallenge(level, items, baseCount),
+      generateOptions: (answer, level) => generateCountingOptions(answer, level, baseCount),
       speakQuestion: speakCountingQuestion,
       toChallengeItem,
       toOptionItem,

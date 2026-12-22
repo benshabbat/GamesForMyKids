@@ -18,7 +18,6 @@ Defined in `lib/types/core/base.ts`. Core fields for any new item:
   english: string;      // English display text
   emoji?: string;
   color?: string;        // Tailwind gradient class, e.g. "bg-gradient-to-br from-blue-400 to-blue-600"
-  sound?: number[];      // optional tone sequence for a custom sound effect
   hebrewNikud?: string;  // Hebrew WITH vowel points, used only for TTS disambiguation
 }
 ```

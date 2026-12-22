@@ -4,6 +4,8 @@ interface GameConstants {
   readonly BASE_COUNT: number;
   readonly INCREMENT: number;
   readonly LEVEL_THRESHOLD: number;
+  /** Answer cards per round; defaults to GAME_CONSTANTS.OPTIONS_COUNT. */
+  readonly OPTIONS_COUNT?: number;
 }
 
 export interface UseGameOptionsProps {
@@ -12,6 +14,8 @@ export interface UseGameOptionsProps {
   readonly baseCount?: number;
   readonly increment?: number;
   readonly levelThreshold?: number;
+  /** Answer cards per round (the correct one included); defaults to GAME_CONSTANTS.OPTIONS_COUNT. */
+  readonly optionsCount?: number;
   /** When set, options are deduplicated so each wrong answer has a unique value for this field. */
   readonly uniqueByField?: keyof BaseGameItem;
   /**

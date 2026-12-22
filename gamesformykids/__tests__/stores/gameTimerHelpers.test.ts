@@ -42,6 +42,21 @@ describe('setupGameTimer', () => {
       expect(onEnd).toHaveBeenCalledTimes(1);
     });
 
+    it('stops the clock while the page is hidden, and goes on when the child is back', () => {
+      const doc = { hidden: true };
+      vi.stubGlobal('document', doc);
+      const { set, get, getState } = makeTestStore(3);
+      const onEnd = vi.fn();
+      setupGameTimer({ name: 'test', set, get, onEnd }).start();
+      vi.advanceTimersByTime(10_000);
+      expect(getState().timeLeft).toBe(3);
+      expect(onEnd).not.toHaveBeenCalled();
+      doc.hidden = false;
+      vi.advanceTimersByTime(1000);
+      expect(getState().timeLeft).toBe(2);
+      vi.unstubAllGlobals();
+    });
+
     it('does not call onEnd before time is up', () => {
       const { set, get } = makeTestStore(5);
       const onEnd = vi.fn();

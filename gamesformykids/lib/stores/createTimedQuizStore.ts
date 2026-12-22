@@ -1,5 +1,6 @@
 import { makeStore } from './createStore';
 import type { PhaseResult as Phase } from '@/lib/types';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 interface TimedQuizConfig<Level, Question extends { answer: number }> {
   initialLevel: Level;
@@ -95,6 +96,7 @@ export function createTimedQuizStore<Level, Question extends { answer: number }>
     tick: () => {
       const { timeLeft, selected, phase, question, wrongQuestions } = get();
       if (phase !== 'playing' || selected !== null) return;
+      if (isPageHidden()) return; // the clock stops while the child is away
       if (timeLeft <= 1) {
         set({
           selected: -1,

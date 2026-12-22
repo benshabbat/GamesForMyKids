@@ -4,6 +4,8 @@ import { useFindInSceneStore } from './findInSceneStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { numberWord } from '@/lib/utils/speech/hebrewCount';
 import { SCENES } from './components/sceneData';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 // All prompt categories are masculine plurals (פֵּירוֹת, יְרָקוֹת, מִשְׂחָקִים...), so the spoken count is masculine.
 // From 3 up the number before a noun is the plain number word (1 and 2 change form; no prompt asks for them).
@@ -20,6 +22,10 @@ export function useFindInScene() {
   const timeLeft  = useFindInSceneStore(s => s.timeLeft);
   const score     = useFindInSceneStore(s => s.score);
   const { startRound, tapObject, clearWrong, tick, resetGame } = useFindInSceneStore();
+
+  // Save once per round (playing → result: all found or time up), the score the result card shows.
+  const { saveGameResultRef } = useGameCompletion('find-in-scene');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level: 1 }), ['result']);
 
   // Countdown timer
   useEffect(() => {

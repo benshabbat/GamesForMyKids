@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useDinoRunnerStore } from './dinoRunnerStore';
 import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
@@ -141,6 +141,11 @@ const useDinoRunnerBase = createCanvasArcadeHook({
 
 export function useDinoRunnerGame() {
   const { st, canvasRef } = useDinoRunnerBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { useDinoRunnerStore.setState({ phase: 'menu' }); }, []);
 
 
   const jump = useCallback(() => {

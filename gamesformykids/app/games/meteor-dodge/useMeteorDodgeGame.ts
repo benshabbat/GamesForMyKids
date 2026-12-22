@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useMeteorDodgeStore } from './meteorDodgeStore';
 import { createCanvasArcadeHook, finishRun } from '@/hooks/canvas';
@@ -118,6 +119,11 @@ const useMeteorDodgeBase = createCanvasArcadeHook({
 
 export function useMeteorDodgeGame() {
   const { st, canvasRef, handlers } = useMeteorDodgeBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { useMeteorDodgeStore.setState({ phase: 'menu' }); }, []);
 
 
 

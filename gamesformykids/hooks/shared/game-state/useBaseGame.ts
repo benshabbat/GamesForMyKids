@@ -14,6 +14,7 @@ import {
   handleCorrectGameAnswer,
   speakStartMessage,
 } from "@/lib/utils/game/gameUtils";
+import { cancelSpeech } from "@/lib/utils/speech/enhancedSpeechUtils";
 import { makeItemNameSpeaker } from "./itemNameSpeaker";
 import {
   getStreakBonus,
@@ -32,6 +33,7 @@ import { trackEvent } from "@/lib/analytics/trackEvent";
  */
 export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBaseGameConfig) {
   const { gameType, items, pronunciations, gameConstants, customAudio, uniqueByField, distinctVisuals = false } = config;
+  const optionsCount = gameConstants.OPTIONS_COUNT ?? GAME_CONSTANTS.OPTIONS_COUNT;
 
   // Mistakes from the last completed session — persists until the next startGame
   const [lastMistakeItems, setLastMistakeItems] = useState<T[]>([]);
@@ -80,12 +82,29 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   // (the only reader is the effect's own cleanup).
   const sessionStartRef = useRef(0);
 
+  // Bumped on every handled answer, new session, reset and unmount. An answer's
+  // feedback runs on for ~2s (celebration, then the next item is said); each chain
+  // checks it is still the latest turn, so a round left behind — the child went home,
+  // pressed "play again", or tapped again — never sets a stale challenge or speaks.
+  const turnRef = useRef(0);
+  const isCurrentTurn = (turn: number) => turnRef.current === turn;
+
+  // The session record (parent dashboard, mastery stars) is closed when the page is
+  // left too, not only on reset: read the latest endSession at cleanup time.
+  const endSessionRef = useRef(progressHooks.endSession);
+  useEffect(() => {
+    endSessionRef.current = progressHooks.endSession;
+  });
+
   // Save on unmount (user navigates away mid-game).
   // Read saveGameResultRef.current at cleanup time so we always call the
   // latest version (auth may load after this effect mounts).
   useEffect(() => {
     sessionStartRef.current = Date.now();
     return () => {
+      turnRef.current += 1;
+      cancelSpeech();
+      endSessionRef.current();
       const { score: s, level: l, isGameActive } = useGameProgressStore.getState();
       if (isGameActive && (s > 0 || l > 1)) {
         const durationSeconds = getSessionDurationSeconds(sessionStartRef.current);
@@ -102,6 +121,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     baseCount: gameConstants.BASE_COUNT,
     increment: gameConstants.INCREMENT,
     levelThreshold: gameConstants.LEVEL_THRESHOLD,
+    optionsCount,
     ...(uniqueByField ? { uniqueByField } : {}),
     distinctVisuals,
   });
@@ -111,12 +131,15 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
 
   // Helper shared by startGame and startMistakeReview
   const _beginSession = async (firstChallenge: T, firstOptions: T[]) => {
+    const turn = ++turnRef.current;
     const progressStore = useGameProgressStore.getState();
     const { score: prevScore, level: prevLevel, isGameActive } = progressStore;
     if (isGameActive && (prevScore > 0 || prevLevel > 1)) {
       const durationSeconds = getSessionDurationSeconds(sessionStartRef.current);
       saveGameResultRef.current({ score: prevScore, level: prevLevel, durationSeconds });
     }
+    // "Play again" while a session is running (speed mode) closes that session first.
+    progressHooks.endSession();
     progressStore.resetProgress();
     progressStore.setGameActive(true);
     sessionStartRef.current = Date.now();
@@ -125,9 +148,12 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     useGameSessionStore.getState().resetSession();
     progressHooks.startSession();
     await delay(GAME_CONSTANTS.DELAYS.START_GAME_DELAY);
+    if (!isCurrentTurn(turn)) return;
     await speakStartMessage();
+    if (!isCurrentTurn(turn)) return;
     useGameSessionStore.getState().setChallengeAndOptions(firstChallenge, firstOptions);
     await delay(GAME_CONSTANTS.DELAYS.NEXT_ITEM_DELAY);
+    if (!isCurrentTurn(turn)) return;
     await speakItemNameFunc(firstChallenge.name);
   };
 
@@ -144,7 +170,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     if (lastMistakeItems.length < 2) return;
     setReviewItems(lastMistakeItems);
     // Pick first challenge directly from lastMistakeItems (reviewItems update is async)
-    const { challenge, options: newOptions } = buildMistakeReviewRound(lastMistakeItems, distinctVisuals);
+    const { challenge, options: newOptions } = buildMistakeReviewRound(lastMistakeItems, distinctVisuals, optionsCount);
     await _beginSession(challenge, newOptions);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastMistakeItems]);
@@ -152,6 +178,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   // טיפול בלחיצה על פריט
   const handleItemClick = async (selectedItem: T) => {
     if (!currentChallenge || showCelebration) return;
+    const turn = ++turnRef.current;
 
     if (selectedItem.name === currentChallenge.name) {
       // תשובה נכונה
@@ -159,13 +186,9 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
       playSuccessSound();
       useGameSessionStore.getState().resetWrongAttempts();
 
-      // Update streak counter and award milestone bonus points
-      const { streakCount, bestStreak } = useGameProgressStore.getState();
-      const newStreak = streakCount + 1;
-      useGameProgressStore.getState().updateProgress({
-        streakCount: newStreak,
-        bestStreak: Math.max(newStreak, bestStreak),
-      });
+      // Count the answer (speed mode's "X of Y") and the streak; the points come below.
+      useGameProgressStore.getState().recordAttempt(true, 0);
+      const newStreak = useGameProgressStore.getState().streakCount;
       // Milestone bonuses: 5→+5pts, 10→+10pts, 20→+20pts
       const bonus = getStreakBonus(newStreak);
       if (bonus) useGameProgressStore.getState().incrementScore(bonus);
@@ -182,14 +205,16 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
       const newOptions = getOptionsForChallenge(challenge) as T[];
       
       const onComplete = async () => {
+        if (!isCurrentTurn(turn)) return;
         useGameSessionStore.getState().setChallengeAndOptions(challenge, newOptions);
         await delay(500);
+        if (!isCurrentTurn(turn)) return;
         await speakItemNameFunc(challenge.name);
       };
 
       // handleCorrectGameAnswer now updates score/level via store internally
       await handleCorrectGameAnswer(
-        (v) => useGameSessionStore.getState().setShowCelebration(v),
+        (v) => { if (isCurrentTurn(turn)) useGameSessionStore.getState().setShowCelebration(v); },
         onComplete,
       );
 
@@ -200,20 +225,22 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
       // תשובה שגויה
       trackEvent('wrong_answer', { game_type: gameType });
       useGameSessionStore.getState().incrementWrongAttempts();
-      // Reset streak on wrong answer
-      useGameProgressStore.getState().updateProgress({ streakCount: 0 });
+      // Count the answer and reset the streak
+      useGameProgressStore.getState().recordAttempt(false, 0);
       progressHooks.recordMistake(currentChallenge, 1);
-      
+
       await handleWrongGameAnswer(async () => {
-        if (currentChallenge) {
-          await speakItemNameFunc(currentChallenge.name);
-        }
+        // A newer tap has its own "try again" and says the item itself.
+        if (isCurrentTurn(turn)) await speakItemNameFunc(currentChallenge.name);
       });
     }
   };
 
   // איפוס משחק
   const resetGame = () => {
+    // Stop the round's pending feedback: no next item may be set or said after the game ended.
+    turnRef.current += 1;
+    cancelSpeech();
     // Capture final score/level before resetting local state
     const { score: finalScore, level: finalLevel } = useGameProgressStore.getState();
 
@@ -224,6 +251,9 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
     setReviewItems(null);
 
     progressHooks.endSession();
+    // The best score is taken from gameStore's copy, which only catches up once a
+    // celebration ends; finishing during one must not drop that answer's points.
+    useGameStore.getState().updateProgress(finalScore, finalLevel);
     useGameStore.getState().endGame();
     useGameProgressStore.getState().setGameActive(false);
     useGameProgressStore.getState().resetProgress();

@@ -75,7 +75,8 @@ export default function MergeCanvas() {
     handlePointerMove(e);
     if (dropCooldownRef.current) return;
     dropCooldownRef.current = true;
-    useNumberMergeStore.getState().dropBall();
+    // Build on the live board, not the store copy (synced only every 10 frames).
+    useNumberMergeStore.getState().dropBall(ballsRef.current);
     setTimeout(() => { dropCooldownRef.current = false; }, 600);
   }, [handlePointerMove]);
 

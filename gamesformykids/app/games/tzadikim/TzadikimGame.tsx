@@ -13,6 +13,7 @@ export default function TzadikimGame() {
     storyIndex,
     questionIndex,
     score,
+    storyScore,
     maxScore,
     selected,
     isCorrect,
@@ -77,6 +78,7 @@ export default function TzadikimGame() {
         storyIndex={storyIndex}
         totalStories={totalStories}
         score={score}
+        storyScore={storyScore}
         maxScore={maxScore}
         onNextStory={nextStory}
       />

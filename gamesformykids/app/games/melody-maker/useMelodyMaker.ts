@@ -43,6 +43,12 @@ export function useMelodyMaker() {
     // Each visit made a new AudioContext and never closed it; browsers cap how many can be open.
     void audioCtxRef.current?.close().catch(() => {});
     audioCtxRef.current = null;
+    // The store outlives the page and the timers that would have cleared these were just
+    // cancelled: leaving mid-playback kept "play" disabled on the next visit, and leaving
+    // mid-preview kept a key lit.
+    const { setPlayingBack, setFlashingKey } = useMelodyMakerStore.getState();
+    setPlayingBack(false);
+    setFlashingKey(null);
   }, []);
 
   // Muting drops notes already scheduled (a song preview or a playback in progress).

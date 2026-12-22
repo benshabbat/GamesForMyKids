@@ -11,17 +11,17 @@ import { createItemsList } from "@/lib/constants/core";
  * ===============================================
  */
 const KITCHEN_CONSTANTS: Record<string, BaseGameItem> = {
-  POT: { name: "pot", hebrew: "סיר", hebrewNikud: "סִיר", english: "Pot", emoji: "🍲", color: "bg-gray-600", sound: [440, 550, 660] },
-  PAN: { name: "pan", hebrew: "מחבת", hebrewNikud: "מַחֲבַת", english: "Pan", emoji: "🍳", color: "bg-gray-700", sound: [392, 494, 587] },
-  KNIFE: { name: "knife", hebrew: "סכין", hebrewNikud: "סַכִּין", english: "Knife", emoji: "🔪", color: "bg-slate-500", sound: [349, 440, 523] },
-  SPOON: { name: "spoon", hebrew: "כף", hebrewNikud: "כַּף", english: "Spoon", emoji: "🥄", color: "bg-gray-400", sound: [294, 370, 440] },
-  PLATE: { name: "plate", hebrew: "צלחת", hebrewNikud: "צַלַּחַת", english: "Plate", emoji: "🍽️", color: "bg-white", sound: [330, 415, 494] },
-  CUP: { name: "cup", hebrew: "כוס", hebrewNikud: "כּוֹס", english: "Cup", emoji: "🥤", color: "bg-blue-400", sound: [587, 698, 784] },
-  BOWL: { name: "bowl", hebrew: "קערה", hebrewNikud: "קְעָרָה", english: "Bowl", emoji: "🥣", color: "bg-blue-300", sound: [196, 247, 294] },
-  MUG: { name: "mug", hebrew: "ספל", hebrewNikud: "סֵפֶל", english: "Mug", emoji: "☕", color: "bg-purple-500", sound: [415, 523, 622] },
-  TEAPOT: { name: "teapot", hebrew: "קומקום", hebrewNikud: "קֻמְקוּם", english: "Teapot", emoji: "🫖", color: "bg-red-600", sound: [659, 831, 988] },
-  SPONGE: { name: "sponge", hebrew: "ספוג", hebrewNikud: "סְפוֹג", english: "Sponge", emoji: "🧽", color: "bg-blue-600", sound: [277, 349, 415] },
-  SALT_SHAKER: { name: "salt_shaker", hebrew: "מלחייה", hebrewNikud: "מִלְחִיָּה", english: "Salt Shaker", emoji: "🧂", color: "bg-yellow-700", sound: [220, 277, 330] },
+  POT: { name: "pot", hebrew: "סיר", hebrewNikud: "סִיר", english: "Pot", emoji: "🍲", color: "bg-gray-600" },
+  PAN: { name: "pan", hebrew: "מחבת", hebrewNikud: "מַחֲבַת", english: "Pan", emoji: "🍳", color: "bg-gray-700" },
+  KNIFE: { name: "knife", hebrew: "סכין", hebrewNikud: "סַכִּין", english: "Knife", emoji: "🔪", color: "bg-slate-500" },
+  SPOON: { name: "spoon", hebrew: "כף", hebrewNikud: "כַּף", english: "Spoon", emoji: "🥄", color: "bg-gray-400" },
+  PLATE: { name: "plate", hebrew: "צלחת", hebrewNikud: "צַלַּחַת", english: "Plate", emoji: "🍽️", color: "bg-white" },
+  CUP: { name: "cup", hebrew: "כוס", hebrewNikud: "כּוֹס", english: "Cup", emoji: "🥤", color: "bg-blue-400" },
+  BOWL: { name: "bowl", hebrew: "קערה", hebrewNikud: "קְעָרָה", english: "Bowl", emoji: "🥣", color: "bg-blue-300" },
+  MUG: { name: "mug", hebrew: "ספל", hebrewNikud: "סֵפֶל", english: "Mug", emoji: "☕", color: "bg-purple-500" },
+  TEAPOT: { name: "teapot", hebrew: "קומקום", hebrewNikud: "קֻמְקוּם", english: "Teapot", emoji: "🫖", color: "bg-red-600" },
+  SPONGE: { name: "sponge", hebrew: "ספוג", hebrewNikud: "סְפוֹג", english: "Sponge", emoji: "🧽", color: "bg-blue-600" },
+  SALT_SHAKER: { name: "salt_shaker", hebrew: "מלחייה", hebrewNikud: "מִלְחִיָּה", english: "Salt Shaker", emoji: "🧂", color: "bg-yellow-700" },
 };
 
 // ייצוא רשימות והגדרות

@@ -1,9 +1,8 @@
 'use client';
-import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { QUESTIONS_PER_GAME } from '@/lib/quiz/constants';
 import { shuffle } from '@/lib/utils';
-import { speakHebrew, cancelSpeech } from '@/lib/utils/speech/enhancedSpeechUtils';
 import {
   TRIVIA_CAT_QUESTIONS,
   type TriviaCatCategory,
@@ -17,7 +16,6 @@ export function useTriviaCategoriesGame() {
   const [difficulty, setDifficulty] = useState<TriviaCatDifficulty>('בינוני');
   const [streak, setStreak] = useState(0);
   const [maxStreak, setMaxStreak] = useState(0);
-  const spokenIdRef = useRef<string | null>(null);
 
   // Every question lists its right answer first, so the buttons are shuffled — once per question.
   const choices = useMemo(
@@ -27,7 +25,6 @@ export function useTriviaCategoriesGame() {
   const correctLabel = current ? String(current.correctIndex) : '';
 
   const startGame = useCallback((cat: TriviaCatCategory, diff: TriviaCatDifficulty) => {
-    spokenIdRef.current = null;
     setCategory(cat);
     setDifficulty(diff);
     setStreak(0);
@@ -53,23 +50,11 @@ export function useTriviaCategoriesGame() {
 
   const restart = useCallback(() => {
     if (!category) return;
-    spokenIdRef.current = null;
     setStreak(0);
     setMaxStreak(0);
     const pool = TRIVIA_CAT_QUESTIONS.filter(q => q.category === category && q.difficulty === difficulty);
     reset(shuffle(pool).slice(0, QUESTIONS_PER_GAME));
   }, [category, difficulty, reset]);
-
-  // TTS: speak question when it changes
-  useEffect(() => {
-    if (phase === 'playing' && current && current.id !== spokenIdRef.current) {
-      spokenIdRef.current = current.id;
-      speakHebrew(current.questionNikud ?? current.question, { interrupt: true });
-    }
-  }, [phase, current]);
-
-  // Stop reading when the player leaves the game
-  useEffect(() => cancelSpeech, []);
 
   return {
     phase,

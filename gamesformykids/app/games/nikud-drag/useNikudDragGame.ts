@@ -2,7 +2,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQuizSession } from '@/lib/quiz/useQuizSession';
 import { useQuizGameStore } from '@/lib/stores/quizGameStore';
-import { NIKUD_QUESTIONS, NIKUD_OPTIONS, type NikudQuestion } from './nikudDragData';
+import { NIKUD_QUESTIONS, nikudChoicesFor, type NikudQuestion } from './nikudDragData';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { shuffle } from '@/lib/utils';
 import { useTimeout } from '@/hooks/shared/useTimeout';
@@ -19,7 +19,7 @@ export function useNikudDragGame() {
   const advanceTimer = useTimeout();
   const wrongFlashTimer = useTimeout();
 
-  const choices = useMemo(() => (current ? shuffle(NIKUD_OPTIONS) : []), [current]);
+  const choices = useMemo(() => (current ? shuffle(nikudChoicesFor(current)) : []), [current]);
 
   const startGame = useCallback(() => {
     advanceTimer.clear();

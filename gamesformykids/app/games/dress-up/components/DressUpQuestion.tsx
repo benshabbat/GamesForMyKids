@@ -17,9 +17,11 @@ interface Props {
 export default function DressUpQuestion({ current, choices, dressed, wrongFlash, onSelect }: Props) {
   const index = useQuizGameStore((s) => s.index);
   const score = useQuizGameStore((s) => s.score);
-  const isCorrect = useQuizGameStore((s) => s.isCorrect);
+  // Only the right item can be picked, so any pick is shown as right — also one found after a
+  // wrong try, which just doesn't score.
+  const picked = useQuizGameStore((s) => s.selected) !== null;
 
-  const feedback = isCorrect === true ? 'correct' : wrongFlash ? 'wrong' : null;
+  const feedback = picked ? 'correct' : wrongFlash ? 'wrong' : null;
 
   return (
     <div className="min-h-screen bg-linear-to-br from-pink-100 via-purple-50 to-purple-200 flex flex-col items-center p-2 md:p-4" dir="rtl">

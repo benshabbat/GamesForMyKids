@@ -11,6 +11,7 @@ import { VERBS_QUESTIONS } from '@/lib/quiz/data/verbs';
 import { GENDER_QUESTIONS } from '@/lib/quiz/data/gender';
 import { FINAL_LETTER_QUESTIONS } from '@/lib/quiz/data/final-letters';
 import { ALPHABET_ORDER_QUESTIONS } from '@/lib/quiz/data/alphabet-order';
+import { nameLoneLetters } from '@/lib/quiz/spokenLetters';
 import { defineConfig } from './types';
 
 export const spellingConfig = defineConfig({
@@ -180,6 +181,9 @@ export const finalLettersConfig = defineConfig({
     <><div className="text-7xl font-black text-indigo-700 mb-3">{q.emoji}</div>
       <p className="text-gray-700 text-lg font-medium">{q.question}</p></>
   ),
+  // Letters are said by name. "לאיזו אות שייכת הצורה ם?" points at the big letter instead:
+  // "מֵם סוֹפִית" would say the answer.
+  speakText: (q) => nameLoneLetters(q.question.replace(/הצורה [ךםןףץ]/, 'הַצּוּרָה הַזֹּאת')),
 });
 
 export const alphabetOrderConfig = defineConfig({
@@ -201,6 +205,8 @@ export const alphabetOrderConfig = defineConfig({
     <><div className="text-6xl mb-3">{q.emoji}</div>
       <p className="text-gray-700 text-lg font-medium">{q.question}</p></>
   ),
+  // "מה האות שאחרי ג?" is heard as "...שאחרי גִּימֶל?".
+  speakText: (q) => nameLoneLetters(q.question),
 });
 
 export const worldLanguagesConfig = defineConfig({

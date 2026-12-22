@@ -34,7 +34,12 @@ interface NumberMergeState {
 
 interface NumberMergeActions {
   startGame: (difficulty: Difficulty) => void;
-  dropBall: () => void;
+  /**
+   * Drops the next ball. Pass the board as the canvas has it now: the store's copy is only
+   * synced every few frames, so building on it brought back balls that had merged since —
+   * they merged again and scored twice.
+   */
+  dropBall: (currentBalls?: Ball[]) => void;
   setDropX: (x: number) => void;
   setBalls: (balls: Ball[]) => void;
   addScore: (points: number) => void;
@@ -84,8 +89,9 @@ export const useNumberMergeStore = create<NumberMergeState & NumberMergeActions>
     });
   },
 
-  dropBall: () => {
-    const { dropX, nextValue, nextId, balls } = get();
+  dropBall: (currentBalls) => {
+    const { dropX, nextValue, nextId } = get();
+    const balls = currentBalls ? currentBalls.map(b => ({ ...b })) : get().balls;
     const radius = RADIUS_FOR_VALUE(nextValue);
     const newBall: Ball = {
       id: nextId,

@@ -14,8 +14,8 @@ vi.mock('@/hooks/shared/game-state/useUniversalGame', () => ({
     lastMistakeItems: [],
     startMistakeReview: vi.fn(),
     items: [
-      { name: 'dog', hebrew: 'כלב', english: 'Dog', emoji: '🐶', sound: [] },
-      { name: 'cat', hebrew: 'חתול', english: 'Cat', emoji: '🐱', sound: [] },
+      { name: 'dog', hebrew: 'כלב', english: 'Dog', emoji: '🐶' },
+      { name: 'cat', hebrew: 'חתול', english: 'Cat', emoji: '🐱' },
     ],
     config: {
       title: '🐶 משחק חיות 🐱',

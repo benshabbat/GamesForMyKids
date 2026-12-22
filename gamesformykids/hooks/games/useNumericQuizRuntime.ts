@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { BaseGameItem } from "@/lib/types/core/base";
-import { speakHebrew } from "@/lib/utils/speech/enhancedSpeechUtils";
+import { speakHebrew, cancelSpeech } from "@/lib/utils/speech/enhancedSpeechUtils";
 import { useGameAudio } from "@/hooks/shared/audio/useGameAudio";
 import {
   delay,
@@ -14,6 +14,7 @@ import {
 import { GAME_CONSTANTS } from "@/lib/constants";
 import { useGameProgressStore } from "@/lib/stores/gameProgressStore";
 import { useGameSessionStore } from "@/lib/stores/gameSessionStore";
+import { useGameStore } from "@/lib/stores/gameStore";
 import { useGameCompletion } from "@/hooks/shared/progress/useGameCompletion";
 import type {
   NumericQuizState,
@@ -63,23 +64,34 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const { saveGameResultRef } = useGameCompletion(gameType);
   const startTimeRef = useRef(0);
 
-  // Save score to Supabase on unmount (user navigates away from the game).
-  // Read saveGameResultRef.current at cleanup time (like useBaseGame) so we call the latest
-  // version — auth may finish loading after this effect mounted, and a copy captured at
-  // setup would still have user === null and silently skip the save.
+  // Bumped on every handled answer, new game, reset and unmount: an answer's feedback
+  // (celebration, then the next question is read) only goes on while its turn is the
+  // latest, so nothing is shown or said for a round that was left behind.
+  const turnRef = useRef(0);
+  const isCurrentTurn = (turn: number) => turnRef.current === turn;
+
+  // Reads saveGameResultRef.current at call time (like useBaseGame) so the latest version
+  // runs — auth may finish loading after mount, and a copy captured at setup would still
+  // have user === null and silently skip the save.
+  const saveResult = useCallback(() => {
+    const { score, level } = useGameProgressStore.getState();
+    // startTimeRef is 0 until startGame() ran: a score left in the shared progress store by
+    // another game must not be saved here (duration would be ~Date.now()/1000 seconds).
+    if (score > 0 && startTimeRef.current > 0) {
+      const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
+      saveGameResultRef.current({ score, level, durationSeconds });
+    }
+  }, [saveGameResultRef]);
+
+  // Save score to Supabase on unmount (user navigates away from the game), and stop
+  // any question still being read.
   useEffect(() => {
     return () => {
-      const { score, level } = useGameProgressStore.getState();
-      // startTimeRef is 0 until startGame() ran: a score left in the shared progress store by
-      // another game must not be saved here (duration would be ~Date.now()/1000 seconds).
-      if (score > 0 && startTimeRef.current > 0) {
-        const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        saveGameResultRef.current({ score, level, durationSeconds });
-      }
+      turnRef.current += 1;
+      cancelSpeech();
+      saveResult();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [saveResult]);
 
   // ---------------------------------------------------------------------------
   // Internal helpers
@@ -101,7 +113,10 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   // ---------------------------------------------------------------------------
 
   const startGame = useCallback(async () => {
+    const turn = ++turnRef.current;
     try {
+      // "Play again" during a game (speed mode) saves the game it replaces.
+      if (useGameProgressStore.getState().isGameActive) saveResult();
       startTimeRef.current = Date.now();
       setAnswers({ correct: 0, total: 0 });
       setGameState({
@@ -117,30 +132,40 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
       progressStore.resetProgress();
       progressStore.setGameActive(true);
       useGameSessionStore.getState().resetSession();
+      useGameStore.getState().startGame(gameType);
 
       await delay(GAME_CONSTANTS.DELAYS.START_GAME_DELAY);
+      if (!isCurrentTurn(turn)) return;
       await speakStartMessage();
+      if (!isCurrentTurn(turn)) return;
 
       const challenge = generateChallenge(1);
       _applyChallenge(challenge, 1);
 
       await delay(GAME_CONSTANTS.DELAYS.NEXT_ITEM_DELAY);
+      if (!isCurrentTurn(turn)) return;
       await speakQuestion(challenge);
     } catch (error) {
       console.error("Error in startGame:", error);
     }
-  }, [_applyChallenge, generateChallenge, speakQuestion]);
+  }, [_applyChallenge, generateChallenge, speakQuestion, saveResult, gameType]);
 
   const handleNumberClick = useCallback(async (selectedNumber: number) => {
-    if (!gameState.currentChallenge) return;
+    // The answer cards stay on screen during the celebration: tapping the right one
+    // again must not score it twice and queue a second next question.
+    if (!gameState.currentChallenge || useGameSessionStore.getState().showCelebration) return;
+    const turn = ++turnRef.current;
 
     const isCorrect = selectedNumber === gameState.currentChallenge.answer;
     setAnswers(prev => ({ correct: prev.correct + (isCorrect ? 1 : 0), total: prev.total + 1 }));
+    // Counted in the progress store too: speed mode reports "X of Y" from it.
+    useGameProgressStore.getState().recordAttempt(isCorrect, 0);
 
     if (isCorrect) {
       playSound(audioContext);
 
       const onComplete = async () => {
+        if (!isCurrentTurn(turn)) return;
         // handleCorrectGameAnswer has just raised the level in the progress store (where the
         // level is tracked), so read it here: generating the next challenge from the stale
         // local gameState.level would keep the game at level 1 forever.
@@ -156,21 +181,26 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
         onChallengeChange?.(nextChallenge);
 
         await delay(300);
+        if (!isCurrentTurn(turn)) return;
         await speakQuestion(nextChallenge);
       };
 
       await handleCorrectGameAnswer(
         (v) => {
+          if (!isCurrentTurn(turn)) return;
           setGameState(prev => ({ ...prev, showCelebration: v }));
           useGameSessionStore.getState().setShowCelebration(v);
         },
         onComplete,
       );
+      // The start screen's best score is kept in gameStore.
+      const { score, level } = useGameProgressStore.getState();
+      useGameStore.getState().updateProgress(score, level);
     } else {
+      const challenge = gameState.currentChallenge;
       await handleWrongGameAnswer(async () => {
-        if (gameState.currentChallenge) {
-          await speakQuestion(gameState.currentChallenge);
-        }
+        // A newer tap reads the question again itself.
+        if (isCurrentTurn(turn)) await speakQuestion(challenge);
       });
     }
   }, [gameState, generateChallenge, generateOptions, toChallengeItem, toOptionItem, onChallengeChange, speakQuestion, audioContext]);
@@ -190,7 +220,19 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
     }
   }, [speechEnabled]);
 
-  const resetGame = () =>
+  /** Ends the game: saves it, records the best score and goes back to the start screen. */
+  const resetGame = () => {
+    turnRef.current += 1;
+    cancelSpeech();
+    saveResult();
+    startTimeRef.current = 0;
+    const { score, level } = useGameProgressStore.getState();
+    useGameStore.getState().updateProgress(score, level);
+    useGameStore.getState().endGame();
+    useGameProgressStore.getState().setGameActive(false);
+    useGameProgressStore.getState().resetProgress();
+    useGameSessionStore.getState().resetSession();
+    setAnswers({ correct: 0, total: 0 });
     setGameState({
       currentChallenge: null,
       score: 0,
@@ -199,6 +241,7 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
       showCelebration: false,
       options: [],
     });
+  };
 
   return {
     gameState,

@@ -75,16 +75,16 @@ export const MEMORY_GAME_CONSTANTS = {
 const fairyTaleChar = (name: string) => itemByName(FAIRY_TALE_CHARS_CONSTANTS, name);
 
 export const MAGIC_FAIRY_TALES_CONSTANTS: Record<string, BaseGameItem> = {
-  PRINCESS: { ...fairyTaleChar("princess"), sound: [523, 659, 784] },
-  PRINCE: { ...fairyTaleChar("prince"), sound: [440, 554, 659] },
-  FAIRY: { ...fairyTaleChar("fairy"), color: "bg-purple-400", sound: [587, 740, 880] },
-  WIZARD: { ...fairyTaleChar("wizard"), emoji: "🧙", color: "bg-purple-600", sound: [330, 415, 494] },
-  DRAGON: { ...fairyTaleChar("dragon"), sound: [220, 277, 330] },
-  CASTLE: { name: "castle", hebrew: "טירה", hebrewNikud: "טִירָה", english: "Castle", emoji: "🏰", color: "bg-gray-600", sound: [392, 494, 587] },
-  CROWN: { name: "crown", hebrew: "כתר", hebrewNikud: "כֶּתֶר", english: "Crown", emoji: "👑", color: "bg-yellow-500", sound: [659, 831, 988] },
-  MAGIC_WAND: { name: "magic_wand", hebrew: "שרביט קסם", hebrewNikud: "שַׁרְבִיט קֶסֶם", english: "Magic Wand", emoji: "🪄", color: "bg-purple-500", sound: [784, 988, 1175] },
-  UNICORN: { ...fairyTaleChar("unicorn"), color: "bg-pink-400", sound: [523, 659, 784] },
-  CRYSTAL: { name: "crystal", hebrew: "גביש", hebrewNikud: "גָּבִישׁ", english: "Crystal", emoji: "💎", color: "bg-cyan-400", sound: [880, 1109, 1319] },
+  PRINCESS: { ...fairyTaleChar("princess") },
+  PRINCE: { ...fairyTaleChar("prince") },
+  FAIRY: { ...fairyTaleChar("fairy"), color: "bg-purple-400" },
+  WIZARD: { ...fairyTaleChar("wizard"), emoji: "🧙", color: "bg-purple-600" },
+  DRAGON: { ...fairyTaleChar("dragon") },
+  CASTLE: { name: "castle", hebrew: "טירה", hebrewNikud: "טִירָה", english: "Castle", emoji: "🏰", color: "bg-gray-600" },
+  CROWN: { name: "crown", hebrew: "כתר", hebrewNikud: "כֶּתֶר", english: "Crown", emoji: "👑", color: "bg-yellow-500" },
+  MAGIC_WAND: { name: "magic_wand", hebrew: "שרביט קסם", hebrewNikud: "שַׁרְבִיט קֶסֶם", english: "Magic Wand", emoji: "🪄", color: "bg-purple-500" },
+  UNICORN: { ...fairyTaleChar("unicorn"), color: "bg-pink-400" },
+  CRYSTAL: { name: "crystal", hebrew: "גביש", hebrewNikud: "גָּבִישׁ", english: "Crystal", emoji: "💎", color: "bg-cyan-400" },
 };
 
 /**
@@ -93,16 +93,16 @@ export const MAGIC_FAIRY_TALES_CONSTANTS: Record<string, BaseGameItem> = {
  * ===============================================
  */
 export const CIRCUS_SHOW_CONSTANTS: Record<string, BaseGameItem> = {
-  CLOWN: { name: "clown", hebrew: "ליצן", hebrewNikud: "לֵיצָן", english: "Clown", emoji: "🤡", color: "bg-red-500", sound: [440, 554, 659] },
-  ELEPHANT: { name: "elephant", hebrew: "פיל", hebrewNikud: "פִּיל", english: "Elephant", emoji: "🐘", color: "bg-gray-500", sound: [196, 247, 294] },
-  LION: { name: "lion", hebrew: "אריה", hebrewNikud: "אַרְיֵה", english: "Lion", emoji: "🦁", color: "bg-orange-600", sound: [262, 330, 392] },
-  ACROBAT: { name: "acrobat", hebrew: "אקרובט", hebrewNikud: "אַקְרוֹבָּט", english: "Acrobat", emoji: "🤸", color: "bg-blue-500", sound: [523, 659, 784] },
-  JUGGLER: { name: "juggler", hebrew: "להטוטן", hebrewNikud: "לַהֲטוּטָן", english: "Juggler", emoji: "🤹", color: "bg-green-500", sound: [392, 494, 587] },
-  MAGICIAN: { name: "magician", hebrew: "קוסם", hebrewNikud: "קוֹסֵם", english: "Magician", emoji: "🎩", color: "bg-purple-500", sound: [349, 440, 523] },
-  BALLOON: { name: "balloon", hebrew: "בלון", hebrewNikud: "בָּלוֹן", english: "Balloon", emoji: "🎈", color: "bg-red-400", sound: [587, 740, 880] },
-  POPCORN: { name: "popcorn", hebrew: "פופקורן", hebrewNikud: "פּוֹפְּקוֹרְן", english: "Popcorn", emoji: "🍿", color: "bg-yellow-400", sound: [330, 415, 494] },
-  TICKET: { name: "ticket", hebrew: "כרטיס", hebrewNikud: "כַּרְטִיס", english: "Ticket", emoji: "🎫", color: "bg-blue-400", sound: [277, 349, 415] },
-  TENT: { name: "tent", hebrew: "אוהל קרקס", hebrewNikud: "אֹהֶל קִרְקָס", english: "Tent", emoji: "🎪", color: "bg-orange-500", sound: [220, 277, 330] },
+  CLOWN: { name: "clown", hebrew: "ליצן", hebrewNikud: "לֵיצָן", english: "Clown", emoji: "🤡", color: "bg-red-500" },
+  ELEPHANT: { name: "elephant", hebrew: "פיל", hebrewNikud: "פִּיל", english: "Elephant", emoji: "🐘", color: "bg-gray-500" },
+  LION: { name: "lion", hebrew: "אריה", hebrewNikud: "אַרְיֵה", english: "Lion", emoji: "🦁", color: "bg-orange-600" },
+  ACROBAT: { name: "acrobat", hebrew: "אקרובט", hebrewNikud: "אַקְרוֹבָּט", english: "Acrobat", emoji: "🤸", color: "bg-blue-500" },
+  JUGGLER: { name: "juggler", hebrew: "להטוטן", hebrewNikud: "לַהֲטוּטָן", english: "Juggler", emoji: "🤹", color: "bg-green-500" },
+  MAGICIAN: { name: "magician", hebrew: "קוסם", hebrewNikud: "קוֹסֵם", english: "Magician", emoji: "🎩", color: "bg-purple-500" },
+  BALLOON: { name: "balloon", hebrew: "בלון", hebrewNikud: "בָּלוֹן", english: "Balloon", emoji: "🎈", color: "bg-red-400" },
+  POPCORN: { name: "popcorn", hebrew: "פופקורן", hebrewNikud: "פּוֹפְּקוֹרְן", english: "Popcorn", emoji: "🍿", color: "bg-yellow-400" },
+  TICKET: { name: "ticket", hebrew: "כרטיס", hebrewNikud: "כַּרְטִיס", english: "Ticket", emoji: "🎫", color: "bg-blue-400" },
+  TENT: { name: "tent", hebrew: "אוהל קרקס", hebrewNikud: "אֹהֶל קִרְקָס", english: "Tent", emoji: "🎪", color: "bg-orange-500" },
 };
 
 /**

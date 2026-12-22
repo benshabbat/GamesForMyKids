@@ -11,22 +11,31 @@ import { useMathChallengeStore } from "@/lib/stores/mathChallengeStore";
 import { useNumericQuizRuntime } from "@/hooks/games/useNumericQuizRuntime";
 import { MATH_ITEMS } from "@/lib/constants/gameData/math";
 import { countNoun, type CountableNoun } from "@/lib/utils/speech/hebrewCount";
+import { useGameDifficulty } from "@/lib/stores/gameDifficultyStore";
+import type { DifficultyLevel } from "@/lib/types/games/base";
 
 // ---------------------------------------------------------------------------
 // Pure helpers (defined outside hook — stable references, no closures)
 // ---------------------------------------------------------------------------
 
-function getMaxNumber(level: number): number {
+/** The start screen's difficulty: the largest number in the first exercises (it grows with the level). */
+const BASE_MAX_BY_DIFFICULTY: Record<DifficultyLevel, number> = {
+  easy: 3,
+  medium: MATH_GAME_CONSTANTS.BASE_MAX_NUMBER,
+  hard: 10,
+};
+
+export function getMaxNumber(level: number, baseMax: number = MATH_GAME_CONSTANTS.BASE_MAX_NUMBER): number {
   return Math.min(
-    MATH_GAME_CONSTANTS.BASE_MAX_NUMBER +
+    baseMax +
       Math.floor((level - 1) / MATH_GAME_CONSTANTS.LEVEL_THRESHOLD) *
         MATH_GAME_CONSTANTS.NUMBER_INCREMENT,
     MATH_GAME_CONSTANTS.ABSOLUTE_MAX_NUMBER,
   );
 }
 
-function generateMathChallenge(level: number): MathChallenge {
-  const maxNumber = getMaxNumber(level);
+export function generateMathChallenge(level: number, baseMax?: number): MathChallenge {
+  const maxNumber = getMaxNumber(level, baseMax);
   const item = getRandomItem(MATH_ITEMS);
 
   const isAddition = level < 3 || Math.random() < 0.5;
@@ -53,8 +62,8 @@ function generateMathChallenge(level: number): MathChallenge {
   };
 }
 
-function generateMathOptions(correctAnswer: number, level: number): number[] {
-  const maxNumber = getMaxNumber(level);
+function generateMathOptions(correctAnswer: number, level: number, baseMax?: number): number[] {
+  const maxNumber = getMaxNumber(level, baseMax);
   const allNumbers = Array.from({ length: maxNumber + 5 }, (_, i) => i);
   const incorrectNumbers = allNumbers.filter(n => n !== correctAnswer);
 
@@ -90,6 +99,8 @@ function toOptionItem(n: number): BaseGameItem {
 
 export function useMathGame() {
   const { speechEnabled } = useGameAudio();
+  const { difficulty } = useGameDifficulty();
+  const baseMax = BASE_MAX_BY_DIFFICULTY[difficulty] ?? MATH_GAME_CONSTANTS.BASE_MAX_NUMBER;
 
   const speakMathQuestion = async (challenge: MathChallenge): Promise<void> => {
     if (!speechEnabled) return;
@@ -114,8 +125,8 @@ export function useMathGame() {
   const { gameState, startGame, handleNumberClick, handleItemClick, speakItemName, resetGame, currentAccuracy } =
     useNumericQuizRuntime<MathChallenge>({
       gameType: 'math',
-      generateChallenge: generateMathChallenge,
-      generateOptions: generateMathOptions,
+      generateChallenge: (level) => generateMathChallenge(level, baseMax),
+      generateOptions: (answer, level) => generateMathOptions(answer, level, baseMax),
       speakQuestion: speakMathQuestion,
       toChallengeItem,
       toOptionItem,

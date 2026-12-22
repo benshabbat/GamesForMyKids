@@ -28,7 +28,7 @@ Card games need no pronunciation map: `useGenericGame` (`hooks/games/useGenericG
 - `lib/utils/game/soundThemes.ts` — `playThemedSound(ctx, type: 'success'|'wrong'|'levelUp', theme)`, 4 themes (default/farm/space/jungle), pure oscillator synthesis.
 - `lib/stores/soundThemeStore.ts` → `useSoundThemeStore` (persisted, key `gfk-sound-theme`) — theme selection.
 - `lib/stores/gameAudioStore.ts` → `useGameAudioStore` — owns the shared `AudioContext` + `speechEnabled` flag.
-- `BaseGameItem.sound?: number[]` (`lib/types/core/base.ts`, also `lib/types/components/cards.ts`) is a frequency array for oscillator synthesis, **not** a file path — don't confuse with the unrelated `sound: string` field on the different item shape in `lib/types/games/items.ts`; check which type you're actually extending before assuming the shape.
+- Card items (`BaseGameItem`) carry no sound of their own: the card games speak the name, and the two recorded-sound games map an item `name` to a file in `ITEM_SOUNDS` (`lib/constants/recordedSounds.ts`). The `sound: string` field on `AnimalData` (`lib/types/games/items.ts`) is unrelated.
 - Adding a new sound theme or effect type means extending `playThemedSound`'s theme table, not creating a parallel sound system.
 
 ## Audio settings

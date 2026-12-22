@@ -170,6 +170,19 @@ describe('setupLivesTimer', () => {
       expect(getState().timeLeft).toBe(TIME_PER_Q);
     });
 
+    it('stops the clock while the page is hidden, and goes on when the child is back', () => {
+      const doc = { hidden: true };
+      vi.stubGlobal('document', doc);
+      const { timer, getState } = makeTestStore();
+      timer.startGame(() => ({ q: 1 }));
+      vi.advanceTimersByTime(TIME_PER_Q * 1000 * 3);
+      expect(getState().lives).toBe(INITIAL_LIVES);
+      expect(getState().timeLeft).toBe(TIME_PER_Q);
+      doc.hidden = false;
+      vi.advanceTimersByTime(1000);
+      expect(getState().timeLeft).toBe(TIME_PER_Q - 1);
+    });
+
     describe('per-question time that depends on difficulty (lazy timePerQ / initialLives)', () => {
       it('uses the resolved time and lives at game start', () => {
         const { timer, getState } = makeTestStore({}, { timePerQ: () => 8, initialLives: () => 5 });

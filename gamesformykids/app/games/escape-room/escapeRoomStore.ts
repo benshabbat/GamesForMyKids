@@ -14,6 +14,8 @@ interface State {
   funMessage: string | null;
   score: number;
   hintsUsed: number;
+  /** Per puzzle (hotspot id), the wrong options its hints already ruled out. */
+  hintsByPuzzle: Record<string, string[]>;
 }
 
 interface Actions {
@@ -34,6 +36,7 @@ const INITIAL: State = {
   funMessage: null,
   score: 0,
   hintsUsed: 0,
+  hintsByPuzzle: {},
 };
 
 export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
@@ -41,7 +44,7 @@ export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
 
   startGame: (roomId) => {
     const room = ROOMS.find(r => r.id === roomId) ?? ROOMS[0]!;
-    set({ phase: 'playing', room, solvedIds: new Set(), revealedDigits: [], activePuzzle: null, funMessage: null, score: 0, hintsUsed: 0 });
+    set({ phase: 'playing', room, solvedIds: new Set(), revealedDigits: [], activePuzzle: null, funMessage: null, score: 0, hintsUsed: 0, hintsByPuzzle: {} });
   },
 
   clickHotspot: (hotspotId) => {
@@ -59,7 +62,7 @@ export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
   },
 
   submitAnswer: (answer) => {
-    const { activePuzzle, solvedIds, revealedDigits, room, score } = get();
+    const { activePuzzle, solvedIds, revealedDigits, room, score, hintsByPuzzle } = get();
     // Already solved (overlay is still showing its success message) — don't score twice.
     if (!activePuzzle || !room || solvedIds.has(activePuzzle.hotspot.id)) return false;
 
@@ -75,7 +78,9 @@ export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
       set({
         solvedIds: newSolved,
         revealedDigits: newDigits,
-        score: score + (100 - get().hintsUsed * 5),
+        // Each hint costs 5 points on the puzzle it was used on. (Counting every hint used so far
+        // in the room charged an early hint again on every later puzzle.)
+        score: score + 100 - (hintsByPuzzle[activePuzzle.hotspot.id]?.length ?? 0) * 5,
         phase: allSolved ? 'result' : 'playing',
       });
     }
@@ -87,15 +92,19 @@ export const useEscapeRoomStore = create<State & Actions>((set, get) => ({
   },
 
   applyHint: () => {
-    const { activePuzzle, hintsUsed } = get();
+    const { activePuzzle, hintsUsed, hintsByPuzzle } = get();
     if (!activePuzzle || hintsUsed >= 3) return null;
-    set({ hintsUsed: hintsUsed + 1 });
-    const wrong = activePuzzle.puzzle.wrongOptions;
-    const eliminated = getRandomItem(wrong)!;
+    const id = activePuzzle.hotspot.id;
+    const ruledOut = hintsByPuzzle[id] ?? [];
+    // Never spend a hint on an option an earlier hint already ruled out.
+    const left = activePuzzle.puzzle.wrongOptions.filter(o => !ruledOut.includes(o));
+    if (left.length === 0) return null;
+    const eliminated = getRandomItem(left)!;
+    set({ hintsUsed: hintsUsed + 1, hintsByPuzzle: { ...hintsByPuzzle, [id]: [...ruledOut, eliminated] } });
     return `הרמז: התשובה היא לא "${eliminated}".`;
   },
 
   resetGame: () => {
-    set({ ...INITIAL, solvedIds: new Set() });
+    set({ ...INITIAL, solvedIds: new Set(), hintsByPuzzle: {} });
   },
 }));

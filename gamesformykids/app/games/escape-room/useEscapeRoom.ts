@@ -2,6 +2,8 @@
 import { useEscapeRoomStore } from './escapeRoomStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
 import { ROOMS, spokenChoice } from './components/puzzleData';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export function useEscapeRoom() {
   const phase          = useEscapeRoomStore(s => s.phase);
@@ -13,6 +15,10 @@ export function useEscapeRoom() {
   const score          = useEscapeRoomStore(s => s.score);
   const hintsUsed      = useEscapeRoomStore(s => s.hintsUsed);
   const { startGame, clickHotspot, submitAnswer, dismissOverlay, applyHint, resetGame } = useEscapeRoomStore();
+
+  // Save once per escaped room (playing → result), the score the result card shows.
+  const { saveGameResultRef } = useGameCompletion('escape-room');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level: 1 }), ['result']);
 
   const handleStart = (roomId: string) => {
     startGame(roomId);

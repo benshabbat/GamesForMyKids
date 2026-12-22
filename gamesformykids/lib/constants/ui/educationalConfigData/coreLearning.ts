@@ -61,7 +61,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
     },
     // ✨ הוספות עבור AutoGamePage
     challengeTitle: "איזו אות שמעת?",
-    challengeIcon: "א📝✏️📄",
+    challengeIcon: "👂📝✏️📄",
     challengeDescription: "בחר את האות הנכונה!",
     itemLabel: "אות",
     tip: "💡 טיפ: תשמע את שם האות!",
@@ -200,7 +200,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
     },
     // ✨ הוספות עבור AutoGamePage
     challengeTitle: "איזה מספר שמעת?",
-    challengeIcon: "🔢🎯123️⃣",
+    challengeIcon: "👂🔢🎯",
     challengeDescription: "בחר את המספר הנכון!",
     itemLabel: "מספר",
     tip: "💡 טיפ: תשמע את המספר!",
@@ -355,7 +355,7 @@ export const coreLearningConfigs: Partial<Record<string, GameUIConfig>> = {
     },
     grid: { className: "grid grid-cols-3 md:grid-cols-7 gap-3" },
     challengeTitle: "איזה מספר שמעת?",
-    challengeIcon: "1️⃣2️⃣3️⃣🔢",
+    challengeIcon: "👂🔢✍️",
     challengeDescription: "בחר את המספר הנכון!",
     itemLabel: "מספר",
     tip: "💡 טיפ: שמע את שם המספר בעברית!",

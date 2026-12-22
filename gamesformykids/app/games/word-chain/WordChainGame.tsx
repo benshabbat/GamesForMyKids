@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useWordChainGame } from '@/lib/quiz/useWordChainGame';
 import { useTimeout } from '@/hooks/shared/useTimeout';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { QuizMenuScreen, QuizResultScreen } from '@/components/game/quiz';
 import WordChainQuestion from '@/components/game/quiz/screens/WordChainQuestion';
 
@@ -25,6 +27,9 @@ export default function WordChainGame() {
     startGame, selectAnswer, restart,
   } = useWordChainGame();
   const timeout = useTimeout();
+  // Save the chain length the result screen shows, once, on playing → result.
+  const { saveGameResultRef } = useGameCompletion('word-chain');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level: 1 }), ['result']);
   const [dismissed, setDismissed] = useState<typeof mistake>(null);
   const correcting = mistake !== null && dismissed !== mistake;
 

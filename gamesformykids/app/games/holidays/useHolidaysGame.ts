@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { HOLIDAYS, Holiday } from './data/holidays';
 import { useQuizQuestionState } from '@/lib/quiz/useQuizQuestionState';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 
 type HolidayPhase = 'menu' | 'quiz' | 'result' | 'complete';
 
@@ -14,6 +15,9 @@ export function useHolidaysGame() {
   const current: Holiday = HOLIDAYS[holidayIndex]!;
   const totalHolidays = HOLIDAYS.length;
   const maxScore = HOLIDAYS.reduce((s, h) => s + h.questions.length, 0);
+
+  const { saveGameResultRef } = useGameCompletion('holidays');
+  const startTimeRef = useRef(0);
 
   const {
     questionIndex,
@@ -31,6 +35,7 @@ export function useHolidaysGame() {
   });
 
   const startHoliday = (index: number) => {
+    startTimeRef.current = Date.now();
     setHolidayIndex(index);
     resetQuestionState();
     setPhase('quiz');
@@ -42,6 +47,12 @@ export function useHolidaysGame() {
       resetQuestionState();
       setPhase('quiz');
     } else {
+      // The summary shows `score` — save that same number, once, on reaching it.
+      saveGameResultRef.current({
+        score,
+        level: 1,
+        durationSeconds: Math.round((Date.now() - startTimeRef.current) / 1000),
+      });
       setPhase('complete');
     }
   };

@@ -1,4 +1,5 @@
 'use client';
+import { useRef } from 'react';
 import { usePuppetStore } from './puppetStore';
 import { CharacterPicker, SettingPicker, PICK_STEP_LABELS } from './components/CharacterPicker';
 import PuppetStage from './components/PuppetStage';
@@ -8,6 +9,12 @@ import MenuScreen from '@/components/game/shared/MenuScreen';
 import GameResultCard from '@/components/game/shared/GameResultCard';
 
 const GRADIENT = 'from-fuchsia-50 via-violet-100 to-violet-200';
+/**
+ * An answer swaps in the next question's buttons right under the child's finger, so a tap this
+ * soon after the previous answer is the second half of a double tap — it must not answer the
+ * next question too.
+ */
+const ANSWER_GUARD_MS = 400;
 
 export default function PuppetClient() {
   const {
@@ -15,6 +22,19 @@ export default function PuppetClient() {
     panelIndex, questionIndex, correctAnswers, lastAnswer,
     pickChar1, pickChar2, pickSetting, nextPanel, answerQuestion, restart,
   } = usePuppetStore();
+
+  const lastAnswerAtRef = useRef(0);
+  const onAnswer = (originalIndex: number) => {
+    const now = Date.now();
+    if (now - lastAnswerAtRef.current < ANSWER_GUARD_MS) return;
+    lastAnswerAtRef.current = now;
+    answerQuestion(originalIndex);
+  };
+  // The last answer brings up the result card, whose button sits under the same finger.
+  const onRestart = () => {
+    if (Date.now() - lastAnswerAtRef.current < ANSWER_GUARD_MS) return;
+    restart();
+  };
 
   const feedback = lastAnswer && char1 && char2 && setting ? (
     <p
@@ -54,7 +74,7 @@ export default function PuppetClient() {
         title={allCorrect ? 'מעולה! ענית נכון על הכל!' : `ענית נכון על ${correctAnswers} מתוך ${total}`}
         gradientClass={GRADIENT}
         buttonClass="from-purple-500 to-violet-600"
-        onRestart={restart}
+        onRestart={onRestart}
         restartLabel="סיפור חדש"
         celebrate={correctAnswers > 0}
       >
@@ -102,7 +122,7 @@ export default function PuppetClient() {
             char1={char1}
             char2={char2}
             setting={setting}
-            onAnswer={answerQuestion}
+            onAnswer={onAnswer}
           />
         );
       })()}

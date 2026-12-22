@@ -29,7 +29,6 @@ interface GameDataItem {
   readonly english: string;
   readonly emoji?: string;
   readonly color?: string;
-  readonly sound?: number[];
 }
 
 // טייפ בסיס לנתוני פריטי משחק

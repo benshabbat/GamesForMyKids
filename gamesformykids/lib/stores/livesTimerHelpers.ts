@@ -7,6 +7,7 @@
  */
 
 import type { LivesGameState } from '@/lib/types';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 type LivesSet = (partial: Record<string, unknown>, replace?: false, name?: string) => void;
 type LivesGet = () => LivesGameState;
@@ -64,6 +65,7 @@ export function setupLivesTimer(cfg: LivesTimerConfig) {
     countdownId = setInterval(() => {
       const { phase, feedback, timeLeft, lives, score, best } = get();
       if (phase !== 'playing' || feedback !== null) { clearCountdown(); return; }
+      if (isPageHidden()) return; // the clock stops while the child is away
       if (timeLeft <= 1) {
         clearCountdown();
         const newLives = lives - 1;

@@ -28,5 +28,11 @@ export function useRecordedSoundGame(gameType: GameType) {
   // A sound still playing must not run on into another page.
   useEffect(() => stopSoundFile, []);
 
-  return useGenericGame(items, gameType, playItemSound);
+  const game = useGenericGame(items, gameType, playItemSound);
+  // …nor on into the start screen when the child finishes the game.
+  const resetGame = () => {
+    stopSoundFile();
+    game.resetGame();
+  };
+  return { ...game, resetGame };
 }

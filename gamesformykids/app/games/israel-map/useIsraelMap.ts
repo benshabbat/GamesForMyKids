@@ -2,12 +2,18 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useMapStore } from './mapStore';
 import { speakHebrew } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
+import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 
 export function useIsraelMap() {
   const {
-    phase, current, foundIds, score, total, lastResult,
+    phase, current, foundIds, score, total, lastResult, level,
     startGame, checkTap, markFound, markMissed, nextLocation, resetGame,
   } = useMapStore();
+
+  // Save once per journey (playing → result): places found on the first try, as the result card shows.
+  const { saveGameResultRef } = useGameCompletion('israel-map');
+  usePhaseGameCompletion(phase, saveGameResultRef, () => ({ score, level }), ['result']);
 
   const [feedback, setFeedback] = useState<string | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

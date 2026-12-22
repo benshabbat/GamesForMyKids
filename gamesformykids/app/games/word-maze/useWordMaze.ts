@@ -66,6 +66,41 @@ function bfsOrder(grid: Grid): [number, number][] {
   return order;
 }
 
+/**
+ * The uncollected letter at (row, col), if any. A word can have the same letter twice (שמש, כוכב,
+ * ילדים): reaching the later copy first is still the letter the child was asked for — it used to
+ * bounce them back with "wrong order" while "אסוף: ש" was on screen. So the two copies swap places
+ * and the one that is due is returned.
+ */
+function letterSteppedOn(letters: LetterCell[], row: number, col: number, nextIdx: number): LetterCell | undefined {
+  const hit = letters.find(l => l.row === row && l.col === col && !l.collected);
+  const expected = letters[nextIdx];
+  if (!hit || !expected || hit === expected || hit.letter !== expected.letter) return hit;
+  [hit.row, hit.col, expected.row, expected.col] = [expected.row, expected.col, hit.row, hit.col];
+  return expected;
+}
+
+/** The cells of the (unique, in a perfect maze) path from `from` to `to`, both ends included. */
+export function mazePath(grid: Grid, from: { row: number; col: number }, to: { row: number; col: number }): Set<number> {
+  const key = (r: number, c: number) => r * GRID_SIZE + c;
+  const parent = new Map<number, number>([[key(from.row, from.col), -1]]);
+  const queue: [number, number][] = [[from.row, from.col]];
+  while (queue.length > 0) {
+    const [r, c] = queue.shift()!;
+    if (r === to.row && c === to.col) break;
+    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as [number, number][]) {
+      const nr = r + dr, nc = c + dc;
+      if (!grid[nr]?.[nc] || parent.has(key(nr, nc))) continue;
+      parent.set(key(nr, nc), key(r, c));
+      queue.push([nr, nc]);
+    }
+  }
+  const path = new Set<number>();
+  let at = parent.has(key(to.row, to.col)) ? key(to.row, to.col) : -1;
+  while (at !== -1) { path.add(at); at = parent.get(at) ?? -1; }
+  return path;
+}
+
 type Phase = 'menu' | 'playing' | 'win';
 
 const LEVEL_NUMBER: Record<MazeDifficulty, number> = { easy: 1, medium: 2, hard: 3 };
@@ -140,7 +175,8 @@ export function useWordMaze() {
 
     playerRef.current = { row: nr, col: nc };
 
-    const hit = lettersRef.current.find(l => l.row === nr && l.col === nc && !l.collected);
+    const hit = letterSteppedOn(lettersRef.current, nr, nc, nextIdxRef.current);
+    const expected = lettersRef.current[nextIdxRef.current];
     if (hit) {
       if (hit.index === nextIdxRef.current) {
         hit.collected = true;
@@ -156,6 +192,9 @@ export function useWordMaze() {
           setWordsCompleted(w => w + 1);
           winTimer.set(() => setPhase('win'), WIN_DELAY_MS);
         }
+      } else if (expected && mazePath(grid, { row, col }, expected).has(nr * GRID_SIZE + nc)) {
+        // The only way to the letter that is due runs through this one (it can after two copies of
+        // a letter swapped places above) — let the child walk over it instead of trapping them.
       } else {
         // Wrong order — bounce back
         playerRef.current = { row, col };

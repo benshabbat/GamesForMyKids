@@ -68,7 +68,8 @@ export default function NikudDragQuestion({ current, choices, wrongFlash, onSele
         </button>
 
         {/* Nikud options */}
-        <div className="grid grid-cols-5 gap-2">
+        {/* 4 options when the answer has a sound-alike twin that is left out (see nikudChoicesFor). */}
+        <div className={`grid gap-2 ${choices.length === 4 ? 'grid-cols-4' : 'grid-cols-5'}`}>
           {choices.map((opt) => (
             <button
               key={opt.id}

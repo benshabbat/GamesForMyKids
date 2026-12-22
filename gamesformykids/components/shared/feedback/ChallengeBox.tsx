@@ -19,6 +19,10 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
   const header = config.colors?.header;
   const iconColor = header && !LIGHT_TEXT_CLASS.test(header) ? header : "text-purple-600";
   const description = config.challengeDescription || "בחר את הפריט הנכון!";
+  // A letter's "word" is the glyph on its own card (or, with nikud, its name, which starts
+  // with that glyph): printed here it turned "which letter did you hear?" into matching shapes.
+  const nameIsTheCard = challenge.hebrew === challenge.emoji || challenge.hebrew === challenge.digit;
+  const showName = !config.challengePicture && !config.challengeIsSound && !nameIsTheCard;
 
   const handleSpeak = () => {
     if (cooldownRef.current) return;
@@ -35,14 +39,14 @@ export default function ChallengeBox({ challenge, config, speakItemName }: Compo
     <GenericBox title={title} variant="challenge" size="large">
       <div
         className={`font-bold mb-2 md:mb-4 cursor-pointer hover:scale-110 transition-transform leading-tight [overflow-wrap:anywhere] ${iconColor}`}
-        // Some games use several emojis here (e.g. 1️⃣2️⃣3️⃣🔢); scale with the screen so they fit a phone.
+        // Some games use several emojis here (e.g. 🎨🌈🖍️🎪); scale with the screen so they fit a phone.
         style={{ fontSize: "clamp(2rem, 11vw, 4rem)" }}
         onClick={handleSpeak}
         aria-hidden="true"
       >
         {icon}
       </div>
-      {!config.challengePicture && !config.challengeIsSound && (
+      {showName && (
         <p className="text-3xl font-bold text-blue-800 mb-3 md:mb-6">
           &ldquo;{showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}&rdquo;
         </p>

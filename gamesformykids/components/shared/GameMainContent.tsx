@@ -4,7 +4,6 @@ import { useUniversalGame } from '@/hooks/shared/game-state/useUniversalGame';
 import { useKeyboardAnswerSelect } from '@/hooks/shared/useKeyboardAnswerSelect';
 import { BaseGameItem } from "@/lib/types/core/base";
 import { GameCardGrid } from "./cards/GameCardGrid";
-import GameHints from "./feedback/GameHints";
 import TipsBox from "./feedback/TipsBox";
 
 export default function GameMainContent() {
@@ -55,18 +54,12 @@ export default function GameMainContent() {
         )}
       </div>
 
-      {/* 💡 Hints */}
-      {game.hints.length > 0 && (
-        <div className="bg-yellow-50/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
-          <GameHints
-            hints={[]}
-            showHints={false}
-          />
-        </div>
-      )}
+      {/* No hints box: the generated hints name the answer ("רמז ראייתי: 🐶", its first letter),
+          and the box that held them stayed an empty yellow panel after every wrong answer. */}
 
-      {/* 📊 Quick Stats */}
-      <div className="text-center">
+      {/* 📊 Quick Stats + finish. A card game has no last question: "finish" ends it — the score
+          is saved, the best score and "practise mistakes" appear on the start screen. */}
+      <div className="flex flex-wrap justify-center gap-3">
         <button
           onClick={() => game.setShowProgressModal(true)}
           className="
@@ -76,6 +69,12 @@ export default function GameMainContent() {
           "
         >
           📈 דיוק משחק: {Math.round(game.currentAccuracy)}%
+        </button>
+        <button
+          onClick={() => game.resetGame()}
+          className="px-6 py-3 min-h-11 bg-white/90 text-gray-800 rounded-xl shadow-lg font-bold hover:bg-white transition-colors"
+        >
+          🏁 סיום משחק
         </button>
       </div>
 

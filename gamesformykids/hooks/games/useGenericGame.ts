@@ -4,8 +4,7 @@ import { useBaseGame } from "@/hooks/shared/game-state/useBaseGame";
 import { BaseGameItem, GameType } from "@/lib/types/core/base";
 import { useGameDifficulty } from '@/lib/stores/gameDifficultyStore';
 import { isPhotoCardGame } from "@/lib/constants/ui/photoCardGameTypes";
-
-const DIFFICULTY_BASE_COUNT: Record<string, number> = { easy: 3, medium: 4, hard: 6 };
+import { cardDifficultyConstants } from "@/hooks/shared/game-state/baseGameHelpers";
 
 /**
  * @param customAudio plays something else in place of saying the item's name (the sound games
@@ -27,11 +26,7 @@ export function useGenericGame(
     gameType,
     items,
     pronunciations,
-    gameConstants: {
-      BASE_COUNT: DIFFICULTY_BASE_COUNT[difficulty] ?? 4,
-      INCREMENT: 1,
-      LEVEL_THRESHOLD: 3,
-    },
+    gameConstants: cardDifficultyConstants(difficulty),
     // Emoji cards hide the Hebrew label, so two cards with the same emoji in one
     // round would be indistinguishable. Photo cards show a picture instead.
     distinctVisuals: !isPhotoCardGame(gameType),

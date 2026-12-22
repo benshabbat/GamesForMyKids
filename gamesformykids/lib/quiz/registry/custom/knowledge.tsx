@@ -161,6 +161,7 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     menu:   { emoji: '🦋', title: 'מחזור חיים', description: 'סדר את שלבי מחזור החיים בסדר הנכון!', theme: 'green', buttonLabel: '🌱 בואו נסדר!' },
     result: { theme: 'green' },
     current: (s) => s.current,
-    question: (current, { completeLifeCycle }) => <LifeCyclesQuestion current={current} onComplete={completeLifeCycle as () => void} />,
+    // Keyed by cycle, so each one starts with fresh tiles and empty slots.
+    question: (current, { completeLifeCycle }) => <LifeCyclesQuestion key={current.id} current={current} onComplete={completeLifeCycle as (firstTry: boolean) => void} />,
   }),
 };

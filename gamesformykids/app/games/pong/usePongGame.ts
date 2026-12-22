@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { usePongStore } from './pongStore';
 import { createCanvasArcadeHook, finishRun, paddleBounceVelocity } from '@/hooks/canvas';
@@ -121,6 +122,11 @@ const usePongBase = createCanvasArcadeHook({
 
 export function usePongGame() {
   const { st, canvasRef, handlers } = usePongBase();
+
+  // The store outlives this component (client-side navigation) but `st` restarts at 'menu' on
+  // every mount. Without this, coming back showed the last run's game-over card, or — after
+  // leaving mid-run — a 'playing' screen with no start button.
+  useEffect(() => () => { usePongStore.setState({ phase: 'menu' }); }, []);
 
 
   const startGame = () => {

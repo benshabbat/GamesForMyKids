@@ -10,6 +10,7 @@ import CustomGameRenderer from './CustomGameRenderer';
 import { loadGameItems } from '@/lib/constants/gameItemsLoader';
 import RelatedGames from '@/components/game/RelatedGames';
 import HiddenGameGuard from '@/components/game/HiddenGameGuard';
+import StopAudioOnLeave from '@/components/game/StopAudioOnLeave';
 import { GameShellProvider } from '@/components/game/GameShell';
 import { getGameShellInfo } from '@/lib/utils/game/gameShellInfo';
 
@@ -26,6 +27,7 @@ function GameArea({ gameType, children }: { gameType: string; children: React.Re
   return (
     <div className="min-h-screen">
       <GameShellProvider info={getGameShellInfo(gameType)}>{children}</GameShellProvider>
+      <StopAudioOnLeave gameType={gameType} />
     </div>
   );
 }
