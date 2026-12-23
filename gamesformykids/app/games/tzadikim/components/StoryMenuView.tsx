@@ -22,7 +22,7 @@ export default function StoryMenuView({
     <MenuScreen
       gradientClass="from-amber-50 via-yellow-50 to-orange-100"
       titleColor="text-amber-800 dark:text-amber-300"
-      descriptionColor="text-amber-600 dark:text-amber-300"
+      descriptionColor="text-amber-700 dark:text-amber-300"
       emoji="📜"
       title="סיפורי צדיקים"
       description="למד על גדולי ישראל ומה שלמדנו מהם"

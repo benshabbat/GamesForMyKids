@@ -11,6 +11,7 @@ import { useGameCompletion } from "../progress/useGameCompletion";
 import {
   delay,
   handleWrongGameAnswer,
+  getRandomItem,
   handleCorrectGameAnswer,
   speakStartMessage,
 } from "@/lib/utils/game/gameUtils";
@@ -21,6 +22,8 @@ import {
   getSessionDurationSeconds,
   collectMistakeItems,
   buildMistakeReviewRound,
+  dealDeck,
+  optionsFor,
 } from "./baseGameHelpers";
 import { GAME_CONSTANTS } from "@/lib/constants";
 import { useGameProgressStore, useGameStore } from "@/lib/stores";
@@ -40,7 +43,10 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   // When set, the game uses only these items (mistake review mode)
   const [reviewItems, setReviewItems] = useState<T[] | null>(null);
 
-  const effectiveItems = (reviewItems ?? items) as T[];
+  // The items in the order this game brings them into play; dealt anew by startGame.
+  const [deck, setDeck] = useState<T[] | null>(null);
+
+  const effectiveItems = (reviewItems ?? deck ?? items) as T[];
 
   // ── Zustand store reads (score / level / isPlaying) ─────
   const score          = useGameProgressStore((s) => s.score);
@@ -76,7 +82,7 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   const progressHooks = useSessionStats(gameType);
 
   // Supabase progress persistence — single atomic upsert per session
-  const { saveGameResultRef } = useGameCompletion(gameType);
+  const { saveGameResultRef } = useGameCompletion(gameType, { recordsPlay: false });
   // Set in the mount effect below, not here: `Date.now()` in a render body is
   // impure, and the value would be overwritten before anything reads it anyway
   // (the only reader is the effect's own cleanup).
@@ -160,9 +166,13 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
   // התחלת משחק
   const startGame = async () => {
     setReviewItems(null); // reset to full item pool
-    const challenge = getRandomChallenge() as T;
-    const newOptions = getOptionsForChallenge(challenge) as T[];
-    await _beginSession(challenge, newOptions);
+    const rules = { optionsCount, uniqueByField, distinctVisuals };
+    const newDeck = dealDeck(gameType, items as T[], rules);
+    setDeck(newDeck);
+    // Drawn from the new deck directly: the hook sees it only on the next render.
+    const pool = newDeck.slice(0, gameConstants.BASE_COUNT);
+    const challenge = getRandomItem(pool) as T;
+    await _beginSession(challenge, optionsFor(challenge, pool, rules));
   };
 
   // התחלת סשן תרגול טעויות — משחק רק עם הפריטים שהמשתמש פספס
@@ -216,7 +226,9 @@ export function useBaseGame<T extends BaseGameItem = BaseGameItem>(config: UseBa
       await handleCorrectGameAnswer(
         (v) => { if (isCurrentTurn(turn)) useGameSessionStore.getState().setShowCelebration(v); },
         onComplete,
+        () => isCurrentTurn(turn),
       );
+      if (!isCurrentTurn(turn)) return;
 
       // Sync updated store values to global game session
       const updated = useGameProgressStore.getState();

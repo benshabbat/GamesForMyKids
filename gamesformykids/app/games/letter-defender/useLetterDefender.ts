@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { WAVE_DATA } from './letterDefenderConfig';
 import { useLetterDefenderStore } from './letterDefenderStore';
 import { speak } from '@/lib/utils/speech/enhancedSpeechUtils';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 const TICK_MS     = 900;   // ms between each step along the path
 const SPAWN_MS    = 1800;  // ms between new words
@@ -29,7 +30,8 @@ export function useLetterDefender() {
   // Game tick — every word steps one cell along the path
   useEffect(() => {
     if (phase !== 'playing') return;
-    const id = setInterval(tick, TICK_MS);
+    // The words wait while the child is away (hidden tab), instead of walking in unseen.
+    const id = setInterval(() => { if (!isPageHidden()) tick(); }, TICK_MS);
     return () => clearInterval(id);
   }, [phase, tick]);
 
@@ -37,7 +39,7 @@ export function useLetterDefender() {
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = setInterval(() => {
-      if (enemiesToSpawn.length > 0) spawnNext();
+      if (enemiesToSpawn.length > 0 && !isPageHidden()) spawnNext();
     }, SPAWN_MS);
     return () => clearInterval(id);
   }, [phase, enemiesToSpawn, spawnNext]);

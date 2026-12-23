@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import * as Sentry from '@sentry/nextjs';
+import { reportError } from '@/lib/monitoring/reportError';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -12,7 +12,7 @@ interface ErrorProps {
 export default function GameError({ error, reset }: ErrorProps) {
   useEffect(() => {
     console.error(error);
-    Sentry.captureException(error);
+    reportError(error);
   }, [error]);
 
   return (

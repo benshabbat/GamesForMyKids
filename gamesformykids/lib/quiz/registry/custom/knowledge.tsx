@@ -73,7 +73,7 @@ export const KNOWLEDGE_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ current, choices, correctLabel, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800 dark:text-amber-300" descriptionColor="text-amber-600 dark:text-amber-300"
+          gradientClass="from-amber-50 to-yellow-100" titleColor="text-amber-800 dark:text-amber-300" descriptionColor="text-amber-700 dark:text-amber-300"
           emoji="🎯" title="ידע כללי" description="בחר נושא או שחק הכל!"
         >
           <button onClick={() => startGame('all')} className={`${TOPIC_ALL_BTN} from-amber-600 to-yellow-700`}>🎯 שאלות מכל הנושאים!</button>

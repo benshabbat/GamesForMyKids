@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useAuth } from '@/hooks/shared/auth/useAuth';
 import { useProgressTrackingStore } from '@/lib/stores/progressTrackingStore';
 import { useAchievementsStore } from '@/lib/stores/achievementsStore';
@@ -21,19 +21,13 @@ export default function GameAchievementSync() {
   const { user } = useAuth();
   const { prependAchievement } = useAchievementsStore();
   const addNotification = useUIStore((s) => s.addNotification);
-  const lastCountRef = useRef<number>(
-    useProgressTrackingStore.getState().allSessions.length,
-  );
 
   useEffect(() => {
-    const unsub = useProgressTrackingStore.subscribe((state) => {
+    const unsub = useProgressTrackingStore.subscribe((state, prev) => {
       const sessions = state.allSessions;
-      if (sessions.length <= lastCountRef.current) return;
-
       const newSession = sessions[sessions.length - 1];
-      lastCountRef.current = sessions.length;
-
-      if (!newSession) return;
+      // Not by length: the history is capped, and once full its length never grows again.
+      if (!newSession || newSession === prev.allSessions[prev.allSessions.length - 1]) return;
 
       const alreadyEarned = user
         ? new Set<string>() // Supabase handles idempotency via findAchievement

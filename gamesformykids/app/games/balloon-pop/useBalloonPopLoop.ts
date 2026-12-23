@@ -23,6 +23,7 @@ import {
   type Balloon,
 } from './balloonPopStore';
 import { getRandomItem } from '@/lib/utils';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 /** Movement constants below are "per 60 fps frame"; scaled by the real frame time. */
 const FRAME_MS = 1000 / 60;
@@ -71,9 +72,11 @@ export function useBalloonPopLoop() {
 
     function spawnBalloon() {
       if (st.current.phase !== 'playing') return;
-      const b = makeBalloon();
-      st.current.balloons = [...st.current.balloons, b];
-      useBalloonPopStore.setState({ balloons: [...st.current.balloons] });
+      // Balloons don't move in a hidden tab, so new ones would only pile up at the bottom.
+      if (!isPageHidden()) {
+        st.current.balloons = [...st.current.balloons, makeBalloon()];
+        useBalloonPopStore.setState({ balloons: [...st.current.balloons] });
+      }
       // Spawns speed up over the first ~6 s of play, based on elapsed time (not frames).
       const elapsedMs = performance.now() - startedAtRef.current;
       const delay = Math.max(500, 1200 - elapsedMs * (2 / FRAME_MS));
@@ -128,6 +131,7 @@ export function useBalloonPopLoop() {
 
       let t = GAME_DURATION;
       timerRef.current = setInterval(() => {
+        if (isPageHidden()) return; // the clock stops while the child is away
         t--;
         useBalloonPopStore.setState({ timeLeft: t });
         if (t <= 0) endGame();

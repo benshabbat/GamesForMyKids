@@ -13,7 +13,10 @@ interface LearningPathProgress {
   nextGameId: string | null;
 }
 
-/** A game counts as mastered for a path once any session hit >=70% accuracy — same bar as the daily-challenge badge. */
+/**
+ * A game counts as mastered for a path once any session hit >=70% accuracy — same bar as the
+ * daily-challenge badge. Practice without right and wrong answers (tracing letters) counts once played.
+ */
 export function useLearningPathProgress(path: LearningPath | undefined): LearningPathProgress {
   const allSessions = useProgressTrackingStore((s) => s.allSessions);
 
@@ -22,7 +25,7 @@ export function useLearningPathProgress(path: LearningPath | undefined): Learnin
     const completedGameIds = new Set<string>();
     for (const gameId of path.gameIds) {
       const mastered = allSessions.some(
-        (s) => s.gameType === gameId && s.totalAnswers > 0 && s.correctAnswers / s.totalAnswers >= MASTERY_THRESHOLD,
+        (s) => s.gameType === gameId && (s.totalAnswers === 0 || s.correctAnswers / s.totalAnswers >= MASTERY_THRESHOLD),
       );
       if (mastered) completedGameIds.add(gameId);
     }

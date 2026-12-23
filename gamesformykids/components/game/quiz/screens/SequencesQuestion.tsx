@@ -23,7 +23,7 @@ export default function SequencesQuestion({ level, current, choices, onSelect }:
       // The rule ("+10", "×2") is isolated left-to-right, or the RTL line shows it as "10+".
       funFact={`כלל: \u2066${current.rule}\u2069`}
     >
-      <p className="text-lg font-medium text-gray-700 text-center mb-4">מה המספר הבא? <span className="text-sm text-indigo-400">{level.label}</span></p>
+      <p className="text-lg font-medium text-gray-700 text-center mb-4">מה המספר הבא? <span className="text-sm text-indigo-600">{level.label}</span></p>
       <div className="flex flex-wrap justify-center gap-3 items-center">
         {current.sequence.map((n, i) => (
           <div key={i} className="flex items-center gap-2">

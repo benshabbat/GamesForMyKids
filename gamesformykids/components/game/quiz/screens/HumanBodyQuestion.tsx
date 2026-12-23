@@ -19,6 +19,7 @@ export default function HumanBodyQuestion({ currentQuestion, choices, onSelect }
       cols={1}
       correctMsg="✅ נכון!"
       wrongMsg={`💙 התשובה: ${currentQuestion.function}`}
+      speakText={`מה התפקיד של ${currentQuestion.part}?`}
     >
       <div className="text-7xl mb-3">{currentQuestion.emoji}</div>
       <div className="inline-block px-3 py-1 rounded-full text-base font-bold text-white bg-red-400 mb-3">{currentQuestion.category}</div>

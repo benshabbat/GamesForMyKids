@@ -43,7 +43,7 @@ export default function TriviaCategoryPicker({ onStart }: Props) {
     <MenuScreen
       gradientClass="from-amber-50 to-yellow-100"
       titleColor="text-amber-800 dark:text-amber-300"
-      descriptionColor="text-amber-600 dark:text-amber-300"
+      descriptionColor="text-amber-700 dark:text-amber-300"
       emoji={TRIVIA_CAT_CATEGORY_EMOJIS[selectedCategory]}
       title={selectedCategory}
       description="בחר רמת קושי:"

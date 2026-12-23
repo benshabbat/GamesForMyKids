@@ -52,7 +52,6 @@ export interface TimedMathConfig<Level, Q extends { answer: number; choices: num
 
   renderResultTitle: (lv: Level) => string;
   accentText700: string;
-  accentText500: string;
   accentBg100: string;
   advanceBtn: string;
   gradientBtn: string;
@@ -112,7 +111,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
       <div className={`min-h-screen bg-gradient-to-br ${config.gradient} p-4`} dir="rtl">
         <div className="max-w-xl mx-auto">
           <div className="flex justify-between items-center mb-3">
-            <button onClick={goMenu} className={`${config.accentText500} text-base font-bold ${config.accentBg100} rounded-full px-4 py-2 active:scale-95 transition-transform`}>→ חזור</button>
+            <button onClick={goMenu} className={`${config.accentText700} text-base font-bold ${config.accentBg100} rounded-full px-4 py-2 active:scale-95 transition-transform`}>→ חזור</button>
             <span className={`font-bold ${config.accentText700}`}>{config.renderLevelLabel(level)} | שאלה {questionNum + 1}/{config.totalQuestions}</span>
             <span className={`font-bold ${config.accentText700}`}>⭐ {score}</span>
           </div>
@@ -121,7 +120,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
           </div>
           <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 mb-6 text-center">
             <p className={`text-4xl sm:text-5xl font-black ${config.accentText700}`}>{config.renderEquation(question)}</p>
-            <p className="text-gray-400 mt-3">⏱️ {countLabel(timeLeft, { one: 'שנייה אחת', many: 'שניות' })}</p>
+            <p className="text-gray-600 mt-3">⏱️ {countLabel(timeLeft, { one: 'שנייה אחת', many: 'שניות' })}</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {question.choices.map((choice, i) => {
@@ -166,7 +165,7 @@ export default function TimedMathGame<Level, Q extends { answer: number; choices
     >
       <div className={`${config.resultBg} rounded-2xl p-5`}>
         <p className={`text-4xl font-black ${config.accentText700}`} style={{ direction: 'ltr', unicodeBidi: 'bidi-override' }}>{correct} / {config.totalQuestions}</p>
-        <p className={`${config.accentText500} text-sm mt-1`}>תשובות נכונות</p>
+        <p className={`${config.accentText700} dark:text-gray-300 text-sm mt-1`}>תשובות נכונות</p>
         <p className={`text-xl font-bold ${config.accentText700} mt-2`}>⭐ {score} נקודות</p>
         <div className="mt-2 h-3 bg-white/50 rounded-full">
           <div className={`h-full ${config.resultBar} rounded-full`} style={{ width: `${pct}%` }} />

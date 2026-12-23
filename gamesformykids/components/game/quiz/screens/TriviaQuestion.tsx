@@ -22,6 +22,7 @@ export default function TriviaQuestion({ current, choices, correctLabel, onSelec
       correctMsg="🌟 מעולה!"
       // correctLabel is an answer index; the message must name the answer itself.
       wrongMsg={`כמעט! 💙 הנכון: ${current.answers[current.correctIndex]}`}
+      speakText={current.question}
     >
       <span className="text-sm font-bold text-amber-700">{TRIVIA_CATEGORY_EMOJIS[current.category]} {current.category}</span>
       <p className="text-xl font-bold text-gray-800 mt-2">{current.question}</p>

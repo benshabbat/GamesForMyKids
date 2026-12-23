@@ -6,6 +6,7 @@ import { orderSpeech } from './marketData';
 import { speakHebrew } from '@/lib/utils/speech/speaker';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 const DIFFICULTY_LEVEL: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 
@@ -43,7 +44,7 @@ export function useMarketGame() {
 
   useEffect(() => {
     if (phase === 'playing' && customer) {
-      timerRef.current = setInterval(() => tickTimer(), 1000);
+      timerRef.current = setInterval(() => { if (!isPageHidden()) tickTimer(); }, 1000);
     } else {
       if (timerRef.current) clearInterval(timerRef.current);
     }

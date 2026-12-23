@@ -52,6 +52,8 @@ export function ScoreHistoryCard() {
   const gameData = useMemo(() => {
     const byGame: Record<string, number[]> = {};
     for (const session of allSessions) {
+      // Drawing, coloring, the tools: a play without a score has nothing to plot.
+      if (session.score === 0 && session.totalAnswers === 0) continue;
       if (!byGame[session.gameType]) byGame[session.gameType] = [];
       byGame[session.gameType]!.push(session.score);
     }

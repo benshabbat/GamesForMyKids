@@ -51,7 +51,6 @@ export const MULTIPLICATION_CONFIG: TimedMathConfig<number, MultiplicationQuesti
 
   renderResultTitle: (lv) => (lv === MIXED_LEVEL ? 'תרגול מעורב — סיום!' : `לוח ${lv} — סיום!`),
   accentText700: 'text-purple-700',
-  accentText500: 'text-purple-500',
   accentBg100: 'bg-purple-100',
   advanceBtn: 'from-purple-500 to-violet-600',
   gradientBtn: 'from-purple-500 to-violet-600',

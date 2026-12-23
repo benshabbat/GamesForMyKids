@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import PlayVisitRecorder from '@/components/game/PlayVisitRecorder';
 import HebrewLetterPractice from '../components/practice/HebrewLetterPractice';
 import { hebrewLetters } from '../constants/hebrewLetters';
 
@@ -53,6 +54,8 @@ export default async function LetterPracticePage({ params }: Props) {
   }
 
   return (
-    <HebrewLetterPractice letterData={letterData} />
+    <PlayVisitRecorder gameType="hebrew-letters">
+      <HebrewLetterPractice letterData={letterData} />
+    </PlayVisitRecorder>
   );
 }

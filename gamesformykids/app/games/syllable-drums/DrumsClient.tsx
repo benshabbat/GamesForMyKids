@@ -30,8 +30,8 @@ export default function DrumsClient() {
         onStart={startGame}
       >
         <div className="flex justify-center gap-6 text-center text-sm">
-          <div><div className="text-green-600 font-bold text-lg">{PERFECT_POINTS}</div><div className="text-gray-600 dark:text-gray-300">מושלם</div></div>
-          <div><div className="text-amber-600 font-bold text-lg">{GOOD_POINTS}</div><div className="text-gray-600 dark:text-gray-300">טוב</div></div>
+          <div><div className="text-green-700 dark:text-green-400 font-bold text-lg">{PERFECT_POINTS}</div><div className="text-gray-600 dark:text-gray-300">מושלם</div></div>
+          <div><div className="text-amber-700 dark:text-amber-400 font-bold text-lg">{GOOD_POINTS}</div><div className="text-gray-600 dark:text-gray-300">טוב</div></div>
           <div><div className="text-gray-500 dark:text-gray-400 font-bold text-lg">0</div><div className="text-gray-600 dark:text-gray-300">פספסת</div></div>
         </div>
       </ArcadeMenuPanel>

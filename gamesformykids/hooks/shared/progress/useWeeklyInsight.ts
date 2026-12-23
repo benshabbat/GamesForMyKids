@@ -32,9 +32,8 @@ export function useWeeklyInsight(): WeeklyInsight | null {
 
   return useMemo(() => {
     // session.accuracy is not reliably populated on save — derive from correct/total answers instead.
-    const weekSessions = allSessions.filter(
-      (s) => now - new Date(s.startTime).getTime() < SEVEN_DAYS_MS && s.totalAnswers > 0,
-    );
+    const playedThisWeek = allSessions.filter((s) => now - new Date(s.startTime).getTime() < SEVEN_DAYS_MS);
+    const weekSessions = playedThisWeek.filter((s) => s.totalAnswers > 0);
     if (weekSessions.length === 0) return null;
 
     const byCategory: Record<string, { correct: number; total: number; sessionCount: number }> = {};
@@ -62,6 +61,6 @@ export function useWeeklyInsight(): WeeklyInsight | null {
     const weakest = categories.reduce((worst, c) => (c.accuracy < worst.accuracy ? c : worst), categories[0]!);
     const recommendedGameId = GAME_CATEGORIES[weakest.categoryKey]!.gameIds[0]!;
 
-    return { categories, strongest, weakest, recommendedGameId, gamesPlayedThisWeek: weekSessions.length };
+    return { categories, strongest, weakest, recommendedGameId, gamesPlayedThisWeek: playedThisWeek.length };
   }, [allSessions, now]);
 }

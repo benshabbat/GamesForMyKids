@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useBubblesStore, type BubbleData } from '../bubblesStore';
 import { getRandomItem } from '@/lib/utils';
 import { playTone } from '@/lib/utils/audio/playTone';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 const BUBBLE_TYPES = [
   { color: '#FF6B6B', frequency: 261.63 },
@@ -60,7 +61,8 @@ export function useBubbleGame() {
   useEffect(() => {
     if (!isPlaying) return;
     const intervalMs = Math.max(800, 2000 - level * 100);
-    const id = setInterval(createBubble, intervalMs);
+    // No new bubbles in a hidden tab: they would all be waiting, piled up, on the way back.
+    const id = setInterval(() => { if (!isPageHidden()) createBubble(); }, intervalMs);
     return () => clearInterval(id);
   }, [isPlaying, level, createBubble]);
 

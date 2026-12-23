@@ -4,6 +4,7 @@ import { useGameProgressStore } from '@/lib/stores/gameProgressStore';
 import { useSpeedBurstStore } from '@/lib/stores/speedBurstStore';
 import { useGameActionsStore } from '@/lib/stores/gameActionsStore';
 import { safeGetItem, safeSetItem } from '@/lib/utils/safeStorage';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 const DURATION = 60;
 // "_v2": the first version stored points (10 per answer, plus streak bonuses) as the
@@ -33,6 +34,7 @@ export function useSpeedBurst(gameType: string) {
 
   useEffect(() => {
     const id = setInterval(() => {
+      if (isPageHidden()) return; // the clock stops while the child is away
       setTimeLeft((t) => {
         if (t <= 1) {
           clearInterval(id);

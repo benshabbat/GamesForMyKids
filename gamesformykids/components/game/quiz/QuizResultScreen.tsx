@@ -80,7 +80,7 @@ export function QuizResultScreen({ onRestart, theme, title = 'כל הכבוד!',
       }
     >
       <div className={`text-5xl font-black ${t.text} ${t.textDark} mb-1`}>{score}</div>
-      <p className="text-gray-400 text-base">נקודות</p>
+      <p className="text-gray-600 dark:text-gray-300 text-base">נקודות</p>
     </GameResultCard>
   );
 }

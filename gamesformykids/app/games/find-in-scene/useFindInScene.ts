@@ -6,6 +6,7 @@ import { numberWord } from '@/lib/utils/speech/hebrewCount';
 import { SCENES } from './components/sceneData';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 // All prompt categories are masculine plurals (פֵּירוֹת, יְרָקוֹת, מִשְׂחָקִים...), so the spoken count is masculine.
 // From 3 up the number before a noun is the plain number word (1 and 2 change form; no prompt asks for them).
@@ -30,7 +31,7 @@ export function useFindInScene() {
   // Countdown timer
   useEffect(() => {
     if (phase !== 'playing') return;
-    const interval = setInterval(() => tick(), 1000);
+    const interval = setInterval(() => { if (!isPageHidden()) tick(); }, 1000);
     return () => clearInterval(interval);
   }, [phase, tick]);
 

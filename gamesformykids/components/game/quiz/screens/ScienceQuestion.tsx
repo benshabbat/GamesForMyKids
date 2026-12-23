@@ -22,6 +22,7 @@ export default function ScienceQuestion({ current, choices, correctLabel, onSele
       correctMsg="✅ נכון!"
       // correctLabel is an answer index; the message must name the answer itself.
       wrongMsg={`כמעט! 💙 הנכון: ${current.answers[current.correctIndex]}`}
+      speakText={current.question}
     >
       <div className="flex items-center gap-2 mb-3">
         <span className="text-3xl">{current.emoji}</span>

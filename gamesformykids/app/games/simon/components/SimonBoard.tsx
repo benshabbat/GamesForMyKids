@@ -19,7 +19,7 @@ export default function SimonBoard({ phase, activeColor, playerIdx, best, sequen
         </p>
         <p className="text-gray-400 text-sm">שלב {sequenceLength} · שיא: {best}</p>
         {phase === 'input' && (
-          <p className="text-gray-500 text-xs mt-1">{playerIdx}/{sequenceLength}</p>
+          <p className="text-gray-300 text-xs mt-1">{playerIdx}/{sequenceLength}</p>
         )}
       </div>
 

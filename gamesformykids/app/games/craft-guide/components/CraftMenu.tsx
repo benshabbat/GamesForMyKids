@@ -15,7 +15,7 @@ export default function CraftMenu({ projects, onSelect }: Props) {
       description="בחר פרויקט ובצע אותו שלב אחר שלב!"
       gradientClass="from-amber-50 to-pink-100"
       titleColor="text-orange-800 dark:text-orange-300"
-      descriptionColor="text-orange-600 dark:text-orange-300"
+      descriptionColor="text-orange-700 dark:text-orange-300"
     >
       <MenuOptions
         items={projects}

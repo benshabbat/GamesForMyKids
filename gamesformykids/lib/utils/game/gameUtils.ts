@@ -122,10 +122,14 @@ export function generateUniqueGroupOptions<T>(
 
 /**
  * פונקציה גנרית לטיפול בתשובה נכונה
+ *
+ * `isCurrent` turns false once the round is over (finished, restarted, left): whatever is still
+ * waiting for the celebration to end then stops, so it can't raise the level of the next game.
  */
 export async function handleCorrectGameAnswer(
   setShowCelebration: (v: boolean) => void,
-  onLevelComplete: () => Promise<void>
+  onLevelComplete: () => Promise<void>,
+  isCurrent: () => boolean = () => true,
 ): Promise<void> {
   useGameProgressStore.getState().incrementScore(GAME_CONSTANTS.SCORE_INCREMENT);
   setShowCelebration(true);
@@ -134,6 +138,7 @@ export async function handleCorrectGameAnswer(
 
   await delay(GAME_CONSTANTS.DELAYS.NEXT_ITEM_DELAY);
   await delay(GAME_CONSTANTS.DELAYS.CELEBRATION_DURATION);
+  if (!isCurrent()) return;
 
   useGameProgressStore.getState().incrementLevel(Infinity);
   setShowCelebration(false);

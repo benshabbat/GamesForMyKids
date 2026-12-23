@@ -8,13 +8,10 @@
 import { useState, useCallback } from 'react';
 import { BaseGameItem, GameType } from '@/lib/types/core/base';
 import { GameSession } from '@/lib/types/hooks/progress';
-import { useProgressTrackingStore } from '@/lib/stores/progressTrackingStore';
-import { useChildProfileStore } from '@/lib/stores/childProfileStore';
-import { recordGameSession } from '@/lib/utils/engagement/masteryStars';
+import { usePageLeave } from '@/hooks/shared/utils/usePageLeave';
+import { recordPlay } from '@/lib/utils/engagement/recordPlay';
 
 export function useSessionStats(gameType: GameType) {
-  const { addSession } = useProgressTrackingStore();
-
   const [currentSession, setCurrentSession] = useState<GameSession | null>(null);
 
   // Start a new game session
@@ -76,21 +73,18 @@ export function useSessionStats(gameType: GameType) {
   const endSession = useCallback(() => {
     if (!currentSession) return;
     if (currentSession.totalAnswers > 0) {
-      const childProfileId = useChildProfileStore.getState().activeProfileId;
-      const endTime = new Date();
-      const accuracy = Math.round((currentSession.correctAnswers / currentSession.totalAnswers) * 100);
-      const completedSession: GameSession = {
-        ...currentSession,
-        endTime,
-        accuracy,
-        duration: Math.round((endTime.getTime() - new Date(currentSession.startTime).getTime()) / 1000),
-        ...(childProfileId ? { childProfileId } : {}),
-      };
-      addSession(completedSession);
-      recordGameSession(String(gameType), accuracy);
+      const { score, level, correctAnswers, totalAnswers, mistakes, startTime } = currentSession;
+      const durationSeconds = Math.round((Date.now() - startTime.getTime()) / 1000);
+      recordPlay({ gameType, score, level, correctAnswers, totalAnswers, mistakes, durationSeconds });
     }
     setCurrentSession(null);
-  }, [currentSession, addSession, gameType]);
+  }, [currentSession, gameType]);
+
+  usePageLeave(() => {
+    if (!currentSession) return;
+    endSession();
+    startSession(); // the browser may bring the page back, with the game still on
+  });
 
   // Get accuracy rate for current session
   const getCurrentAccuracy = useCallback(() => {
