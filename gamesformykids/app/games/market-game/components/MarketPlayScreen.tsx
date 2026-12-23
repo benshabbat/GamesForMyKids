@@ -31,7 +31,7 @@ export default function MarketPlayScreen({
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 p-4" dir="rtl">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
-        <button onClick={onRestart} className="text-sm text-orange-600 font-medium px-3 py-2 -ms-3">← תפריט</button>
+        <button onClick={onRestart} className="text-sm text-orange-700 font-medium px-3 py-2 -ms-3">← תפריט</button>
         <div className="font-bold text-orange-800">לקוח {customersServed + 1}/{totalCustomers}</div>
         <div className="text-sm font-bold text-green-700 bg-white px-3 py-1 rounded-full shadow">✅ {score}</div>
       </div>
@@ -99,14 +99,14 @@ export default function MarketPlayScreen({
           <div className="text-sm font-bold text-blue-800">⚖️ מאזניים</div>
           <button
             onClick={onClearCart}
-            className="text-xs text-red-500 hover:text-red-700 px-3 py-2 -me-3"
+            className="text-xs text-red-700 hover:text-red-800 px-3 py-2 -me-3"
           >
             נקה הכל
           </button>
         </div>
 
         {cartTotal === 0 ? (
-          <p className="text-center text-gray-400 text-sm py-2">לחץ על פריט כדי להוסיף</p>
+          <p className="text-center text-gray-600 text-sm py-2">לחץ על פריט כדי להוסיף</p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {ITEMS_FOR_SHELF.map((item) => {

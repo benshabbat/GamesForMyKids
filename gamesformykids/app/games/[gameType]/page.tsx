@@ -11,6 +11,7 @@ import { loadGameItems } from '@/lib/constants/gameItemsLoader';
 import RelatedGames from '@/components/game/RelatedGames';
 import HiddenGameGuard from '@/components/game/HiddenGameGuard';
 import StopAudioOnLeave from '@/components/game/StopAudioOnLeave';
+import PlayVisitRecorder from '@/components/game/PlayVisitRecorder';
 import { GameShellProvider } from '@/components/game/GameShell';
 import { getGameShellInfo } from '@/lib/utils/game/gameShellInfo';
 
@@ -71,7 +72,9 @@ export default async function UniversalGamePage({ params }: PageProps) {
         {jsonLdScript}
         <GameArea gameType={actualGameType}>
           <HiddenGameGuard gameId={actualGameType}>
-            <CustomGameRenderer gameType={actualGameType} />
+            <PlayVisitRecorder gameType={actualGameType}>
+              <CustomGameRenderer gameType={actualGameType} />
+            </PlayVisitRecorder>
           </HiddenGameGuard>
         </GameArea>
         <RelatedGames gameType={actualGameType} />
@@ -90,7 +93,9 @@ export default async function UniversalGamePage({ params }: PageProps) {
           <GameTypeProvider initialGameType={actualGameType} initialGameItems={gameItems}>
             <GameLogicSync />
             <GameEngagementSync />
-            <UltimateGamePage />
+            <PlayVisitRecorder gameType={actualGameType}>
+              <UltimateGamePage />
+            </PlayVisitRecorder>
           </GameTypeProvider>
         </HiddenGameGuard>
       </GameArea>

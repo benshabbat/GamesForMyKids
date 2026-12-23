@@ -27,6 +27,10 @@ export const BODY_QUESTIONS: BodyQuestion[] = [
   { id: 16, part: 'שיניים',   emoji: '🦷', category: 'ראש',            function: 'לועסות אוכל ועוזרות בדיבור',          wrongOptions: ['לשון', 'שפתיים', 'חניכיים'] },
   { id: 17, part: 'ציפורניים', emoji: '💅', category: 'גפיים',          function: 'מגינות על קצות האצבעות',              wrongOptions: ['שיניים', 'עצמות', 'לב'] },
   { id: 18, part: 'לב',       emoji: '❤️', category: 'איברים פנימיים', function: 'פועם בממוצע 100,000 פעמים ביום',       wrongOptions: ['ריאות', 'מוח', 'קיבה'] },
+  { id: 19, part: 'ברכיים',   emoji: '🦵', category: 'גפיים',          function: 'מאפשרות לכופף את הרגליים',            wrongOptions: ['ידיים', 'ציפורניים', 'שיניים'] },
+  { id: 20, part: 'מרפקים',   emoji: '💪', category: 'גפיים',          function: 'מאפשרים לכופף את הידיים',             wrongOptions: ['רגליים', 'ציפורניים', 'עיניים'] },
+  { id: 21, part: 'עמוד השדרה', emoji: '🧍', category: 'גוף',          function: 'מחזיק את הגב זקוף',                   wrongOptions: ['עור', 'שיניים', 'כבד'] },
+  { id: 22, part: 'צלעות',    emoji: '🦴', category: 'גוף',            function: 'שומרות על הלב ועל הריאות',            wrongOptions: ['עור', 'לשון', 'כליות'] },
 ];
 
 export const BODY_CATEGORIES = ['הכל', 'ראש', 'גוף', 'גפיים', 'איברים פנימיים'] as const;

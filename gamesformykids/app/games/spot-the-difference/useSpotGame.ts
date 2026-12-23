@@ -5,6 +5,7 @@ import { useTimeout } from '@/hooks/shared/useTimeout';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
 import { SCENES, TIMER_START, DIFF_POINTS, SPOKEN_HINTS, SPOKEN_SCENE_PHRASES, spokenDiffCount } from './data';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 type Phase = 'menu' | 'playing' | 'result';
 
@@ -60,6 +61,7 @@ export function useSpotGame() {
   useEffect(() => {
     if (phase !== 'playing') return;
     timerRef.current = setInterval(() => {
+      if (isPageHidden()) return; // the clock stops while the child is away
       // Side effects (stopping the timer, ending the round) stay outside the state updater
       const next = Math.max(0, timeLeftRef.current - 1);
       timeLeftRef.current = next;

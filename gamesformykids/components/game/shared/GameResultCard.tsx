@@ -2,10 +2,8 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { GameCompletionCelebration } from './GameCompletionCelebration';
-import CategoryTrophyOverlay from './CategoryTrophyOverlay';
 import GameRatingPrompt from './GameRatingPrompt';
 import { useShareScore } from '@/hooks/shared/social/useShareScore';
-import { useCategoryTrophyOverlay } from '@/hooks/shared/progress/useCategoryTrophyOverlay';
 import { useGameResultCard } from '@/hooks/shared/progress/useGameResultCard';
 import WhatsAppShareButton from '@/components/shared/buttons/WhatsAppShareButton';
 import ShareCardButton from '@/components/shared/buttons/ShareCardButton';
@@ -130,7 +128,6 @@ export default function GameResultCard({
   const { share, copied } = useShareScore();
   const { holiday, nextGame, isNewRecord, showCertificate, showCelebration } =
     useGameResultCard({ gameType, score, best, scorePercent });
-  const { trophy, dismiss: dismissTrophy } = useCategoryTrophyOverlay(gameType);
   const countStat = stats?.find((s) => s.countUp && typeof s.value === 'number');
   const counter = useCountUp(typeof countStat?.value === 'number' ? countStat.value : 0);
 
@@ -147,7 +144,6 @@ export default function GameResultCard({
   return (
     <div className={cx(p.root, background)} style={bgStyle} dir="rtl">
       {showConfetti && <GameCompletionCelebration isPerfect={perfect} />}
-      {trophy && <CategoryTrophyOverlay categoryTitle={trophy.title} onDismiss={dismissTrophy} />}
       <Wrap className={p.card}>
         {variant === 'page' && holiday && (
           <div className="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-l from-amber-400 to-yellow-300 text-amber-900 text-sm font-bold shadow-sm">

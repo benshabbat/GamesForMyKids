@@ -51,7 +51,7 @@ export default function DotToDotMenu({ onSelectPicture }: Props) {
                 <span className="text-5xl">{p.emoji}</span>
               )}
               <span className="font-bold text-purple-900 dark:text-purple-200">{p.title}</span>
-              <span className="text-xs text-gray-500 dark:text-gray-400">{p.points.length} נקודות</span>
+              <span className="text-xs text-gray-600 dark:text-gray-300">{p.points.length} נקודות</span>
             </button>
             <DotToDotPrintButton picture={p} />
           </div>

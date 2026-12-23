@@ -71,7 +71,7 @@ export default function AvatarMakerClient() {
         </div>
         <button
           onClick={reset}
-          className="w-full bg-white border-2 border-gray-200 text-gray-500 font-bold py-2 rounded-2xl text-sm hover:border-red-200 hover:text-red-400 active:scale-95 transition-all"
+          className="w-full bg-white border-2 border-gray-200 text-gray-600 font-bold py-2 rounded-2xl text-sm hover:border-red-300 hover:text-red-700 active:scale-95 transition-all"
         >
           🔄 התחל מחדש
         </button>

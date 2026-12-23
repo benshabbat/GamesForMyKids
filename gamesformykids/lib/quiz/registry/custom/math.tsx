@@ -41,7 +41,7 @@ export const MATH_QUIZ_GAMES: Record<string, ComponentType> = {
     ({ level, levels, current, choices, startGame, selectAnswer, restart }) => ({
       menu: (
         <MenuScreen
-          gradientClass="from-sky-50 to-cyan-100" titleColor="text-cyan-800 dark:text-cyan-300" descriptionColor="text-cyan-600 dark:text-cyan-300"
+          gradientClass="from-sky-50 to-cyan-100" titleColor="text-cyan-800 dark:text-cyan-300" descriptionColor="text-cyan-700 dark:text-cyan-300"
           emoji="🔢" title="סדרות מספרים" description="מה המספר הבא בסדרה?"
         >
           <MenuOptions

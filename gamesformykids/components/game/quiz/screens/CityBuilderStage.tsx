@@ -60,6 +60,7 @@ export default function CityBuilderStage({ current, choices, onSelect }: Props) 
       onSelect={onSelect}
       correctMsg={`✅ נכון! בניין חדש נוסף לעיר! 🏙️`}
       wrongMsg={`כמעט! התשובה הנכונה: ${current.answer}`}
+      speakText={current.question}
     >
       <CityPanorama />
 

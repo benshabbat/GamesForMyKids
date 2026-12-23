@@ -18,7 +18,7 @@ export default function MarketMenuScreen({ onStart }: MarketMenuScreenProps) {
     <MenuScreen
       gradientClass="from-yellow-100 via-orange-50 to-pink-100"
       titleColor="text-orange-800 dark:text-orange-300"
-      descriptionColor="text-orange-600 dark:text-orange-300"
+      descriptionColor="text-orange-700 dark:text-orange-300"
       emoji="🛒"
       title="שוק של ילדים"
       description="שרת לקוחות — תן להם מה שביקשו!"

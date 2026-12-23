@@ -37,6 +37,16 @@ describe('toSpeakableText', () => {
     expect(toSpeakableText('🎉🎉')).toBe('');
   });
 
+  it('says the signs of an exercise', async () => {
+    const { toSpeakableText } = await setup();
+    expect(toSpeakableText('כמה זה 5 + 3?')).toBe('כמה זה 5 ועוד 3?');
+    expect(toSpeakableText('כמה זה 10 - 4?')).toBe('כמה זה 10 פחות 4?');
+    expect(toSpeakableText('2 × 5 = 10')).toBe('2 כפול 5 שווה 10');
+    expect(toSpeakableText('כמה זה 3 + 3 + 3?')).toBe('כמה זה 3 ועוד 3 ועוד 3?');
+    // Not an exercise: an age range and a phone number.
+    expect(toSpeakableText('לגיל 3-7')).toBe('לגיל 3-7');
+  });
+
   it('reads dashes and arrows as a pause', async () => {
     const { toSpeakableText } = await setup();
     expect(toSpeakableText('נַסֵּה שׁוּב — לְחַץ עַל חֵיפָה')).toBe('נַסֵּה שׁוּב, לְחַץ עַל חֵיפָה');

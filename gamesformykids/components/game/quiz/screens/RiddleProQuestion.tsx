@@ -69,7 +69,7 @@ export default function RiddleProQuestion({
 
       {/* Scoring hint (only when no feedback shown) */}
       {!waiting && (
-        <div className="flex gap-2 mb-4 text-xs text-gray-400">
+        <div className="flex gap-2 mb-4 text-xs text-gray-600">
           <span className={`${POINTS_COLOR[0]} font-bold`}>3 נק׳</span><span>ללא רמז</span>
           <span className="mx-1">|</span>
           <span className={`${POINTS_COLOR[1]} font-bold`}>2 נק׳</span><span>רמז 1</span>

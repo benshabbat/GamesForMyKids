@@ -3,13 +3,9 @@
 import { useMemo } from "react";
 import { BaseGameItem } from "@/lib/types/core/base";
 import { UseGameOptionsProps } from "@/lib/types/hooks/game-state";
-import {
-  generateOptions as generateGameOptions,
-  generateUniqueGroupOptions,
-  generateVisuallyDistinctOptions,
-  getRandomItem,
-} from "@/lib/utils/game/gameUtils";
+import { getRandomItem } from "@/lib/utils/game/gameUtils";
 import { GAME_CONSTANTS } from "@/lib/constants";
+import { optionsFor } from "./baseGameHelpers";
 
 /**
  * Hook לניהול אפשרויות משחק ובחירת אתגרים
@@ -38,15 +34,8 @@ export function useGameOptions({
     return getRandomItem(others.length > 0 ? others : availableItems);
   };
 
-  const getOptionsForChallenge = (challenge: BaseGameItem) => {
-    if (uniqueByField) {
-      return generateUniqueGroupOptions(challenge, availableItems, optionsCount, uniqueByField);
-    }
-    if (distinctVisuals) {
-      return generateVisuallyDistinctOptions(challenge, availableItems, optionsCount, 'name');
-    }
-    return generateGameOptions(challenge, availableItems, optionsCount, 'name');
-  };
+  const getOptionsForChallenge = (challenge: BaseGameItem) =>
+    optionsFor(challenge, availableItems, { optionsCount, uniqueByField, distinctVisuals });
 
   return {
     availableItems,

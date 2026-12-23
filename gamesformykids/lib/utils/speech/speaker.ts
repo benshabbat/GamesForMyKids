@@ -23,10 +23,18 @@ const PICTOGRAPHS = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1
 // Dashes, arrows and bullets used as separators in display text: read as a pause.
 const SEPARATORS = /\s*[—–→←•|]\s*/g;
 const NIKUD = /[\u0591-\u05C7]/g;
+// The signs of an exercise ("10 - 4", "2 × 5"). Voices skip the minus and guess at the others.
+const MATH_WORDS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/(\d)\s*\+\s*(?=\d)/g, "$1 ועוד "],
+  [/(\d)\s+[-−–]\s+(?=\d)/g, "$1 פחות "],
+  [/(\d)\s*×\s*(?=\d)/g, "$1 כפול "],
+  [/(\d)\s*÷\s*(?=\d)/g, "$1 לחלק ל-"],
+  [/(\d)\s*=\s*/g, "$1 שווה "],
+];
 
 /** The text as the engine should hear it: no emoji, separators turned into pauses. */
 export function toSpeakableText(text: string): string {
-  return text
+  return MATH_WORDS.reduce((t, [sign, word]) => t.replace(sign, word), text)
     .replace(PICTOGRAPHS, "")
     .replace(SEPARATORS, ", ")
     .replace(/\s+/g, " ")

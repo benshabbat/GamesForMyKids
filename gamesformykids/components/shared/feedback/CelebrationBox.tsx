@@ -1,5 +1,8 @@
 import GenericBox from "../displays/GenericBox";
+import { GAME_CONSTANTS } from "@/lib/constants";
+import { getStreakBonus } from "@/hooks/shared/game-state/baseGameHelpers";
 import { useAudioSettingsStore } from "@/lib/stores/audioSettingsStore";
+import { useGameProgressStore } from "@/lib/stores/gameProgressStore";
 import type { ComponentTypes } from "@/lib/types";
 import type { GameType } from "@/lib/types/core/base";
 
@@ -9,12 +12,15 @@ const NUMBER_ANSWER_GAMES: ReadonlySet<GameType> = new Set<GameType>(["math", "c
 /** Shown in place of the challenge after a correct answer. */
 export default function CelebrationBox({ challenge, gameType }: ComponentTypes.ChallengeBoxProps) {
   const showNikud = useAudioSettingsStore((s) => s.showNikud);
-  const points = 10; // יכול להיות דינמי מהקונטקסט בעתיד
+  const streak = useGameProgressStore((s) => s.streakCount);
   const funFact = challenge.funFact;
+  const isNumberGame = NUMBER_ANSWER_GAMES.has(gameType);
+  // The number games' engine gives no streak bonus.
+  const bonus = isNumberGame ? 0 : getStreakBonus(streak) ?? 0;
 
   // A fixed sentence around the item ("מצאת את ה{itemLabel} {name}") broke on multi-word labels
   // ("את הבעל חיים ימי") and printed the question itself in the number games.
-  const message = NUMBER_ANSWER_GAMES.has(gameType)
+  const message = isNumberGame
     ? `התשובה היא ${challenge.name}!`
     : `נכון! ${showNikud && challenge.hebrewNikud ? challenge.hebrewNikud : challenge.hebrew}`;
 
@@ -28,9 +34,10 @@ export default function CelebrationBox({ challenge, gameType }: ComponentTypes.C
     >
       <p className="text-2xl text-orange-700">{message}</p>
       {/* bdi keeps "+10" from turning into "10+" in the RTL line. */}
-      <div className="text-3xl mt-4"><bdi dir="ltr">+{points}</bdi> נקודות! ⭐</div>
+      <div className="text-3xl mt-4"><bdi dir="ltr">+{GAME_CONSTANTS.SCORE_INCREMENT + bonus}</bdi> נקודות! ⭐</div>
+      {bonus > 0 && <p className="mt-1 text-xl text-orange-800">🔥 בונוס על {streak} תשובות נכונות ברצף!</p>}
       {funFact && (
-        <p className="mt-3 text-sm text-orange-600 bg-orange-50 rounded-xl px-3 py-2 leading-relaxed" dir="rtl">
+        <p className="mt-3 text-sm text-orange-800 bg-orange-50 rounded-xl px-3 py-2 leading-relaxed" dir="rtl">
           💡 {funFact}
         </p>
       )}

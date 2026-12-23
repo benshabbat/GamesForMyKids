@@ -18,7 +18,7 @@ export default function ChessPieceLegend() {
           <p key={name}>{sym} {name} — {rule}</p>
         ))}
       </div>
-      <p className="mt-2 text-gray-500 dark:text-gray-400 text-xs">🏰 רוקד: מלך זז 2 שלבים כשניתן</p>
+      <p className="mt-2 text-gray-600 dark:text-gray-300 text-xs">🏰 רוקד: מלך זז 2 שלבים כשניתן</p>
     </div>
   );
 }

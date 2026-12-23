@@ -44,7 +44,6 @@ export const ARITHMETIC_CONFIG: TimedMathConfig<ArithmeticLevel, ArithmeticQuest
 
   renderResultTitle: (lv) => `${lv.label} — סיום!`,
   accentText700: 'text-indigo-700',
-  accentText500: 'text-indigo-500',
   accentBg100: 'bg-indigo-100',
   advanceBtn: 'from-indigo-500 to-blue-600',
   gradientBtn: 'from-indigo-500 to-blue-600',

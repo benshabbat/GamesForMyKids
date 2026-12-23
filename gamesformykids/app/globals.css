@@ -162,6 +162,17 @@
   color-scheme: dark;
 }
 
+/* Text fields keep a light face in the dark theme. Most of them sit on cards that stay white, so
+   the page's light text colour, which they inherit, showed as white on white. In the base layer:
+   a field that has its own dark: colours (the home page search) still wins. */
+@layer base {
+  .dark :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="button"], [type="submit"])) {
+    background-color: #ffffff;
+    color: #171717;
+    color-scheme: light;
+  }
+}
+
 /* Dim game screen backgrounds for comfortable night-time play.
    An inset shadow paints over the background only, so text, buttons and pictures keep their
    colour. A `filter` here dimmed whole subtrees (the washed-out grey look), compounded on

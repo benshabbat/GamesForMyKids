@@ -5,6 +5,7 @@ import { useTzedakahStore } from './tzedakahStore';
 import { useKeyboardControls } from '@/hooks/shared/game-controls';
 import { useGameCompletion } from '@/hooks/shared/progress/useGameCompletion';
 import { usePhaseGameCompletion } from '@/hooks/shared/progress/usePhaseGameCompletion';
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 export function useCharityCoinGame() {
   const { isMobile, gameWidth, gameHeight, basketX, basketWidth, basketHeight,
@@ -37,19 +38,19 @@ export function useCharityCoinGame() {
 
   useEffect(() => {
     if (!gameStarted) return;
-    const id = setInterval(tickCoins, 16);
+    const id = setInterval(() => { if (!isPageHidden()) tickCoins(); }, 16);
     return () => clearInterval(id);
   }, [gameStarted, tickCoins]);
 
   useEffect(() => {
     if (!gameStarted) return;
-    const id = setInterval(spawnCoin, 800);
+    const id = setInterval(() => { if (!isPageHidden()) spawnCoin(); }, 800);
     return () => clearInterval(id);
   }, [gameStarted, spawnCoin]);
 
   useEffect(() => {
     if (!gameStarted) return;
-    const id = setInterval(timerTick, 1000);
+    const id = setInterval(() => { if (!isPageHidden()) timerTick(); }, 1000);
     return () => clearInterval(id);
   }, [gameStarted, timerTick]);
 

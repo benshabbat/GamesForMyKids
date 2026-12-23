@@ -5,6 +5,7 @@ import { useMemoryStore } from "./stores/useMemoryStore";
 import { MEMORY_GAME_CONSTANTS } from "@/lib/constants";
 import { playMemorySuccessSound } from "@/lib/utils/game/gameUtils";
 import { cancelSpeech } from "@/lib/utils/speech/speaker";
+import { isPageHidden } from '@/lib/utils/game/pageHidden';
 
 interface UseMemoryGameContentReturn {
   phase: import('./stores/memoryStoreTypes').MemoryPhase;
@@ -62,6 +63,7 @@ export function useMemoryGameContent(): UseMemoryGameContentReturn {
   useEffect(() => {
     if (phase !== 'playing' || isGamePaused) return;
     const id = setInterval(() => {
+      if (isPageHidden()) return; // the clock stops while the child is away
       incrementTimer();
       decrementTimeLeft();
     }, 1000);

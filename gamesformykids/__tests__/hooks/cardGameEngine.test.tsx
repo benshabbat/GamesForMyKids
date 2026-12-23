@@ -160,6 +160,38 @@ describe('card game (useBaseGame)', () => {
     expect(sessions[0]).toMatchObject({ gameType: 'animals', correctAnswers: 1, totalAnswers: 1, accuracy: 100 });
   });
 
+  it('opens each game on other items, not always on the first four of the deck', async () => {
+    const opened = new Set<string>();
+    for (let i = 0; i < 25; i++) {
+      const { result, unmount } = renderCardGame();
+      await start(result);
+      expect(session().options).toHaveLength(4);
+      expect(session().options.map((o) => o.name)).toContain(session().currentChallenge!.name);
+      session().options.forEach((o) => opened.add(o.name));
+      unmount();
+    }
+    expect(opened.size).toBe(ITEMS.length);
+  });
+
+  it('keeps the dealt items through the game: the next question comes from the same opening four', async () => {
+    const { result } = renderCardGame();
+    await start(result);
+    const opening = session().options.map((o) => o.name).sort();
+    const right = tap(result, session().currentChallenge!);
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); await right; });
+    expect(session().options.map((o) => o.name).sort()).toEqual(opening);
+  });
+
+  it('an answer still celebrating when the game is finished does not raise the next game’s level', async () => {
+    const { result } = renderCardGame();
+    await start(result);
+    const pending = tap(result, session().currentChallenge!);
+    await act(async () => { await vi.advanceTimersByTimeAsync(100); });
+    act(() => { result.current.resetGame(); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); await pending; });
+    expect(progress().level).toBe(1);
+  });
+
   it('does not record a session without answers', async () => {
     const { result, unmount } = renderCardGame();
     await start(result);

@@ -90,7 +90,10 @@ describe('soccer game', () => {
     unmount();
 
     expect(useSoccerGameStore.getState().showGoal).toBe(false);
-    expect(vi.getTimerCount()).toBe(0);
+    // The next visit's goal must not be hidden by a timer of this one.
+    useSoccerGameStore.getState().setShowGoal(true);
+    vi.advanceTimersByTime(GOAL_MS * 2);
+    expect(useSoccerGameStore.getState().showGoal).toBe(true);
   });
 
   it('restarts the goal timer when two goals follow each other quickly', async () => {

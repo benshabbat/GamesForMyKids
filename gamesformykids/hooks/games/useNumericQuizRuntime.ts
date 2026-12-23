@@ -16,6 +16,8 @@ import { useGameProgressStore } from "@/lib/stores/gameProgressStore";
 import { useGameSessionStore } from "@/lib/stores/gameSessionStore";
 import { useGameStore } from "@/lib/stores/gameStore";
 import { useGameCompletion } from "@/hooks/shared/progress/useGameCompletion";
+import { usePageLeave } from "@/hooks/shared/utils/usePageLeave";
+import { recordPlay } from "@/lib/utils/engagement/recordPlay";
 import type {
   NumericQuizState,
   NumericQuizCallbacks,
@@ -61,7 +63,7 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const currentAccuracy = answers.total > 0 ? Math.round((answers.correct / answers.total) * 100) : 0;
 
   const { audioContext, speechEnabled } = useGameAudio();
-  const { saveGameResultRef } = useGameCompletion(gameType);
+  const { saveGameResultRef } = useGameCompletion(gameType, { recordsPlay: false });
   const startTimeRef = useRef(0);
 
   // Bumped on every handled answer, new game, reset and unmount: an answer's feedback
@@ -70,18 +72,29 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
   const turnRef = useRef(0);
   const isCurrentTurn = (turn: number) => turnRef.current === turn;
 
+  // Writes the game to the child's history, once per game.
+  const recordedRef = useRef(false);
+  const recordRound = useCallback(() => {
+    const { score, level, attempts, correctAnswers } = useGameProgressStore.getState();
+    if (startTimeRef.current === 0 || attempts === 0 || recordedRef.current) return;
+    recordedRef.current = true;
+    const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
+    recordPlay({ gameType, score, level, correctAnswers, totalAnswers: attempts, durationSeconds });
+  }, [gameType]);
+  usePageLeave(recordRound);
+
   // Reads saveGameResultRef.current at call time (like useBaseGame) so the latest version
   // runs — auth may finish loading after mount, and a copy captured at setup would still
   // have user === null and silently skip the save.
   const saveResult = useCallback(() => {
-    const { score, level } = useGameProgressStore.getState();
     // startTimeRef is 0 until startGame() ran: a score left in the shared progress store by
     // another game must not be saved here (duration would be ~Date.now()/1000 seconds).
-    if (score > 0 && startTimeRef.current > 0) {
-      const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
-      saveGameResultRef.current({ score, level, durationSeconds });
-    }
-  }, [saveGameResultRef]);
+    if (startTimeRef.current === 0) return;
+    recordRound();
+    const { score, level } = useGameProgressStore.getState();
+    const durationSeconds = Math.round((Date.now() - startTimeRef.current) / 1000);
+    if (score > 0) saveGameResultRef.current({ score, level, durationSeconds });
+  }, [saveGameResultRef, recordRound]);
 
   // Save score to Supabase on unmount (user navigates away from the game), and stop
   // any question still being read.
@@ -118,6 +131,7 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
       // "Play again" during a game (speed mode) saves the game it replaces.
       if (useGameProgressStore.getState().isGameActive) saveResult();
       startTimeRef.current = Date.now();
+      recordedRef.current = false;
       setAnswers({ correct: 0, total: 0 });
       setGameState({
         currentChallenge: null,
@@ -192,7 +206,9 @@ export function useNumericQuizRuntime<TChallenge extends { answer: number }>(
           useGameSessionStore.getState().setShowCelebration(v);
         },
         onComplete,
+        () => isCurrentTurn(turn),
       );
+      if (!isCurrentTurn(turn)) return;
       // The start screen's best score is kept in gameStore.
       const { score, level } = useGameProgressStore.getState();
       useGameStore.getState().updateProgress(score, level);

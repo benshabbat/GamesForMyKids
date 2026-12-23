@@ -5,20 +5,32 @@ import type { GameType } from '@/lib/types';
 import { useAuth } from '@/hooks/shared/auth/useAuth';
 import { useGameProgressDataStore } from '@/lib/stores/gameProgressDataStore';
 import { fetchGameProgress, upsertGameProgress } from '@/lib/supabase/gameProgress';
+import { recordPlay } from '@/lib/utils/engagement/recordPlay';
 import { useAchievements } from './useAchievements';
 
 export interface GameResult {
   score: number;
   level: number;
   durationSeconds: number;
+  /** For games of questions: feeds the child's accuracy (stars, dashboard, learning paths). */
+  correctAnswers?: number;
+  totalAnswers?: number;
 }
 
-export function useGameCompletion(gameType: GameType) {
+interface Options {
+  /** False for the engines that record the play themselves, with its answer counts (cards, quizzes). */
+  recordsPlay?: boolean;
+}
+
+export function useGameCompletion(gameType: GameType, { recordsPlay = true }: Options = {}) {
   const { user } = useAuth();
   const { checkScoreAchievements, checkLevelAchievements } = useAchievements();
 
   const saveGameResult = useCallback(
-    async ({ score, level, durationSeconds }: GameResult) => {
+    async (result: GameResult) => {
+      const { score, level, durationSeconds } = result;
+      // The child's local history is kept for guests too.
+      if (recordsPlay) recordPlay({ gameType, ...result });
       if (!user) return;
 
       const gt = gameType as string;
@@ -58,7 +70,7 @@ export function useGameCompletion(gameType: GameType) {
       checkScoreAchievements(gt, score);
       checkLevelAchievements(gt, level);
     },
-    [gameType, user, checkScoreAchievements, checkLevelAchievements],
+    [gameType, recordsPlay, user, checkScoreAchievements, checkLevelAchievements],
   );
 
   const saveGameResultRef = useRef(saveGameResult);

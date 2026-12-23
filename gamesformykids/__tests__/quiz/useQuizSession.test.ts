@@ -30,7 +30,8 @@ describe('useQuizSession — shared store across quiz games', () => {
     expect(useQuizGameStore.getState().phase).toBe('result');
     expect(save).toHaveBeenCalledTimes(1);
     const payload = save.mock.calls[0]![0] as { score: number; durationSeconds: number };
-    expect(payload.score).toBe(2);
+    // The points the child sees on the result screen, not the number of right answers.
+    expect(payload.score).toBe(20);
     expect(payload.durationSeconds).toBeLessThan(60);
   });
 

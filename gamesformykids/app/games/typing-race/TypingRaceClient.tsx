@@ -91,7 +91,7 @@ export default function TypingRaceClient() {
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <span className="text-lg font-black text-indigo-700">⌨️ קלדן מהיר</span>
-          <span className="text-sm font-semibold text-gray-400">שגיאות: {errorCount}</span>
+          <span className="text-sm font-semibold text-gray-500">שגיאות: {errorCount}</span>
         </div>
 
         {/* Word display */}
